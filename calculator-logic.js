@@ -58,7 +58,18 @@
     return { grams, errors };
   }
 
-  const api = { searchProducts, massValue, validDiaryDate, validatePortion };
+  function calculatePortion(per100, grams) {
+    function metric(name, precision) {
+      const value = per100[name];
+      if (!Number.isFinite(value)) return null;
+      const multiplier = 10 ** precision;
+      return Math.round(value * grams * multiplier / 100) / multiplier;
+    }
+
+    return { grams, kcal: metric("kcal", 0), p: metric("p", 1), fat: metric("fat", 1), carb: metric("carb", 1) };
+  }
+
+  const api = { searchProducts, massValue, validDiaryDate, validatePortion, calculatePortion };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.MeloralabCalculatorLogic = api;
 })(globalThis);

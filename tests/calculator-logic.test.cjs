@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { searchProducts, massValue, validDiaryDate, validatePortion } = require("../calculator-logic.js");
+const { searchProducts, massValue, validDiaryDate, validatePortion, calculatePortion } = require("../calculator-logic.js");
 
 const banana = { id: "banana", ru: "Банан", de: "Banane" };
 const products = [
@@ -55,5 +55,20 @@ test("requires a selected product, valid mass, day and meal before saving", () =
   assert.deepEqual(validatePortion({ product: null, query: "", mass: "0", day: "", meal: "brunch" }), {
     grams: null,
     errors: { food: "calculatorChooseProduct", mass: "calculatorMassError", day: "dateError", meal: "mealRequired" }
+  });
+});
+
+test("rounds scaled portions consistently at half grams and kilocalories", () => {
+  assert.deepEqual(calculatePortion({ kcal: 110, p: 23.1, fat: 1.2, carb: 0 }, 150), {
+    grams: 150, kcal: 165, p: 34.7, fat: 1.8, carb: 0
+  });
+  assert.deepEqual(calculatePortion({ kcal: 143, p: 12.6, fat: 10.6, carb: 1.1 }, 75), {
+    grams: 75, kcal: 107, p: 9.5, fat: 8, carb: 0.8
+  });
+});
+
+test("preserves zero nutrients and leaves missing values unknown", () => {
+  assert.deepEqual(calculatePortion({ kcal: null, p: 0, carb: 4 }, 12.5), {
+    grams: 12.5, kcal: null, p: 0, fat: null, carb: 0.5
   });
 });

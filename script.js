@@ -163,7 +163,26 @@ function render(){
 function renderSelect(){let s=$("#foodSelect"),old=s.value;s.innerHTML=data.map(f=>`<option value="${f.id}">${esc(lang==="ru"?f.ru:f.de)}</option>`).join("");if(data.some(f=>f.id===old))s.value=old;calc();localizeCalculator()}
 function calc(){let f=data.find(x=>x.id===$("#foodSelect").value)||data[0],g=Math.max(0,Math.min(5000,Number($("#grams").value)||0)),m=g/100;$("#result").innerHTML=`<small>${t("portionResult")} · ${g} g</small><strong>${scaledMetric(f.cal,m,0)} kcal</strong><small>${scaledMetric(f.cal,m*4.184,0)} ${t("kJ")}</small><div class="macros"><div class="macro"><strong>${scaledMetric(f.p,m)} g</strong><span>${t("protein")}</span></div><div class="macro"><strong>${scaledMetric(f.fat,m)} g</strong><span>${t("fat")}</span></div><div class="macro"><strong>${scaledMetric(f.carb,m)} g</strong><span>${t("carbs")}</span></div></div>`}
 let openProductKey="",openProductRecord=null;
-function openProduct(key){let f=findProductByKey(key)||(openProductRecord&&openProductKey===key?openProductRecord:null),ru=lang==="ru";if(!f)return;openProductKey=key;openProductRecord=f;$("#modalContent").innerHTML=`<div class="kicker">${t(catKey[f.cat]||"catOther")}</div><div style="font-size:42px;margin-top:8px">${esc(f.emoji||"📦")}</div><div class="modal-title-row"><h2 class="modal-title" id="modalTitle">${esc(ru?(f.ru||f.de):(f.de||f.ru))}</h2>${favoriteButton(f,"modal-favorite")}</div><div class="modal-sub">${esc(ru?(f.de||f.ru):(f.ru||f.de))}</div><div class="modal-cols"><div><h4>${t("description")}</h4><p>${esc(ru?(f.descRu||""):(f.descDe||""))}</p><h4>${t("allergens")}</h4><p>${esc(ru?(f.allRu||""):(f.allDe||""))}</p><h4>${t("storage")}</h4><p>${esc(ru?(f.storeRu||""):(f.storeDe||""))}</p></div><div><h4>${t("energy")} · 100 g</h4><table class="nutri-table"><tr><td>${t("energy")}</td><td>${displayMetric(f.cal,0)} kcal</td></tr><tr><td>${t("protein")}</td><td>${displayMetric(f.p,1)} g</td></tr><tr><td>${t("fat")}</td><td>${displayMetric(f.fat,1)} g</td></tr><tr><td>${t("carbs")}</td><td>${displayMetric(f.carb,1)} g</td></tr></table><h4 style="margin-top:18px">${t("production")}</h4><p>${esc(ru?(f.procRu||""):(f.procDe||""))}</p></div></div><div class="disclaimer">${esc(t("sourceNote"))}</div>`;$("#modal").classList.add("show");$("#closeModal").focus()}
+const modalFocus = window.MeloralabModalFocus;
+function openProduct(key, trigger = document.activeElement){let f=findProductByKey(key)||(openProductRecord&&openProductKey===key?openProductRecord:null),ru=lang==="ru";if(!f)return;openProductKey=key;openProductRecord=f;$("#modalContent").innerHTML=`<div class="kicker">${t(catKey[f.cat]||"catOther")}</div><div style="font-size:42px;margin-top:8px">${esc(f.emoji||"📦")}</div><div class="modal-title-row"><h2 class="modal-title" id="modalTitle">${esc(ru?(f.ru||f.de):(f.de||f.ru))}</h2>${favoriteButton(f,"modal-favorite")}</div><div class="modal-sub">${esc(ru?(f.de||f.ru):(f.ru||f.de))}</div><div class="modal-cols"><div><h4>${t("description")}</h4><p>${esc(ru?(f.descRu||""):(f.descDe||""))}</p><h4>${t("allergens")}</h4><p>${esc(ru?(f.allRu||""):(f.allDe||""))}</p><h4>${t("storage")}</h4><p>${esc(ru?(f.storeRu||""):(f.storeDe||""))}</p></div><div><h4>${t("energy")} · 100 g</h4><table class="nutri-table"><tr><td>${t("energy")}</td><td>${displayMetric(f.cal,0)} kcal</td></tr><tr><td>${t("protein")}</td><td>${displayMetric(f.p,1)} g</td></tr><tr><td>${t("fat")}</td><td>${displayMetric(f.fat,1)} g</td></tr><tr><td>${t("carbs")}</td><td>${displayMetric(f.carb,1)} g</td></tr></table><h4 style="margin-top:18px">${t("production")}</h4><p>${esc(ru?(f.procRu||""):(f.procDe||""))}</p></div></div><div class="disclaimer">${esc(t("sourceNote"))}</div>`;
+  const modal = $("#modal");
+  if (modal.classList.contains("show")) return;
+  modal.removeAttribute("aria-hidden");
+  modal.classList.add("show");
+  document.body.classList.add("product-modal-open");
+  modalFocus.open(modal, trigger);
+  $("#closeModal").focus();
+}
+function closeProduct() {
+  const modal = $("#modal");
+  if (!modal.classList.contains("show")) return;
+  const trigger = modalFocus.release(modal);
+  const card = [...document.querySelectorAll("[data-product-key]")].find(item => item.dataset.productKey === openProductKey);
+  modalFocus.focus(trigger, card?.querySelector("[data-open-product]"), $("#favoritesToggle"));
+  modal.classList.remove("show");
+  modal.setAttribute("aria-hidden", "true");
+  document.body.classList.remove("product-modal-open");
+}
 function categoryCards(){let cats=[["dairy","dairy.png","catDairy"],["meat","poultry.png","catMeat"],["fish","fish-seafood.png","catFish"],["grain","grains.png","catGrain"],["fruit","vegetables.png","catFruit"],["legumes","legumes.png","legumes"],["oils","olive-oil.png","oils"],["drinks","juice.png","drinks"],["snacks","ice-cream.png","snacks"],["prepared","prepared.png","prepared"],["other","honey.png","catOther"]];$("#categoryGrid").setAttribute("aria-label",lang==="ru"?"Категории продуктов — прокрутите по горизонтали":"Produktkategorien – horizontal scrollen");$("#categoryGrid").innerHTML=cats.map(([c,icon,k])=>`<button type="button" class="category${activeCat===c?" active":""}" data-jump="${c}" aria-pressed="${activeCat===c}"><span class="category-art" aria-hidden="true"><img src="assets/meloralab-watercolor/icons/${icon}" alt="" loading="lazy"></span><strong><span class="catalog-check" aria-hidden="true">✓</span>${t(k)}</strong><span>${data.filter(f=>f.cat===c).length} ${t("products")}</span></button>`).join("")}
 function setLang(n){lang=n;try{storage.setItem("foodlab-lang",n)}catch{}document.documentElement.lang=n;$("#accountBtn").setAttribute("aria-label",t("accountAccess"));$("#accountBtn").setAttribute("title",t("accountAccess"));document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll("[data-html]").forEach(e=>e.innerHTML=t(e.dataset.html));document.querySelectorAll("[data-aria-label-"+n+"]").forEach(e=>e.setAttribute("aria-label",e.dataset["ariaLabel"+n[0].toUpperCase()+n.slice(1)]));$("#search").placeholder=t("searchPlaceholder");$("#freeNotes").placeholder=lang==="ru"?$("#freeNotes").dataset.placeholderRu:$("#freeNotes").dataset.placeholderDe;$("#langBtn").textContent=n==="ru"?"DE / RU":"RU / DE";document.title=n==="ru"?"MELORA — энциклопедия продуктов":"MELORA — Lebensmittel-Enzyklopädie";categoryCards();render();renderSelect();localizeDiarySelects();drawDiary();window.dispatchEvent(new Event("meloralab:account-language"));if($("#modal").classList.contains("show")&&openProductKey)openProduct(openProductKey)}
 function setCatalogFilters(category, favoriteFilter) {
@@ -206,7 +225,7 @@ $("#catalog").addEventListener("click", event => {
     $("#catalogAllCategories").focus({ preventScroll: true });
   }
 });
-$("#products").onclick=e=>{let fav=e.target.closest("[data-favorite-key]");if(fav){e.preventDefault();e.stopPropagation();const list=[...$("#products").querySelectorAll(".favorite-btn")],index=list.indexOf(fav),entry=findProductByKey(fav.dataset.favoriteKey);if(entry)toggleFavoriteEntry(entry,index);return}if(e.target.closest("[data-calculate-product]"))return;let card=e.target.closest("[data-product-key]");if(card)openProduct(card.dataset.productKey)};$("#products").onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-open-product]")){e.preventDefault();openProduct(e.target.closest("[data-product-key]").dataset.productKey)}};$("#modalContent").onclick=e=>{let fav=e.target.closest("[data-favorite-key]");if(fav){e.preventDefault();e.stopPropagation();const entry=findProductByKey(fav.dataset.favoriteKey);if(entry)toggleFavoriteEntry(entry,0)}};$("#foodSelect").onchange=calc;$("#grams").oninput=calc;$("#closeModal").onclick=()=>$("#modal").classList.remove("show");$("#modal").onclick=e=>{if(e.target===$("#modal"))$("#modal").classList.remove("show")};document.onkeydown=e=>{if(e.key==="Escape")$("#modal").classList.remove("show")};$("#year").textContent=new Date().getFullYear();
+$("#products").onclick=e=>{let fav=e.target.closest("[data-favorite-key]");if(fav){e.preventDefault();e.stopPropagation();const list=[...$("#products").querySelectorAll(".favorite-btn")],index=list.indexOf(fav),entry=findProductByKey(fav.dataset.favoriteKey);if(entry)toggleFavoriteEntry(entry,index);return}if(e.target.closest("[data-calculate-product]"))return;let card=e.target.closest("[data-product-key]");if(card)openProduct(card.dataset.productKey,card.querySelector("[data-open-product]"))};$("#modalContent").onclick=e=>{let fav=e.target.closest("[data-favorite-key]");if(fav){e.preventDefault();e.stopPropagation();const entry=findProductByKey(fav.dataset.favoriteKey);if(entry)toggleFavoriteEntry(entry,0)}};$("#foodSelect").onchange=calc;$("#grams").oninput=calc;$("#closeModal").onclick=closeProduct;$("#modal").onclick=e=>{if(e.target===$("#modal"))closeProduct()};$("#year").textContent=new Date().getFullYear();
 const FREE_NOTE_KEY="foodlab-free-notes-v1";
 const freeNotes=$("#freeNotes");
 let noteWriteFailed = false;
@@ -271,26 +290,52 @@ Object.assign(T.de, {
   diaryRestored: "Eintrag wiederhergestellt.", diaryRestoredMany: "Einträge wiederhergestellt.",
   diaryEditChanged: "Der Eintrag wurde während der Bearbeitung geändert. Brich ab und öffne den Eintrag erneut."
 });
-const DIARY_KEY="foodlab-nutrition-diary-v1",DIARY_BACKUP_KEY="foodlab-nutrition-diary-v1-backup-v2",DIARY_SETTINGS_KEY="foodlab-diary-settings-v1";
+const diaryStorage = window.MeloralabDiaryStorage;
 const diaryUndo = window.MeloralabDiaryUndo;
 const diaryEditBaselines = new WeakMap();
 let diaryUndoFeedback = "";
 let diaryScope = window.MeloralabAccountSync?.getState()?.scope ?? null;
-const { searchProducts, massValue, validDiaryDate, validatePortion } = window.MeloralabCalculatorLogic;
+const { searchProducts, massValue, validDiaryDate, validatePortion, calculatePortion } = window.MeloralabCalculatorLogic;
 let diaryDay=localDayKey(),weekShift=0,diaryBlocked=false,diaryGoal=null,repeatBusy=false,lastRepeatKey="",lastRepeatAt=0;
 function localDayKey(date=new Date()){return date.getFullYear()+"-"+String(date.getMonth()+1).padStart(2,"0")+"-"+String(date.getDate()).padStart(2,"0")}
 function legacyDate(x){if(validDiaryDate(x.day))return x.day;const m=String(x.date||"").match(/(\d{1,2})\.(\d{1,2})\.(\d{4})/);if(!m)return null;const d=m[3]+"-"+m[2].padStart(2,"0")+"-"+m[1].padStart(2,"0");return validDiaryDate(d)?d:null}
 function diaryId(){return window.crypto&&crypto.randomUUID?crypto.randomUUID():"d-"+Date.now().toString(36)+"-"+Math.random().toString(36).slice(2)}
-function diaryMigration(){let raw,p;try{raw=storage.getItem(DIARY_KEY);if(raw===null)return;p=JSON.parse(raw)}catch{diaryBlocked=true;return}if(p&&p.version===2&&Array.isArray(p.entries))return;if(!Array.isArray(p)){diaryBlocked=true;return}try{let b=storage.getItem(DIARY_BACKUP_KEY);if(b!==null&&b!==raw)throw 0;if(b===null)storage.setItem(DIARY_BACKUP_KEY,raw);if(storage.getItem(DIARY_BACKUP_KEY)!==raw)throw 0;const entries=p.filter(x=>x&&typeof x==="object").map(x=>({...x,id:x.id||diaryId(),day:legacyDate(x),meal:["breakfast","lunch","dinner","snack"].includes(x.meal)?x.meal:null,source:x.source||null}));storage.setItem(DIARY_KEY,JSON.stringify({version:2,entries}));const check=JSON.parse(storage.getItem(DIARY_KEY));if(check.version!==2||!Array.isArray(check.entries))throw 0}catch{diaryBlocked=true}}
-function readDiary(){if(diaryBlocked)return [];try{const p=JSON.parse(storage.getItem(DIARY_KEY)||"null");if(p===null)return [];if(Array.isArray(p))return p;if(p.version===2&&Array.isArray(p.entries))return p.entries;diaryBlocked=true;return []}catch{diaryBlocked=true;return []}}
-function saveDiary(a){if(diaryBlocked)return false;try{storage.setItem(DIARY_KEY,JSON.stringify({version:2,entries:a}));return true}catch{return false}}
+function diaryMigration() {
+  try {
+    diaryStorage.migrateDiary(storage, entry => ({
+      ...entry,
+      id: typeof entry.id === "string" && entry.id.trim() ? entry.id : diaryId(),
+      day: legacyDate(entry),
+      meal: diaryStorage.isMeal(entry.meal) ? entry.meal : null,
+      source: entry.source || null
+    }));
+  } catch {
+    diaryBlocked = true;
+  }
+}
+function readDiary() {
+  if (!diaryBlocked) {
+    try { return diaryStorage.readDiary(storage); }
+    catch { diaryBlocked = true; }
+  }
+  errMsg(t("storageError"));
+  return [];
+}
+function saveDiary(entries) {
+  if (diaryBlocked) return false;
+  try { diaryStorage.writeDiary(storage, entries); return true; }
+  catch { return false; }
+}
 function dayOf(x){return validDiaryDate(x.day)?x.day:legacyDate(x)}
 function stepDay(day,n){const [y,m,d]=day.split("-").map(Number),x=new Date(y,m-1,d);x.setDate(x.getDate()+n);return localDayKey(x)}
 function kcalTotal(rows){const a=rows.filter(x=>Number.isFinite(x.kcal));return a.length?a.reduce((s,x)=>s+x.kcal,0).toFixed(0)+(a.length<rows.length?" · "+t("partial"):""):"—"}
 function macroTotal(rows,k){const a=rows.filter(x=>Number.isFinite(x[k]));return a.length?a.reduce((s,x)=>s+x[k],0).toFixed(1)+(a.length<rows.length?" · "+t("partial"):""):"—"}
 function mealText(k){return t(({breakfast:"mealBreakfast",lunch:"mealLunch",dinner:"mealDinner",snack:"mealSnack",none:"mealUnassigned"})[k]||"mealUnassigned")}
 function sourceFor(f){return {source:"catalog",productId:String(f.id),per100:{kcal:Number.isFinite(f.cal)?f.cal:null,p:Number.isFinite(f.p)?f.p:null,fat:Number.isFinite(f.fat)?f.fat:null,carb:Number.isFinite(f.carb)?f.carb:null}}}
-function recalcEntry(x,g){if(!x.source?.per100)return null;const o={grams:g};for(const k of ["kcal","p","fat","carb"])o[k]=Number.isFinite(x.source.per100[k])?x.source.per100[k]*g/100:null;if(Number.isFinite(o.kcal))o.kcal=Math.round(o.kcal);for(const k of ["p","fat","carb"])if(Number.isFinite(o[k]))o[k]=+o[k].toFixed(1);return o}
+function recalcEntry(entry, grams) {
+  const per100 = entry.source?.per100;
+  return per100 ? calculatePortion(per100, grams) : null;
+}
 function entryMarkup(entry){
   const id = esc(entry.id);
   const name = esc(entry.name || t("unknownProduct"));
@@ -303,7 +348,7 @@ function entryMarkup(entry){
     <details class="diary-item-macros"><summary>${t("diaryMacros")}</summary><small>${macros}</small></details>
     <div class="diary-item-actions">
       <button type="button" data-edit="${id}">${t("edit")}</button>
-      <button type="button" data-copy-entry="${id}">${t("repeat")}</button>
+      ${diaryStorage.canRepeat(dayOf(entry), entry.meal) ? `<button type="button" data-copy-entry="${id}">${t("repeat")}</button>` : ""}
       <button type="button" data-delete="${id}">${t("delete")}</button>
     </div>
   </div>`;
@@ -311,12 +356,16 @@ function entryMarkup(entry){
 function weekMarkup(entries){const [y,m,d]=diaryDay.split("-").map(Number),monday=new Date(y,m-1,d);monday.setDate(monday.getDate()-((monday.getDay()+6)%7)+weekShift*7);let keys=[];for(let i=0;i<7;i++){const z=new Date(monday);z.setDate(z.getDate()+i);keys.push(localDayKey(z))}const btns=keys.map(k=>{const rows=entries.filter(x=>dayOf(x)===k),known=rows.filter(x=>Number.isFinite(x.kcal)),state=!rows.length?"empty":!known.length?"unknown":known.length<rows.length?"partial":"logged";return '<button class="week-day '+state+(k===diaryDay?" selected":"")+'" type="button" data-week-date="'+k+'"><span>'+new Date(...k.split("-").map(Number).map((v,i)=>i===1?v-1:v)).toLocaleDateString(lang==="ru"?"ru-RU":"de-DE",{weekday:"short"})+'</span><b>'+k.slice(-2)+'</b><small>'+(!rows.length?t("weekNoEntries"):!known.length?t("unknown"):kcalTotal(rows)+" kcal")+'</small></button>'}).join("");return '<div class="week-head"><button id="weekPrev" type="button" aria-label="'+esc(t("weekPrev"))+'">‹</button><strong>'+keys[0]+' — '+keys[6]+'</strong><button id="weekNext" type="button" aria-label="'+esc(t("weekNext"))+'">›</button></div><div class="week-grid">'+btns+'</div><small>'+t("weekDaysWithEntries")+": "+keys.filter(k=>entries.some(x=>dayOf(x)===k)).length+"/7</small>"}
 function recentRows(entries){const seen=new Set(),out=[];entries.forEach(x=>{const key=x.source?.productId?"catalog:"+x.source.productId:null;if(!key||seen.has(key)||out.length>=10)return;seen.add(key);out.push({...x,_key:key})});return out}
 function drawDiary(){const all=readDiary(),dayRows=all.filter(x=>dayOf(x)===diaryDay),dated=all.filter(dayOf);renderDiaryUndo(all);$("#diaryDate").value=diaryDay;$("#diaryStorageError").hidden=!diaryBlocked;$("#diaryTotals").innerHTML='<strong>'+t("diaryTotal")+' · '+diaryDay+'</strong><span>'+(dayRows.length?dayRows.length+" "+t("portionCount")+" · "+kcalTotal(dayRows)+" kcal · "+t("protein")+" "+macroTotal(dayRows,"p")+" g · "+t("fat")+" "+macroTotal(dayRows,"fat")+" g · "+t("carbs")+" "+macroTotal(dayRows,"carb")+" g":t("dayEmpty"))+"</span>";$("#diaryList").innerHTML=dayRows.length?["breakfast","lunch","dinner","snack","none"].map(k=>{const rows=dayRows.filter(x=>(x.meal||"none")===k);if(k==="none"&&!rows.length)return "";return '<section class="diary-meal"><div class="diary-meal-head"><h4>'+mealText(k)+'</h4><strong>'+(rows.length?kcalTotal(rows)+" kcal":"")+'</strong><button type="button" data-meal-add="'+(k==="none"?"":k)+'">'+t("addProduct")+'</button></div>'+(rows.length?'<small>'+t("protein")+" "+macroTotal(rows,"p")+" g · "+t("fat")+" "+macroTotal(rows,"fat")+" g · "+t("carbs")+" "+macroTotal(rows,"carb")+' g</small><div class="diary-day-items">'+rows.map(entryMarkup).join("")+"</div>":"")+"</section>"}).join("")+'<button type="button" data-day-add class="btn">'+t("emptyAdd")+"</button>":'<div class="diary-empty"><p>'+t("dayEmpty")+'</p><button type="button" data-day-add class="btn">'+t("emptyAdd")+"</button></div>";const undated=all.filter(x=>!dayOf(x));if(undated.length)$("#diaryList").innerHTML+='<section class="diary-meal"><h4>'+t("undated")+'</h4>'+undated.map(entryMarkup).join("")+"</section>";$("#diaryWeek").innerHTML=weekMarkup(dated);const recent=recentRows(all);$("#diaryRecent").innerHTML=recent.length?recent.map(x=>'<button class="recent-product" type="button" data-recent="'+esc(x._key)+'">'+esc(x.name)+' · '+(x.grams||"—")+' g</button>').join(""):"<small>"+t("recentEmpty")+"</small>";if(document.activeElement!==$("#diaryGoal"))$("#diaryGoal").value=diaryGoal||"";const known=dayRows.filter(x=>Number.isFinite(x.kcal));$("#diaryGoalStatus").innerHTML=diaryGoal?'<span>'+t("goalValue")+": "+diaryGoal+" kcal</span>"+(dayRows.length&&known.length===dayRows.length?'<progress max="'+diaryGoal+'" value="'+Math.min(known.reduce((a,x)=>a+x.kcal,0),diaryGoal)+'"></progress>':"<small>"+(dayRows.length?t("goalPartial"):t("goalNoEntries"))+"</small>"):t("goalUnset")}
-function errMsg(s){$("#diaryStorageError").hidden=false;$("#diaryStorageError").textContent=s}
+function errMsg(message) {
+  const alert = $("#diaryStorageError"), text = diaryBlocked ? t("storageError") : message;
+  alert.hidden = false;
+  if (alert.textContent !== text) alert.textContent = text;
+}
 
 function renderDiaryUndo(rows = readDiary()) {
   const notice = $("#diaryUndoNotice"), message = $("#diaryUndoText"), button = $("#diaryUndoButton");
   if (!notice || !message || !button) return;
-  const entries = diaryUndo.pendingDeletion(storage, rows);
+  const entries = diaryBlocked ? [] : diaryUndo.pendingDeletion(storage, rows);
   const confirmed = entries.some(entry => window.MeloralabAccountSync?.isDiaryDeletionConfirmed?.(entry.id));
   const text = entries.length ? t(entries.length > 1 ? "diaryDeletedMany" : "diaryDeletedOne") : "";
   const cloud = confirmed ? t(entries.length > 1 ? "diaryDeleteBatchConfirmed" : "diaryDeleteConfirmed") : "";
@@ -423,12 +472,12 @@ function calcDrawer() {
     result.textContent = "";
     return;
   }
-  const scale = grams / 100;
-  const macros = [["protein", product.p], ["fat", product.fat], ["carbs", product.carb]];
-  result.innerHTML = `<span class="energy">${scaledMetric(product.cal, scale, 0)}
-    <small>kcal · ${scaledMetric(product.cal, scale * 4.184, 0)} ${t("kJ")}</small></span>
+  const portion = calculatePortion(sourceFor(product).per100, grams);
+  const macros = [["protein", portion.p], ["fat", portion.fat], ["carbs", portion.carb]];
+  result.innerHTML = `<span class="energy">${displayMetric(portion.kcal, 0)}
+    <small>kcal · ${scaledMetric(product.cal, grams / 100 * 4.184, 0)} ${t("kJ")}</small></span>
     <div class="drawer-macros">${macros.map(([key, value]) =>
-      `<div><strong>${scaledMetric(value, scale)} ${t("massUnit")}</strong><span>${t(key)}</span></div>`
+      `<div><strong>${displayMetric(value)} ${t("massUnit")}</strong><span>${t(key)}</span></div>`
     ).join("")}</div>`;
 }
 
@@ -644,7 +693,7 @@ function showRepeatPreview(){const a=readDiary().filter(x=>dayOf(x)===$("#repeat
 function localizeDiarySelects(){const meals=["breakfast","lunch","dinner","snack"],keys=["mealBreakfast","mealLunch","mealDinner","mealSnack"];for(const id of ["repeatTargetMeal"]){const el=$("#"+id),old=el.value;el.innerHTML='<option value="">'+t("mealChoose")+'</option>'+meals.map((k,i)=>'<option value="'+k+'">'+t(keys[i])+'</option>').join("");el.value=old}const src=$("#repeatSourceMeal"),v=src.value;src.innerHTML=meals.map((k,i)=>'<option value="'+k+'">'+t(keys[i])+'</option>').join("");src.value=v||"breakfast"}
 function readDiarySettings() {
   try {
-    const settings = JSON.parse(storage.getItem(DIARY_SETTINGS_KEY) || "{}");
+    const settings = JSON.parse(storage.getItem(diaryStorage.goalsKey) || "{}");
     diaryGoal = Number.isFinite(settings.goal) && settings.goal > 0 ? settings.goal : null;
   } catch { diaryGoal = null; }
 }
@@ -680,8 +729,18 @@ window.addEventListener("meloralab:account-data-loaded", () => {
   drawDiary();
   showRepeatPreview();
 });
-$("#diaryGoalSave").addEventListener("click",()=>{const v=$("#diaryGoal").value.trim(),n=v?Number(v):null;if(v&&(!Number.isFinite(n)||n<=0||n>100000)){errMsg(t("goalError"));return}try{diaryGoal=n;storage.setItem(DIARY_SETTINGS_KEY,JSON.stringify({goal:n}));drawDiary()}catch{errMsg(t("saveError"))}});
-$("#diaryGoalClear").addEventListener("click",()=>{try{diaryGoal=null;storage.setItem(DIARY_SETTINGS_KEY,JSON.stringify({goal:null}));drawDiary()}catch{errMsg(t("saveError"))}});
+function saveDiaryGoal(goal) {
+  try { diaryGoal = diaryStorage.writeGoal(storage, goal); }
+  catch { errMsg(t("saveError")); return; }
+  drawDiary();
+}
+$("#diaryGoalSave").addEventListener("click", () => {
+  const value = $("#diaryGoal").value.trim();
+  const goal = value ? Number(value) : null;
+  if (value && (!Number.isFinite(goal) || goal < 1 || goal > 100000)) { errMsg(t("goalError")); return; }
+  saveDiaryGoal(goal);
+});
+$("#diaryGoalClear").addEventListener("click", () => saveDiaryGoal(null));
 $("#diaryWeek").addEventListener("click",e=>{if(e.target.closest("#weekPrev"))weekShift--;else if(e.target.closest("#weekNext"))weekShift++;else{const b=e.target.closest("[data-week-date]");if(b){diaryDay=b.dataset.weekDate;weekShift=0}}drawDiary()});
 $("#diaryList").addEventListener("click", event => {
   const edit = event.target.closest("button[data-edit]");
@@ -692,7 +751,7 @@ $("#diaryList").addEventListener("click", event => {
   if (repeat) {
     const entry = readDiary().find(row => row.id === repeat.dataset.copyEntry);
     const day = entry && dayOf(entry);
-    if (day && entry.meal) {
+    if (diaryStorage.canRepeat(day, entry?.meal)) {
       $("#repeatSourceDay").value = day;
       $("#repeatSourceMeal").value = entry.meal;
       $("#repeatTargetDay").value = diaryDay;
@@ -722,45 +781,39 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
  const ru=()=>document.documentElement.lang!=='de';
  const tr=(r,d)=>ru()?r:d;
  const category=$id('teaCategory'),search=$id('teaSearch'),grid=$id('teaGrid');
- function normalizeTeaSearch(value){return String(value||"").normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLocaleLowerCase()}
  const cats=[...new Set(TEAS.map(x=>x[0]))];
- const teaIndex=TEAS.map(x=>normalizeTeaSearch(x.join(" ")));
+ const findTea=window.MeloralabTeaLogic.createTeaFinder(TEAS);
  let searchTimer;
  function saveTeaFilters(){saveFilters({teaQuery:search.value,teaCategory:category.value==="all"?"all":cats[Number(category.value)]||"all"})}
  function initCategories(){
   const labels=cats.map(cat=>{const row=TEAS.find(x=>x[0]===cat);return ru()?cat:row?.[1]||cat});
   category.innerHTML='<option value="all">'+tr('Все виды','Alle Sorten')+'</option>'+labels.map((c,i)=>'<option value="'+i+'">'+c+'</option>').join('');
-  category.dataset.cats=JSON.stringify(cats);
   search.value=typeof savedFilters.teaQuery==="string"?savedFilters.teaQuery:"";
   search.placeholder=tr('Найти чай, вкус или аромат…','Tee, Geschmack oder Aroma suchen…');
   search.setAttribute('aria-label',tr('Поиск чая','Teesuche'));
+  category.setAttribute('aria-label',tr('Категория чая','Teekategorie'));
+  $id('teaEmpty').textContent=tr('Ничего не найдено. Попробуй другое название.','Keine Treffer. Probiere einen anderen Suchbegriff.');
+  for (const element of page.querySelectorAll('[data-ru][data-de]')) {
+    element.textContent=ru()?element.dataset.ru:element.dataset.de;
+  }
   const savedCategory=cats.indexOf(savedFilters.teaCategory);
   category.value=savedCategory<0?"all":String(savedCategory);
  }
  function render(){
-  const q=normalizeTeaSearch(search.value);
   const selected=category.value==='all'?'all':cats[Number(category.value)];
-  const list=TEAS.filter((x,i)=>(selected==='all'||x[0]===selected)&&(!q||teaIndex[i].includes(q)));
-  grid.innerHTML=list.map((x,i)=>`<article class="tea-card"><div class="tea-card-top"><div><div class="tea-group">${ru()?x[0]:x[1]}</div><h3>${ru()?x[2]:x[3]}</h3><div class="tea-de">${ru()?x[3]:x[2]}</div></div><span aria-hidden="true">🍵</span></div><p>${x[4]}</p><div class="tea-rec"><b>${tr('Рекомендация:','Empfehlung:')}</b> ${x[5]}</div></article>`).join('');
+  const list=findTea(search.value,selected);
+  grid.innerHTML=list.map(x=>`<article class="tea-card"><div class="tea-card-top"><div><div class="tea-group">${ru()?x[0]:x[1]}</div><h3>${ru()?x[2]:x[3]}</h3><div class="tea-de" lang="${ru()?"de":"ru"}">${ru()?x[3]:x[2]}</div></div><span aria-hidden="true">🍵</span></div><p lang="ru">${x[4]}</p><div class="tea-rec"><b>${tr('Рекомендация:','Empfehlung:')}</b> <span lang="ru">${x[5]}</span></div></article>`).join('');
   $id('teaCount').textContent=tr(list.length+' из '+TEAS.length+' чаёв',list.length+' von '+TEAS.length+' Tees');
   $id('teaEmpty').hidden=!!list.length;
  }
-function showTea(){
-  document.querySelector('main').hidden=true;
-  document.querySelector('footer.footer').hidden=true;
-  page.hidden=false;window.scrollTo({top:0,behavior:'instant'});
-  initCategories();render();
+ function refreshTea() {
+  clearTimeout(searchTimer);
+  initCategories();
+  render();
  }
- function hideTea(){
-  page.hidden=true;document.querySelector('main').hidden=false;
-  document.querySelector('footer.footer').hidden=false;window.scrollTo({top:0,behavior:'smooth'});
- }
- document.addEventListener('meloralab:tea-open',()=>{initCategories();render();});
+ document.addEventListener('meloralab:tea-open',refreshTea);
  search.addEventListener('input',()=>{saveFilters({teaQuery:search.value});clearTimeout(searchTimer);searchTimer=setTimeout(render,90)});category.addEventListener('change',()=>{saveTeaFilters();render()});
- const oldSetLang=window.setLang;
- // The site's language switch updates documentElement.lang; refresh the tea interface on return/open.
- const langButton=document.getElementById('langBtn');
- langButton?.addEventListener('click',()=>{if(!page.hidden)setTimeout(()=>{initCategories();render();},0);});
+ window.addEventListener('meloralab:account-language',()=>{if(!page.hidden)refreshTea();});
 })();
 
 
@@ -775,16 +828,27 @@ function showTea(){
   const productModal = $('modal'), teaPage = $('teaPage'), diaryPage = $('diaryPage');
   const main = document.querySelector('main'), footer = document.querySelector('footer.footer');
   const moreButton = $('mobileMoreBtn'), moreMenu = $('mobileMoreMenu');
-  let drawerReturn = 'catalog', teaReturn = 'catalog', catalogReturnMemory = null;
+  let teaReturn = 'catalog', catalogReturnMemory = null;
   if (!nutrition || !nutritionBackdrop || !diaryPage) return;
 
-  function setDrawer(open) {
-    nutrition.classList.toggle('open', open);
-    nutritionBackdrop.classList.toggle('show', open);
-    nutrition.setAttribute('aria-hidden', String(!open));
-    nutritionBackdrop.setAttribute('aria-hidden', String(!open));
-    document.body.classList.toggle('drawer-open', open);
-    if (!open) closeCalculatorOptions();
+  function setDrawer(open, trigger) {
+    if (open) {
+      nutrition.classList.add('open');
+      nutritionBackdrop.classList.add('show');
+      nutrition.removeAttribute('aria-hidden');
+      document.body.classList.add('drawer-open');
+      modalFocus.open(nutrition, trigger, [nutritionBackdrop]);
+      return;
+    }
+    if (!nutrition.classList.contains('open')) return;
+    const opener = modalFocus.release(nutrition);
+    const fallback = !main.hidden ? $('catalogTitle') : !diaryPage.hidden ? $('diaryPageTitle') : $('teaBack');
+    if (!modalFocus.focus(opener, fallback) && nutrition.contains(document.activeElement)) document.activeElement.blur();
+    nutrition.classList.remove('open');
+    nutritionBackdrop.classList.remove('show');
+    nutrition.setAttribute('aria-hidden', 'true');
+    document.body.classList.remove('drawer-open');
+    closeCalculatorOptions();
   }
   function toggleMore(open = moreMenu.hidden) {
     moreMenu.hidden = !open;
@@ -870,26 +934,22 @@ function showTea(){
     else $('diaryPageTitle').focus({ preventScroll: true });
   }
   function closeDrawer() {
-    const returnTo = drawerReturn;
     setDrawer(false);
-    if (returnTo === 'diary') showDiary();
-    else if (returnTo === 'tea') return;
-    else if (diaryPage.hidden) restoreCatalogState();
+    if (!main.hidden) clearCatalogReturnState();
   }
   function openCalculator(options = {}) {
     toggleMore(false);
     if (main && !main.hidden && diaryPage.hidden) saveCatalogState(options.cardKey || '');
-    const fromTea = teaPage && !teaPage.hidden;
-    drawerReturn = fromTea ? 'tea' : diaryPage.hidden ? 'catalog' : 'diary';
     $('drawerTitle').textContent = t('nutritionPanel');
     $('drawerHint').textContent = t(options.productId ? 'portionHint' : 'panelHint');
     prepareCalculator(options);
-    setDrawer(true);
+    setDrawer(true, options.trigger || document.activeElement);
     nutrition.scrollTop = 0;
-    requestAnimationFrame(() => (options.focusMass ? $('drawerGrams') : $('drawerClose')).focus());
+    requestAnimationFrame(() => {
+      if (nutrition.classList.contains('open')) (options.focusMass ? $('drawerGrams') : $('drawerClose')).focus();
+    });
   }
   function openDiary(options = {}) {
-    if (nutrition.classList.contains('open')) drawerReturn = 'catalog';
     showDiary(options);
   }
   function openTea() {
@@ -923,10 +983,11 @@ function showTea(){
     if (target.closest('[data-open-notebook]')) { event.preventDefault(); openDiary({ notebook: true }); return; }
     if (target.closest('#calculatorOpenDiary')) { event.preventDefault(); openDiary({ day: savedPortion?.day }); return; }
     if (target.closest('[data-open-diary]')) { event.preventDefault(); openDiary(); return; }
-    if (target.closest('[data-open-nutrition]')) { event.preventDefault(); openCalculator(); return; }
+    const calculator = target.closest('[data-open-nutrition]');
+    if (calculator) { event.preventDefault(); openCalculator({ trigger: calculator }); return; }
     if (target.closest('#drawerClose') || target === nutritionBackdrop) { event.preventDefault(); closeDrawer(); return; }
     const portion = target.closest('[data-calculate-product]');
-    if (portion) { event.preventDefault(); event.stopPropagation(); const key = portion.dataset.calculateProduct, food = findProductByKey(key); if (food) openCalculator({ productId: food.id, cardKey: key, focusMass: true }); return; }
+    if (portion) { event.preventDefault(); event.stopPropagation(); const key = portion.dataset.calculateProduct, food = findProductByKey(key); if (food) openCalculator({ productId: food.id, cardKey: key, focusMass: true, trigger: portion }); return; }
     const catalogLink = target.closest('#catalogNav, #mobileCatalogNav, [data-catalog-jump]');
     if (catalogLink && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) {
       event.preventDefault();
@@ -937,14 +998,12 @@ function showTea(){
     if (target.closest('[data-show-catalog]')) { showCatalog(false); return; }
     if (target.closest('[data-open-tea]')) { event.preventDefault(); openTea(); return; }
     if (target.closest('#teaBack')) { event.preventDefault(); closeTea(); return; }
-    if (target.closest('#closeModal')) productModal?.classList.remove('show');
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') {
-      if (!moreMenu?.hidden) toggleMore(false);
-      if (nutrition.classList.contains('open')) closeDrawer();
-      productModal?.classList.remove('show');
-      if (teaPage && !teaPage.hidden) closeTea();
-    }
+    if (event.key !== 'Escape' || event.defaultPrevented || $('accountDialog')?.open) return;
+    if (productModal?.classList.contains('show')) { closeProduct(); return; }
+    if (nutrition.classList.contains('open')) { closeDrawer(); return; }
+    if (!moreMenu?.hidden) { toggleMore(false); moreButton.focus(); return; }
+    if (teaPage && !teaPage.hidden) closeTea();
   });
 })();

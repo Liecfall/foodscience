@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&amp;family=Nunito+Sans:opsz,wght@6..12,400..800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="style.css?v=melora-ui-v21">
+<link rel="stylesheet" href="style.css?v=melora-ui-v22">
 <link rel="stylesheet" href="account.css">
 </head><body>
 <a class="catalog-skip-link" href="#catalogTitle" data-catalog-jump="heading" data-t="skipToCatalog">Перейти к каталогу</a>
@@ -108,9 +108,9 @@
  </div>
 </section>
 <footer class="footer"><div class="wrap footer-inner"><div><div class="brand"><span class="mark" aria-hidden="true">m.</span> MELORA</div><p data-t="footer">Знай, что ты ешь. Энциклопедия продуктов на русском и немецком.</p></div><div class="footlinks"><a href="#about" data-t="aboutLink">О проекте</a><a href="#label" data-t="labelLink">Этикетки</a><span>© <span id="year"></span> MELORA</span></div></div></footer>
-<div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-box"><button type="button" class="close" id="closeModal" aria-label="Закрыть" data-aria-label-ru="Закрыть" data-aria-label-de="Schließen">×</button><div id="modalContent"></div></div></div>
+<div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle"><div class="modal-box"><button type="button" class="close" id="closeModal" aria-label="Закрыть" data-aria-label-ru="Закрыть" data-aria-label-de="Schließen">×</button><div id="modalContent"></div></div></div>
 <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
-<aside class="nutrition-drawer" id="nutritionDrawer" aria-hidden="true" aria-labelledby="drawerTitle">
+<aside class="nutrition-drawer" id="nutritionDrawer" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="drawerTitle">
  <div class="drawer-head"><svg class="journal-doodle" viewBox="0 0 90 70" aria-hidden="true"><circle cx="43" cy="36" r="26"/><circle cx="43" cy="36" r="19"/><path d="M63 36h8a9 9 0 0 1 0 18h-8M31 13c-6-7 6-8 1-14m17 14c-6-7 6-8 1-14M12 65h62"/></svg><div><div class="kicker">MELORA / TOOL</div><h2 id="drawerTitle" data-t="nutritionPanel">Питание и КБЖУ</h2></div><button class="drawer-close" id="drawerClose" type="button" aria-label="Закрыть" data-aria-label-ru="Закрыть" data-aria-label-de="Schließen">×</button></div>
  <section id="calculatorView" aria-labelledby="drawerTitle">
  <p class="drawer-hint" id="drawerHint" data-t="panelHint" aria-live="polite">Выбери продукт и укажи массу порции — значения пересчитаются автоматически.</p>
@@ -209,13 +209,16 @@
 <script src="account.js?v=3"></script>
 <script src="food-data.js?v=meloralab-1" defer></script>
 <script src="tea-data.js?v=meloralab-1" defer></script>
+<script src="tea-logic.js?v=1" defer></script>
 <script type="module" src="motion.js?v=2"></script>
 <script src="catalog-return-state.js?v=melora-2" defer></script>
 <script src="catalog-logic.js?v=3" defer></script>
-<script src="calculator-logic.js?v=2" defer></script>
+<script src="calculator-logic.js?v=3" defer></script>
 <script src="diary-undo.js?v=2" defer></script>
+<script src="diary-storage.js?v=1" defer></script>
 <script src="account-sync-ui.js?v=2" defer></script>
-<script src="script.js?v=325" defer></script>
+<script src="modal-focus.js?v=1" defer></script>
+<script src="script.js?v=326" defer></script>
 <nav class="mobile-journal-nav" aria-label="Быстрая навигация" data-aria-label-ru="Быстрая навигация" data-aria-label-de="Schnellnavigation"><a href="#catalog" id="mobileCatalogNav"><span aria-hidden="true">⌕</span><small data-t="mobileCatalog">Каталог</small></a><button type="button" data-open-diary><span aria-hidden="true">▤</span><small data-t="diaryShort">Дневник</small></button><button type="button" data-open-nutrition><span aria-hidden="true">⚖</span><small data-t="mobileCalc">КБЖУ</small></button><button type="button" id="mobileMoreBtn" aria-expanded="false" aria-controls="mobileMoreMenu"><span aria-hidden="true">•••</span><small data-t="more">Ещё</small></button></nav>
 <div class="mobile-more-menu" id="mobileMoreMenu" role="group" aria-label="Дополнительные разделы" data-aria-label-ru="Дополнительные разделы" data-aria-label-de="Weitere Bereiche" hidden><button type="button" data-open-tea><span aria-hidden="true">♨</span><span data-t="moreTea">Чайный уголок</span></button><button type="button" data-open-diary data-open-notebook><span aria-hidden="true">▤</span><span data-t="moreNotebook">Блокнот</span></button><button type="button" id="mobileAccountBtn"><span aria-hidden="true">◉</span><span data-t="moreAccount">Аккаунт</span></button><a href="#label" data-show-catalog><span aria-hidden="true">ⓘ</span><span data-t="moreHelp">Как читать этикетку</span></a><a href="#about" data-show-catalog><span aria-hidden="true">⌂</span><span data-t="moreAbout">О проекте</span></a></div>
 </body></html>

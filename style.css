@@ -53,7 +53,7 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 .diary-item b{font-size:12px;color:var(--green);white-space:nowrap}
 .diary-empty{font-size:12px;color:var(--muted);padding:12px 0}
 .diary-foot{margin-top:14px}
-body.drawer-open{overflow:hidden}
+body.drawer-open,body.product-modal-open{overflow:hidden}
 @media(max-width:560px){.nutrition-fab{right:15px;bottom:16px;width:54px;height:54px}.nutrition-drawer{width:100vw;border-radius:0;padding:20px 18px 28px}.drawer-head h2{font-size:27px}}
 @media(max-width:850px){.notebook-launch{align-items:flex-start;flex-direction:column}.notebook-launch .btn{width:100%}.notebook-modal-foot{align-items:flex-start;flex-direction:column}.navlinks{display:none}.hero{grid-template-columns:1fr;padding-top:48px}.hero-art{height:265px}.products{grid-template-columns:repeat(2,1fr)}.category-grid{grid-template-columns:repeat(2,1fr)}.callout{grid-template-columns:1fr}.section-head{display:block}.section-head p{margin-top:12px}}
 @media(max-width:560px){.wrap{width:calc(100% - 28px)}.nav{height:62px}.hero{padding:38px 0 25px;gap:25px}h1{font-size:49px}.lead{font-size:15px}.hero-art{height:225px}.hero-emoji{font-size:110px}.introline{flex-direction:column;gap:4px}.products{grid-template-columns:1fr}.desc{min-height:0}.category-grid{grid-template-columns:1fr 1fr}.detail-grid,.toolgrid,.modal-cols{grid-template-columns:1fr}.label-steps{grid-template-columns:1fr}.callout{padding:22px}.catalog-tools{flex-direction:column}.footer-inner{display:block}.footlinks{margin-top:18px;flex-wrap:wrap}}
