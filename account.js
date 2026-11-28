@@ -1,268 +1,639 @@
 (function () {
   "use strict";
-  const CFG = window.FOODLAB_SUPABASE_CONFIG || {};
-  const READY = window.FoodLabAccountReady = {};
+  const CFG = window.MELORALAB_SUPABASE_CONFIG || window.FOODLAB_SUPABASE_CONFIG || {};
+  const scriptURL = document.currentScript?.src || location.href;
+  const READY = window.MeloralabAccountReady = {};
   let resolveReady;
   READY.promise = new Promise(resolve => { resolveReady = resolve; });
-  let client = null, user = null, busy = false, syncing = false, syncTimer = 0;
+  let client = null, user = null, busy = false, syncTimer = 0, syncTask = null;
+  let epoch = 0, again = false, lastStatus = "", lastKind = "", recovery = false;
+  let conflicts = [], statuses = {}, cleanEpoch = -1, resolving = false;
   const $ = id => document.getElementById(id);
-  const keys = {
-    diary: "foodlab-nutrition-diary-v1",
-    favorites: "foodlab-favorites-v1",
-    notes: "foodlab-free-notes-v1",
-    settings: "foodlab-diary-settings-v1"
-  };
-  const scoped = key => user && Object.values(keys).includes(key) ? "foodlab-user:" + user.id + ":" + key : key;
-  window.FoodLabStore = {
+  const keys = { diary: "foodlab-nutrition-diary-v1", favorites: "foodlab-favorites-v1", notes: "foodlab-free-notes-v1", settings: "foodlab-diary-settings-v1" };
+  const undoKey = "foodlab-diary-undo-v1";
+  const diaryBackupKey = "foodlab-nutrition-diary-v1-backup-v2";
+  const datasetOf = key => Object.keys(keys).find(name => keys[name] === key);
+  const prefix = id => "foodlab-user:" + id + ":";
+  const scoped = key => user && (datasetOf(key) || key === undoKey || key === diaryBackupKey) ? prefix(user.id) + key : key;
+  const lang = () => document.documentElement.lang === "de" ? "de" : "ru";
+  const tr = (ru, de) => lang() === "de" ? de : ru;
+  const esc = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  function status(message, kind = "") {
+    lastStatus = message; lastKind = kind;
+    const el = $("accountStatus");
+    if (el) { el.textContent = message; el.dataset.kind = kind; }
+    const btn = $("accountBtn");
+    if (btn) btn.title = message;
+  }
+  function changed() { window.dispatchEvent(new Event("meloralab:account-data-loaded")); }
+  function getState() {
+    return {
+      signedIn: Boolean(user),
+      scope: user?.id || null,
+      datasets: Object.fromEntries(Object.keys(keys).map(name => [
+        name, user ? (conflicts.some(item => item.dataset === name) ? "conflict" : statuses[name] || "pending") : "local"
+      ])),
+      conflicts: conflicts.map(item => window.MeloralabSync.copy(item))
+    };
+  }
+  function publishState() {
+    const el = $("accountLogoutDelete");
+    if (el) el.hidden = !user || cleanEpoch !== epoch;
+    const review = $("accountReviewConflicts");
+    if (review) review.hidden = !conflicts.length;
+    window.dispatchEvent(new CustomEvent("meloralab:sync-state", { detail: getState() }));
+  }
+  function markDataset(name) {
+    statuses[name] = "pending";
+    cleanEpoch = -1;
+    publishState();
+  }
+  window.MeloralabStore = {
     getItem(key) { return localStorage.getItem(scoped(key)); },
     setItem(key, value) {
       localStorage.setItem(scoped(key), value);
-      if (user && Object.values(keys).includes(key)) {
-        window.dispatchEvent(new CustomEvent("foodlab:local-data-changed", { detail: { key } }));
+      const dataset = datasetOf(key);
+      if (user && dataset) {
+        markDataset(dataset);
+        status(tr("Сохранено на устройстве; ожидает отправки.", "Lokal gespeichert; Übertragung ausstehend."), "pending");
+        window.dispatchEvent(new CustomEvent("meloralab:local-data-changed", { detail: { key } }));
       }
     },
-    removeItem(key) { localStorage.removeItem(scoped(key)); }
+    removeItem(key) {
+      if (user && datasetOf(key)) {
+        const value = key === keys.diary ? JSON.stringify({version:2,entries:[]}) : key === keys.favorites ? JSON.stringify({version:1,items:[]}) : key === keys.settings ? JSON.stringify({goal:null}) : "";
+        this.setItem(key, value);
+      } else localStorage.removeItem(scoped(key));
+    }
   };
-  const lang = () => document.documentElement.lang === "de" ? "de" : "ru";
-  const tr = (ru, de) => lang() === "de" ? de : ru;
-  const status = (message, kind = "") => {
-    const el = $("accountStatus");
-    if (el) { el.textContent = message; el.dataset.kind = kind; }
-    window.FoodLabAccountStatus = { message, kind };
-    window.dispatchEvent(new CustomEvent("foodlab:account-status", { detail: { message, kind } }));
-  };
-  const setBusy = value => {
-    busy = value;
-    document.querySelectorAll("[data-auth-submit]").forEach(b => {
-      b.disabled = value;
-      b.textContent = value ? tr("Подождите…", "Bitte warten…") : b.dataset.label;
-    });
-  };
-  const escapeHtml = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-  function ensureUI() {
-    const btn = $("accountBtn");
-    if (!btn) return;
-    btn.addEventListener("click", () => user ? showAccount() : showAuth("login"));
-    const dialog = $("accountDialog");
-    $("accountClose")?.addEventListener("click", closeDialog);
-    dialog?.addEventListener("click", e => { if (e.target === dialog) closeDialog(); });
-    document.addEventListener("keydown", e => { if (e.key === "Escape" && dialog?.open) closeDialog(); });
-    document.addEventListener("foodlab:account-language", renderButton);
-    renderButton();
-  }
   function renderButton() {
     const btn = $("accountBtn");
-    if (!btn) return;
-    btn.textContent = user ? tr("Аккаунт", "Konto") : tr("Войти", "Anmelden");
-    btn.setAttribute("aria-label", user ? tr("Открыть аккаунт", "Konto öffnen") : tr("Войти или создать аккаунт", "Anmelden oder Konto erstellen"));
-    btn.title = user ? user.email || "" : "";
+    if (btn) { btn.textContent = user ? tr("Аккаунт", "Konto") : tr("Войти", "Anmelden"); btn.setAttribute("aria-label", btn.textContent); }
   }
   function openDialog() { const d = $("accountDialog"); if (d && !d.open) d.showModal(); }
-  function closeDialog() { const d = $("accountDialog"); if (d?.open) d.close(); }
-  function showAuth(mode = "login", message = "") {
-    const box = $("accountContent");
-    if (!box) return;
-    if (!client) { box.innerHTML = '<div class="kicker">FOODLAB / ACCOUNT</div><h2 id="accountDialogTitle" class="account-title">' + tr("Аккаунты ещё не настроены","Konten sind noch nicht eingerichtet") + '</h2><p class="account-copy">' + tr("Добавь URL проекта Supabase и публичный publishable key в supabase-config.js, затем настрой Auth и SQL по инструкции в supabase/README.md.","Trage die Supabase-Projekt-URL und den öffentlichen Publishable Key in supabase-config.js ein und richte Auth und SQL gemäß supabase/README.md ein.") + '</p>'; openDialog(); return; }
-    const title = mode === "register" ? tr("Создать аккаунт", "Konto erstellen") :
-      mode === "reset" ? tr("Восстановить пароль", "Passwort zurücksetzen") :
-      mode === "new-password" ? tr("Новый пароль", "Neues Passwort") :
-      tr("Вход в FoodLab", "Bei FoodLab anmelden");
-    let fields = "";
-    if (mode !== "new-password") fields += '<label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required maxlength="254">';
-    if (mode === "login" || mode === "register") fields += '<label for="authPassword">'+tr("Пароль","Passwort")+'</label><div class="auth-password"><input id="authPassword" type="password" autocomplete="'+(mode==="register"?"new-password":"current-password")+'" minlength="8" required><button type="button" id="toggleAuthPassword" aria-label="'+tr("Показать пароль","Passwort anzeigen")+'">◉</button></div>';
-    if (mode === "new-password") fields += '<label for="authNewPassword">'+tr("Новый пароль","Neues Passwort")+'</label><div class="auth-password"><input id="authNewPassword" type="password" autocomplete="new-password" minlength="8" required><button type="button" id="toggleAuthPassword" aria-label="'+tr("Показать пароль","Passwort anzeigen")+'">◉</button></div>';
-    box.innerHTML = '<div class="kicker">FOODLAB / ACCOUNT</div><h2 id="accountDialogTitle" class="account-title">'+title+'</h2><p class="account-copy">'+tr("Личные записи будут храниться в твоём аккаунте. Каталог доступен и без регистрации.","Deine persönlichen Einträge werden in deinem Konto gespeichert. Der Katalog bleibt ohne Registrierung nutzbar.")+'</p><form id="authForm" class="auth-form">'+fields+'<p id="authMessage" class="auth-message" role="status" aria-live="polite">'+escapeHtml(message)+'</p><button class="btn" type="submit" data-auth-submit data-label="'+tr("Продолжить","Weiter")+'">'+tr("Продолжить","Weiter")+'</button></form><div class="auth-links">'+
-      (mode==="login" ? '<button type="button" data-auth-mode="register">'+tr("Создать аккаунт","Konto erstellen")+'</button><button type="button" data-auth-mode="reset">'+tr("Забыли пароль?","Passwort vergessen?")+'</button>' :
-      mode==="register" ? '<button type="button" data-auth-mode="login">'+tr("Уже есть аккаунт? Войти","Schon registriert? Anmelden")+'</button>' :
-      mode==="reset" ? '<button type="button" data-auth-mode="login">'+tr("Назад ко входу","Zurück zur Anmeldung")+'</button>' : "")+
-      '</div>';
-    box.querySelectorAll("[data-auth-mode]").forEach(b => b.addEventListener("click", () => showAuth(b.dataset.authMode)));
-    $("toggleAuthPassword")?.addEventListener("click", () => {
-      const input = $("authPassword") || $("authNewPassword");
-      input.type = input.type === "password" ? "text" : "password";
+  function closeDialog() { $("accountDialog")?.close(); }
+  function ensureUI() {
+    $("accountBtn")?.addEventListener("click", () => user ? showAccount() : showAuth("login"));
+    $("accountClose")?.addEventListener("click", closeDialog);
+    $("accountDialog")?.addEventListener("click", e => { if (e.target === $("accountDialog")) closeDialog(); });
+    window.addEventListener("meloralab:account-language", renderButton);
+    renderButton();
+  }
+  function showAuth(mode = "login") {
+    const box = $("accountContent"); if (!box) return;
+    if (!client) { box.innerHTML = '<h2 id="accountDialogTitle">'+tr("Аккаунты недоступны", "Konten nicht verfügbar")+'</h2><p>'+tr("Проверь настройку Supabase и подключение к сети.", "Supabase-Konfiguration und Netzwerk prüfen.")+'</p>'; openDialog(); return; }
+    const titles = { login: tr("Вход в MELORA","Bei MELORA anmelden"), register: tr("Создать аккаунт","Konto erstellen"), reset: tr("Восстановить пароль","Passwort zurücksetzen"), password: tr("Новый пароль","Neues Passwort") };
+    let fields = mode === "password" ? "" : '<label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required maxlength="254">';
+    if (mode !== "reset") fields += '<label for="authPassword">'+tr("Пароль","Passwort")+'</label><div class="auth-password"><input id="authPassword" type="password" autocomplete="'+(mode === "login" ? "current-password" : "new-password")+'" minlength="8" required><button type="button" id="toggleAuthPassword" aria-label="'+tr("Показать пароль","Passwort anzeigen")+'">◉</button></div>';
+    box.innerHTML = '<div class="kicker">MELORA / ACCOUNT</div><h2 class="account-title" id="accountDialogTitle">'+titles[mode]+'</h2><form class="auth-form" id="authForm">'+fields+'<p id="authMessage" role="status" aria-live="polite"></p><button class="btn" type="submit" data-auth-submit>'+tr("Продолжить","Weiter")+'</button></form><div class="auth-links">'+(mode === "password" ? "" : ["login","register","reset"].filter(x => x !== mode).map(x => '<button type="button" data-auth-mode="'+x+'">'+titles[x]+'</button>').join(""))+'</div>';
+    box.querySelectorAll("[data-auth-mode]").forEach(b => b.onclick = () => { if (!busy) showAuth(b.dataset.authMode); });
+    $("toggleAuthPassword")?.addEventListener("click", e => {
+      const input = $("authPassword"), show = input.type === "password";
+      input.type = show ? "text" : "password";
+      e.currentTarget.setAttribute("aria-label", show ? tr("Скрыть пароль","Passwort verbergen") : tr("Показать пароль","Passwort anzeigen"));
     });
-    $("authForm").addEventListener("submit", submitAuth(mode));
-    openDialog();
-    (mode === "new-password" ? $("authNewPassword") : $("authEmail"))?.focus();
+    $("authForm").onsubmit = async e => {
+      e.preventDefault(); if (busy) return;
+      busy = true; const button = e.currentTarget.querySelector("[data-auth-submit]"), message = $("authMessage"); button.disabled = true;
+      try {
+        const email = $("authEmail")?.value.trim(), password = $("authPassword")?.value;
+        const redirect = location.origin + location.pathname;
+        let result;
+        if (mode === "register") result = await client.auth.signUp({email,password,options:{emailRedirectTo:redirect}});
+        else if (mode === "reset") result = await client.auth.resetPasswordForEmail(email,{redirectTo:redirect+"?auth=recovery"});
+        else if (mode === "password") result = await client.auth.updateUser({password});
+        else result = await client.auth.signInWithPassword({email,password});
+        if (result.error) throw result.error;
+        if (mode === "register") message.textContent = tr("Проверь почту для подтверждения адреса.","Bitte bestätige deine E-Mail-Adresse im Postfach.");
+        else if (mode === "reset") message.textContent = tr("Если адрес зарегистрирован, придёт письмо для восстановления.","Falls die Adresse registriert ist, erhältst du eine E-Mail.");
+        else { if (mode === "password") { recovery = false; history.replaceState(null,"",location.pathname+location.hash); } closeDialog(); }
+      } catch (error) { message.textContent = friendlyError(error); }
+      finally { busy = false; button.disabled = false; }
+    };
+    openDialog(); ($("authEmail") || $("authPassword"))?.focus();
+  }
+  function friendlyError(error) {
+    const text = String(error?.message || "");
+    if (error?.code === "SYNC_CONFLICT") return tr("Конфликт версий. Выбери, какую версию оставить.","Versionskonflikt. Wähle, welche Version bleiben soll.");
+    if (error?.code === "SYNC_STALE") return tr("Облачная запись изменилась во время отправки. Локальные данные сохранены. Повтори синхронизацию.","Beim Übertragen wurde ein Eintrag im Konto geändert. Lokale Daten bleiben erhalten. Wiederhole die Synchronisierung.");
+    if (/invalid login credentials/i.test(text)) return tr("Неверный email или пароль.","E-Mail oder Passwort falsch.");
+    if (/email not confirmed/i.test(text)) return tr("Подтверди адрес по ссылке из письма.","Bitte bestätige deine E-Mail-Adresse.");
+    if (/fetch|network/i.test(text)) return tr("Нет соединения. Локальные данные сохранены.","Keine Verbindung. Lokale Daten bleiben erhalten.");
+    return tr("Операция не завершена. Проверь подключение и настройки; локальные данные не удалены.","Vorgang nicht abgeschlossen. Verbindung und Einstellungen prüfen; lokale Daten wurden nicht gelöscht.");
   }
   function showAccount() {
-    $("accountContent").innerHTML = '<div class="kicker">FOODLAB / ACCOUNT</div><h2 class="account-title">'+tr("Личный кабинет","Mein Konto")+'</h2><p class="account-copy">'+escapeHtml(user?.email || "")+'</p><p class="account-message" id="accountStatus" role="status" aria-live="polite">'+tr("Аккаунт подключён","Konto verbunden")+'</p><div class="account-actions"><button class="btn ghost" id="accountImport">'+tr("Перенести гостевые данные","Gastdaten übertragen")+'</button><button class="btn ghost" id="accountExport">'+tr("Экспортировать мои данные","Meine Daten exportieren")+'</button><button class="btn" id="accountLogout">'+tr("Выйти","Abmelden")+'</button></div>';
-    $("accountImport").addEventListener("click", showImport);
-    $("accountExport").addEventListener("click", exportData);
-    $("accountLogout").addEventListener("click", logout);
+    if (!user) return showAuth();
+    $("accountContent").innerHTML = '<div class="kicker">MELORA / ACCOUNT</div><h2 id="accountDialogTitle" class="account-title">'+tr("Личный кабинет","Mein Konto")+'</h2><p>'+esc(user.email || "")+'</p><p id="accountStatus" role="status" aria-live="polite"></p><p class="account-copy">'+tr("При обычном выходе копия данных аккаунта остаётся в этом браузере.","Bei der normalen Abmeldung bleibt eine Kopie der Kontodaten in diesem Browser.")+'</p><div class="account-actions"><button type="button" class="btn ghost" id="accountSync">'+tr("Синхронизировать","Synchronisieren")+'</button><button type="button" class="btn ghost" id="accountReviewConflicts" hidden>'+tr("Выбрать версии","Versionen auswählen")+'</button><button type="button" class="btn ghost" id="accountImport">'+tr("Перенести гостевые данные","Gastdaten übertragen")+'</button><button type="button" class="btn ghost" id="accountExport">'+tr("Экспортировать мои данные","Meine Daten exportieren")+'</button><button type="button" class="btn" id="accountLogout">'+tr("Выйти","Abmelden")+'</button><button type="button" class="btn ghost" id="accountLogoutDelete" hidden>'+tr("Выйти и удалить копию","Abmelden und lokale Kopie löschen")+'</button></div>';
+    $("accountSync").onclick = () => { if (!busy) syncNow(); };
+    $("accountImport").onclick = showImport;
+    $("accountExport").onclick = exportData;
+    $("accountLogout").onclick = () => logout();
+    $("accountLogoutDelete").onclick = () => logout(true);
+    $("accountReviewConflicts").onclick = () => { closeDialog(); window.dispatchEvent(new Event("meloralab:show-conflicts")); };
+    status(lastStatus || tr("Облачное сохранение ещё не подтверждено.","Cloud-Speicherung noch nicht bestätigt."), lastKind);
+    publishState();
     openDialog();
   }
-  function submitAuth(mode) {
-    return async e => {
-      e.preventDefault();
-      if (busy || !client) return;
-      const email = $("authEmail")?.value.trim();
-      const password = $("authPassword")?.value;
-      const message = $("authMessage");
-      setBusy(true);
-      try {
-        let result;
-        if (mode === "register") {
-          result = await client.auth.signUp({ email, password, options: { emailRedirectTo: location.origin + location.pathname } });
-          if (!result.error) message.textContent = tr("Проверь почту и подтверди адрес, чтобы завершить регистрацию.","Bitte prüfe dein Postfach und bestätige deine E-Mail-Adresse.");
-        } else if (mode === "login") {
-          result = await client.auth.signInWithPassword({ email, password });
-        } else if (mode === "reset") {
-          result = await client.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname + "?auth=recovery" });
-          if (!result.error) message.textContent = tr("Если адрес зарегистрирован, на него придёт письмо для восстановления.","Falls die Adresse registriert ist, erhältst du eine E-Mail zum Zurücksetzen.");
-        } else {
-          const next = $("authNewPassword").value;
-          if (next.length < 8) throw new Error(tr("Пароль должен содержать минимум 8 символов.","Das Passwort muss mindestens 8 Zeichen enthalten."));
-          result = await client.auth.updateUser({ password: next });
-          if (!result.error) { closeDialog(); status(tr("Пароль обновлён.","Passwort aktualisiert."), "success"); }
+  function validGoal(value) { return value === null || typeof value === "number" && Number.isFinite(value) && value > 0 && value <= 100000; }
+  function readValues(id) {
+    const out = {};
+    for (const [name,key] of Object.entries(keys)) {
+      const raw = localStorage.getItem(prefix(id)+key); if (raw === null) continue;
+      if (name === "notes") { out.notes = raw; continue; }
+      const parsed = JSON.parse(raw);
+      if (name === "settings") { if (!parsed || !validGoal(parsed.goal)) throw new Error("Invalid settings"); out.settings = {goal:parsed.goal}; continue; }
+      if (!(name === "diary" && Array.isArray(parsed)) && parsed?.version !== (name === "diary" ? 2 : 1)) throw new Error("Unsupported collection version");
+      const rows = name === "diary" ? (Array.isArray(parsed) ? parsed : parsed?.entries) : parsed?.items;
+      if (!Array.isArray(rows)) throw new Error("Invalid collection");
+      if (name === "favorites" && rows.some(x => x?.source !== "catalog")) throw new Error("Invalid favorite source");
+      window.MeloralabSync.planCollection({base:[],local:rows,remote:[]}); out[name] = rows;
+    }
+    return out;
+  }
+  const baseKey = id => prefix(id)+"foodlab-sync-base-v1";
+  const conflictKey = id => prefix(id)+"foodlab-sync-conflicts-v1";
+  function readBase(id) {
+    const raw = localStorage.getItem(baseKey(id)); if (raw === null) return null;
+    const parsed = JSON.parse(raw);
+    if (parsed?.version !== 1 || !parsed.values || typeof parsed.values !== "object" || Array.isArray(parsed.values)) throw new Error("Invalid sync snapshot");
+    window.MeloralabSync.canonical(parsed.values); return parsed.values;
+  }
+  function isDiaryDeletionConfirmed(id) {
+    if (!user) return false;
+    try {
+      const snapshot = JSON.parse(localStorage.getItem(baseKey(user.id)) || "null");
+      return snapshot?.version === 1 && Array.isArray(snapshot.deletedDiary) && snapshot.deletedDiary.includes(id);
+    } catch { return false; }
+  }
+  function writeBase(id, cloud) {
+    const deletedDiary = cloud.rows.diary.filter(row => row.deleted_at).map(row => row.entry_id);
+    localStorage.setItem(baseKey(id), JSON.stringify({ version: 1, values: cloud.values, deletedDiary }));
+  }
+  function guard(id, token) { if (user?.id !== id || epoch !== token) throw new Error("Account changed"); }
+  const definitions = {
+    diary:{table:"diary_entries",pk:"entry_id",collection:true},
+    favorites:{table:"favorites",pk:"favorite_key",collection:true},
+    notes:{table:"user_notes",pk:"user_id"}, settings:{table:"user_settings",pk:"user_id"}
+  };
+  async function fetchCloud(id, token) {
+    const cloud = {}, rows = {};
+    for (const [name,def] of Object.entries(definitions)) {
+      let all = [], start = 0;
+      while (true) {
+        guard(id,token);
+        const result = await client.from(def.table).select("*").eq("user_id",id).order(def.pk).range(start,start+199);
+        if (result.error) throw result.error;
+        guard(id,token);
+        if (!Array.isArray(result.data)) throw new Error("Incomplete cloud response");
+        all.push(...result.data);
+        if (result.data.length < 200) break;
+        start += 200;
+      }
+      rows[name] = all;
+      const active = all.filter(x => !x.deleted_at);
+      if (name === "diary") { if (active.some(x=>!x.data || x.data.id!==x.entry_id)) throw new Error("Invalid remote diary"); cloud.diary = active.map(x=>x.data); }
+      else if (name === "favorites") { if (active.some(x=>x.source!=="catalog" || x.favorite_key!=="catalog:"+x.catalog_product_id)) throw new Error("Invalid remote favorite"); cloud.favorites = active.map(x=>({source:"catalog",id:x.catalog_product_id})); }
+      else if (active.length) {
+        if (active.length !== 1) throw new Error("Invalid singleton");
+        if (name === "notes") { if (typeof active[0].content !== "string") throw new Error("Invalid note"); cloud.notes = active[0].content; }
+        else { if (!validGoal(active[0].goal)) throw new Error("Invalid goal"); cloud.settings = {goal:active[0].goal}; }
+      }
+    }
+    return {values:cloud,rows};
+  }
+  function plans(base, local, remote) {
+    const result = {}, conflicts = [];
+    for (const [name,def] of Object.entries(definitions)) {
+      const present = Object.prototype.hasOwnProperty.call(local,name);
+      const value = present ? local[name] : base !== null ? base[name] : remote[name];
+      if (def.collection) {
+        result[name] = window.MeloralabSync.planCollection({base:base===null?null:base[name]||[],local:value||[],remote:remote[name]||[]});
+        conflicts.push(...result[name].conflicts.map(x=>({dataset:name,...x})));
+      } else {
+        const p = window.MeloralabSync.planValue({known:base!==null,base:base?.[name],local:value,remote:remote[name]});
+        result[name] = {merged:p.value,operations:p.action==="none"||p.action==="conflict"?[]:[{action:p.action,value:p.value}],conflicts:[]};
+        if (p.action === "conflict") conflicts.push({dataset:name,base:base?.[name],local:value,remote:remote[name]});
+      }
+    }
+    return {result,conflicts};
+  }
+  function rowFor(cloud, dataset, id, userId) {
+    const {pk,collection} = definitions[dataset];
+    const key = dataset === "favorites" ? "catalog:" + id : collection ? id : userId;
+    return cloud.rows[dataset].find(row => row[pk] === key);
+  }
+  function preview(base, local, cloud, userId) {
+    const plan = plans(base, local, cloud.values);
+    const items = plan.conflicts.slice();
+    if (base === null) {
+      for (const name of ["diary", "favorites"]) {
+        for (const op of plan.result[name].operations) {
+          if (rowFor(cloud, name, op.id, userId)?.deleted_at) items.push({dataset:name,id:op.id,local:op.value,reason:"unknown-baseline-tombstone"});
         }
-        if (result?.error) throw result.error;
-        if (mode === "login" && result?.data?.session) closeDialog();
-      } catch (err) {
-        message.textContent = friendlyError(err);
-      } finally { setBusy(false); }
+      }
+      const journal = JSON.parse(localStorage.getItem(prefix(userId)+undoKey) || "null");
+      if (journal !== null) {
+        if (journal.version !== 1 || !Array.isArray(journal.batches) ||
+          !journal.batches.every(batch => Array.isArray(batch) &&
+            batch.every(record=>typeof record?.entry?.id==="string" && record.entry.id.trim()))) throw new Error("Invalid diary undo journal");
+        const absent = new Set(journal.batches.flat().map(record=>record.entry.id));
+        for (const row of local.diary || []) absent.delete(row.id);
+        for (const remote of cloud.values.diary || []) {
+          if (absent.has(remote.id)) items.push({dataset:"diary",id:remote.id,remote,reason:"unknown-baseline-local-delete"});
+        }
+      }
+    }
+    return {
+      plan,
+      items: items.map(({dataset,id,local,remote,reason}) => ({
+        dataset,
+        ...(id === undefined ? {} : {id}),
+        ...(local === undefined ? {} : {local}),
+        ...(remote === undefined ? {} : {remote}),
+        ...(reason ? {reason} : {}),
+        revision: rowFor(cloud, dataset, id, userId)?.updated_at || null
+      }))
     };
   }
-  function friendlyError(err) {
-    const m = String(err?.message || "");
-    if (/invalid login credentials/i.test(m)) return tr("Неверный email или пароль.","E-Mail-Adresse oder Passwort ist falsch.");
-    if (/email not confirmed/i.test(m)) return tr("Сначала подтверди email по ссылке из письма.","Bitte bestätige zuerst deine E-Mail-Adresse.");
-    if (/already registered/i.test(m)) return tr("Этот email уже зарегистрирован.","Diese E-Mail-Adresse ist bereits registriert.");
-    if (/password should be at least/i.test(m)) return tr("Пароль должен содержать минимум 8 символов.","Das Passwort muss mindestens 8 Zeichen enthalten.");
-    if (/fetch|network/i.test(m)) return tr("Нет соединения. Проверь интернет и попробуй снова.","Keine Verbindung. Prüfe das Internet und versuche es erneut.");
-    return m || tr("Не удалось выполнить запрос. Попробуй ещё раз.","Anfrage fehlgeschlagen. Bitte erneut versuchen.");
+  function rememberConflicts(id, items) {
+    conflicts = items;
+    cleanEpoch = -1;
+    if (items.length) localStorage.setItem(conflictKey(id), JSON.stringify({version:1,items}));
+    else localStorage.removeItem(conflictKey(id));
+    publishState();
   }
-  function guestSnapshot() {
-    const read = key => { try { return localStorage.getItem(key); } catch { return null; } };
-    let diary = [], favorites = [], notes = "", settings = {};
-    try { const d = JSON.parse(read(keys.diary) || "null"); diary = Array.isArray(d) ? d : d?.entries || []; } catch {}
-    try { favorites = JSON.parse(read(keys.favorites) || "null")?.items || []; } catch {}
-    try { notes = read(keys.notes) || ""; } catch {}
-    try { settings = JSON.parse(read(keys.settings) || "{}") || {}; } catch {}
-    return { diary, favorites, notes, settings };
+  function conflict(id, items) {
+    rememberConflicts(id, items);
+    const error = new Error("Sync conflict"); error.code = "SYNC_CONFLICT"; throw error;
   }
-  function safeCalorieGoal(value) {
-    return Number.isFinite(value) && value > 0 && value <= 100000 ? value : null;
+  function stale() {
+    const error = new Error("Remote revision changed"); error.code = "SYNC_STALE"; throw error;
   }
-  function showImport() {
-    const g = guestSnapshot();
-    const goal = safeCalorieGoal(g.settings.goal);
-    const has = g.diary.length || g.favorites.length || g.notes.trim() || goal;
-    $("accountContent").innerHTML = '<div class="kicker">FOODLAB / IMPORT</div><h2 class="account-title">'+tr("Гостевые данные","Gastdaten")+'</h2><p class="account-copy">'+tr("Найдено на этом устройстве:","Auf diesem Gerät gefunden:")+'</p><ul class="import-counts"><li>'+tr("Записей дневника: ","Tagebucheinträge: ")+g.diary.length+'</li><li>'+tr("Избранных продуктов: ","Favoriten: ")+g.favorites.length+'</li><li>'+tr("Блокнот: ","Notizbuch: ")+(g.notes.trim()?tr("есть текст","Text vorhanden"):tr("пусто","leer"))+'</li><li>'+tr("Цель калорий: ","Kalorienziel: ")+(goal ?? "—")+'</li></ul><p class="account-copy">'+tr("Импорт добавит только отсутствующие записи. Облачные данные не будут перезаписаны. Локальный оригинал останется на устройстве.","Der Import ergänzt nur fehlende Einträge. Cloud-Daten werden nicht überschrieben. Das lokale Original bleibt erhalten.")+'</p><div class="account-actions"><button class="btn" id="confirmImport" '+(has?"":"disabled")+'>'+tr("Подтвердить перенос","Import bestätigen")+'</button><button class="btn ghost" id="cancelImport">'+tr("Не сейчас","Nicht jetzt")+'</button></div><p id="importStatus" class="account-message" role="status" aria-live="polite"></p>';
-    $("confirmImport").addEventListener("click", importGuest);
-    $("cancelImport").addEventListener("click", showAccount);
+  async function applyOperation(id, token, name, op, remote) {
+      guard(id,token);
+      const def = definitions[name];
+      const pk = name === "favorites" ? "catalog:"+op.id : def.collection ? op.id : id;
+      const existing = rowFor(remote, name, op.id, id);
+      let payload;
+      if (name === "diary") payload = {data:op.value,deleted_at:null};
+      else if (name === "favorites") payload = {source:"catalog",catalog_product_id:op.id,deleted_at:null};
+      else if (name === "notes") payload = {content:op.value};
+      else payload = {goal:op.value?.goal??null};
+      if (op.action === "delete") {
+        if (!def.collection) throw new Error("Singleton must be explicitly cleared");
+        payload = {deleted_at:new Date().toISOString()};
+      }
+      let query;
+      if (existing) {
+        if (typeof existing.updated_at !== "string" || !existing.updated_at) throw new Error("Missing remote revision");
+        query = client.from(def.table).update(payload).eq("user_id",id).eq(def.pk,pk).eq("updated_at",existing.updated_at).select("*");
+      } else {
+        if (op.action !== "insert") stale();
+        query = client.from(def.table).insert({...payload,user_id:id,[def.pk]:pk}).select("*");
+      }
+      const result = await query; guard(id,token);
+      if (result.error?.code === "23505") stale();
+      if (result.error) throw result.error;
+      if (!Array.isArray(result.data) || result.data.length !== 1) stale();
   }
-  async function importGuest() {
-    const g=guestSnapshot(),id=user.id,msg=$("importStatus");$("confirmImport").disabled=true;
-    try{
-      const dr=g.diary.map(x=>{if(!x||typeof x.id!=="string"||!x.id.trim())throw new Error("Некорректная запись гостевого дневника.");return {user_id:id,entry_id:x.id,data:x}});
-      if(dr.length){const {error}=await client.from("diary_entries").upsert(dr,{onConflict:"user_id,entry_id",ignoreDuplicates:true});if(error)throw error;}
-      const fr=g.favorites.filter(x=>x?.source==="catalog"&&typeof x.id==="string"&&x.id.trim()).map(x=>({user_id:id,favorite_key:"catalog:"+x.id,source:"catalog",catalog_product_id:x.id}));
-      if(fr.length){const {error}=await client.from("favorites").upsert(fr,{onConflict:"user_id,favorite_key",ignoreDuplicates:true});if(error)throw error;}
-      const nr=await client.from("user_notes").select("user_id").eq("user_id",id).maybeSingle();if(nr.error)throw nr.error;if(!nr.data&&g.notes){const {error}=await client.from("user_notes").insert({user_id:id,content:g.notes});if(error)throw error;}
-      const sr=await client.from("user_settings").select("user_id").eq("user_id",id).maybeSingle();if(sr.error)throw sr.error;if(!sr.data&&Object.prototype.hasOwnProperty.call(g.settings,"goal")){const {error}=await client.from("user_settings").insert({user_id:id,goal:safeCalorieGoal(g.settings.goal)});if(error)throw error;}
-      await loadCloud();localStorage.setItem("foodlab-import-prompted:"+id,"1");showAccount();status(tr("Перенос завершён. Локальные данные сохранены.","Import abgeschlossen. Lokale Daten bleiben erhalten."),"success");
-    }catch(err){msg.textContent=tr("Перенос выполнен не полностью. Его можно безопасно повторить. ","Der Import war unvollständig und kann sicher wiederholt werden. ")+friendlyError(err);$("confirmImport").disabled=false;}
+  function writeValue(id, name, value) {
+      const keyName = prefix(id)+keys[name];
+      if (name === "diary") value = JSON.stringify({version:2,entries:value});
+      else if (name === "favorites") value = JSON.stringify({version:1,items:value});
+      else if (value === undefined) { localStorage.removeItem(keyName); return; }
+      else if (name === "settings") value = JSON.stringify(value);
+      if (localStorage.getItem(keyName) !== value) localStorage.setItem(keyName, value);
   }
-  function readLocalCollection(key,kind){
-    const raw=localStorage.getItem(scoped(key));if(raw===null)return [];
-    const parsed=JSON.parse(raw),rows=kind==="diary"?(Array.isArray(parsed)?parsed:parsed?.entries):parsed?.items;
-    if(!Array.isArray(rows))throw new Error("Неизвестный формат локальных данных. Синхронизация остановлена.");
-    if(kind==="diary"&&rows.some(x=>!x||typeof x!=="object"||typeof x.id!=="string"||!x.id.trim()))throw new Error("Повреждён дневник. Облачные данные не изменены.");
-    if(kind==="favorites"&&rows.some(x=>x?.source!=="catalog"||typeof x.id!=="string"||!x.id.trim()))throw new Error("Повреждено избранное. Облачные данные не изменены.");
-    return rows;
+  function writeValues(id, plan) {
+    for (const name of Object.keys(keys)) {
+      writeValue(id, name, plan[name].merged);
+    }
   }
-  function mergeById(remoteRows,localRows,idOf){const map=new Map();(remoteRows||[]).forEach(x=>map.set(idOf(x),x));(localRows||[]).forEach(x=>{const id=idOf(x);if(!map.has(id))map.set(id,x)});return [...map.values()];}
-  async function loadCloud(){
-    const id=user.id,[d,f,n,s]=await Promise.all([
-      client.from("diary_entries").select("entry_id,data").eq("user_id",id).is("deleted_at",null),
-      client.from("favorites").select("favorite_key,catalog_product_id").eq("user_id",id).is("deleted_at",null),
-      client.from("user_notes").select("content").eq("user_id",id).maybeSingle(),
-      client.from("user_settings").select("goal").eq("user_id",id).maybeSingle()
-    ]);
-    for(const x of [d,f,n,s])if(x.error)throw x.error;
-    const diary=mergeById((d.data||[]).map(x=>x.data),readLocalCollection(keys.diary,"diary"),x=>String(x.id));
-    const favorites=mergeById((f.data||[]).map(x=>({source:"catalog",id:x.catalog_product_id})),readLocalCollection(keys.favorites,"favorites"),x=>x.id);
-    localStorage.setItem(scoped(keys.diary),JSON.stringify({version:2,entries:diary}));
-    localStorage.setItem(scoped(keys.favorites),JSON.stringify({version:1,items:favorites}));
-    if(n.data)localStorage.setItem(scoped(keys.notes),n.data.content||"");else if(localStorage.getItem(scoped(keys.notes))===null)localStorage.setItem(scoped(keys.notes),"");
-    if(s.data)localStorage.setItem(scoped(keys.settings),JSON.stringify({goal:safeCalorieGoal(s.data.goal)}));else if(localStorage.getItem(scoped(keys.settings))===null)localStorage.setItem(scoped(keys.settings),JSON.stringify({goal:null}));
-    window.dispatchEvent(new Event("foodlab:account-data-loaded"));status(tr("Данные объединены без удаления записей.","Daten wurden ohne Löschen von Einträgen zusammengeführt."),"success");
-  }
-  async function syncDiary(){
-    const id=user.id,localRows=readLocalCollection(keys.diary,"diary"),{data:remote,error}=await client.from("diary_entries").select("entry_id").eq("user_id",id).is("deleted_at",null);if(error)throw error;
-    const known=new Set((remote||[]).map(x=>x.entry_id)),missing=localRows.filter(x=>!known.has(String(x.id))).map(x=>({user_id:id,entry_id:String(x.id),data:x}));
-    if(missing.length){const {error:e}=await client.from("diary_entries").upsert(missing,{onConflict:"user_id,entry_id",ignoreDuplicates:true});if(e)throw e;}
-  }
-  async function syncFavorites(){
-    const id=user.id,localRows=readLocalCollection(keys.favorites,"favorites"),{data:remote,error}=await client.from("favorites").select("favorite_key").eq("user_id",id).is("deleted_at",null);if(error)throw error;
-    const known=new Set((remote||[]).map(x=>x.favorite_key)),missing=localRows.filter(x=>!known.has("catalog:"+x.id)).map(x=>({user_id:id,favorite_key:"catalog:"+x.id,source:"catalog",catalog_product_id:x.id}));
-    if(missing.length){const {error:e}=await client.from("favorites").upsert(missing,{onConflict:"user_id,favorite_key",ignoreDuplicates:true});if(e)throw e;}
-  }
-  async function syncSingletons(){
-    const id=user.id,[nr,sr]=await Promise.all([client.from("user_notes").select("user_id").eq("user_id",id).maybeSingle(),client.from("user_settings").select("user_id").eq("user_id",id).maybeSingle()]);
-    if(nr.error)throw nr.error;if(sr.error)throw sr.error;
-    if(!nr.data){const notes=localStorage.getItem(scoped(keys.notes));if(notes){const {error}=await client.from("user_notes").insert({user_id:id,content:notes});if(error)throw error;}}
-    if(!sr.data){const raw=localStorage.getItem(scoped(keys.settings)),settings=raw?JSON.parse(raw):{};if(Object.prototype.hasOwnProperty.call(settings,"goal")){const {error}=await client.from("user_settings").insert({user_id:id,goal:safeCalorieGoal(settings.goal)});if(error)throw error;}}
+  async function synchronize(id,token) {
+    const base = readBase(id), remote = await fetchCloud(id,token);
+    const sent = readValues(id), before = preview(base,sent,remote,id), first = before.plan;
+    if (before.items.length) conflict(id,before.items);
+    for (const [name, result] of Object.entries(first.result)) {
+      for (const op of result.operations) await applyOperation(id,token,name,op,remote);
+    }
+    const confirmed = await fetchCloud(id,token); guard(id,token);
+    // Rebase in-flight edits against the intended merged state, not against stale local data.
+    const intended = Object.fromEntries(Object.entries(first.result).filter(([,p])=>p.merged!==undefined).map(([name,p])=>[name,p.merged]));
+    const current = readValues(id);
+    const rebased = plans(sent,current,intended);
+    if (rebased.conflicts.length) {
+      const updated=preview(sent,current,confirmed,id).items;
+      if (updated.length) conflict(id,updated);
+    }
+    const rebasedValues = Object.fromEntries(Object.entries(rebased.result).filter(([,p])=>p.merged!==undefined).map(([name,p])=>[name,p.merged]));
+    const {plan:final,items} = preview(intended,rebasedValues,confirmed,id);
+    if (items.length) conflict(id,items);
+    writeValues(id,final.result);
+    writeBase(id,confirmed);
+    guard(id,token); changed();
+    const pending = Object.values(final.result).some(p=>p.operations.length);
+    if (pending) again = true;
+    statuses = Object.fromEntries(Object.entries(final.result).map(([name,plan]) => [name,plan.operations.length ? "pending" : "synced"]));
+    cleanEpoch = pending ? -1 : epoch;
+    if (conflicts.length) conflicts = [];
+    localStorage.removeItem(conflictKey(id));
+    publishState();
+    status(pending ? tr("Новые изменения ожидают отправки.","Neue Änderungen warten auf Übertragung.") : tr("Сохранено в аккаунте.","Im Konto gespeichert."),pending?"pending":"success");
+    return !pending;
   }
   async function syncNow() {
-    if(!client||!user||syncing)return false;
-    syncing=true;status(tr("Синхронизация…","Synchronisierung…"));
-    try{await syncDiary();await syncFavorites();await syncSingletons();status(tr("Новые записи синхронизированы. Изменения существующих записей и удаления пока не синхронизируются.","Neue Einträge synchronisiert. Änderungen bestehender Einträge und Löschungen werden noch nicht synchronisiert."),"success");return true;}
-    catch(err){status(tr("Нет подтверждения облачного сохранения: ","Cloud-Speicherung nicht bestätigt: ")+friendlyError(err),"error");return false;}
-    finally{syncing=false;}
+    if (!client || !user || !window.MeloralabSync || resolving) return false;
+    if (syncTask) { again = true; return syncTask; }
+    const id = user.id, token = epoch;
+    cleanEpoch = -1;
+    publishState();
+    status(tr("Синхронизация…","Synchronisierung…"),"pending");
+    syncTask = synchronize(id,token).catch(async error=>{
+      if (user?.id!==id || epoch!==token) return false;
+      if (error?.code === "SYNC_STALE") {
+        try {
+          const fresh = await fetchCloud(id,token); guard(id,token);
+          const {items} = preview(readBase(id),readValues(id),fresh,id);
+          rememberConflicts(id,items);
+          if (items.length) error = {...error,code:"SYNC_CONFLICT"};
+        } catch { /* Preserve the latest known conflict until it can be refreshed. */ }
+      }
+      if (user?.id===id && epoch===token) {
+        if (error?.code !== "SYNC_CONFLICT") for (const name of Object.keys(keys)) statuses[name] = "error";
+        status(friendlyError(error),error?.code === "SYNC_CONFLICT" ? "conflict" : "error");
+        publishState();
+      }
+      return false;
+    }).finally(()=>{ syncTask=null; if(again && user?.id===id && epoch===token){again=false;scheduleSync();} });
+    return syncTask;
   }
-  function scheduleSync(){clearTimeout(syncTimer);syncTimer=setTimeout(syncNow,700);}
-  async function clearUserCache(oldId) {
-    if(!oldId)return;
-    Object.values(keys).forEach(k=>localStorage.removeItem("foodlab-user:"+oldId+":"+k));
+  function scheduleSync() { clearTimeout(syncTimer); if (syncTask || resolving) again=true; else syncTimer=setTimeout(syncNow,700); }
+  function conflictValue(values, item) {
+    return definitions[item.dataset].collection ? values[item.dataset]?.find(row=>row.id===item.id) : values[item.dataset];
+  }
+  function setConflictValue(id, values, item, value) {
+    if (definitions[item.dataset].collection) {
+      const rows = (values[item.dataset] || []).filter(row=>row.id!==item.id);
+      if (value !== undefined) rows.push(value);
+      writeValue(id,item.dataset,rows);
+    } else writeValue(id,item.dataset,value);
+  }
+  async function resolveConflict(selected, choice) {
+    if (!user || !client || resolving || busy || !["local","remote"].includes(choice)) return {status:"pending"};
+    const {id}=user, token=epoch, sync=window.MeloralabSync;
+    if (!conflicts.some(item => sync.equal(item,selected))) return {status:"changed"};
+    resolving=true;
+    clearTimeout(syncTimer);
+    try {
+      if (syncTask) await syncTask;
+      guard(id,token);
+      const cloud=await fetchCloud(id,token), base=readBase(id), local=readValues(id);
+      let {items}=preview(base,local,cloud,id);
+      rememberConflicts(id,items);
+      const current=items.find(item=>item.dataset===selected.dataset && item.id===selected.id);
+      if (!current || !sync.equal(current,selected)) return {status:"changed"};
+
+      if (choice==="local") {
+        const existing=rowFor(cloud,current.dataset,current.id,id);
+        if (current.local===undefined && !definitions[current.dataset].collection) throw new Error("Missing local singleton");
+        await applyOperation(id,token,current.dataset,{
+          id:current.id, value:current.local,
+          action:current.local===undefined ? "delete" : existing ? "update" : "insert"
+        },cloud);
+        const confirmed=await fetchCloud(id,token);
+        if (!sync.equal(conflictValue(confirmed.values,current),current.local)) {
+          ({items}=preview(base,readValues(id),confirmed,id));
+          rememberConflicts(id,items);
+          return {status:"changed"};
+        }
+      } else {
+        setConflictValue(id,local,current,current.remote);
+        changed();
+      }
+      rememberConflicts(id,items.filter(item=>item!==current));
+      markDataset(current.dataset);
+      status(tr("Выбранная версия сохранена. Проверяем синхронизацию.","Die ausgewählte Version wurde gespeichert. Die Synchronisierung wird geprüft."),"pending");
+      return {status:"resolved"};
+    } catch(error) {
+      if (user?.id===id && epoch===token) {
+        if (error.code==="SYNC_STALE") {
+          try {
+            const latest=await fetchCloud(id,token);
+            rememberConflicts(id,preview(readBase(id),readValues(id),latest,id).items);
+            return {status:"changed"};
+          } catch { /* The previous preview remains available if the refresh fails. */ }
+        }
+        status(friendlyError(error),"error");
+        publishState();
+      }
+      return {status:"error"};
+    } finally {
+      resolving=false;
+      if (user?.id===id && epoch===token && !conflicts.length) {
+        again=false;
+        scheduleSync();
+      }
+    }
+  }
+  window.MeloralabAccountSync = {getState,resolveConflict,isDiaryDeletionConfirmed};
+  function clearUserCache(id, confirmed) {
+    if (!confirmed) return false;
+    for (const key of Object.values(keys).concat(undoKey,diaryBackupKey)) localStorage.removeItem(prefix(id)+key);
+    localStorage.removeItem(baseKey(id));
+    localStorage.removeItem(conflictKey(id));
+    return true;
   }
   async function onAuthChange(nextUser) {
-    const oldId=user?.id;
-    user=nextUser||null;
-    renderButton();
-    if(oldId && oldId!==user?.id) await clearUserCache(oldId);
-    if(user){
-      try{await loadCloud();const guest=guestSnapshot();const hasGuest=guest.diary.length||guest.favorites.length||guest.notes.trim()||guest.settings.goal;if(hasGuest&&localStorage.getItem("foodlab-import-prompted:"+user.id)!=="1"){localStorage.setItem("foodlab-import-prompted:"+user.id,"1");showImport();}else{closeDialog();}}catch(err){showAccount();status(tr("Не удалось загрузить облачные данные: ","Cloud-Daten konnten nicht geladen werden: ")+friendlyError(err),"error");}
-    } else {
-      window.dispatchEvent(new Event("foodlab:account-data-loaded"));
+    if (user?.id === nextUser?.id) { user=nextUser||null; return; }
+    clearTimeout(syncTimer); again=false; epoch++; user=nextUser||null;
+    cleanEpoch=-1; conflicts=[]; statuses={};
+    if (user) {
+      try {
+        const saved=JSON.parse(localStorage.getItem(conflictKey(user.id)) || "null");
+        if (saved?.version===1 && Array.isArray(saved.items)) conflicts=saved.items;
+      } catch { /* A fresh sync can rebuild the conflict preview. */ }
+    }
+    lastStatus=""; lastKind=""; renderButton(); changed(); publishState();
+    if (user) { const id=user.id, token=epoch; if(syncTask)await syncTask; if(user?.id!==id || epoch!==token)return; const ok=await syncNow(); if (ok && !recovery && user?.id===id && epoch===token) closeDialog(); }
+  }
+  function bounded(task, milliseconds) {
+    let timeout;
+    const expired = new Promise((_,reject) => {
+      timeout = setTimeout(() => { const error = new Error("Network timeout"); error.code = "NETWORK_TIMEOUT"; reject(error); }, milliseconds);
+    });
+    return Promise.race([task,expired]).finally(() => clearTimeout(timeout));
+  }
+  function offline() { return typeof navigator !== "undefined" && navigator.onLine === false; }
+  function canRemoveCache(id) {
+    try {
+      const base=readBase(id), local=readValues(id);
+      return base!==null && Object.keys(keys).every(name => window.MeloralabSync.equal(
+        local[name] ?? (definitions[name].collection ? [] : undefined),
+        base[name] ?? (definitions[name].collection ? [] : undefined)
+      ));
+    } catch { return false; }
+  }
+  function showSignedOut(message) {
+    const box=$("accountContent");
+    if (box && $("accountDialog")?.open) {
+      box.innerHTML='<h2 class="account-title" id="accountDialogTitle">'+tr("Выход выполнен","Abgemeldet")+
+        '</h2><p role="status">'+esc(message)+'</p><button type="button" id="accountDone" class="btn">'+tr("Готово","Fertig")+'</button>';
+      $("accountDone").onclick=closeDialog;
+    }
+    status(message,"success");
+  }
+  async function logout(removeCopy = false) {
+    if (!user || !client || busy || resolving) return false;
+    if (removeCopy && (cleanEpoch !== epoch || !confirm(tr(
+      "Удалить данные этого аккаунта из браузера? Записи в аккаунте и гостевые данные останутся.",
+      "Kontodaten aus diesem Browser löschen? Daten im Konto und Gastdaten bleiben erhalten."
+    )))) return false;
+    const id=user.id, token=epoch;
+    busy=true; clearTimeout(syncTimer);
+    if ($("accountLogout")) $("accountLogout").disabled=true;
+    if ($("accountLogoutDelete")) $("accountLogoutDelete").disabled=true;
+    try {
+      let synced=false;
+      if (!offline()) {
+        try { synced=await bounded(syncTask || syncNow(),5000); } catch { /* Ordinary logout keeps the unconfirmed copy. */ }
+      }
+      guard(id,token);
+      if (removeCopy && (!synced || !canRemoveCache(id))) {
+        status(tr("Синхронизация не подтверждена. Копия осталась в браузере. Можно выйти с сохранением копии.",
+          "Synchronisierung nicht bestätigt. Die Kopie bleibt im Browser. Eine Abmeldung mit Kopie ist möglich."),"error");
+        return false;
+      }
+      const authClient=client;
+      const credential=localStorage.getItem(authStorageKey());
+      let graceful=true;
+      try {
+        if (offline()) throw new Error("Network offline");
+        const result=await bounded(authClient.auth.signOut({scope:"local"}),5000);
+        if(result.error) throw result.error;
+      } catch(error) {
+        graceful=false;
+        if (user?.id===id && epoch===token) {
+          if (!offline() && !/network|fetch|timeout/i.test(String(error?.message||"")) && error?.name!=="AuthRetryableFetchError") throw error;
+          await leaveOffline(authClient);
+        } else if (user) throw error;
+        else if (credential!==null && client===authClient && localStorage.getItem(authStorageKey())===credential) {
+          await leaveOffline(authClient);
+        }
+      }
+      if (user?.id===id && epoch===token) await onAuthChange(null);
+      if (user) return false;
+      const removed=removeCopy && synced && graceful && epoch===token+1 && canRemoveCache(id) && clearUserCache(id,true);
+      showSignedOut(removed
+        ? tr("Копия данных аккаунта удалена из браузера. Гостевые данные остались.", "Die lokale Kontokopie wurde gelöscht. Gastdaten bleiben erhalten.")
+        : synced
+          ? tr("Копия данных аккаунта осталась в этом браузере.", "Eine Kopie der Kontodaten bleibt in diesem Browser.")
+          : tr("Синхронизация не подтверждена. Данные аккаунта остались в браузере для следующего входа.", "Synchronisierung nicht bestätigt. Kontodaten bleiben bis zur nächsten Anmeldung in diesem Browser."));
+      return true;
+    } catch(error) { status(friendlyError(error),"error"); return false; }
+    finally {
+      busy=false;
+      if ($("accountLogout")) $("accountLogout").disabled=false;
+      if ($("accountLogoutDelete")) $("accountLogoutDelete").disabled=false;
     }
   }
-  async function logout() {
-    if(!client||!user)return;
-    clearTimeout(syncTimer);
-    const synced = await syncNow();
-    if (!synced) {
-      status(tr("Выход отменён: сначала дождись успешной синхронизации, чтобы не потерять изменения.","Abmeldung abgebrochen: Bitte zuerst die Synchronisierung abwarten, damit keine Änderungen verloren gehen."),"error");
-      return;
-    }
-    const {error}=await client.auth.signOut();
-    if(error){status(friendlyError(error),"error");return;}
-    closeDialog();
+  function guestSnapshot() {
+    const get = key => localStorage.getItem(key);
+    const d=JSON.parse(get(keys.diary)||"null"), f=JSON.parse(get(keys.favorites)||"null"), s=JSON.parse(get(keys.settings)||"null");
+    const diary=Array.isArray(d)?d:d?.entries||[], favorites=f?.items||[];
+    window.MeloralabSync.planCollection({base:[],local:diary,remote:[]});
+    window.MeloralabSync.planCollection({base:[],local:favorites,remote:[]});
+    if(favorites.some(x=>x.source!=="catalog") || s && !validGoal(s.goal))throw new Error("Invalid guest data");
+    return {diary,favorites,notes:get(keys.notes)||"",settings:s?{goal:s.goal}:undefined};
+  }
+  function showImport() {
+    if (busy) return;
+    try {
+      const g=guestSnapshot();
+      $("accountContent").innerHTML='<h2 id="accountDialogTitle" class="account-title">'+tr("Гостевые данные","Gastdaten")+'</h2><p>'+tr("Дневник: ","Tagebuch: ")+g.diary.length+'; '+tr("избранное: ","Favoriten: ")+g.favorites.length+'</p><p>'+tr("Будут добавлены только отсутствующие записи. Локальный оригинал останется. Существующие заметки не заменяются.","Nur fehlende Einträge werden ergänzt. Das lokale Original bleibt. Vorhandene Notizen werden nicht ersetzt.")+'</p><button class="btn" id="confirmImport">'+tr("Подтвердить перенос","Import bestätigen")+'</button><button class="btn ghost" id="cancelImport">'+tr("Отмена","Abbrechen")+'</button><p id="importStatus" role="status"></p>';
+      $("confirmImport").onclick=importGuest; $("cancelImport").onclick=showAccount;
+    } catch(error) { status(friendlyError(error),"error"); }
+  }
+  async function importGuest() {
+    if (!user || busy) return;
+    busy=true; const id=user.id, token=epoch, button=$("confirmImport"); if(button)button.disabled=true;
+    try {
+      if(syncTask)await syncTask;
+      guard(id,token); const g=guestSnapshot(), local=readValues(id), remote=await fetchCloud(id,token); guard(id,token);
+      for(const name of ["diary","favorites"]){
+        const rows=local[name]||remote.values[name]||[], known=new Set([...rows,...(remote.values[name]||[])].map(x=>x.id));
+        const extra=g[name].filter(x=>!known.has(x.id));
+        if(extra.length) window.MeloralabStore.setItem(keys[name],JSON.stringify(name==="diary"?{version:2,entries:[...rows,...extra]}:{version:1,items:[...rows,...extra]}));
+      }
+      if (!Object.prototype.hasOwnProperty.call(local,"notes") && !Object.prototype.hasOwnProperty.call(remote.values,"notes") && g.notes) window.MeloralabStore.setItem(keys.notes,g.notes);
+      if (!Object.prototype.hasOwnProperty.call(local,"settings") && !Object.prototype.hasOwnProperty.call(remote.values,"settings") && g.settings) window.MeloralabStore.setItem(keys.settings,JSON.stringify(g.settings));
+      changed(); const ok=await syncNow(); guard(id,token); showAccount();
+      if(ok)status(tr("Перенос завершён. Гостевые оригиналы сохранены.","Import abgeschlossen. Gastoriginale bleiben erhalten."),"success");
+    } catch(error) { if(user?.id===id && epoch===token) { showAccount();status(friendlyError(error),"error"); } }
+    finally {busy=false;if(button)button.disabled=false;}
   }
   function exportData() {
-    const data={exportedAt:new Date().toISOString(),diary:[],favorites:[],notes:"",settings:{}};
-    try{const d=JSON.parse(localStorage.getItem(scoped(keys.diary))||"null");data.diary=Array.isArray(d)?d:d?.entries||[];}catch{}
-    try{data.favorites=JSON.parse(localStorage.getItem(scoped(keys.favorites))||"null")?.items||[];}catch{}
-    data.notes=localStorage.getItem(scoped(keys.notes))||"";
-    try{data.settings=JSON.parse(localStorage.getItem(scoped(keys.settings))||"{}");}catch{}
-    const blob=new Blob([JSON.stringify(data,null,2)],{type:"application/json"});
-    const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="foodlab-export.json";a.click();URL.revokeObjectURL(url);
+    if(!user)return;
+    try {
+      const data={version:1,exportedAt:new Date().toISOString(),...readValues(user.id),syncBase:readBase(user.id),conflicts:JSON.parse(localStorage.getItem(prefix(user.id)+"foodlab-sync-conflicts-v1")||"null")};
+      const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+      const a=document.createElement("a");a.href=url;a.download="melora-export.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+    } catch(error) {status(friendlyError(error),"error");}
   }
-  window.addEventListener("foodlab:local-data-changed",scheduleSync);
+  window.addEventListener("meloralab:local-data-changed",scheduleSync);
   window.addEventListener("online",scheduleSync);
-  window.addEventListener("foodlab:account-language",renderButton);
   ensureUI();
-  if (!window.supabase?.createClient || !CFG.url || !CFG.publishableKey || CFG.url.includes("YOUR_PROJECT") || CFG.publishableKey.includes("YOUR_")) {
-    status(tr("Аккаунты пока не настроены. Добавь Supabase URL и publishable key.","Konten sind noch nicht konfiguriert. Supabase-URL und Publishable Key eintragen."),"warning");
-    resolveReady(null);
-  } else {
-    client=window.supabase.createClient(CFG.url,CFG.publishableKey,{auth:{persistSession:true,autoRefreshToken:true,detectSessionInUrl:true,flowType:"pkce"}});
-    client.auth.onAuthStateChange((_event,session)=>{setTimeout(()=>onAuthChange(session?.user||null),0);});
-    client.auth.getSession().then(({data,error})=>{
-      if(error)status(friendlyError(error),"error");
-      onAuthChange(data?.session?.user||null).finally(()=>resolveReady(client));
-      if(new URLSearchParams(location.search).get("auth")==="recovery")showAuth("new-password");
-    }).catch(err=>{status(friendlyError(err),"error");resolveReady(client);});
+  let authSubscription = null, retireAuthStorage = () => {};
+  function authStorageKey() {
+    return "sb-" + new URL(CFG.url).hostname.split(".")[0] + "-auth-token";
   }
+  function createClient(detectSessionInUrl) {
+    let retired=false;
+    retireAuthStorage=()=>{retired=true;};
+    return window.supabase.createClient(CFG.url,CFG.publishableKey,{
+      auth:{
+        storageKey:authStorageKey(), persistSession:true, autoRefreshToken:true, detectSessionInUrl, flowType:"pkce",
+        storage:{
+          getItem:key=>retired ? null : localStorage.getItem(key),
+          setItem:(key,value)=>{if(!retired)localStorage.setItem(key,value);},
+          removeItem:key=>{if(!retired)localStorage.removeItem(key);}
+        }
+      }
+    });
+  }
+  function watchAuth(activeClient) {
+    const result=activeClient.auth.onAuthStateChange((event,s)=>{setTimeout(async()=>{
+      if(client!==activeClient)return;
+      try {
+        if(event==="PASSWORD_RECOVERY")recovery=true;
+        await onAuthChange(s?.user||null);
+        if(recovery&&s?.user)showAuth("password");
+      } catch(error){status(friendlyError(error),"error");}
+    },0);});
+    authSubscription=result?.data?.subscription;
+  }
+  async function leaveOffline(activeClient) {
+    const key=authStorageKey();
+    retireAuthStorage();
+    authSubscription?.unsubscribe();
+    Promise.resolve(activeClient.auth.stopAutoRefresh?.()).catch(()=>{});
+    for (const authKey of [key,key+"-code-verifier",key+"-user"]) localStorage.removeItem(authKey);
+    if (localStorage.getItem(key)!==null) throw new Error("Session storage could not be cleared");
+    await onAuthChange(null);
+    client=createClient(false);
+    watchAuth(client);
+  }
+  async function initialize() {
+    try {
+      if(!window.MeloralabSync)await import(new URL("sync-engine.js?v=2",scriptURL).href);
+      if(!window.MeloralabSync || !window.supabase?.createClient || !CFG.url || !CFG.publishableKey)throw new Error("Missing configuration");
+      client=createClient(true);
+      recovery=new URLSearchParams(location.search).get("auth")==="recovery";
+      const session=await client.auth.getSession(); if(session.error)throw session.error;
+      await onAuthChange(session.data?.session?.user||null);
+      watchAuth(client);
+      if(recovery&&user)showAuth("password");
+    } catch(error) {status(friendlyError(error),"error");}
+    finally {resolveReady(client);}
+  }
+  initialize();
 })();

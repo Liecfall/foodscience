@@ -32,7 +32,7 @@ button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-v
 .drawer-backdrop{position:fixed;inset:0;background:#101b166e;z-index:62;opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
 .drawer-backdrop.show{opacity:1;visibility:visible}
 .nutrition-drawer{position:fixed;z-index:63;right:0;top:0;height:100dvh;width:min(410px,100vw);padding:25px 23px 30px;background:var(--paper);box-shadow:-18px 0 55px #17271f26;overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.75,.25,1),visibility .32s;border-radius:24px 0 0 24px}
-.nutrition-drawer.open{transform:translateX(0);visibility:visible}
+.nutrition-drawer.open{transform:translateX(0);visibility:visible;transition-property:transform}
 .drawer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:4px 0 12px;border-bottom:1px solid var(--line)}
 .drawer-head h2{font:500 29px/1.05 Georgia,serif;margin:7px 0 0;letter-spacing:-.04em}
 .drawer-close{flex:0 0 auto;border:1px solid var(--line);background:#f4e7d7;border-radius:50%;width:39px;height:39px;font-size:24px;line-height:1;cursor:pointer}
@@ -78,7 +78,7 @@ body.drawer-open{overflow:hidden}
 @media(max-width:420px){.note-head{display:block}.note-form{grid-template-columns:1fr 1fr}.note-form button{grid-column:1/-1}}
 
 
-/* Separate tea corner — intentionally isolated from the FoodLab catalogue */
+/* Separate tea corner — intentionally isolated from the meloralab catalogue */
 .tea-page[hidden]{display:none!important}.tea-page{min-height:calc(100vh - 70px);background:#f5eee5;color:#3a302b;padding:26px 0 60px}
 .tea-wrap{width:min(1060px,calc(100% - 34px));margin:auto}.tea-topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
 .tea-back{border:1px solid #ded1c2;background:#f4e6d3;border-radius:99px;padding:9px 14px;color:#55453a;cursor:pointer}.tea-count{font-size:12px;color:#8c7868}
@@ -90,7 +90,7 @@ body.drawer-open{overflow:hidden}
 .tea-empty{text-align:center;padding:35px;color:#806f60}.tea-footer{text-align:center;font-size:11px;letter-spacing:.14em;color:#a28d7c;margin-top:35px}
 @media(max-width:620px){.tea-controls{grid-template-columns:1fr}.tea-grid{grid-template-columns:1fr}.tea-hero{padding:29px 21px}.tea-card{padding:14px}.tea-intro{display:block}.tea-intro strong{display:block;margin-bottom:4px}}
 
-/* FoodLab visual refinement: clearer paper surfaces, stronger type and touch states. */
+/* meloralab visual refinement: clearer paper surfaces, stronger type and touch states. */
 :root{
   --bg:#f3e4d3;
   --paper:#f5ead9;
@@ -172,7 +172,7 @@ section{scroll-margin-top:calc(82px + env(safe-area-inset-top,0px))}
 }
 
 
-/* FoodLab 1.6.1 — responsive and interaction hardening */
+/* meloralab 1.6.1 — responsive and interaction hardening */
 :root{scroll-padding-top:88px}
 html,body{max-width:100%;overflow-x:hidden}
 body{ -webkit-text-size-adjust:100%; }
@@ -203,14 +203,14 @@ input,select,textarea{font:inherit;max-width:100%}
 
 
 
-/* FoodLab 1.5.1 — robust mobile menu interaction */
+/* meloralab 1.5.1 — robust mobile menu interaction */
 header{position:fixed;top:0;left:0;right:0;width:100%;z-index:70;padding-top:env(safe-area-inset-top,0px)}
 .drawer-backdrop{z-index:82;pointer-events:none}
 .drawer-backdrop.show{pointer-events:auto}
 .nutrition-drawer{z-index:83;overscroll-behavior:contain}
 
 
-/* FoodLab responsive and accessibility layer */
+/* meloralab responsive and accessibility layer */
 :focus-visible{outline:3px solid #ca8d68;outline-offset:3px}
 button,a,input,select,textarea{touch-action:manipulation}
 button,.btn,.chip,.lang{min-height:42px}
@@ -575,7 +575,7 @@ h1,h2,h3,.diary-day-head h4{font-family:"Caveat",cursive;font-weight:600;letter-
 /* Watercolor paper edition */
 :root{--bg:#f8efdf;--paper:#f0e0ca;--ink:#382416;--muted:#705b48;--green:#a84a31;--green2:#8f3f2b;--lime:#f0d7c8;--line:#b79b79;--rust:#b66535;--shadow:0 5px 14px #5c3d1c20}
 html{scroll-padding-top:76px}
-body{padding-top:calc(64px + env(safe-area-inset-top,0px));background:#f8efdf url("assets/foodlab-watercolor/paper.jpg") repeat;color:var(--ink);font-family:"Nunito Sans",Inter,system-ui,sans-serif}
+body{padding-top:calc(64px + env(safe-area-inset-top,0px));background:#f8efdf url("assets/meloralab-watercolor/paper.jpg") repeat;color:var(--ink);font-family:"Nunito Sans",Inter,system-ui,sans-serif}
 .wrap{width:min(1440px,calc(100% - 48px))}
 header{background:#f3e3d2ed;border-bottom:1.5px solid #8d7153;box-shadow:0 2px 7px #462d1918}
 .nav{height:64px;gap:16px}
@@ -588,7 +588,7 @@ header{background:#f3e3d2ed;border-bottom:1.5px solid #8d7153;box-shadow:0 2px 7
 .account-btn{min-height:40px;padding:7px 12px;border-radius:99px;background:#f0e0ca;color:var(--green);border:1px solid #ad9271}
 .lang{min-height:40px;background:#f0e0ca;border:1px solid #8d7153;color:var(--green);border-radius:999px}
 main>.wrap{width:min(1440px,100%)}
-.hero{position:relative;isolation:isolate;grid-template-columns:minmax(0,1.06fr) minmax(250px,.82fr) minmax(245px,.7fr);gap:22px;min-height:250px;margin:0;padding:32px 4.5% 30px;background:#f8ead5 url("assets/foodlab-watercolor/paper.jpg") center/cover;border-bottom:2px solid #b99b74;box-shadow:0 4px 15px #6b481522}
+.hero{position:relative;isolation:isolate;grid-template-columns:minmax(0,1.06fr) minmax(250px,.82fr) minmax(245px,.7fr);gap:22px;min-height:250px;margin:0;padding:32px 4.5% 30px;background:#f8ead5 url("assets/meloralab-watercolor/paper.jpg") center/cover;border-bottom:2px solid #b99b74;box-shadow:0 4px 15px #6b481522}
 .hero:after{position:absolute;z-index:-1;right:0;bottom:-8px;left:0;height:12px;background:inherit;content:"";clip-path:polygon(0 0,4% 38%,9% 12%,14% 58%,21% 8%,27% 46%,35% 10%,43% 56%,52% 8%,60% 45%,68% 10%,76% 55%,84% 7%,91% 48%,96% 8%,100% 42%,100% 0)}
 .hero-copy{align-self:center}
 .eyebrow,.kicker{color:var(--green);font-family:"Nunito Sans",sans-serif;font-size:12px;letter-spacing:.13em}
@@ -602,7 +602,7 @@ main>.wrap{width:min(1440px,100%)}
 .hero-art{position:relative;align-self:stretch;display:grid;place-items:center;min-width:0;height:auto;min-height:210px;padding:0;background:transparent;color:var(--ink);overflow:visible}
 .hero-art:before,.hero-art:after{display:none}
 .hero-produce{display:block;width:min(100%,390px);max-height:270px;object-fit:contain;filter:drop-shadow(0 6px 4px #57351620)}
-.hero-quick{align-self:center;position:relative;padding:20px 21px 16px;background:#f1e2cc url("assets/foodlab-watercolor/paper.jpg") center/cover;border:1.5px solid #c5a77d;border-radius:7px 15px 8px 12px;box-shadow:0 5px 12px #51331320;transform:rotate(.35deg)}
+.hero-quick{align-self:center;position:relative;padding:20px 21px 16px;background:#f1e2cc url("assets/meloralab-watercolor/paper.jpg") center/cover;border:1.5px solid #c5a77d;border-radius:7px 15px 8px 12px;box-shadow:0 5px 12px #51331320;transform:rotate(.35deg)}
 .hero-quick:before{position:absolute;top:-11px;right:24px;width:52px;height:17px;border:1px solid #9e8768;background:#eee1c7;content:"";transform:rotate(5deg)}
 .hero-quick h2{margin:0 0 14px;color:#3a2415;font:700 27px/1.05 Caveat,cursive}
 .hero-quick ul{display:grid;gap:9px;margin:0;padding:0;list-style:none}
@@ -612,8 +612,8 @@ main>.wrap{width:min(1440px,100%)}
 #catalog{padding:30px 24px 48px}
 .catalog-heading{display:none}
 .catalog-layout{grid-template-columns:minmax(280px,350px) minmax(0,1fr);gap:28px;align-items:start}
-.catalog-index{top:80px;padding:20px 16px 18px;background:#f0e0ca url("assets/foodlab-watercolor/paper.jpg") center/cover;border:1.5px solid #ac8c68;border-radius:13px 17px 10px 15px;box-shadow:0 5px 14px #5c3d1c20}
-.catalog-index:before{display:block;margin:0 6px 3px;color:var(--green);font-size:11px;font-weight:900;letter-spacing:.12em;content:"FOODLAB / INDEX"}
+.catalog-index{top:80px;padding:20px 16px 18px;background:#f0e0ca url("assets/meloralab-watercolor/paper.jpg") center/cover;border:1.5px solid #ac8c68;border-radius:13px 17px 10px 15px;box-shadow:0 5px 14px #5c3d1c20}
+.catalog-index:before{display:block;margin:0 6px 3px;color:var(--green);font-size:11px;font-weight:900;letter-spacing:.12em;content:"MELORA / INDEX"}
 .catalog-index h3{margin:0 4px 7px;font:700 35px/1.05 Caveat,cursive;color:#3e2716}
 .catalog-index h3:after{display:block;width:125px;height:4px;margin:4px 0 0 3px;border-radius:50%;background:#a74d33;content:"";transform:rotate(-2deg)}
 .category-grid{gap:0}
@@ -634,7 +634,7 @@ main>.wrap{width:min(1440px,100%)}
 .catalog-status-row .chip.active{background:#ad5035;border-color:#ad5035;color:#f0e0ca}
 .catalog-status-row .count{margin-left:auto;color:#3d291b;font-size:14px;font-weight:700;white-space:nowrap}
 .products{grid-template-columns:minmax(0,1fr);gap:12px}
-.product{position:relative;grid-template-columns:minmax(155px,220px) minmax(0,1fr) 112px;grid-template-rows:auto auto auto auto;gap:1px 22px;align-items:center;min-height:148px;padding:14px 17px;background:#f0e0ca url("assets/foodlab-watercolor/paper.jpg") center/cover;border:1.5px solid #b69a78;border-radius:8px 15px 7px 17px;box-shadow:0 4px 10px #593b1e1c;cursor:default}
+.product{position:relative;grid-template-columns:minmax(155px,220px) minmax(0,1fr) 112px;grid-template-rows:auto auto auto auto;gap:1px 22px;align-items:center;min-height:148px;padding:14px 17px;background:#f0e0ca url("assets/meloralab-watercolor/paper.jpg") center/cover;border:1.5px solid #b69a78;border-radius:8px 15px 7px 17px;box-shadow:0 4px 10px #593b1e1c;cursor:default}
 .product:hover{transform:translateY(-1px);border-color:#856543;box-shadow:0 6px 13px #593b1e24}
 .product .prod-top{grid-column:1;grid-row:1/span 4;display:grid;place-items:center;position:relative;min-height:116px;margin-right:0;padding:0 17px 0 0;border-right:1px solid #b9a083}
 .product .emoji{display:grid;place-items:center;width:100%;height:110px;border:0;border-radius:0;background:transparent;font-size:42px;filter:saturate(.88)}
@@ -672,9 +672,9 @@ main>.wrap{width:min(1440px,100%)}
 .product .product-card-actions .open-label{grid-column:auto;grid-row:auto;justify-self:auto;align-self:stretch;margin:0;padding:5px 2px}
 .product .portion-action{min-height:30px;padding:5px 6px;border:1px solid #a98268;border-radius:10px;background:#f3e4d3;color:#7b3928;font:700 11px/1.2 "Nunito Sans",Inter,system-ui,sans-serif;cursor:pointer}
 .product .portion-action:hover{background:#efd5c3;border-color:#b85c3b}
-.diary-page{min-height:calc(100vh - 72px);padding:34px 0 54px;background:#f8efdf url("assets/foodlab-watercolor/paper.jpg") center/cover fixed;color:var(--ink)}
+.diary-page{min-height:calc(100vh - 72px);padding:34px 0 54px;background:#f8efdf url("assets/meloralab-watercolor/paper.jpg") center/cover fixed;color:var(--ink)}
 .diary-page-wrap{display:grid;gap:16px;max-width:1040px}
-.diary-page-heading,.diary-day-panel,.diary-draft,.diary-goal,.diary-collapsible,.diary-recent-panel,.diary-notebook,.diary-sync-status{padding:20px;border:1px solid #b89576;border-radius:15px 19px 16px 20px;background:#f1e2cc url("assets/foodlab-watercolor/paper.jpg") center/cover;box-shadow:0 4px 12px #593b1e18}
+.diary-page-heading,.diary-day-panel,.diary-draft,.diary-goal,.diary-collapsible,.diary-recent-panel,.diary-notebook,.diary-sync-status{padding:20px;border:1px solid #b89576;border-radius:15px 19px 16px 20px;background:#f1e2cc url("assets/meloralab-watercolor/paper.jpg") center/cover;box-shadow:0 4px 12px #593b1e18}
 .diary-page-heading{padding:23px 26px}
 .diary-page-heading h1{margin:3px 0 4px;font:700 clamp(38px,6vw,58px)/1.05 Caveat,cursive;color:#3c2515}
 .diary-page-heading p{margin:0;color:#765a48}
@@ -705,7 +705,7 @@ main>.wrap{width:min(1440px,100%)}
 .diary-notebook .free-notes{width:100%;min-height:130px;padding:12px;border:1px solid #b89576;border-radius:11px;background:#f8efdf;color:#382416;font:500 14px/1.5 "Nunito Sans",Inter,system-ui,sans-serif}
 .diary-sync-status p{margin:0;color:#765a48}
 .diary-page[hidden],.diary-draft[hidden],.mobile-more-menu[hidden]{display:none!important}
-.mobile-more-menu{position:fixed;z-index:72;right:12px;bottom:calc(64px + env(safe-area-inset-bottom,0px));display:grid;min-width:205px;padding:7px;border:1.5px solid #a98268;border-radius:15px;background:#f1e2cc url("assets/foodlab-watercolor/paper.jpg") center/cover;box-shadow:0 7px 22px #392b2230}
+.mobile-more-menu{position:fixed;z-index:72;right:12px;bottom:calc(64px + env(safe-area-inset-bottom,0px));display:grid;min-width:205px;padding:7px;border:1.5px solid #a98268;border-radius:15px;background:#f1e2cc url("assets/meloralab-watercolor/paper.jpg") center/cover;box-shadow:0 7px 22px #392b2230}
 .mobile-more-menu button,.mobile-more-menu a{display:flex;align-items:center;gap:10px;min-height:42px;padding:8px 10px;border:0;border-radius:9px;background:transparent;color:#382416;text-align:left;text-decoration:none;font:700 13px "Nunito Sans",Inter,system-ui,sans-serif;cursor:pointer}
 .mobile-more-menu button:hover,.mobile-more-menu a:hover{background:#efd5c3}
 .mobile-journal-nav button[aria-expanded="true"]{color:#a64c32}
@@ -738,13 +738,12 @@ main>.wrap{width:min(1440px,100%)}
 @media(max-width:390px){.mobile-more-menu{right:8px}.diary-page-wrap{width:calc(100% - 20px)}.product-card-actions{gap:4px 8px}.product .portion-action{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.diary-page *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
-/* Bring diary meal groups and row controls closer to the warmer paper palette. */
-#diaryList .diary-meal{margin:12px 0;padding:12px;border:1px solid #b89576;border-radius:13px;background:#e8d2b8;box-shadow:0 3px 8px #593b1e12}
+/* Meal groups and entry controls. */
+#diaryList .diary-meal{margin:12px 0;padding:12px;border:1px solid var(--diary-border);border-radius:13px;background:var(--diary-panel);box-shadow:0 3px 8px #593b1e12}
 #diaryList .diary-meal-head{margin-bottom:7px}
-#diaryList .diary-item{border:1px solid #bd9a76;border-radius:10px;background:#ddc3a3;color:#382416}
-#diaryList .diary-meal-head button,#diaryList .diary-item-actions button{appearance:none;min-height:38px;padding:8px 12px;border:1px solid #9e7958;border-radius:10px;background:#e6ccb0;color:#422b1b;box-shadow:0 2px 0 #c2a07d;font:700 12px/1.2 "Nunito Sans",Inter,system-ui,sans-serif;cursor:pointer}
-#diaryList .diary-meal-head button:hover,#diaryList .diary-item-actions button:hover{background:#dcc09f;border-color:#8e694b}
-#diaryList .diary-meal-head button:focus-visible,#diaryList .diary-item-actions button:focus-visible{outline:3px solid #b85c3b;outline-offset:2px}
+#diaryList .diary-item{border:1px solid var(--diary-border);border-radius:10px;background:var(--diary-entry);color:var(--diary-ink)}
+#diaryList .diary-meal-head button,#diaryList .diary-item-actions button{appearance:none;min-height:38px;padding:8px 12px;border:1px solid var(--diary-border);border-radius:10px;background:var(--diary-control);color:var(--diary-ink);box-shadow:0 2px 0 #8b644b35;font:700 12px/1.2 "Nunito Sans",Inter,system-ui,sans-serif;cursor:pointer}
+#diaryList .diary-meal-head button:hover,#diaryList .diary-item-actions button:hover{background:var(--diary-hover);border-color:var(--diary-accent)}
 
 @media(min-width:701px) and (max-width:850px){
  body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
@@ -756,18 +755,18 @@ main>.wrap{width:min(1440px,100%)}
 
 /* Terracotta edition: paper replaces sterile white surfaces across every section. */
 :root{--bg:#f8efdf;--paper:#f1e2cc;--ink:#382416;--muted:#765a48;--green:#b85c3b;--green2:#91432d;--rust:#b85c3b;--sage:#f0d7c8;--lime:#f1cdb9;--line:#bb8b6c;--outline:#a98268;--shadow:0 5px 14px #5c3d1c20}
-header{background:#f3e4d3ed url("assets/foodlab-watercolor/paper.jpg") center/cover;border-bottom:1px solid #987353;box-shadow:0 2px 8px #5133131c}
+header{background:#f3e4d3ed url("assets/meloralab-watercolor/paper.jpg") center/cover;border-bottom:1px solid #987353;box-shadow:0 2px 8px #5133131c}
 .calculator-nav{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 11px;border:1px solid #a94e34;border-radius:11px 13px 10px 14px;background:#f0d9c8;color:#963f2b;font-size:12px;font-weight:900;white-space:nowrap;cursor:pointer}
 .calculator-nav i{font-size:17px}
 .calculator-nav:hover{background:#eacbb7}
-.hero{background-color:#f1e2cc;background-image:url("assets/foodlab-watercolor/paper.jpg");border-bottom-color:#b85c3b}
-.hero:after{height:14px;bottom:-9px;background-image:url("assets/foodlab-watercolor/paper.jpg");clip-path:polygon(0 0,3% 48%,8% 12%,13% 68%,19% 18%,26% 55%,32% 8%,39% 63%,46% 16%,53% 72%,60% 8%,67% 59%,74% 14%,81% 69%,88% 10%,94% 55%,100% 17%,100% 0)}
+.hero{background-color:#f1e2cc;background-image:url("assets/meloralab-watercolor/paper.jpg");border-bottom-color:#b85c3b}
+.hero:after{height:14px;bottom:-9px;background-image:url("assets/meloralab-watercolor/paper.jpg");clip-path:polygon(0 0,3% 48%,8% 12%,13% 68%,19% 18%,26% 55%,32% 8%,39% 63%,46% 16%,53% 72%,60% 8%,67% 59%,74% 14%,81% 69%,88% 10%,94% 55%,100% 17%,100% 0)}
 .hero h1 em{color:#b85c3b}
 .hero-quick,.catalog-index,.info-card,.account-dialog,.modal-box,.nutrition-drawer{background-color:#f1e2cc}
 .btn{border-color:#9b462f;background:#b85c3b;box-shadow:0 3px 0 #8f3f2b}
 .btn.ghost{background:#f3e4d3;color:#9b462f;border-color:#a98268;box-shadow:0 2px 0 #bda384}
 .primary-links a:hover,.primary-links button:hover,.category.active strong,.category.active>span:last-child,.hero-quick li i,.hero-quick-link,.account-btn,.lang{color:#a94e34}
-.product{overflow:visible;isolation:isolate;border:6px solid transparent;border-image-source:url("assets/foodlab-watercolor/torn-edge.svg");border-image-slice:9;border-image-width:6px;border-image-repeat:stretch;background-color:#f1e2cc;background-image:url("assets/foodlab-watercolor/paper.jpg");background-clip:padding-box;box-shadow:0 5px 11px #593b1e24}
+.product{overflow:visible;isolation:isolate;border:6px solid transparent;border-image-source:url("assets/meloralab-watercolor/torn-edge.svg");border-image-slice:9;border-image-width:6px;border-image-repeat:stretch;background-color:#f1e2cc;background-image:url("assets/meloralab-watercolor/paper.jpg");background-clip:padding-box;box-shadow:0 5px 11px #593b1e24}
 .product .favorite-btn{top:7px}
 .product:hover{border-color:transparent;box-shadow:0 7px 14px #593b1e30}
 .product .tag{background:#efddcc;color:#8f432d;border-color:#b98262}
@@ -781,8 +780,8 @@ header{background:#f3e4d3ed url("assets/foodlab-watercolor/paper.jpg") center/co
 .catalog-status-row .chip,.catalog-status-row .chip.active{border-color:#ad6045}
 .catalog-status-row .chip.active{background:#b85c3b;color:#fff7ed}
 .category,.mobile-journal-nav a,.mobile-journal-nav button{color:var(--ink)}
-.category:hover,.category.active,.home-highlights li span,.result,.drawer-tip,.week-day.selected{background-color:#f0d9c8}
-.category.active strong,.category.active>span:last-child,.home-highlights li span,.diary-goal progress,.mobile-journal-nav span{color:#a94e34;accent-color:#b85c3b}
+.category:hover,.category.active,.home-highlights li span,.result,.drawer-tip{background-color:#f0d9c8}
+.category.active strong,.category.active>span:last-child,.home-highlights li span,.mobile-journal-nav span{color:#a94e34;accent-color:#b85c3b}
 .info-card,.callout,.hero-quick,.catalog-index,.account-dialog,.modal-box,.nutrition-drawer{border-color:#bb8b6c}
 .callout{background-color:#b85c3b;color:#fff7ed}
 .callout .label-step{background:#f1e2cc;border-color:#ad785e;color:#3b281f}
@@ -791,14 +790,13 @@ header{background:#f3e4d3ed url("assets/foodlab-watercolor/paper.jpg") center/co
 .tea-hero{background:linear-gradient(135deg,#51372e,#805b46);border-color:#583d32}
 .tea-controls input,.tea-controls select,.tea-card{background-color:#f1e2cc!important}
 .nutrition-fab{background:#b85c3b;border-color:#7f3829}
-.drawer-result,.result-card,.diary-totals{background:#f0d9c8;color:#763d2c}
-.drawer-macros div,.diary-item,.recent-product,.repeat-preview,.week-day{background-color:#f5e7d4}
-.week-day.selected{outline-color:#b85c3b}
+.drawer-result,.result-card{background:#f0d9c8;color:#763d2c}
+.drawer-macros div{background-color:#f5e7d4}
 .mobile-journal-nav{background:#f3e4d3f5;border-top-color:#b85c3b}
 .mobile-journal-nav span{color:#a94e34}
 .favorite-btn[aria-pressed="true"],.modal-favorite[aria-pressed="true"]{color:#a94e34}
 .account-title,.auth-form label,.auth-links button,.account-btn{color:#a94e34}
-.hero-quick,.catalog-index,.info-card,.account-dialog,.modal-box{border-image-source:url("assets/foodlab-watercolor/torn-edge.svg");border-image-slice:9;border-image-width:6px;border-image-repeat:stretch}
+.hero-quick,.catalog-index,.info-card,.account-dialog,.modal-box{border-image-source:url("assets/meloralab-watercolor/torn-edge.svg");border-image-slice:9;border-image-width:6px;border-image-repeat:stretch}
 :focus-visible{outline-color:#b85c3b!important}
 ::selection{background:#e4b7a1;color:#382416}
 .favorite-btn[aria-pressed="true"]{background:#efd4c5;border-color:#b85c3b}
@@ -809,12 +807,12 @@ header{background:#f3e4d3ed url("assets/foodlab-watercolor/paper.jpg") center/co
 /* Screenshot follow-up: warmer paper surfaces, quieter nutrition markers and separate tools. */
 .account-btn{display:inline-flex;align-items:center;justify-content:center;min-width:64px;min-height:38px;padding:6px 10px;background:#ead8c2;border-color:#987451;color:#75402e;font-size:12px;font-weight:800;white-space:nowrap}
 .account-btn:hover{background:#e2c9ad}
-.catalog-index{background-color:#e9d6be;background-image:linear-gradient(#e9d6be9c,#e9d6be9c),url("assets/foodlab-watercolor/paper.jpg");border-color:#8f704f}
+.catalog-index{background-color:#e9d6be;background-image:linear-gradient(#e9d6be9c,#e9d6be9c),url("assets/meloralab-watercolor/paper.jpg");border-color:#8f704f}
 .category{border-bottom-color:#c5aa89}
 .category .category-art{display:grid;place-items:center;width:42px;height:39px;overflow:hidden;border:1px solid #bea17e;border-radius:50%;background:#e8d4b9}
 .category .category-art img{display:block;width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 1px 1px #563c2433)}
 .category:hover,.category.active{background:#e5cbb3;border-color:#ad8764}
-.product{background-color:#e7d1b7;background-image:linear-gradient(#e7d1b766,#e7d1b766),url("assets/foodlab-watercolor/paper.jpg");border-image-source:url("assets/foodlab-watercolor/torn-edge.svg");box-shadow:0 5px 11px #593b1e2b}
+.product{background-color:#e7d1b7;background-image:linear-gradient(#e7d1b766,#e7d1b766),url("assets/meloralab-watercolor/paper.jpg");border-image-source:url("assets/meloralab-watercolor/torn-edge.svg");box-shadow:0 5px 11px #593b1e2b}
 .product .favorite-btn{top:1px;right:10px;width:32px;height:32px;min-height:32px;flex-basis:32px;padding:0}
 .product .favorite-btn svg{width:19px;height:19px}
 .product .macro{background:#eadcc8}
@@ -826,7 +824,7 @@ header{background:#f3e4d3ed url("assets/foodlab-watercolor/paper.jpg") center/co
 .product .macro:nth-child(2) strong{color:#927636}
 .product .macro:nth-child(3) strong{color:#547b8b}
 .product .macro:nth-child(4) strong{color:#a65332}
-#label .callout{background-color:#ead8c2;background-image:linear-gradient(#ead8c299,#ead8c299),url("assets/foodlab-watercolor/paper.jpg");border-color:#927451;color:var(--ink)}
+#label .callout{background-color:#ead8c2;background-image:linear-gradient(#ead8c299,#ead8c299),url("assets/meloralab-watercolor/paper.jpg");border-color:#927451;color:var(--ink)}
 #label .callout .label-step{background:#f0e2cd;border-color:#b69773}
 #label .callout .label-step b,#label .callout .kicker{color:#a84c31}
 #label .callout .label-step span,#label .callout p{color:#5d4937}
@@ -890,7 +888,234 @@ body *:is(h1,h2,h3,h4,h5,h6) em{font-style:normal!important}
  .mobile-journal-nav{bottom:0;padding-bottom:calc(7px + env(safe-area-inset-bottom,0px));border-radius:18px 18px 0 0}
 }
 
-/* Keep the authored FoodLab palette light across browser color preferences. */
+/* Home entry points and catalog orientation. */
+.catalog-skip-link{
+ position:fixed;z-index:120;top:calc(8px + env(safe-area-inset-top,0px));inset-inline-start:12px;
+ min-height:44px;padding:10px 14px;border-radius:10px;background:#763726;color:#fff7ed;font-weight:800;
+ transform:translateY(calc(-100% - 16px - env(safe-area-inset-top,0px)));
+}
+.catalog-skip-link:focus{transform:none}
+#home .hero{
+ grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);
+ gap:clamp(18px,4vw,70px);padding:clamp(24px,5vw,68px) clamp(20px,6vw,90px);
+}
+#home .hero-copy{min-width:0}
+#home .hero h1{font-size:clamp(2.35rem,5.3vw,4.65rem);line-height:1.02;letter-spacing:-.035em}
+#home .hero .lead{max-width:38ch;font-size:clamp(1rem,1.45vw,1.2rem);line-height:1.55}
+#home .hero-art{min-height:0;height:auto;max-height:none}
+#home .hero-produce{width:min(100%,31rem);height:auto;max-height:none}
+.hero-actions{display:grid;justify-items:start;gap:10px;margin-top:20px}
+.hero-tools{display:flex;flex-wrap:wrap;gap:8px}
+.hero-actions .btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:44px;font-size:.9rem;text-align:center}
+.hero-actions .btn span{overflow-wrap:anywhere}
+.hero-guide{display:inline-flex;align-items:center;gap:7px;min-height:44px;margin-top:7px;color:#763726;font-size:.9rem;font-weight:800;text-underline-offset:3px}
+#catalog .catalog-heading{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 20px;margin:0 0 14px}
+#catalog .catalog-heading h2{margin:0;line-height:1.12;font-size:clamp(2.2rem,4.25vw,3.35rem);overflow-wrap:anywhere}
+#catalog .catalog-heading p{max-width:42ch;margin:0;font-size:.95rem;color:#634a35}
+#catalog .catalog-index::before{display:none}
+#catalog .catalog-index h3{font-size:clamp(1.65rem,3vw,2rem)}
+@media(max-width:700px){
+ #home .hero{grid-template-columns:minmax(0,1fr);gap:10px;padding:22px 18px 18px}
+ #home .hero h1{font-size:clamp(2rem,8.6vw,3.1rem)}
+ #home .hero-art{justify-self:center;width:min(75%,18rem)}
+ #home .hero-produce{max-height:176px}
+ .hero-actions{justify-items:stretch;margin-top:16px}
+ .hero-tools{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .hero-tools .btn{padding-inline:8px}
+}
+
+/* Catalog controls and touch targets. */
+#catalog .catalog-heading h2,#catalog .catalog-index h3{
+ font-family:"Caveat","Nunito Sans",system-ui,sans-serif!important;
+}
+#catalog .catalog-tools{grid-template-columns:minmax(0,1fr) auto;align-items:end;gap:10px}
+.catalog-search-field{position:relative;min-width:0}
+#catalog .catalog-search-field .search{
+ width:100%;min-height:48px;padding-inline-end:52px;font-size:16px;
+ border-color:#8b644b;
+}
+.catalog-search-field input::-webkit-search-cancel-button{appearance:none}
+.catalog-clear-search{
+ position:absolute;inset-inline-end:2px;top:50%;transform:translateY(-50%);
+ display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:10px;
+ background:transparent;color:#763726;font-size:24px;line-height:1;cursor:pointer;
+}
+.catalog-clear-search:hover{background:#e9cdb5}
+.catalog-sort-field{display:grid;gap:3px;min-width:0}
+.catalog-sort-field label{font-size:12px;font-weight:800;color:#573727}
+.catalog-sort-hint{margin:0 0 10px;color:#573727;font-size:13px}
+#catalog .catalog-sort-field select{
+ width:100%;min-height:48px;padding:7px 10px;border:1px solid #8b644b;border-radius:12px;
+ background:#f1e2cc;color:#382416;font-size:16px;cursor:pointer;
+}
+.catalog-status-row .count{margin-block:0}
+#catalog .catalog-status-row .chip{min-height:44px}
+#catalog .catalog-status-row .filters{flex-wrap:wrap;overflow:visible}
+#catalogAllCategories{display:inline-flex;align-items:center;gap:6px}
+.catalog-check{display:none}
+[aria-pressed="true"]>.catalog-check{display:inline}
+.category[aria-pressed="true"]>strong>.catalog-check{display:inline;margin-inline-end:.35em}
+.catalog-active-filters,.catalog-empty-actions{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}
+.catalog-active-filters{margin:0 0 12px}
+.catalog-filter-token,.catalog-text-action{
+ min-height:44px;padding:6px 10px;color:#703724;font:700 13px/1.25 "Nunito Sans",system-ui,sans-serif;cursor:pointer;
+}
+.catalog-filter-token{
+ display:inline-flex;align-items:center;gap:8px;border:1px solid #8b644b;border-radius:999px;background:#e9d1b7;
+}
+.catalog-filter-token [aria-hidden="true"]{font-size:18px}
+.catalog-filter-token:hover,.catalog-text-action:hover{background:#e6c6aa}
+.catalog-text-action{border:1px solid transparent;border-radius:9px;background:transparent;text-decoration:underline;text-underline-offset:3px}
+.catalog-empty.info-card{background:#ead6bb;color:#382416}
+.catalog-empty p{margin:0 0 8px;color:#573727;overflow-wrap:anywhere}
+.catalog-empty .catalog-empty-title{color:#382416;font-size:17px;font-weight:800}
+#catalog .favorites-status{margin:0 0 8px}
+#catalog .favorites-status:empty{margin:0}
+#catalog .product h3{line-height:1.18;overflow-wrap:anywhere}
+.product .macro strong,.nutri-table td:last-child{font-variant-numeric:tabular-nums}
+.product .macro:nth-child(1) strong{color:#485a34}
+.product .macro:nth-child(2) strong{color:#6e521f}
+.product .macro:nth-child(3) strong{color:#345c6d}
+.product .macro:nth-child(4) strong,.nutri-table td:last-child{color:#783b25}
+.product .favorite-btn{
+ width:44px;height:44px;min-width:44px;min-height:44px;flex-basis:44px;
+}
+.product .product-card-actions :is(.open-label,.portion-action){min-width:44px;min-height:44px}
+.product .product-card-actions .open-label{white-space:normal}
+.modal .close,.drawer-close,.account-dialog .close{width:44px;height:44px;min-width:44px;min-height:44px}
+#diaryList .diary-item-actions button,.diary-date-tools button,.week-head button,.week-day{min-height:44px;min-width:44px}
+.week-head{grid-template-columns:44px minmax(0,1fr) 44px}
+#diaryWeek .week-grid{grid-template-columns:repeat(7,minmax(44px,1fr))}
+@media(max-width:700px){
+ #catalog .catalog-tools{grid-template-columns:minmax(0,1fr)}
+ #catalog .catalog-sort-field{grid-template-columns:auto minmax(0,1fr);align-items:center;gap:8px}
+ #catalog .product h3{margin-inline-end:0}
+ .product .favorite-btn{inset-inline-end:3px}
+}
+@media(max-width:420px){.diary-collapsible>#diaryWeek{padding-inline:8px}#diaryWeek .week-grid{gap:2px}}
+@media(max-width:359px){#diaryWeek .week-grid{grid-template-columns:repeat(4,minmax(44px,1fr))}}
+
+/* The diary uses the catalog's warm paper with darker controls and accents. */
+.diary-page{
+ --diary-paper:#f1dfc6;
+ --diary-panel:#ead6bb;
+ --diary-entry:#e0c4a3;
+ --diary-control:#e6ccb0;
+ --diary-hover:#ddbd9e;
+ --diary-ink:#382416;
+ --diary-muted:#634a35;
+ --diary-border:#8b644b;
+ --diary-accent:#763726;
+ --diary-danger:#822e20;
+ background-color:var(--diary-paper);
+ background-image:linear-gradient(#f1dfc6bf,#f1dfc6bf),url("assets/meloralab-watercolor/paper.jpg");
+ color:var(--diary-ink);
+}
+.diary-page :is(.diary-page-heading,.diary-day-panel,.diary-goal,.diary-collapsible,.diary-recent-panel,.diary-notebook,.diary-sync-status){
+ background-color:var(--diary-panel);
+ background-image:linear-gradient(#ead6bbec,#ead6bbec),url("assets/meloralab-watercolor/paper.jpg");
+ border-color:var(--diary-border);
+}
+.diary-page :is(.diary-date-tools,.diary-totals,.diary-empty,.repeat-preview){
+ background:var(--diary-control);
+ border:1px solid var(--diary-border);
+ border-radius:12px;
+ color:var(--diary-ink);
+}
+.diary-page :is(input,select,textarea,.free-notes){
+ border:1px solid var(--diary-border);
+ border-radius:9px;
+ background:var(--diary-paper);
+ color:var(--diary-ink);
+}
+.diary-page textarea::placeholder{color:var(--diary-muted);opacity:1}
+.diary-page :is(.diary-page-heading p,.diary-item small,.diary-goal small,.drawer-hint,.note-saved,.diary-sync-status p,.diary-foot){color:var(--diary-muted)}
+.diary-page :is(.diary-totals strong,.diary-item b,.diary-meal-head>strong){color:var(--diary-accent)}
+.diary-page .diary-collapsible[open]>summary{border-color:var(--diary-border)}
+.diary-page :is(.diary-date-tools button,.diary-goal-actions button,.week-head button,.week-day,.recent-product,[data-cancel],:where(#repeatQuick,#clearFreeNotes)){
+ border:1px solid var(--diary-border);
+ border-radius:9px;
+ background:var(--diary-control);
+ color:var(--diary-ink);
+}
+.diary-page :is(.diary-date-tools button,.diary-goal-actions button,.week-head button,.week-day,.recent-product,[data-cancel],:where(#repeatQuick,#clearFreeNotes)):hover{background:var(--diary-hover);border-color:var(--diary-accent)}
+.diary-page #diaryToday{color:var(--diary-accent)}
+.diary-page .week-day.empty{opacity:1;color:var(--diary-muted)}
+.diary-page .week-day.partial{border-color:#8a572b}
+.diary-page .week-day.selected,.diary-page .week-day.selected:hover{background:#e7c4ad;color:var(--diary-accent);outline:2px solid var(--diary-accent);outline-offset:-2px}
+.diary-page :is(#clearDiary,#clearFreeNotes,.edit-error,.diary-error),.diary-page #diaryList [data-delete]{color:var(--diary-danger)}
+.diary-page .diary-error{background:#ecd0b9;border-color:var(--diary-danger)}
+.diary-page .diary-goal progress{accent-color:#9d482f;color:#9d482f}
+.diary-page :focus-visible{outline:3px solid var(--diary-accent)!important;outline-offset:2px}
+
+/* Diary entries, undo and sync status. */
+.diary-page .diary-item-heading{display:grid;gap:3px;grid-column:1/-1}
+.diary-page .diary-item-heading strong{font-size:15px;overflow-wrap:anywhere}
+.diary-page .diary-item-heading small{margin:0;color:var(--diary-muted);font-size:13px;font-variant-numeric:tabular-nums}
+.diary-page .diary-item-macros{grid-column:1/-1;color:var(--diary-muted);font-size:13px}
+.diary-item-macros summary{display:list-item;min-height:34px;padding-block:7px;cursor:pointer;font-weight:700}
+.diary-item-macros p{margin:0 0 4px}
+.diary-page .diary-item [data-edit-entry]{grid-column:1/-1}
+.diary-undo-notice{
+ display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:8px;
+ padding:10px 12px;border:1px solid var(--diary-border);border-radius:11px;background:var(--diary-control);
+}
+.diary-undo-notice p{margin:0;color:var(--diary-ink);font-weight:700}
+.diary-undo-notice button{min-height:44px}
+.sync-save-state{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px 10px;margin:10px 0;color:var(--diary-muted);font-size:13px}
+.sync-badge{
+ display:inline-block;padding:3px 9px;border:1px solid var(--diary-border);border-radius:999px;
+ background:var(--diary-control);color:var(--diary-ink);font-weight:800;
+}
+.sync-badge[data-state="synced"]{background:#e0dfc1;color:#465032}
+.sync-badge[data-state="pending"]{background:#e6ccb0;color:#623d23}
+.sync-badge:is([data-state="error"],[data-state="conflict"]){background:#e7c4ad;color:var(--diary-danger)}
+.sync-review-link{display:inline-flex;align-items:center;min-height:44px;color:var(--diary-accent);font-weight:800}
+#diaryNotebook textarea{display:block}
+#meloralabSyncPanel p:empty{margin:0}
+#meloralabSyncPanel .sync-choice-status:not(:empty){margin:8px 0;font-weight:800;color:var(--diary-accent)}
+.sync-conflicts{display:grid;gap:12px}
+.sync-conflicts:not(:empty){margin-top:10px}
+.sync-conflict-card{padding:12px;border:1px solid var(--diary-border);border-radius:12px;background:var(--diary-control);min-width:0}
+.sync-conflict-card h3,.sync-conflict-card h4{margin:0 0 4px}
+.sync-conflict-versions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:8px}
+.sync-conflict-version{
+ display:grid;grid-template-rows:auto 1fr auto;gap:5px;min-width:0;padding:9px;border:1px solid var(--diary-border);
+ border-radius:10px;background:var(--diary-paper);
+}
+.sync-conflict-value{white-space:pre-wrap;overflow-wrap:anywhere;max-height:14rem;overflow:auto;color:var(--diary-ink);font-size:14px}
+.sync-conflict-version .btn{min-height:44px;justify-self:start;white-space:normal;text-align:start}
+.sync-conflict-version .btn:disabled{opacity:.65;cursor:wait}
+@media(max-width:560px){.sync-conflict-versions{grid-template-columns:minmax(0,1fr)}}
+
+/* Calculator search, mass shortcuts and diary context. */
+#calculatorForm .field{min-width:0}
+#calculatorForm input,#calculatorForm select{box-sizing:border-box;width:100%;min-width:0;min-height:44px;font-size:16px}
+#calculatorForm [aria-invalid="true"]{border-color:#923e2c}
+.calculator-options{list-style:none;max-height:210px;overflow:auto;overscroll-behavior:contain;margin:4px 0 0;padding:4px;border:1px solid #b89576;border-radius:11px;background:#f1e2cc}
+.calculator-options li{display:grid;gap:2px;min-height:44px;padding:7px 9px;border-radius:7px;cursor:pointer;overflow-wrap:anywhere}
+.calculator-options li+li{border-top:1px solid #ceb397}
+.calculator-options li:hover,.calculator-options li[aria-selected="true"]{background:#e7c9af;color:#573727}
+.calculator-options li[aria-selected="true"]{outline:2px solid #7b3928;outline-offset:-2px}
+.calculator-options small,.calculator-note{font-size:12px;color:#604735}
+.calculator-note,.calculator-error{display:block;margin:5px 0 0}
+.calculator-note:empty,.calculator-error:empty,.calculator-confirmation:empty{margin:0}
+.calculator-error:not(:empty){color:#862f21;font-size:13px;font-weight:700}
+.calculator-presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:7px}
+.calculator-presets button{min-height:44px;padding:4px;border:1px solid #a98268;border-radius:10px;background:#f3e4d3;color:#573727;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
+.calculator-presets button[aria-pressed="true"]{background:#9d482f;color:#fff7ed;border-color:#843a28;font-weight:800}
+.calculator-context{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px;border:1px solid #b89576;border-radius:13px;background:#e8d2b8}
+.calculator-context .field{margin:0}
+.calculator-summary{grid-column:1/-1;display:grid;gap:2px;margin:2px 0 0;padding-top:8px;border-top:1px solid #b89576;font-size:14px;overflow-wrap:anywhere}
+.calculator-summary span{color:#604735;font-size:13px}
+#calculatorForm .drawer-add{margin-top:10px}
+.calculator-confirmation:not(:empty){margin:10px 0 0;padding:8px 10px;border-inline-start:3px solid #7b3928;background:#ead4bc;color:#573727;font-weight:800}
+.calculator-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.calculator-actions .btn{flex:1 1 auto;min-height:44px;text-align:center}
+#calculatorForm :focus-visible{outline:2px solid #7b3928;outline-offset:2px}
+@media(max-width:390px){.calculator-context{grid-template-columns:1fr}}
+
+/* Keep the authored meloralab palette light across browser color preferences. */
 :root{color-scheme:only light}
 
 /* Keep controls and focus indicators legible in user-requested high contrast mode. */
@@ -902,6 +1127,11 @@ body *:is(h1,h2,h3,h4,h5,h6) em{font-style:normal!important}
  .btn:not(.ghost),.chip.active,.catalog-status-row .chip.active,.drawer-tabs [role=tab][aria-selected=true],.category.active{background:Highlight!important;color:HighlightText!important;border-color:Highlight!important}
  .product .macro,.product .macro:nth-child(n),.product .macro:last-child{background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important}
  .product .macro strong,.product .macro:nth-child(n) strong,.introline strong,.account-title,.tea-card .tea-group,.tea-rec b{color:CanvasText!important}
+ .calculator-options li[aria-selected="true"],.calculator-presets button[aria-pressed="true"]{background:Highlight!important;color:HighlightText!important;outline:1px solid HighlightText}
+ .calculator-options li[aria-selected="true"] small{color:HighlightText}
+ .diary-page,.diary-page :is(.diary-page-heading,.diary-day-panel,.diary-date-tools,.diary-empty,.diary-goal,.diary-collapsible,.diary-recent-panel,.diary-notebook,.diary-sync-status){background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important}
+ .diary-page .week-day.selected{outline-color:Highlight}
+ .diary-page :focus-visible{outline:3px solid Highlight!important;outline-offset:3px}
  .product .emoji img,.product-art,.hero-produce,.category-art img{forced-color-adjust:auto}
  :focus-visible{outline:3px solid Highlight!important;outline-offset:3px}
  .product,.category,.label-step,.tea-card,.info-card,.account-dialog,.modal-box{border:1px solid CanvasText!important;border-image:none!important}

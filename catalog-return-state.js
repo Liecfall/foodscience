@@ -1,7 +1,7 @@
 (function attachCatalogReturnState(root, createApi) {
   const api = createApi();
   if (typeof module === "object" && module.exports) module.exports = api;
-  if (root) root.FoodLabCatalogReturnState = api;
+  if (root) root.MeloralabCatalogReturnState = api;
 })(typeof globalThis === "undefined" ? null : globalThis, function createCatalogReturnStateApi() {
   const KEY = "foodlab-catalog-return-v1";
 
@@ -47,5 +47,11 @@
     return true;
   }
 
-  return { KEY, normalize, save, read, clear };
+  function take(storage) {
+    const state = read(storage);
+    if (state) clear(storage);
+    return state;
+  }
+
+  return { KEY, normalize, save, read, clear, take };
 });

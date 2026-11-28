@@ -206,5 +206,5 @@ foods.push(...moreFoods.map(([id,cat,emoji,ru,de,p,f,c,cal,descRu,descDe])=>[
  "Степень обработки зависит от продукта и производителя.",
  "Der Verarbeitungsgrad hängt vom Produkt und Hersteller ab."
 ]));
-window.FOODLAB_FOODS=foods;
+window.MELORALAB_FOODS=foods;
 })();

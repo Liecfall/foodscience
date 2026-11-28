@@ -2,7 +2,7 @@ const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 let animeWaapi = null;
 let categoryFeedback = null;
 
-window.FoodLabMotion = {
+window.MeloralabMotion = {
   selectCategory(button) {
     if (!animeWaapi || reducedMotion.matches || !button) return;
     categoryFeedback?.cancel();

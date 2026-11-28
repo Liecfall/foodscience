@@ -25,6 +25,14 @@ test("normalizes invalid optional fields without losing valid catalog state", ()
   });
 });
 
+test("consumes a return snapshot so the next catalog link can go to the start", () => {
+  const storage = memoryStorage();
+  assert.equal(state.take(storage), null);
+  state.save(storage, { query: "apfel", category: "fruit", scrollY: 812 });
+  assert.equal(state.take(storage).scrollY, 812);
+  assert.equal(state.take(storage), null);
+});
+
 test("ignores malformed and unsupported snapshots", () => {
   assert.equal(state.read(memoryStorage({ [state.KEY]: "{" })), null);
   assert.equal(state.read(memoryStorage({ [state.KEY]: JSON.stringify({ version: 9, query: "x", category: "all" }) })), null);
