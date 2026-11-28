@@ -217,7 +217,7 @@ function showTea(){
       return bounds.bottom > 72 && bounds.top < window.innerHeight;
     });
     const state = {
-      query: $('#search').value,
+      query: $('search').value,
       category: activeCat,
       favoritesOnly,
       sortMode: null,
@@ -233,7 +233,7 @@ function showTea(){
     let state = catalogReturnMemory;
     try { state = window.FoodLabCatalogReturnState?.read(window.sessionStorage) || state; } catch { /* Use the in-memory snapshot. */ }
     if (!state) return;
-    $('#search').value = state.query;
+    $('search').value = state.query;
     activeCat = validProductCats.includes(state.category) ? state.category : 'all';
     favoritesOnly = state.favoritesOnly;
     saveFilters({ productQuery: state.query, productCategory: activeCat, favoritesOnly });
@@ -285,16 +285,16 @@ function showTea(){
     drawerReturn = fromTea ? 'tea' : diaryPage.hidden ? 'catalog' : 'diary';
     $('drawerTitle').textContent = t('nutritionPanel');
     if (options.productId) {
-      $('#drawerFoodSelect').value = String(options.productId);
-      $('#drawerHint').textContent = t('portionHint');
-    } else $('#drawerHint').textContent = t('panelHint');
-    if (options.grams) $('#drawerGrams').value = options.grams;
-    if (options.returnTo === 'diary') { $('#entryDay').value = diaryDay; $('#entryMeal').value = options.meal || ''; }
-    else if (options.meal) $('#entryMeal').value = options.meal;
+      $('drawerFoodSelect').value = String(options.productId);
+      $('drawerHint').textContent = t('portionHint');
+    } else $('drawerHint').textContent = t('panelHint');
+    if (options.grams) $('drawerGrams').value = options.grams;
+    if (options.returnTo === 'diary') { $('entryDay').value = diaryDay; $('entryMeal').value = options.meal || ''; }
+    else if (options.meal) $('entryMeal').value = options.meal;
     calcDrawer();
     setDrawer(true);
     drawDiary();
-    requestAnimationFrame(() => (options.focusMass ? $('#drawerGrams') : $('#drawerClose')).focus());
+    requestAnimationFrame(() => (options.focusMass ? $('drawerGrams') : $('drawerClose')).focus());
   }
   function openDiary(options = {}) {
     if (nutrition.classList.contains('open')) drawerReturn = 'catalog';
@@ -325,8 +325,8 @@ function showTea(){
     if (!target) return;
     if (moreMenu && !target.closest('#mobileMoreMenu') && !target.closest('#mobileMoreBtn')) toggleMore(false);
     if (target.closest('#mobileMoreBtn')) { event.preventDefault(); toggleMore(); return; }
-    if (target.closest('#mobileAccountBtn')) { event.preventDefault(); toggleMore(false); $('#accountBtn').click(); return; }
-    if (target.closest('#navFavorites')) { event.preventDefault(); showCatalog(); $('#favoritesToggle')?.click(); $('#catalog').scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#catalog'); return; }
+    if (target.closest('#mobileAccountBtn')) { event.preventDefault(); toggleMore(false); $('accountBtn').click(); return; }
+    if (target.closest('#navFavorites')) { event.preventDefault(); showCatalog(); $('favoritesToggle')?.click(); $('catalog').scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#catalog'); return; }
     if (target.closest('.brand[href="#home"]')) { event.preventDefault(); catalogReturnMemory = null; try { window.FoodLabCatalogReturnState?.clear(window.sessionStorage); } catch {} showCatalog(false); history.replaceState(null, '', '#home'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
     if (target.closest('[data-open-notebook]')) { event.preventDefault(); openDiary({ notebook: true }); return; }
     if (target.closest('[data-open-diary]')) { event.preventDefault(); openDiary(); return; }
