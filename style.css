@@ -667,6 +667,93 @@ main>.wrap{width:min(1440px,100%)}
 @media(max-width:390px){.product{grid-template-columns:72px minmax(0,1fr);gap:2px 9px;padding-inline:9px}.product .emoji{height:78px}.product .emoji img,.product-art{max-height:74px}.product h3{font-size:24px}.catalog-tools .btn{min-width:69px;padding-inline:9px}}
 @media(prefers-reduced-motion:reduce){.hero,.hero-art,.hero-quick,.product,.category{scroll-behavior:auto;transition:none!important;animation:none!important}}
 
+/* Separate journal screen and compact four-item mobile navigation. */
+.product-card-actions{grid-column:3;grid-row:4;display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}
+.product .product-card-actions .open-label{grid-column:auto;grid-row:auto;justify-self:auto;align-self:stretch;margin:0;padding:5px 2px}
+.product .portion-action{min-height:30px;padding:5px 6px;border:1px solid #a98268;border-radius:10px;background:#f3e4d3;color:#7b3928;font:700 11px/1.2 "Nunito Sans",Inter,system-ui,sans-serif;cursor:pointer}
+.product .portion-action:hover{background:#efd5c3;border-color:#b85c3b}
+.diary-page{min-height:calc(100vh - 72px);padding:34px 0 54px;background:#f8efdf url("assets/foodlab-watercolor/paper.jpg") center/cover fixed;color:var(--ink)}
+.diary-page-wrap{display:grid;gap:16px;max-width:1040px}
+.diary-page-heading,.diary-day-panel,.diary-draft,.diary-goal,.diary-collapsible,.diary-recent-panel,.diary-notebook,.diary-sync-status{padding:20px;border:1px solid #b89576;border-radius:15px 19px 16px 20px;background:#f1e2cc url("assets/foodlab-watercolor/paper.jpg") center/cover;box-shadow:0 4px 12px #593b1e18}
+.diary-page-heading{padding:23px 26px}
+.diary-page-heading h1{margin:3px 0 4px;font:700 clamp(38px,6vw,58px)/1.05 Caveat,cursive;color:#3c2515}
+.diary-page-heading p{margin:0;color:#765a48}
+.diary-page h2,.diary-page h3,.diary-page h4{color:#3c2515}
+.diary-date-tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0}
+.diary-date-tools button,.diary-goal-actions button,.diary-meal-head button,.diary-item-actions button,.diary-page .diary-repeat-content>button:not(.btn){min-height:38px;padding:8px 12px;border:1px solid #a98268;border-radius:11px;background:#f3e4d3;color:#573727;font:700 12px "Nunito Sans",Inter,system-ui,sans-serif;cursor:pointer}
+.diary-date-tools input,.diary-draft-fields input,.diary-draft-fields select,.diary-goal input,.diary-repeat-content input,.diary-repeat-content select{min-height:42px;max-width:100%;padding:8px 11px;border:1px solid #b89576;border-radius:10px;background:#f8efdf;color:#382416;font:600 14px "Nunito Sans",Inter,system-ui,sans-serif}
+.diary-draft{display:grid;grid-template-columns:minmax(0,1fr) minmax(190px,260px);gap:8px 18px;border-color:#b85c3b}
+.diary-draft h2{margin:0;font:700 28px Caveat,cursive}
+.diary-draft p{margin:4px 0;color:#765a48}
+.diary-draft-fields{display:grid;gap:5px}
+.diary-draft-fields label,.diary-goal>label{font-size:12px;font-weight:800;color:#573727}
+.diary-draft-actions{grid-column:1/-1;display:flex;gap:9px;flex-wrap:wrap}
+.diary-draft>.edit-error{grid-column:1/-1}
+.diary-totals{margin:0}
+.diary-goal{display:grid;grid-template-columns:1fr minmax(100px,170px) auto;align-items:center;gap:9px 14px}
+.diary-goal h2,.diary-goal small{grid-column:1/-1;margin:0}
+.diary-goal small{color:#765a48}
+.diary-goal-actions{display:flex;gap:6px;flex-wrap:wrap}
+.diary-collapsible{padding:0;overflow:hidden}
+.diary-collapsible>summary{padding:15px 18px;font-weight:800;color:#573727;cursor:pointer}
+.diary-collapsible[open]>summary{border-bottom:1px solid #cfb397}
+.diary-collapsible>#diaryWeek,.diary-repeat-content{padding:14px 18px 18px}
+.diary-repeat-content{display:grid;gap:9px}
+.diary-recent-panel h2,.diary-notebook h2,.diary-sync-status h2{margin:0 0 10px;font:700 28px Caveat,cursive}
+.diary-notebook-head{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap}
+.diary-notebook .drawer-hint{margin:6px 0 10px}
+.diary-notebook .free-notes{width:100%;min-height:130px;padding:12px;border:1px solid #b89576;border-radius:11px;background:#f8efdf;color:#382416;font:500 14px/1.5 "Nunito Sans",Inter,system-ui,sans-serif}
+.diary-sync-status p{margin:0;color:#765a48}
+.diary-page[hidden],.diary-draft[hidden],.mobile-more-menu[hidden]{display:none!important}
+.mobile-more-menu{position:fixed;z-index:72;right:12px;bottom:calc(64px + env(safe-area-inset-bottom,0px));display:grid;min-width:205px;padding:7px;border:1.5px solid #a98268;border-radius:15px;background:#f1e2cc url("assets/foodlab-watercolor/paper.jpg") center/cover;box-shadow:0 7px 22px #392b2230}
+.mobile-more-menu button,.mobile-more-menu a{display:flex;align-items:center;gap:10px;min-height:42px;padding:8px 10px;border:0;border-radius:9px;background:transparent;color:#382416;text-align:left;text-decoration:none;font:700 13px "Nunito Sans",Inter,system-ui,sans-serif;cursor:pointer}
+.mobile-more-menu button:hover,.mobile-more-menu a:hover{background:#efd5c3}
+.mobile-journal-nav button[aria-expanded="true"]{color:#a64c32}
+.mobile-journal-nav button:focus-visible,.mobile-more-menu :focus-visible,.diary-page :focus-visible,.product .portion-action:focus-visible{outline:3px solid #b85c3b;outline-offset:2px}
+@media(max-width:700px){
+ .mobile-journal-nav{grid-template-columns:repeat(4,minmax(0,1fr));min-height:56px;padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px));gap:0}
+ .mobile-journal-nav a,.mobile-journal-nav button{min-height:44px}
+ body{padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+ .diary-page{padding:18px 0 28px;background-attachment:scroll}
+ .diary-page-wrap{gap:10px}
+ .diary-page-heading,.diary-day-panel,.diary-draft,.diary-goal,.diary-recent-panel,.diary-notebook,.diary-sync-status{padding:14px}
+ .diary-date-tools{display:grid;grid-template-columns:1fr 1fr}
+ .diary-date-tools input{grid-column:1/-1;width:100%}
+ .diary-date-tools #clearDiary{grid-column:1/-1}
+ .diary-draft{grid-template-columns:1fr}
+ .diary-draft-actions{grid-column:auto}
+ .diary-draft-actions .btn{flex:1}
+ .diary-goal{grid-template-columns:1fr 1fr}
+ .diary-goal h2,.diary-goal small{grid-column:1/-1}
+ .diary-goal input{width:100%}
+ .diary-goal-actions{grid-column:1/-1}
+ .diary-goal-actions button{flex:1}
+ .product-card-actions{grid-column:2;grid-row:5;justify-self:start;flex-direction:row;align-items:center;flex-wrap:wrap;gap:5px 12px}
+ .product .product-card-actions .portion-action{min-height:34px;padding:6px 9px}
+ .product .product-card-actions .open-label{align-self:center}
+ .diary-meal-head{flex-wrap:wrap}
+ .week-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+ .week-day{min-width:0;padding:5px 2px}
+}
+@media(max-width:390px){.mobile-more-menu{right:8px}.diary-page-wrap{width:calc(100% - 20px)}.product-card-actions{gap:4px 8px}.product .portion-action{font-size:10px}}
+@media(prefers-reduced-motion:reduce){.diary-page *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+
+/* Bring diary meal groups and row controls closer to the warmer paper palette. */
+#diaryList .diary-meal{margin:12px 0;padding:12px;border:1px solid #b89576;border-radius:13px;background:#e8d2b8;box-shadow:0 3px 8px #593b1e12}
+#diaryList .diary-meal-head{margin-bottom:7px}
+#diaryList .diary-item{border:1px solid #bd9a76;border-radius:10px;background:#ddc3a3;color:#382416}
+#diaryList .diary-meal-head button,#diaryList .diary-item-actions button{appearance:none;min-height:38px;padding:8px 12px;border:1px solid #9e7958;border-radius:10px;background:#e6ccb0;color:#422b1b;box-shadow:0 2px 0 #c2a07d;font:700 12px/1.2 "Nunito Sans",Inter,system-ui,sans-serif;cursor:pointer}
+#diaryList .diary-meal-head button:hover,#diaryList .diary-item-actions button:hover{background:#dcc09f;border-color:#8e694b}
+#diaryList .diary-meal-head button:focus-visible,#diaryList .diary-item-actions button:focus-visible{outline:3px solid #b85c3b;outline-offset:2px}
+
+@media(min-width:701px) and (max-width:850px){
+ body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+ .mobile-journal-nav{position:fixed;z-index:69;left:10px;right:10px;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-height:56px;padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px));border:1.5px solid #a98268;border-bottom:0;border-radius:16px 16px 0 0;background:#f3e4d3f5;box-shadow:0 -5px 16px #392b221c;backdrop-filter:blur(12px)}
+ .mobile-journal-nav a,.mobile-journal-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:44px;border:0;background:transparent;color:var(--ink);font:inherit}
+ .mobile-journal-nav span{font-size:19px;line-height:1.05;color:#7b3928}
+ .mobile-journal-nav small{font-size:11px;font-weight:800;line-height:1.2}
+}
+
 /* Terracotta edition: paper replaces sterile white surfaces across every section. */
 :root{--bg:#f8efdf;--paper:#f1e2cc;--ink:#382416;--muted:#765a48;--green:#b85c3b;--green2:#91432d;--rust:#b85c3b;--sage:#f0d7c8;--lime:#f1cdb9;--line:#bb8b6c;--outline:#a98268;--shadow:0 5px 14px #5c3d1c20}
 header{background:#f3e4d3ed url("assets/foodlab-watercolor/paper.jpg") center/cover;border-bottom:1px solid #987353;box-shadow:0 2px 8px #5133131c}
@@ -809,8 +896,8 @@ body *:is(h1,h2,h3,h4,h5,h6) em{font-style:normal!important}
 /* Keep controls and focus indicators legible in user-requested high contrast mode. */
 @media(forced-colors:active){
  :root{color-scheme:only light}
- body,header,.hero,.hero-quick,.catalog-index,.info-card,.account-dialog,.modal-box,.nutrition-drawer,.product,.category,.category .category-art,.callout,.callout .label-step,.tea-page,.tea-hero,.tea-card,.tea-intro,.mobile-journal-nav,.footer,.drawer-result,.drawer-macros div,.diary-item,.recent-product,.repeat-preview,.week-day,.diary-totals,.result-card,.result,.drawer-tabs,.drawer-tabs [role=tab]{background-image:none!important;background-color:Canvas!important;color:CanvasText!important;box-shadow:none!important;border-color:CanvasText!important}
- input,select,textarea,.free-notes,.auth-password button,.btn,.chip,.lang,.account-btn,.calculator-nav,.tea-back,.close,.drawer-close,.favorite-btn,.modal-favorite,.drawer-tabs [role=tab]{background:ButtonFace!important;color:ButtonText!important;border:1px solid ButtonText!important;box-shadow:none!important}
+ body,header,.hero,.hero-quick,.catalog-index,.info-card,.account-dialog,.modal-box,.nutrition-drawer,.product,.category,.category .category-art,.callout,.callout .label-step,.tea-page,.tea-hero,.tea-card,.tea-intro,.mobile-journal-nav,.footer,.drawer-result,.drawer-macros div,.diary-meal,.diary-item,.recent-product,.repeat-preview,.week-day,.diary-totals,.result-card,.result,.drawer-tabs,.drawer-tabs [role=tab]{background-image:none!important;background-color:Canvas!important;color:CanvasText!important;box-shadow:none!important;border-color:CanvasText!important}
+ input,select,textarea,.free-notes,.auth-password button,.btn,.chip,.lang,.account-btn,.calculator-nav,.tea-back,.close,.drawer-close,.favorite-btn,.modal-favorite,.drawer-tabs [role=tab],#diaryList .diary-meal-head button,#diaryList .diary-item-actions button{background:ButtonFace!important;color:ButtonText!important;border:1px solid ButtonText!important;box-shadow:none!important}
  a,.hero-quick-link,.product .open-label,.navlinks a{color:LinkText!important}
  .btn:not(.ghost),.chip.active,.catalog-status-row .chip.active,.drawer-tabs [role=tab][aria-selected=true],.category.active{background:Highlight!important;color:HighlightText!important;border-color:Highlight!important}
  .product .macro,.product .macro:nth-child(n),.product .macro:last-child{background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important}

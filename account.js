@@ -28,6 +28,8 @@
   const status = (message, kind = "") => {
     const el = $("accountStatus");
     if (el) { el.textContent = message; el.dataset.kind = kind; }
+    window.FoodLabAccountStatus = { message, kind };
+    window.dispatchEvent(new CustomEvent("foodlab:account-status", { detail: { message, kind } }));
   };
   const setBusy = value => {
     busy = value;
