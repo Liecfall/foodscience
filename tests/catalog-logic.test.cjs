@@ -70,3 +70,20 @@ test("falls back to source order when session storage is unavailable", () => {
   assert.equal(readSortMode(blocked), "all");
   assert.doesNotThrow(() => saveSortMode(blocked, "protein"));
 });
+
+test("normalizes bilingual words and ranks names, categories and descriptions", () => {
+  const items = [
+    {id:"description", descRu:"Источник белка", descDe:"Eiweiß"},
+    {id:"category", cat:"milk"},
+    {id:"name", ru:"Белка", de:"Käse"},
+    {id:"tea", ru:"Зелёный чай"}
+  ];
+  const query = text => ids({query:text,sortMode:"all",categoryLabels:{milk:"Молочные · Белка"}},items);
+  assert.deepEqual(query("белка"),["name","category","description"]);
+  assert.deepEqual(query("источник белка"),["description"]);
+  assert.deepEqual(query("молочные"),["category"]);
+  assert.deepEqual(query("kase"),query("Käse"));
+  assert.deepEqual(query("eiweiss"),["description"]);
+  assert.deepEqual(query("зеленый"),["tea"]);
+  assert.deepEqual(query("чай сыр"),[]);
+});

@@ -1136,3 +1136,59 @@ body *:is(h1,h2,h3,h4,h5,h6) em{font-style:normal!important}
  :focus-visible{outline:3px solid Highlight!important;outline-offset:3px}
  .product,.category,.label-step,.tea-card,.info-card,.account-dialog,.modal-box{border:1px solid CanvasText!important;border-image:none!important}
 }
+
+/* Catalog comparison and touch controls */
+#comparePanel:not([hidden]) { display:flex; flex-wrap:wrap; align-items:center; gap:.5rem; margin:1rem 0; }
+#comparePanel button, #compareDialog button {
+  font:inherit; font-weight:700; min-height:44px; padding:.4rem .7rem;
+  background:var(--paper,#f4e6d3); color:inherit; border:1px solid #997454; border-radius:.65rem; cursor:pointer;
+}
+#compareDialog { width:min(48rem,calc(100% - 1rem)); max-height:88dvh; box-sizing:border-box; color:#402817; background:#f4e6d3; border:1px solid #916d4d; border-radius:1rem; padding:clamp(.65rem,2vw,1.4rem); }
+#compareDialog::backdrop { background:rgb(45 31 20 / .58); }
+#compareDialog header { position:static; display:flex; justify-content:space-between; align-items:center; gap:.5rem; background:none; box-shadow:none; }
+.compare-scroll { overflow:auto; }
+.compare-scroll table { width:100%; table-layout:fixed; border-collapse:collapse; }
+.compare-scroll .compare-3 { min-width:32rem; }
+.compare-scroll caption { text-align:start; padding:.6rem 0; }
+.compare-scroll th,.compare-scroll td { border-bottom:1px solid #b49a7a; padding:.4rem; overflow-wrap:anywhere; text-align:start; }
+.compare-scroll small,.compare-scroll .product-art { display:block; }
+.compare-scroll .product-art { width:3rem; height:3rem; object-fit:contain; }
+.compare-scroll button { max-width:100%; margin:.15rem 0; }
+.product-card-actions { flex-wrap:wrap; }
+#langBtn,#mobileMoreMenu :is(a,button),#diaryList button { min-height:44px; min-width:44px; }
+#mobileMoreMenu { max-height:calc(100dvh - 9rem - env(safe-area-inset-bottom)); overflow-y:auto; }
+html { scroll-padding-block:5rem calc(5rem + env(safe-area-inset-bottom)); }
+#nutritionDrawer { scroll-padding-block:1rem calc(1rem + env(safe-area-inset-bottom)); }
+#teaPage :is(.tea-count,.tea-group,.tea-de,.tea-rec b,.tea-footer),#modalContent h4 { color:#70482e; }
+
+.calculator-manual-form, .manual-field-grid { display: grid; gap: 12px; }
+.manual-field-grid { grid-template-columns: repeat(auto-fit, minmax(min(100%, 145px), 1fr)); }
+.manual-field-grid > label { display: grid; align-content: start; gap: 4px; min-width: 0; font-weight: 700; }
+.manual-field-grid :is(input, select) { width: 100%; min-width: 0; min-height: 44px; }
+.manual-field-grid [aria-invalid="true"] { outline: 1px solid currentColor; }
+.manual-field-grid .calculator-error { font-weight: 600; }
+.calculator-manual-form :is([role="alert"], [role="status"]) { margin: 0; }
+.calculator-manual-form :is([role="alert"], [role="status"]):empty { display: none; }
+.week-table-scroll { overflow-x: auto; margin-block: 10px; }
+.week-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.week-table :is(th, td) { padding: 5px; border-bottom: 1px solid var(--diary-border); text-align: start; vertical-align: middle; }
+.week-table button { min-height: 44px; min-width: 44px; padding: 4px 7px; border: 1px solid var(--diary-border); border-radius: 9px; background: var(--diary-control); color: var(--diary-ink); }
+.week-table [aria-current="date"] { outline: 2px solid currentColor; outline-offset: -2px; font-weight: 800; }
+.week-top { padding-inline-start: 1.5em; overflow-wrap: anywhere; }
+@media (max-width: 540px) { .week-table :is(th, td) { font-size: .82rem; padding-inline: 4px; } }
+@media (forced-colors: active) { .week-table button { border-color: ButtonText; color: ButtonText; background: ButtonFace; } }
+
+@media (prefers-reduced-motion: reduce) {
+  #nutritionDrawer *, #mobileMoreMenu * { transition-duration:0s!important; }
+}
+.week-chart { margin: 12px 0; padding-bottom: 2rem; }
+.week-chart figcaption { margin-bottom: .9rem; }
+.week-chart-plot { position: relative; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 4px; height: 80px; border-bottom: 1px solid var(--diary-border); }
+.week-chart-day { position: relative; min-width: 0; display: grid; justify-items: center; align-items: end; }
+.week-chart-bar { background: var(--diary-accent); width: min(65%, 36px); height: var(--bar-height); border-radius: 4px 4px 0 0; }
+.week-chart-bar.partial { background: repeating-linear-gradient(45deg, var(--diary-accent) 0 3px, transparent 3px 5px); }
+.week-chart-date { position: absolute; inset: 100% 0 auto; text-align: center; font-size: .72rem; padding-top: 2px; }
+.week-chart-goal { position: absolute; z-index: 1; inset: auto 0 calc(var(--goal-position) - 1px); border-top: 2px dashed currentColor; }
+@media (forced-colors: active) { .week-chart { display: none; } }
+
+@media (min-width: 600px) { .compare-hint { display:none; } }

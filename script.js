@@ -28,26 +28,26 @@ Object.assign(T.de, {
   calculatorSaved: "Zum Tagebuch hinzugefügt: {portion}.", massUnit: "g"
 });
 Object.assign(T.ru, {
-  heroFindFood: "Найти продукт", skipToCatalog: "Перейти к каталогу", catalogSearchIntro: "Ищи по русскому или немецкому названию.",
+  heroFindFood: "Найти продукт", skipToCatalog: "Перейти к каталогу", catalogSearchIntro: "Ищи по названию, категории или описанию.",
   catalogSearchLabel: "Поиск продуктов", catalogClearSearch: "Очистить поиск",
   catalogAllCategories: "Все категории", catalogSort: "Сортировка", catalogSortName: "По названию",
   catalogSortAll: "Все", catalogSortPopular: "Популярные", catalogSortPopularHint: "Сначала — подборка базовых продуктов MELORA.",
   catalogSortCalories: "По калориям ↓ (на 100 г)", catalogSortProtein: "По белку ↓ (на 100 г)",
   catalogClearFilters: "Очистить фильтры", catalogRemoveCategory: "Убрать категорию",
   catalogRemoveCategoryName: "Убрать категорию «{name}»", catalogEmptyQuery: "По запросу «{query}» ничего не найдено.",
-  catalogEmptyHint: "Попробуй русское или немецкое название.", catalogEmptyFilters: "Нет продуктов с этими фильтрами.",
+  catalogEmptyHint: "Попробуй другое название, категорию или слово из описания.", catalogEmptyFilters: "Нет продуктов с этими фильтрами.",
   catalogShowAll: "Искать также вне избранного", catalogFoundOne: "Найдено: {count} продукт",
   catalogFoundFew: "Найдено: {count} продукта", catalogFoundMany: "Найдено: {count} продуктов"
 });
 Object.assign(T.de, {
-  heroFindFood: "Produkt finden", skipToCatalog: "Zum Katalog springen", catalogSearchIntro: "Suche nach dem deutschen oder russischen Namen.",
+  heroFindFood: "Produkt finden", skipToCatalog: "Zum Katalog springen", catalogSearchIntro: "Suche nach Name, Kategorie oder Beschreibung.",
   catalogSearchLabel: "Produkte suchen", catalogClearSearch: "Suche leeren",
   catalogAllCategories: "Alle Kategorien", catalogSort: "Sortierung", catalogSortName: "Nach Name",
   catalogSortAll: "Alle", catalogSortPopular: "Beliebte Produkte", catalogSortPopularHint: "Zuerst eine MELORA-Auswahl aus Grundnahrungsmitteln.",
   catalogSortCalories: "Nach Kalorien ↓ (pro 100 g)", catalogSortProtein: "Nach Eiweiß ↓ (pro 100 g)",
   catalogClearFilters: "Filter zurücksetzen", catalogRemoveCategory: "Kategorie entfernen",
   catalogRemoveCategoryName: "Kategorie „{name}“ entfernen", catalogEmptyQuery: "Keine Treffer für „{query}“.",
-  catalogEmptyHint: "Versuche es mit einem deutschen oder russischen Namen.", catalogEmptyFilters: "Keine Produkte für diese Filter.",
+  catalogEmptyHint: "Versuche einen anderen Namen, eine Kategorie oder ein Wort aus der Beschreibung.", catalogEmptyFilters: "Keine Produkte für diese Filter.",
   catalogShowAll: "Auch außerhalb der Favoriten suchen", catalogFoundOne: "{count} Produkt gefunden",
   catalogFoundMany: "{count} Produkte gefunden"
 });
@@ -69,6 +69,10 @@ function setCatalogSort(mode) {
 function fobj(a){return{id:a[0],cat:a[1],emoji:a[2],ru:a[3],de:a[4],descRu:a[5],descDe:a[6],p:a[7],fat:a[8],carb:a[9],cal:a[10],allRu:a[11],allDe:a[12],storeRu:a[13],storeDe:a[14],procRu:a[15],procDe:a[16]}}
 const data=(window.MELORALAB_FOODS||[]).map(fobj),catKey={dairy:"dairy",meat:"meat",fish:"fish",grain:"grain",fruit:"fruit",other:"other",legumes:"legumes",oils:"oils",drinks:"drinks",snacks:"snacks",prepared:"prepared"};
 const categoryNames = { ...catKey, dairy: "catDairy", meat: "catMeat", fish: "catFish", grain: "catGrain", fruit: "catFruit", other: "catOther" };
+
+const searchCategoryLabels = Object.fromEntries(Object.entries(categoryNames).map(([id, key]) =>
+  [id, [T.ru[key], T.de[key], T.ru[catKey[id]], T.de[catKey[id]]].join(" ")]
+));
 
 const FAVORITES_KEY="foodlab-favorites-v1";
 function readFavorites(){try{const saved=JSON.parse(storage.getItem(FAVORITES_KEY)||"null");if(!saved||saved.version!==1||!Array.isArray(saved.items))return [];const seen=new Set(),items=[];for(const item of saved.items){if(item?.source!=="catalog"||typeof item.id!=="string"||!item.id.trim()||!data.some(f=>f.id===item.id.trim()))continue;const id=item.id.trim();if(!seen.has(id)){seen.add(id);items.push({source:"catalog",id})}}return items}catch{return []}}
@@ -149,15 +153,18 @@ function renderCatalogControls(query, count) {
   $("#catalogEmptyFavorites").hidden = !favoritesOnly;
 }
 
+const comparison = createComparison({products: data, nameOf: food => food[lang], art: productArt, escape: esc,
+ language: () => lang, calculate: (id, trigger) => window.MeloralabNavigation.openCalculator({productId:id, cardKey:"catalog:"+id, focusMass:true, trigger})});
 function render(){
+ comparison.refresh();
  const query = $("#search").value.trim();
  const products = listProducts(favoritesOnly ? favoriteProducts() : data, {
-   query, category: activeCat, sortMode: catalogSortMode, language: lang
+   query, category: activeCat, sortMode: catalogSortMode, language: lang, categoryLabels: searchCategoryLabels
  });
  renderCatalogControls(query, products.length);
  $("#products").innerHTML=products.map(f=>{
   const key=f._favoriteKey||favoriteKey(f),name=lang==="ru"?(f.ru||f.de):(f.de||f.ru);
-   return `<article class="product" data-id="${esc(f.id)}" data-product-key="${esc(key)}"><div class="prod-top"><span class="emoji">${productArt(f)}</span><span class="prod-actions"><span class="tag">${esc(t(catKey[f.cat]||"catOther"))}</span>${favoriteButton(f)}</span></div><h3>${esc(name)}</h3><div class="sub">${f.brand?esc(f.brand)+" · ":""}${esc(lang==="ru"?(f.de||f.ru):(f.ru||f.de))}</div><p class="desc">${esc(lang==="ru"?(f.descRu||""):(f.descDe||""))}</p><div class="macros"><div class="macro"><strong>${displayMetric(f.p,1)} g</strong><span>${t("protein")}</span></div><div class="macro"><strong>${displayMetric(f.fat,1)} g</strong><span>${t("fat")}</span></div><div class="macro"><strong>${displayMetric(f.carb,1)} g</strong><span>${t("carbs")}</span></div><div class="macro"><strong>${displayMetric(f.cal,0)}</strong><span>kcal</span></div></div><div class="product-card-actions"><button type="button" class="portion-action" data-calculate-product="${esc(key)}">${t("portionCalculate")}</button><button type="button" class="open-label" data-open-product>${t("open")}</button></div></article>`;
+   return `<article class="product" data-id="${esc(f.id)}" data-product-key="${esc(key)}"><div class="prod-top"><span class="emoji">${productArt(f)}</span><span class="prod-actions"><span class="tag">${esc(t(catKey[f.cat]||"catOther"))}</span>${favoriteButton(f)}</span></div><h3>${esc(name)}</h3><div class="sub">${f.brand?esc(f.brand)+" · ":""}${esc(lang==="ru"?(f.de||f.ru):(f.ru||f.de))}</div><p class="desc">${esc(lang==="ru"?(f.descRu||""):(f.descDe||""))}</p><div class="macros"><div class="macro"><strong>${displayMetric(f.p,1)} g</strong><span>${t("protein")}</span></div><div class="macro"><strong>${displayMetric(f.fat,1)} g</strong><span>${t("fat")}</span></div><div class="macro"><strong>${displayMetric(f.carb,1)} g</strong><span>${t("carbs")}</span></div><div class="macro"><strong>${displayMetric(f.cal,0)}</strong><span>kcal</span></div></div><div class="product-card-actions">${comparison.cardButton(f)}<button type="button" class="portion-action" data-calculate-product="${esc(key)}">${t("portionCalculate")}</button><button type="button" class="open-label" data-open-product>${t("open")}</button></div></article>`;
  }).join("");
 }
 function renderSelect(){let s=$("#foodSelect"),old=s.value;s.innerHTML=data.map(f=>`<option value="${f.id}">${esc(lang==="ru"?f.ru:f.de)}</option>`).join("");if(data.some(f=>f.id===old))s.value=old;calc();localizeCalculator()}
@@ -225,7 +232,7 @@ $("#catalog").addEventListener("click", event => {
     $("#catalogAllCategories").focus({ preventScroll: true });
   }
 });
-$("#products").onclick=e=>{let fav=e.target.closest("[data-favorite-key]");if(fav){e.preventDefault();e.stopPropagation();const list=[...$("#products").querySelectorAll(".favorite-btn")],index=list.indexOf(fav),entry=findProductByKey(fav.dataset.favoriteKey);if(entry)toggleFavoriteEntry(entry,index);return}if(e.target.closest("[data-calculate-product]"))return;let card=e.target.closest("[data-product-key]");if(card)openProduct(card.dataset.productKey,card.querySelector("[data-open-product]"))};$("#modalContent").onclick=e=>{let fav=e.target.closest("[data-favorite-key]");if(fav){e.preventDefault();e.stopPropagation();const entry=findProductByKey(fav.dataset.favoriteKey);if(entry)toggleFavoriteEntry(entry,0)}};$("#foodSelect").onchange=calc;$("#grams").oninput=calc;$("#closeModal").onclick=closeProduct;$("#modal").onclick=e=>{if(e.target===$("#modal"))closeProduct()};$("#year").textContent=new Date().getFullYear();
+$("#products").onclick=e=>{const compare=e.target.closest("[data-compare-id]");if(compare){comparison.change(compare.dataset.compareId);return}let fav=e.target.closest("[data-favorite-key]");if(fav){e.preventDefault();e.stopPropagation();const list=[...$("#products").querySelectorAll(".favorite-btn")],index=list.indexOf(fav),entry=findProductByKey(fav.dataset.favoriteKey);if(entry)toggleFavoriteEntry(entry,index);return}if(e.target.closest("[data-calculate-product]"))return;let card=e.target.closest("[data-product-key]");if(card)openProduct(card.dataset.productKey,card.querySelector("[data-open-product]"))};$("#modalContent").onclick=e=>{let fav=e.target.closest("[data-favorite-key]");if(fav){e.preventDefault();e.stopPropagation();const entry=findProductByKey(fav.dataset.favoriteKey);if(entry)toggleFavoriteEntry(entry,0)}};$("#foodSelect").onchange=calc;$("#grams").oninput=calc;$("#closeModal").onclick=closeProduct;$("#modal").onclick=e=>{if(e.target===$("#modal"))closeProduct()};$("#year").textContent=new Date().getFullYear();
 const FREE_NOTE_KEY="foodlab-free-notes-v1";
 const freeNotes=$("#freeNotes");
 let noteWriteFailed = false;
@@ -290,6 +297,32 @@ Object.assign(T.de, {
   diaryRestored: "Eintrag wiederhergestellt.", diaryRestoredMany: "Einträge wiederhergestellt.",
   diaryEditChanged: "Der Eintrag wurde während der Bearbeitung geändert. Brich ab und öffne den Eintrag erneut."
 });
+Object.assign(T.ru, {
+  manualAdd: "Добавить вручную", manualTitle: "Запись вручную", manualBack: "Назад к калькулятору",
+  manualMass: "Масса порции, г (необязательно)", manualName: "Название", manualEnergy: "Калории, ккал", manualOptional: "{label}, г (необязательно)",
+  manualNameError: "Введи название длиной от 1 до 80 символов.",
+  manualEnergyError: "Введи число больше 0 и не больше 10 000 ккал.",
+  manualMacroError: "Введи число от 0 до 1 000 г или оставь поле пустым.",
+  manualLabel: "Введено вручную", manualSaved: "В дневник добавлено: {name}.",
+  diaryClearCount: "Удалить все записи из дневника ({count})? Удаление можно отменить.",
+  weekDailyEnergy: "Калории по дням", weekDate: "День", weekEntries: "Записи", weekSum: "Сумма за неделю", weekAverage: "Среднее за дни с записями",
+  weekFrequent: "Частые продукты", weekHighest: "День с максимумом калорий", weekLowest: "День с минимумом калорий",
+  weekGoalCount: "Дней в пределах цели", weekKnownEnergy: "Учитываются дни с полными данными о калориях.",
+  weekUnknownEnergy: "Нет дней с полными данными о калориях."
+});
+Object.assign(T.de, {
+  manualAdd: "Manuell hinzufügen", manualTitle: "Manueller Eintrag", manualBack: "Zurück zum Rechner",
+  manualMass: "Portionsgewicht, g (optional)", manualName: "Bezeichnung", manualEnergy: "Kalorien, kcal", manualOptional: "{label}, g (optional)",
+  manualNameError: "Gib eine Bezeichnung mit 1 bis 80 Zeichen ein.",
+  manualEnergyError: "Gib einen Wert über 0 und bis zu 10.000 kcal ein.",
+  manualMacroError: "Gib einen Wert zwischen 0 und 1.000 g ein oder lass das Feld leer.",
+  manualLabel: "Manuell eingetragen", manualSaved: "Zum Tagebuch hinzugefügt: {name}.",
+  diaryClearCount: "Alle Einträge im Tagebuch löschen ({count})? Du kannst die Löschung rückgängig machen.",
+  weekDailyEnergy: "Kalorien pro Tag", weekDate: "Tag", weekEntries: "Einträge", weekSum: "Wochensumme", weekAverage: "Durchschnitt an Tagen mit Einträgen",
+  weekFrequent: "Häufige Lebensmittel", weekHighest: "Tag mit den meisten Kalorien", weekLowest: "Tag mit den wenigsten Kalorien",
+  weekGoalCount: "Tage im Zielbereich", weekKnownEnergy: "Berücksichtigt werden Tage mit vollständigen Kalorienangaben.",
+  weekUnknownEnergy: "Keine Tage mit vollständigen Kalorienangaben."
+});
 const diaryStorage = window.MeloralabDiaryStorage;
 const diaryUndo = window.MeloralabDiaryUndo;
 const diaryEditBaselines = new WeakMap();
@@ -328,23 +361,27 @@ function saveDiary(entries) {
 }
 function dayOf(x){return validDiaryDate(x.day)?x.day:legacyDate(x)}
 function stepDay(day,n){const [y,m,d]=day.split("-").map(Number),x=new Date(y,m-1,d);x.setDate(x.getDate()+n);return localDayKey(x)}
-function kcalTotal(rows){const a=rows.filter(x=>Number.isFinite(x.kcal));return a.length?a.reduce((s,x)=>s+x.kcal,0).toFixed(0)+(a.length<rows.length?" · "+t("partial"):""):"—"}
-function macroTotal(rows,k){const a=rows.filter(x=>Number.isFinite(x[k]));return a.length?a.reduce((s,x)=>s+x[k],0).toFixed(1)+(a.length<rows.length?" · "+t("partial"):""):"—"}
 function mealText(k){return t(({breakfast:"mealBreakfast",lunch:"mealLunch",dinner:"mealDinner",snack:"mealSnack",none:"mealUnassigned"})[k]||"mealUnassigned")}
-function sourceFor(f){return {source:"catalog",productId:String(f.id),per100:{kcal:Number.isFinite(f.cal)?f.cal:null,p:Number.isFinite(f.p)?f.p:null,fat:Number.isFinite(f.fat)?f.fat:null,carb:Number.isFinite(f.carb)?f.carb:null}}}
+function sourceFor(f){
+  if (f.dishPer100) return { source: "dish", productId: f.id, per100: { ...f.dishPer100 } };
+  return {source:"catalog",productId:String(f.id),per100:{kcal:Number.isFinite(f.cal)?f.cal:null,p:Number.isFinite(f.p)?f.p:null,fat:Number.isFinite(f.fat)?f.fat:null,carb:Number.isFinite(f.carb)?f.carb:null}}}
 function recalcEntry(entry, grams) {
   const per100 = entry.source?.per100;
   return per100 ? calculatePortion(per100, grams) : null;
 }
+function diaryEntryAmount(entry) {
+  const parts = [];
+  if (Number.isFinite(entry.grams)) parts.push(formatMass(entry.grams));
+  if (Number.isFinite(entry.kcal)) parts.push(entry.kcal.toLocaleString(lang, { maximumFractionDigits: 1 }) + " " + t("diaryKcalUnit"));
+  return parts.join(" · ") || "—";
+}
+
 function entryMarkup(entry){
   const id = esc(entry.id);
   const name = esc(entry.name || t("unknownProduct"));
-  const mass = Number.isFinite(entry.grams) ? formatMass(entry.grams) : "— " + t("massUnit");
-  const energy = displayMetric(entry.kcal, 0) + " " + t("diaryKcalUnit");
-  const macros = [["protein", entry.p], ["fat", entry.fat], ["carbs", entry.carb]]
-    .map(([label, value]) => t(label) + " " + displayMetric(value) + " " + t("massUnit")).join(" · ");
+  const macros = diaryMetricLine(weekLogic.totals([entry]));
   return `<div class="diary-item">
-    <div class="diary-item-heading"><strong>${name}</strong><small>${mass} · ${energy}</small></div>
+    <div class="diary-item-heading"><strong>${name}</strong><small>${diaryEntryAmount(entry)}</small>${entry.source === "manual" ? `<small>${t("manualLabel")}</small>` : ""}</div>
     <details class="diary-item-macros"><summary>${t("diaryMacros")}</summary><small>${macros}</small></details>
     <div class="diary-item-actions">
       <button type="button" data-edit="${id}">${t("edit")}</button>
@@ -353,9 +390,137 @@ function entryMarkup(entry){
     </div>
   </div>`;
 }
-function weekMarkup(entries){const [y,m,d]=diaryDay.split("-").map(Number),monday=new Date(y,m-1,d);monday.setDate(monday.getDate()-((monday.getDay()+6)%7)+weekShift*7);let keys=[];for(let i=0;i<7;i++){const z=new Date(monday);z.setDate(z.getDate()+i);keys.push(localDayKey(z))}const btns=keys.map(k=>{const rows=entries.filter(x=>dayOf(x)===k),known=rows.filter(x=>Number.isFinite(x.kcal)),state=!rows.length?"empty":!known.length?"unknown":known.length<rows.length?"partial":"logged";return '<button class="week-day '+state+(k===diaryDay?" selected":"")+'" type="button" data-week-date="'+k+'"><span>'+new Date(...k.split("-").map(Number).map((v,i)=>i===1?v-1:v)).toLocaleDateString(lang==="ru"?"ru-RU":"de-DE",{weekday:"short"})+'</span><b>'+k.slice(-2)+'</b><small>'+(!rows.length?t("weekNoEntries"):!known.length?t("unknown"):kcalTotal(rows)+" kcal")+'</small></button>'}).join("");return '<div class="week-head"><button id="weekPrev" type="button" aria-label="'+esc(t("weekPrev"))+'">‹</button><strong>'+keys[0]+' — '+keys[6]+'</strong><button id="weekNext" type="button" aria-label="'+esc(t("weekNext"))+'">›</button></div><div class="week-grid">'+btns+'</div><small>'+t("weekDaysWithEntries")+": "+keys.filter(k=>entries.some(x=>dayOf(x)===k)).length+"/7</small>"}
-function recentRows(entries){const seen=new Set(),out=[];entries.forEach(x=>{const key=x.source?.productId?"catalog:"+x.source.productId:null;if(!key||seen.has(key)||out.length>=10)return;seen.add(key);out.push({...x,_key:key})});return out}
-function drawDiary(){const all=readDiary(),dayRows=all.filter(x=>dayOf(x)===diaryDay),dated=all.filter(dayOf);renderDiaryUndo(all);$("#diaryDate").value=diaryDay;$("#diaryStorageError").hidden=!diaryBlocked;$("#diaryTotals").innerHTML='<strong>'+t("diaryTotal")+' · '+diaryDay+'</strong><span>'+(dayRows.length?dayRows.length+" "+t("portionCount")+" · "+kcalTotal(dayRows)+" kcal · "+t("protein")+" "+macroTotal(dayRows,"p")+" g · "+t("fat")+" "+macroTotal(dayRows,"fat")+" g · "+t("carbs")+" "+macroTotal(dayRows,"carb")+" g":t("dayEmpty"))+"</span>";$("#diaryList").innerHTML=dayRows.length?["breakfast","lunch","dinner","snack","none"].map(k=>{const rows=dayRows.filter(x=>(x.meal||"none")===k);if(k==="none"&&!rows.length)return "";return '<section class="diary-meal"><div class="diary-meal-head"><h4>'+mealText(k)+'</h4><strong>'+(rows.length?kcalTotal(rows)+" kcal":"")+'</strong><button type="button" data-meal-add="'+(k==="none"?"":k)+'">'+t("addProduct")+'</button></div>'+(rows.length?'<small>'+t("protein")+" "+macroTotal(rows,"p")+" g · "+t("fat")+" "+macroTotal(rows,"fat")+" g · "+t("carbs")+" "+macroTotal(rows,"carb")+' g</small><div class="diary-day-items">'+rows.map(entryMarkup).join("")+"</div>":"")+"</section>"}).join("")+'<button type="button" data-day-add class="btn">'+t("emptyAdd")+"</button>":'<div class="diary-empty"><p>'+t("dayEmpty")+'</p><button type="button" data-day-add class="btn">'+t("emptyAdd")+"</button></div>";const undated=all.filter(x=>!dayOf(x));if(undated.length)$("#diaryList").innerHTML+='<section class="diary-meal"><h4>'+t("undated")+'</h4>'+undated.map(entryMarkup).join("")+"</section>";$("#diaryWeek").innerHTML=weekMarkup(dated);const recent=recentRows(all);$("#diaryRecent").innerHTML=recent.length?recent.map(x=>'<button class="recent-product" type="button" data-recent="'+esc(x._key)+'">'+esc(x.name)+' · '+(x.grams||"—")+' g</button>').join(""):"<small>"+t("recentEmpty")+"</small>";if(document.activeElement!==$("#diaryGoal"))$("#diaryGoal").value=diaryGoal||"";const known=dayRows.filter(x=>Number.isFinite(x.kcal));$("#diaryGoalStatus").innerHTML=diaryGoal?'<span>'+t("goalValue")+": "+diaryGoal+" kcal</span>"+(dayRows.length&&known.length===dayRows.length?'<progress max="'+diaryGoal+'" value="'+Math.min(known.reduce((a,x)=>a+x.kcal,0),diaryGoal)+'"></progress>':"<small>"+(dayRows.length?t("goalPartial"):t("goalNoEntries"))+"</small>"):t("goalUnset")}
+const diaryMetrics = [["kcal", "energy"], ["p", "protein"], ["fat", "fat"], ["carb", "carbs"]];
+const weekLogic = window.MeloralabWeekLogic;
+const weekContainer = $("#diaryWeek");
+let weekCacheKey = "", weekCacheMarkup = "";
+let repeatDefaultDay = "";
+
+function formatDiaryMetric(metric, unit) {
+  const value = metric.value === null ? "—" : metric.value.toLocaleString(lang, { maximumFractionDigits: 1 });
+  return value + (metric.value === null ? "" : " " + t(unit)) + (metric.partial ? " · " + t("partial") : "");
+}
+
+function diaryMetricLine(metrics, type) {
+  return diaryMetrics.filter(([key]) => type === "all" || key !== "kcal")
+    .map(([key, label]) => (key === "kcal" ? "" : t(label) + " ") +
+      formatDiaryMetric(metrics[key], key === "kcal" ? "diaryKcalUnit" : "massUnit")).join(" · ");
+}
+
+function weekDateText(day) {
+  return new Date(day + "T12:00:00").toLocaleDateString(lang, {
+    weekday: "short", day: "numeric", month: "numeric"
+  });
+}
+
+function renderDiaryWeek(entries) {
+  if (!weekContainer.closest("details").open) return;
+  const dated = entries.flatMap(entry => {
+    const day = dayOf(entry);
+    return day ? [day === entry.day ? entry : { ...entry, day }] : [];
+  });
+  const key = JSON.stringify([lang, diaryDay, weekShift, diaryGoal, dated]);
+  if (key === weekCacheKey) return;
+  weekCacheKey = key;
+  const week = weekLogic.summarizeWeek(dated, diaryDay, weekShift, diaryGoal);
+  const range = weekDateText(week.days[0].day) + " – " + weekDateText(week.days[6].day);
+  const nav = `<div class="week-head">
+    <button id="weekPrev" type="button" aria-label="${esc(t("weekPrev"))}">‹</button>
+    <strong>${esc(range)}</strong>
+    <button id="weekNext" type="button" aria-label="${esc(t("weekNext"))}">›</button>
+  </div><p>${t("weekDaysWithEntries")}: ${week.recorded}/7</p>`;
+  let markup = nav;
+  if (!week.recorded) {
+    markup += `<p>${t("weekNoEntries")}</p><button class="btn ghost" type="button" data-week-add="${week.days.some(day => day.day === diaryDay) ? diaryDay : week.days[0].day}">${t("emptyAdd")}</button>`;
+  } else {
+    const headers = diaryMetrics.map(([metric, label]) => `<th scope="col">${t(metric === "kcal" ? "diaryKcalUnit" : label)}</th>`).join("");
+    const rows = week.days.map(({ day, count, totals }) => `<tr>
+      <th scope="row"><button type="button" data-week-date="${day}"${day === diaryDay ? ' aria-current="date"' : ""}>${esc(weekDateText(day))}</button></th>
+      ${diaryMetrics.map(([metric]) => `<td>${formatDiaryMetric(totals[metric], metric === "kcal" ? "diaryKcalUnit" : "massUnit")}</td>`).join("")}
+      <td>${count}</td></tr>`).join("");
+    const chartMax = Math.max(diaryGoal || 0, ...week.days.map(day => day.totals.kcal.value ?? 0), 1);
+    const chart = `<figure class="week-chart" aria-hidden="true">
+      <figcaption>${t("weekDailyEnergy")}${diaryGoal ? " · " + t("goalValue") + " " + formatDiaryMetric({ value: diaryGoal }, "diaryKcalUnit") : ""}</figcaption>
+      <div class="week-chart-plot">
+        ${diaryGoal ? `<span class="week-chart-goal" style="--goal-position:${diaryGoal / chartMax * 100}%"></span>` : ""}
+        ${week.days.map(({ day, totals }) => `<span class="week-chart-day">
+          <span class="week-chart-bar${totals.kcal.partial ? " partial" : ""}" style="--bar-height:${(totals.kcal.value ?? 0) / chartMax * 100}%"></span>
+          <span class="week-chart-date">${esc(weekDateText(day))}</span></span>`).join("")}
+      </div>
+    </figure>`;
+    const top = week.top.length ? `<p><strong>${t("weekFrequent")}</strong></p><ol class="week-top">${week.top.map(product =>
+      `<li>${esc(product.name)} · ${product.count} ×${product.grams > 0 ? " · " + formatMass(product.grams) : ""}</li>`).join("")}</ol>` : "";
+    const extrema = (label, day) => `<p><strong>${t(label)}</strong> · ${esc(weekDateText(day.day))}
+      · ${formatDiaryMetric(day.totals.kcal, "diaryKcalUnit")}</p>`;
+    markup += `<div class="week-table-scroll" role="region" aria-label="${esc(t("diaryWeek"))}" tabindex="0">
+      <table class="week-table"><thead><tr><th scope="col">${t("weekDate")}</th>${headers}<th scope="col">${t("weekEntries")}</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+      ${chart}
+      <p><strong>${t("weekSum")}</strong> · ${diaryMetricLine(week.total, "all")}</p>
+      <p><strong>${t("weekAverage")}</strong> · ${diaryMetricLine(week.average, "all")}</p>
+      ${week.max ? extrema("weekHighest", week.max) + extrema("weekLowest", week.min) : `<p>${t("weekUnknownEnergy")}</p>`}
+      ${week.atGoal === null ? "" : `<p><strong>${t("weekGoalCount")}</strong> · ${week.atGoal}</p>`}
+      ${week.incompleteEnergy && week.max ? `<small>${t("weekKnownEnergy")}</small>` : ""}
+      ${top}`;
+  }
+  if (markup !== weekCacheMarkup) {
+    weekCacheMarkup = markup;
+    weekContainer.innerHTML = markup;
+  }
+  const status = $("#diaryWeekAnnouncement");
+  if (status.textContent !== range) status.textContent = range;
+}
+
+function recentRows(entries) {
+  const seen = new Set(), recent = [];
+  for (const entry of entries) {
+    const key = entry.source === "manual" ? "manual:" + String(entry.name ?? "").trim().toLocaleLowerCase()
+      : entry.source?.productId ? "catalog:" + entry.source.productId : null;
+    if (!key || seen.has(key)) continue;
+    seen.add(key);
+    recent.push({ ...entry, _key: key });
+    if (recent.length === 10) break;
+  }
+  return recent;
+}
+
+function drawDiary() {
+  const entries = readDiary(), dayRows = entries.filter(entry => dayOf(entry) === diaryDay);
+  const totals = weekLogic.totals(dayRows);
+  renderDiaryUndo(entries);
+  $("#diaryDate").value = diaryDay;
+  if (repeatDefaultDay !== diaryDay) {
+    if (!$("#repeatTargetDay").value || $("#repeatTargetDay").value === repeatDefaultDay) $("#repeatTargetDay").value = diaryDay;
+    repeatDefaultDay = diaryDay;
+  }
+  $("#diaryStorageError").hidden = !diaryBlocked;
+  const totalMarkup = `<strong>${t("diaryTotal")} · ${diaryDay}</strong><span>${dayRows.length
+    ? dayRows.length + " " + t("portionCount") + " · " + diaryMetricLine(totals, "all") : t("dayEmpty")}</span>`;
+  if ($("#diaryTotals").innerHTML !== totalMarkup) $("#diaryTotals").innerHTML = totalMarkup;
+  const meals = ["breakfast", "lunch", "dinner", "snack", "none"].map(meal => {
+    const rows = dayRows.filter(entry => (entry.meal || "none") === meal);
+    if (meal === "none" && !rows.length) return "";
+    const metrics = weekLogic.totals(rows);
+    return `<section class="diary-meal"><div class="diary-meal-head"><h4>${mealText(meal)}</h4>
+      <strong>${rows.length ? formatDiaryMetric(metrics.kcal, "diaryKcalUnit") : ""}</strong>
+      <button type="button" data-meal-add="${meal === "none" ? "" : meal}">${t("addProduct")}</button></div>
+      ${rows.length ? `<small>${diaryMetricLine(metrics)}</small><div class="diary-day-items">${rows.map(entryMarkup).join("")}</div>` : ""}</section>`;
+  }).join("");
+  const add = `<button type="button" data-day-add class="btn">${t("emptyAdd")}</button>`;
+  const undated = entries.filter(entry => !dayOf(entry));
+  $("#diaryList").innerHTML = (dayRows.length ? meals + add : `<div class="diary-empty"><p>${t("dayEmpty")}</p>${add}</div>`)
+    + (undated.length ? `<section class="diary-meal"><h4>${t("undated")}</h4>${undated.map(entryMarkup).join("")}</section>` : "");
+  renderDiaryWeek(entries);
+  const recent = recentRows(entries);
+  $("#diaryRecent").innerHTML = recent.length ? recent.map(entry => `<button class="recent-product" type="button"
+    data-recent="${esc(entry._key)}">${esc(entry.name)} · ${diaryEntryAmount(entry)}</button>`).join("")
+    : `<small>${t("recentEmpty")}</small>`;
+  if (document.activeElement !== $("#diaryGoal")) $("#diaryGoal").value = diaryGoal || "";
+  $("#diaryGoalStatus").innerHTML = diaryGoal ? `<span>${t("goalValue")}: ${diaryGoal} kcal</span>` +
+    (dayRows.length && !totals.kcal.partial
+      ? `<progress max="${diaryGoal}" value="${Math.min(totals.kcal.value, diaryGoal)}"></progress>`
+      : `<small>${dayRows.length ? t("goalPartial") : t("goalNoEntries")}</small>`) : t("goalUnset");
+}
 function errMsg(message) {
   const alert = $("#diaryStorageError"), text = diaryBlocked ? t("storageError") : message;
   alert.hidden = false;
@@ -402,6 +567,102 @@ function undoDiaryDeletion() {
   const edit = [...document.querySelectorAll("#diaryList button[data-edit]")].find(button => button.dataset.edit === entry.id);
   (edit || $("#diaryDate")).focus();
 }
+const manualLogic = window.MeloralabDiaryManual;
+const calculatorManualButton = $("#calculatorManualButton");
+const calculatorManualForm = $("#calculatorManualForm");
+
+function manualFields(values, prefix) {
+  const field = (name, label) => `<label for="${prefix}-${name}">${label}
+    <input id="${prefix}-${name}" name="${name}" ${name === "name" ? 'maxlength="80" required' : 'inputmode="decimal"'}
+      value="${esc(values[name] ?? "")}" aria-describedby="${prefix}-${name}-error">
+    <small class="calculator-error" id="${prefix}-${name}-error"></small></label>`;
+  const optional = label => t("manualOptional").replace("{label}", () => t(label));
+  return field("name", t("manualName")) + field("kcal", t("manualEnergy")) +
+    field("p", optional("protein")) + field("fat", optional("fat")) + field("carb", optional("carbs")) +
+    field("grams", t("manualMass"));
+}
+
+function diaryContextFields(values, prefix) {
+  return `<label for="${prefix}-day">${t("date")}
+    <input id="${prefix}-day" name="day" type="date" value="${esc(values.day || "")}" aria-describedby="${prefix}-day-error">
+    <small class="calculator-error" id="${prefix}-day-error"></small></label>
+    <label for="${prefix}-meal">${t("meal")}
+    <select id="${prefix}-meal" name="meal" aria-describedby="${prefix}-meal-error">
+      <option value="">${t("mealChoose")}</option>
+      ${["breakfast", "lunch", "dinner", "snack"].map(key =>
+        `<option value="${key}"${values.meal === key ? " selected" : ""}>${mealText(key)}</option>`).join("")}
+    </select><small class="calculator-error" id="${prefix}-meal-error"></small></label>`;
+}
+
+function validateManualForm(form) {
+  const { values, errors } = manualLogic.validate(Object.fromEntries(new FormData(form)));
+  for (const input of form.querySelectorAll("input, select")) {
+    const error = errors[input.name];
+    input.setAttribute("aria-invalid", String(Boolean(error)));
+    $("#" + input.id + "-error").textContent = error ? t(error) : "";
+  }
+  const first = Object.keys(errors)[0];
+  if (first) {
+    form.elements[first].focus();
+    return null;
+  }
+  return values;
+}
+
+function openManualForm(entry) {
+  const values = {
+    ...entry, name: String(entry?.name ?? calculatorFood.value).trim().slice(0, 80),
+    day: calculatorDay.value, meal: entry?.meal ?? calculatorMeal.value
+  };
+  $("#calculatorForm").hidden = true;
+  calculatorManualForm.hidden = false;
+  calculatorManualForm.innerHTML = `<h3>${t("manualTitle")}</h3>
+    <div class="manual-field-grid">${manualFields(values, "manual-add")}${diaryContextFields(values, "manual-add")}</div>
+    <p class="calculator-error" role="alert"></p><p data-manual-status role="status"></p>
+    <div class="calculator-actions"><button class="btn" type="submit">${t("addDiary")}</button>
+      <button class="btn ghost" type="button" data-manual-back>${t("manualBack")}</button>
+      <button class="btn ghost" type="button" data-manual-diary hidden>${t("openDiary")}</button></div>`;
+  calculatorManualForm.elements.name.focus();
+}
+
+function closeManualForm() {
+  calculatorManualForm.hidden = true;
+  calculatorManualForm.replaceChildren();
+  $("#calculatorForm").hidden = false;
+}
+
+calculatorManualButton.addEventListener("click", () => openManualForm());
+calculatorManualForm.addEventListener("click", event => {
+  if (event.target.closest("[data-manual-diary]")) {
+    closeManualForm();
+    window.MeloralabNavigation.openDiary({ day: calculatorDay.value });
+  } else if (event.target.closest("[data-manual-back]")) {
+    closeManualForm();
+    calculatorFood.focus();
+  }
+});
+calculatorManualForm.addEventListener("submit", event => {
+  event.preventDefault();
+  const values = validateManualForm(calculatorManualForm);
+  const error = calculatorManualForm.querySelector('[role="alert"]');
+  error.textContent = "";
+  if (!values) return;
+  const entry = { ...values, id: diaryId(), date: new Date().toLocaleString(lang) };
+  if (!saveDiary([entry, ...readDiary()])) {
+    error.textContent = t("saveError");
+    return;
+  }
+  calculatorDay.value = entry.day;
+  calculatorMeal.value = entry.meal;
+  rememberCalculatorContext();
+  calculatorManualForm.querySelector("[data-manual-status]").textContent = t("manualSaved").replace("{name}", () => entry.name);
+  calculatorManualForm.querySelector("[data-manual-diary]").hidden = false;
+  for (const field of ["name", "kcal", "p", "fat", "carb", "grams"]) calculatorManualForm.elements[field].value = "";
+  calculatorManualForm.elements.name.focus();
+  renderCalculatorSummary();
+  drawDiary();
+});
+
 const calculatorFood = $("#drawerFoodSearch");
 const calculatorPicker = $("#calculatorPicker");
 const calculatorOptions = $("#calculatorOptions");
@@ -418,6 +679,10 @@ const calculatorFields = {
   meal: [calculatorMeal, $("#calculatorMealError")]
 };
 let calculatorProduct = data[0] ?? null;
+let dishUI;
+function calculatorProducts() {
+  return dishUI ? [...data, ...dishUI.calculatorProducts()] : data;
+}
 let calculatorMatches = [], calculatorActiveIndex = -1, calculatorSearchOpen = false;
 let calculatorPreset = null, savedPortion = null;
 let calculatorErrors = {}, calculatorSaveFailed = false;
@@ -494,19 +759,20 @@ function setCalculatorActiveOption(index) {
 }
 
 function renderCalculatorOptions() {
-  calculatorMatches = calculatorSearchOpen ? searchProducts(data, calculatorFood.value, lang) : [];
+  calculatorMatches = calculatorSearchOpen ? searchProducts(calculatorProducts(), calculatorFood.value, lang) : [];
   const expanded = calculatorSearchOpen && calculatorMatches.length > 0;
   calculatorFood.removeAttribute("aria-activedescendant");
   calculatorOptions.innerHTML = calculatorMatches.map((product, index) => {
     const energy = Number.isFinite(product.cal) ? displayMetric(product.cal, 0) + " kcal" : "—";
     return `<li id="calculator-option-${index}" role="option" data-index="${index}" aria-selected="false">
-      <strong>${esc(product[lang])}</strong><small>${esc(t("calculatorPer100").replace("{kcal}", energy))}</small>
+      <strong>${esc(product[lang])}</strong><small>${product.dishPer100 ? esc(window.MeloralabDishUI.label("own", lang)) + " · " : ""}${esc(t("calculatorPer100").replace("{kcal}", energy))}</small>
     </li>`;
   }).join("");
   calculatorOptions.hidden = !expanded;
   calculatorFood.setAttribute("aria-expanded", String(expanded));
   calculatorActiveIndex = -1;
   $("#calculatorSearchStatus").textContent = calculatorSearchOpen && !expanded ? t("calculatorEmpty") : "";
+  calculatorManualButton.hidden = !(calculatorSearchOpen && !expanded && calculatorFood.value.trim());
 }
 
 function closeCalculatorOptions() {
@@ -533,6 +799,10 @@ function changeCalculatorField(name) {
 function selectCalculatorProduct(product) {
   if (!product) return;
   calculatorProduct = product;
+  if (product.portionGrams) {
+    calculatorMass.value = product.portionGrams;
+    calculatorPreset = null;
+  }
   calculatorFood.value = "";
   closeCalculatorOptions();
   changeCalculatorField("food");
@@ -602,8 +872,11 @@ calculatorMass.addEventListener("input", () => {
   calculatorPreset = null;
   changeCalculatorField("mass");
 });
-calculatorDay.addEventListener("input", () => changeCalculatorField("day"));
-calculatorMeal.addEventListener("change", () => changeCalculatorField("meal"));
+function rememberCalculatorContext() {
+  try { window.MeloralabCalculatorLogic.saveContext(window.sessionStorage, diaryScope, calculatorDay.value, calculatorMeal.value); } catch { /* Browser policy can disable storage. */ }
+}
+calculatorDay.addEventListener("input", () => { rememberCalculatorContext(); changeCalculatorField("day"); });
+calculatorMeal.addEventListener("change", () => { rememberCalculatorContext(); changeCalculatorField("meal"); });
 
 $("#calculatorForm").addEventListener("submit", event => {
   event.preventDefault();
@@ -645,51 +918,91 @@ calculatorAddAnother.addEventListener("click", () => {
 });
 
 function prepareCalculator(options) {
+  closeManualForm();
   savedPortion = null;
   calculatorErrors = {};
   calculatorSaveFailed = false;
   calculatorFood.value = "";
   closeCalculatorOptions();
-  if (options.productId) {
-    calculatorProduct = data.find(product => String(product.id) === String(options.productId)) ?? calculatorProduct;
+  const chosen = options.productId ? calculatorProducts().find(product => product.id === String(options.productId)) : null;
+  if (chosen) calculatorProduct = chosen;
+  else if (calculatorProduct?.dishPer100) {
+    calculatorProduct = calculatorProducts().find(product => product.id === calculatorProduct.id) || null;
   }
-  if (options.grams) {
-    calculatorMass.value = options.grams;
+  const grams = options.grams || chosen?.portionGrams;
+  if (grams) {
+    calculatorMass.value = grams;
     calculatorPreset = null;
   }
   if (options.returnTo === "diary") {
-    calculatorDay.value = diaryDay;
-    calculatorMeal.value = options.meal || "";
+    calculatorDay.value = validDiaryDate(options.day) ? options.day : diaryDay;
+    if (options.meal) calculatorMeal.value = options.meal;
+    rememberCalculatorContext();
   }
   renderCalculatorSummary();
   calcDrawer();
 }
 
-function openDiaryProductForm(meal=""){document.dispatchEvent(new CustomEvent("meloralab:open-calculator",{detail:{meal,returnTo:"diary"}}))}
-function editDiary(id,button){const x=readDiary().find(a=>a.id===id),row=button.closest(".diary-item");if(!x)return;row.innerHTML='<form data-edit-entry="'+esc(id)+'"><label>'+t("grams")+'<input name="grams" inputmode="decimal" value="'+(x.grams||"")+'"></label><label>'+t("date")+'<input name="day" type="date" value="'+(dayOf(x)||"")+'"></label><label>'+t("meal")+'<select name="meal"><option value="">'+t("mealChoose")+'</option>'+["breakfast","lunch","dinner","snack"].map(k=>'<option value="'+k+'" '+(x.meal===k?"selected":"")+'>'+mealText(k)+'</option>').join("")+'</select></label><small class="edit-error" aria-live="polite"></small>'+(x.source?.per100?"":"<small>"+t("editNoBase")+"</small>")+'<button class="btn" type="submit">'+t("save")+'</button><button type="button" data-cancel>'+t("cancel")+"</button></form>";const form=row.querySelector("form");diaryEditBaselines.set(form,x);form.elements.grams.focus()}
+function openDiaryProductForm(meal = "", day = diaryDay) {
+  window.MeloralabNavigation.openCalculator({ meal, day, returnTo: "diary" });
+}
+function focusDiaryEntry(id) {
+  const edit = [...$("#diaryList").querySelectorAll("button[data-edit]")].find(button => button.dataset.edit === id);
+  (edit || $("#diaryDate")).focus();
+}
+
+function editDiary(id, button) {
+  if ($("#diaryList form[data-edit-entry]")) drawDiary();
+  const entry = readDiary().find(record => record.id === id);
+  if (!entry) return;
+  const currentButton = [...$("#diaryList").querySelectorAll("button[data-edit]")].find(item => item.dataset.edit === id);
+  const row = (currentButton || button).closest(".diary-item"), isManual = entry.source === "manual";
+  const values = { ...entry, day: dayOf(entry) };
+  const hasBase = Boolean(entry.source?.per100);
+  const field = isManual ? manualFields(values, "manual-edit") : `<label>${t("grams")}
+    <input name="grams" inputmode="decimal" value="${esc(entry.grams ?? "")}" ${hasBase ? "" : "readonly"}></label>`;
+  row.innerHTML = `<form data-edit-entry="${esc(id)}" novalidate>
+    <div class="manual-field-grid">${field}${diaryContextFields(values, "diary-edit")}</div>
+    ${isManual || hasBase ? "" : `<small>${t("editNoBase")}</small>`}
+    <small class="edit-error" role="alert"></small>
+    <div class="diary-item-actions"><button class="btn" type="submit">${t("save")}</button>
+    <button type="button" data-cancel>${t("cancel")}</button></div></form>`;
+  const form = row.querySelector("form");
+  diaryEditBaselines.set(form, entry);
+  (form.elements.name || (hasBase ? form.elements.grams : form.elements.day)).focus();
+}
+
 function commitEdit(form) {
   const rows = readDiary(), index = rows.findIndex(entry => entry.id === form.dataset.editEntry);
   const entry = rows[index], baseline = diaryEditBaselines.get(form), error = form.querySelector(".edit-error");
   const sameVersion = entry && baseline && (window.MeloralabSync?.equal?.(entry, baseline) ??
     JSON.stringify(entry) === JSON.stringify(baseline));
   if (!sameVersion) { error.textContent = t("diaryEditChanged"); return; }
-  const grams = massValue(form.elements.grams.value), day = form.elements.day.value;
-  const meal = form.elements.meal.value || null;
-  if (!grams) { error.textContent = t("massError"); return; }
-  if (!validDiaryDate(day)) { error.textContent = t("dateError"); return; }
-  const updated = { ...entry, day, meal };
-  if (grams !== entry.grams) {
-    const metrics = recalcEntry(entry, grams);
-    if (!metrics) { error.textContent = t("editNoBase"); return; }
-    Object.assign(updated, metrics);
+  let updated;
+  if (entry.source === "manual") {
+    const values = validateManualForm(form);
+    if (!values) return;
+    updated = { ...entry, ...values };
+  } else {
+    const day = form.elements.day.value, meal = form.elements.meal.value || null;
+    if (!validDiaryDate(day)) { error.textContent = t("dateError"); return; }
+    if (meal !== null && !diaryStorage.isMeal(meal)) { error.textContent = t("mealRequired"); return; }
+    updated = { ...entry, day, meal };
+    if (entry.source?.per100) {
+      const grams = massValue(form.elements.grams.value);
+      if (grams === null) { error.textContent = t("massError"); return; }
+      if (grams !== entry.grams) Object.assign(updated, recalcEntry(entry, grams));
+    }
   }
   rows[index] = updated;
   if (!saveDiary(rows)) { error.textContent = t("saveError"); return; }
-  diaryDay = day;
+  if (updated.day !== diaryDay) weekShift = 0;
+  diaryDay = updated.day;
   drawDiary();
+  focusDiaryEntry(entry.id);
 }
 function repeatMeal(sd,sm,td,tm){const guard=[sd,sm,td,tm].join("|"),now=Date.now();if(repeatBusy||(guard===lastRepeatKey&&now-lastRepeatAt<900))return;const all=readDiary(),src=all.filter(x=>dayOf(x)===sd&&x.meal===sm);if(!src.length){$("#repeatMessage").textContent=t("repeatNoEntries");return}if(!confirm(t("repeatConfirm")+" ("+src.length+" "+t("portionCount")+")?"))return;lastRepeatKey=guard;lastRepeatAt=now;repeatBusy=true;$("#repeatConfirm").disabled=true;const copies=src.map(x=>({...x,id:diaryId(),day:td,meal:tm,date:new Date().toLocaleString()})),ok=saveDiary(copies.concat(all));repeatBusy=false;$("#repeatConfirm").disabled=false;if(!ok){$("#repeatMessage").textContent=t("saveError");return}diaryDay=td;$("#repeatMessage").textContent=t("repeatDone");drawDiary()}
-function showRepeatPreview(){const a=readDiary().filter(x=>dayOf(x)===$("#repeatSourceDay").value&&x.meal===$("#repeatSourceMeal").value);$("#repeatPreview").innerHTML=a.length?a.map(x=>"<div>"+esc(x.name)+" · "+x.grams+" g</div>").join(""):"<small>"+t("repeatNoEntries")+"</small>"}
+function showRepeatPreview(){const a=readDiary().filter(x=>dayOf(x)===$("#repeatSourceDay").value&&x.meal===$("#repeatSourceMeal").value);$("#repeatPreview").innerHTML=a.length?a.map(x=>"<div>"+esc(x.name)+" · "+diaryEntryAmount(x)+"</div>").join(""):"<small>"+t("repeatNoEntries")+"</small>"}
 function localizeDiarySelects(){const meals=["breakfast","lunch","dinner","snack"],keys=["mealBreakfast","mealLunch","mealDinner","mealSnack"];for(const id of ["repeatTargetMeal"]){const el=$("#"+id),old=el.value;el.innerHTML='<option value="">'+t("mealChoose")+'</option>'+meals.map((k,i)=>'<option value="'+k+'">'+t(keys[i])+'</option>').join("");el.value=old}const src=$("#repeatSourceMeal"),v=src.value;src.innerHTML=meals.map((k,i)=>'<option value="'+k+'">'+t(keys[i])+'</option>').join("");src.value=v||"breakfast"}
 function readDiarySettings() {
   try {
@@ -702,7 +1015,10 @@ function initDiary() {
   diaryMigration();
   readDiarySettings();
   $("#diaryDate").value = diaryDay;
-  $("#calculatorDay").value = diaryDay;
+  let context = { day: diaryDay, meal: "" };
+  try { context = window.MeloralabCalculatorLogic.readContext(window.sessionStorage, diaryScope, diaryDay); } catch { /* Use today's form defaults. */ }
+  calculatorDay.value = context.day;
+  calculatorMeal.value = context.meal;
   $("#repeatSourceDay").value = diaryDay;
   $("#repeatTargetDay").value = diaryDay;
   showRepeatPreview();
@@ -711,7 +1027,7 @@ $("#diaryDate").addEventListener("change",()=>{if(validDiaryDate($("#diaryDate")
 $("#diaryPrev").addEventListener("click",()=>{diaryDay=stepDay(diaryDay,-1);weekShift=0;drawDiary()});$("#diaryNext").addEventListener("click",()=>{diaryDay=stepDay(diaryDay,1);weekShift=0;drawDiary()});$("#diaryToday").addEventListener("click",()=>{diaryDay=localDayKey();weekShift=0;drawDiary()});
 $("#clearDiary").addEventListener("click", () => {
   const rows = readDiary();
-  if (rows.length && confirm(t("diaryConfirm"))) deleteDiaryEntries(rows, new Set(rows.map(entry => entry.id)));
+  if (rows.length && confirm(t("diaryClearCount").replace("{count}", rows.length.toLocaleString(lang)))) deleteDiaryEntries(rows, new Set(rows.map(entry => entry.id)));
 });
 $("#diaryUndoButton")?.addEventListener("click", undoDiaryDeletion);
 window.addEventListener("meloralab:sync-state", () => renderDiaryUndo());
@@ -721,6 +1037,7 @@ window.addEventListener("meloralab:account-data-loaded", () => {
   diaryScope = scope;
   if (changedScope) {
     diaryUndoFeedback = "";
+    closeManualForm();
     diaryDay = localDayKey();
     weekShift = 0;
     initDiary();
@@ -741,7 +1058,20 @@ $("#diaryGoalSave").addEventListener("click", () => {
   saveDiaryGoal(goal);
 });
 $("#diaryGoalClear").addEventListener("click", () => saveDiaryGoal(null));
-$("#diaryWeek").addEventListener("click",e=>{if(e.target.closest("#weekPrev"))weekShift--;else if(e.target.closest("#weekNext"))weekShift++;else{const b=e.target.closest("[data-week-date]");if(b){diaryDay=b.dataset.weekDate;weekShift=0}}drawDiary()});
+weekContainer.closest("details").addEventListener("toggle", () => renderDiaryWeek(readDiary()));
+weekContainer.addEventListener("click", event => {
+  const button = event.target.closest("button");
+  if (!button) return;
+  if (button.dataset.weekAdd) { openDiaryProductForm("", button.dataset.weekAdd); return; }
+  const day = button.dataset.weekDate;
+  if (button.id === "weekPrev") weekShift--;
+  else if (button.id === "weekNext") weekShift++;
+  else if (day) { diaryDay = day; weekShift = 0; }
+  else return;
+  drawDiary();
+  const replacement = day ? weekContainer.querySelector('[data-week-date="' + day + '"]') : $("#" + button.id);
+  (replacement || $("#diaryDate")).focus();
+});
 $("#diaryList").addEventListener("click", event => {
   const edit = event.target.closest("button[data-edit]");
   if (edit) { editDiary(edit.dataset.edit, edit); return; }
@@ -765,12 +1095,29 @@ $("#diaryList").addEventListener("click", event => {
   const add = event.target.closest("[data-meal-add]");
   if (add) { openDiaryProductForm(add.dataset.mealAdd || ""); return; }
   if (event.target.closest("[data-day-add]")) { openDiaryProductForm(); return; }
-  if (event.target.closest("[data-cancel]")) drawDiary();
+  const cancel = event.target.closest("[data-cancel]");
+  if (cancel) {
+    const id = cancel.closest("form").dataset.editEntry;
+    drawDiary();
+    focusDiaryEntry(id);
+  }
 });
 $("#diaryList").addEventListener("submit",e=>{const f=e.target.closest("form[data-edit-entry]");if(f){e.preventDefault();commitEdit(f)}});
 $("#repeatSourceDay").addEventListener("change",showRepeatPreview);$("#repeatSourceMeal").addEventListener("change",showRepeatPreview);$("#repeatConfirm").addEventListener("click",()=>{const sd=$("#repeatSourceDay").value,sm=$("#repeatSourceMeal").value,td=$("#repeatTargetDay").value,tm=$("#repeatTargetMeal").value;if(validDiaryDate(sd)&&validDiaryDate(td)&&sm&&tm)repeatMeal(sd,sm,td,tm);else $("#repeatMessage").textContent=t("repeatFields")});
 $("#repeatQuick").addEventListener("click",()=>repeatMeal(stepDay(diaryDay,-1),"breakfast",diaryDay,"breakfast"));
-$("#diaryRecent").addEventListener("click",e=>{const b=e.target.closest("[data-recent]");if(!b)return;const x=recentRows(readDiary()).find(a=>a._key===b.dataset.recent),f=x?.source?.productId&&data.find(y=>String(y.id)===String(x.source.productId));if(!f){errMsg(t("recentReselect"));return}document.dispatchEvent(new CustomEvent("meloralab:open-calculator",{detail:{productId:f.id,grams:x.grams||150,returnTo:"diary",focusMass:true}}))});
+$("#diaryRecent").addEventListener("click", event => {
+  const button = event.target.closest("[data-recent]");
+  if (!button) return;
+  const entry = recentRows(readDiary()).find(item => item._key === button.dataset.recent);
+  if (!entry) return;
+  if (entry.source === "manual") {
+    window.MeloralabNavigation.openCalculator({ manualEntry: entry, returnTo: "diary", trigger: button });
+    return;
+  }
+  const product = entry.source?.productId && calculatorProducts().find(item => String(item.id) === String(entry.source.productId));
+  if (!product) { errMsg(t("recentReselect")); return; }
+  window.MeloralabNavigation.openCalculator({ productId: product.id, grams: entry.grams || 150, returnTo: "diary", focusMass: true, trigger: button });
+});
 initDiary();drawDiary();
 $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.productQuery:"";setLang(lang);
 (function(){
@@ -847,11 +1194,20 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     nutrition.classList.remove('open');
     nutritionBackdrop.classList.remove('show');
     nutrition.setAttribute('aria-hidden', 'true');
+    dishUI?.close();
     document.body.classList.remove('drawer-open');
     closeCalculatorOptions();
   }
   function toggleMore(open = moreMenu.hidden) {
+    if (moreMenu.hidden === !open) return;
+    if (!open) modalFocus.release(moreMenu);
     moreMenu.hidden = !open;
+    if (open) {
+      modalFocus.open(moreMenu, moreButton, [moreButton.closest("nav")]);
+      modalFocus.focus(moreMenu.querySelector("button"));
+    } else if (moreMenu.contains(document.activeElement)) {
+      modalFocus.focus(moreButton);
+    }
     moreButton.setAttribute('aria-expanded', String(open));
   }
   function saveCatalogState(cardKey = '') {
@@ -930,7 +1286,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     }
     drawDiary();
     window.scrollTo({ top: 0, behavior: 'instant' });
-    if (options.notebook) requestAnimationFrame(() => $('diaryNotebook').scrollIntoView({ behavior: 'smooth', block: 'start' }));
+    if (options.notebook) requestAnimationFrame(() => $('diaryNotebook').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
     else $('diaryPageTitle').focus({ preventScroll: true });
   }
   function closeDrawer() {
@@ -946,7 +1302,9 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     setDrawer(true, options.trigger || document.activeElement);
     nutrition.scrollTop = 0;
     requestAnimationFrame(() => {
-      if (nutrition.classList.contains('open')) (options.focusMass ? $('drawerGrams') : $('drawerClose')).focus();
+      if (!nutrition.classList.contains('open')) return;
+      if (options.manualEntry) openManualForm(options.manualEntry);
+      else (options.focusMass ? $('drawerGrams') : $('drawerClose')).focus();
     });
   }
   function openDiary(options = {}) {
@@ -978,8 +1336,8 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     if (moreMenu && !target.closest('#mobileMoreMenu') && !target.closest('#mobileMoreBtn')) toggleMore(false);
     if (target.closest('#mobileMoreBtn')) { event.preventDefault(); toggleMore(); return; }
     if (target.closest('#mobileAccountBtn')) { event.preventDefault(); toggleMore(false); $('accountBtn').click(); return; }
-    if (target.closest('#navFavorites')) { event.preventDefault(); showCatalog(); if (!favoritesOnly) setCatalogFilters(activeCat, true); $('catalog').scrollIntoView({ behavior: 'smooth' }); history.replaceState(null, '', '#catalog'); return; }
-    if (target.closest('.brand[href="#home"]')) { event.preventDefault(); clearCatalogReturnState(); showCatalog(false); history.replaceState(null, '', '#home'); window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+    if (target.closest('#navFavorites')) { event.preventDefault(); showCatalog(); if (!favoritesOnly) setCatalogFilters(activeCat, true); $('catalog').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); history.replaceState(null, '', '#catalog'); return; }
+    if (target.closest('.brand[href="#home"]')) { event.preventDefault(); clearCatalogReturnState(); showCatalog(false); history.replaceState(null, '', '#home'); window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
     if (target.closest('[data-open-notebook]')) { event.preventDefault(); openDiary({ notebook: true }); return; }
     if (target.closest('#calculatorOpenDiary')) { event.preventDefault(); openDiary({ day: savedPortion?.day }); return; }
     if (target.closest('[data-open-diary]')) { event.preventDefault(); openDiary(); return; }
@@ -1007,3 +1365,17 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     if (teaPage && !teaPage.hidden) closeTea();
   });
 })();
+
+dishUI = window.MeloralabDishUI.mount({
+  storage, products: data, searchProducts, getLanguage: () => lang, escape: esc,
+  getScope: () => window.MeloralabAccountSync?.getState().scope,
+  openCalculator: options => window.MeloralabNavigation.openCalculator(options),
+  drawer: $("#nutritionDrawer")
+});
+window.addEventListener("meloralab:account-language", dishUI.localize);
+window.addEventListener("meloralab:account-data-loaded", () => {
+  if (!dishUI.onScopeChange() || !calculatorProduct?.dishPer100) return;
+  calculatorProduct = null;
+  savedPortion = null;
+  localizeCalculator();
+});

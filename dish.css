@@ -1,0 +1,54 @@
+#dishCreateInCalculator { margin-bottom: .9rem; }
+.dish-builder h2 { margin: .75rem 0; }
+.dish-builder h3 { margin: .5rem 0 0; }
+#dishForm, #dishIngredients, .dish-ingredient, .dish-list { display: grid; gap: .75rem; }
+.dish-ingredient {
+  min-inline-size: 0;
+  margin: 0;
+  padding: .75rem;
+  border: 1px solid var(--outline);
+  border-radius: 12px;
+}
+.dish-ingredient legend { padding-inline: .35rem; font-weight: 800; }
+.dish-field { display: grid; gap: .25rem; min-width: 0; }
+.dish-field label { font-size: .875rem; font-weight: 700; }
+.dish-field input, .dish-field select {
+  width: 100%;
+  min-width: 0;
+  min-height: 44px;
+  padding: .5rem .65rem;
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--outline);
+  border-radius: 9px;
+  font: inherit;
+  scroll-margin-block: 1rem;
+}
+.dish-field input[aria-invalid="true"] { border-width: 2px; }
+.dish-field small:empty, #dishIngredientError:empty, #dishBuilderStatus:empty, #dishListStatus:empty { display: none; }
+.dish-manual-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .75rem;
+}
+.dish-actions { display: flex; flex-wrap: wrap; gap: .5rem; }
+.dish-actions button, #dishBack, #dishCreateInCalculator, .dish-ingredient > button { min-height: 44px; }
+.dish-ingredient > button { justify-self: start; }
+.dish-builder .btn, .dish-list-panel .btn { max-width: 100%; white-space: normal; }
+.dish-list { list-style: none; margin: .5rem 0 .85rem; padding: 0; }
+.dish-list li + li { border-top: 1px solid var(--outline); padding-top: .75rem; }
+.dish-list li > strong { display: block; margin-bottom: .45rem; overflow-wrap: anywhere; }
+.dish-list-panel button:disabled, .dish-builder button:disabled { opacity: .55; cursor: default; }
+.dish-nutrition { font-variant-numeric: tabular-nums; }
+.dish-nutrition table { width: 100%; border-collapse: collapse; table-layout: fixed; font-size: .875rem; }
+.dish-nutrition caption { font-weight: 800; text-align: start; padding-block: .4rem; }
+.dish-nutrition th, .dish-nutrition td { padding: .4rem .3rem; border-block-end: 1px solid var(--outline); overflow-wrap: anywhere; }
+.dish-nutrition th:first-child { width: 40%; }
+.dish-nutrition th:not(:first-child), .dish-nutrition td { text-align: end; }
+.dish-nutrition th[scope="row"] { text-align: start; }
+.dish-nutrition th small { display: block; }
+.dish-nutrition .dish-subrow th { padding-inline-start: .7rem; font-weight: 500; font-style: italic; }
+.dish-nutrition p, .dish-nutrition details { margin: .5rem 0; font-size: .8rem; }
+.dish-nutrition li { overflow-wrap: anywhere; }
+.dish-nutrition summary { cursor: pointer; padding-block: .5rem; }
+.dish-ingredient > p { margin: 0; }

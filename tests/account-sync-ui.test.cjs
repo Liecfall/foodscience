@@ -24,3 +24,9 @@ test("notes preserve the original content, including line breaks and markup char
   assert.equal(formatVersion("notes", note, "ru"), note);
   assert.equal(formatVersion("notes", "", "de"), "Notizbuch leer");
 });
+
+test("manual diary conflict preserves zero and distinguishes missing values", () => {
+  const entry = { id: "manual", name: "Плов", source: "manual", kcal: 223.5, p: 0, fat: null, carb: null, grams: null, day: "2026-11-28", meal: "lunch" };
+  assert.match(formatVersion("diary", entry, "ru"), /— · 223,5 ккал/);
+  assert.match(formatVersion("diary", entry, "de"), /Eiweiß: 0 g · Fett: — · Kohlenhydrate: —/);
+});

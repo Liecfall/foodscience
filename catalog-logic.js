@@ -33,13 +33,29 @@
     return language === "de" ? product.de || product.ru || "" : product.ru || product.de || "";
   }
 
-  function listProducts(products, { query, category, sortMode, language }) {
-    const search = query.trim().toLocaleLowerCase(language);
-    const filtered = products.filter(product =>
-      (category === "all" || product.cat === category) &&
-      (!search || [product.ru, product.de].some(name => (name || "").toLocaleLowerCase(language).includes(search)))
-    );
+  const { normalize } = typeof module === "object" && module.exports
+    ? require("./text-search.js") : root.MeloralabTextSearch;
+
+  function listProducts(products, { query, category, sortMode, language, categoryLabels = {} }) {
+    const words = normalize(query).split(" ").filter(Boolean);
     const mode = normalizeSortMode(sortMode);
+    const matches = [];
+    for (const product of products) {
+      if (category !== "all" && product.cat !== category) continue;
+      if (!words.length) {
+        if (!query.trim()) matches.push({ product, score: 0 });
+        continue;
+      }
+      const fields = [
+        normalize([product.ru, product.de].join(" ")),
+        normalize(categoryLabels[product.cat]),
+        normalize([product.descRu, product.descDe].join(" "))
+      ];
+      const ranks = words.map(word => fields.findIndex(field => field.includes(word)));
+      if (!ranks.includes(-1)) matches.push({ product, score: Math.max(...ranks) });
+    }
+    if (mode === "all" && words.length) matches.sort((a, b) => a.score - b.score);
+    const filtered = matches.map(match => match.product);
     if (mode === "all") return filtered;
     if (mode === "popular") {
       const rank = product => popularRanks.get(product.id) ?? popularRanks.size;

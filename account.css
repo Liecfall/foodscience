@@ -7,7 +7,7 @@
 .account-title{font:600 32px/1.08 "Nunito Sans",system-ui,sans-serif;margin:12px 42px 8px 0;color:var(--green)}
 .account-copy{font-size:13px;line-height:1.55;color:var(--muted)}
 .auth-form{display:grid;gap:9px;margin-top:18px}
-.auth-form label{font-size:12px;font-weight:800;color:var(--green)}
+.auth-form label{font-size:12px;font-weight:800;color:var(--ink)}
 .auth-form input{width:100%;min-width:0;border:1px solid var(--outline);border-radius:11px;background:#f5ead9;padding:12px;color:var(--ink);font:inherit}
 .auth-password{display:flex;gap:6px}.auth-password button{border:1px solid var(--outline);background:#f5ead9;border-radius:10px;min-width:44px}
 .auth-form .btn{width:100%;margin-top:5px}
@@ -15,7 +15,15 @@
 .auth-message:empty{display:none}
 .account-message[data-kind="error"],.auth-message[data-kind="error"]{color:#a33b2e}
 .auth-links,.account-actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}
-.auth-links button{border:0;background:transparent;color:var(--green);text-decoration:underline;text-underline-offset:3px;padding:7px 0;cursor:pointer;font:600 12px inherit}
+.auth-links button{min-height:44px;border:0;background:transparent;color:var(--ink);text-decoration:underline;text-underline-offset:3px;padding:7px 0;cursor:pointer;font:inherit;font-size:12px;font-weight:600}
 .account-actions{display:grid}.account-actions .btn{width:100%}
 .import-counts{padding-left:20px;font-size:13px;line-height:1.9}
 @media(max-width:560px){.account-dialog{padding:20px 18px;border-radius:0 22px 0 0}.account-title{font-size:28px}.account-btn{padding:8px 10px;font-size:12px}}
+.account-dialog{overscroll-behavior:contain}
+.account-danger{border-top:1px solid var(--outline);margin-top:18px;padding-top:16px}
+.account-danger .btn{width:100%;min-height:44px;text-decoration:underline;text-underline-offset:.18em}
+.auth-form .account-delete-copy{display:flex;align-items:center;gap:9px;min-height:44px;color:var(--ink)}
+.account-delete-copy input{width:20px;height:20px;flex:none;padding:0;accent-color:var(--green)}
+#accountDeleteSubmit:disabled{opacity:.64;cursor:not-allowed}
+.account-notice{position:fixed;inset:auto 16px max(84px,calc(74px + env(safe-area-inset-bottom)));width:fit-content;max-width:calc(100% - 32px);margin:0 auto;padding:12px 18px;
+  z-index:40;border:1px solid var(--outline);border-radius:12px;background:var(--paper);color:var(--ink);box-shadow:var(--shadow)}

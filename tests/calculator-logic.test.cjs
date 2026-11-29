@@ -72,3 +72,13 @@ test("preserves zero nutrients and leaves missing values unknown", () => {
     grams: 12.5, kcal: null, p: 0, fat: null, carb: 0.5
   });
 });
+
+test("portion context is scoped to this tab and account and validates stored fields", () => {
+  const {readContext,saveContext} = require("../calculator-logic.js");
+  const db = new Map(), store = {getItem:k=>db.get(k),setItem:(k,v)=>db.set(k,v)};
+  saveContext(store,null,"2026-11-28","snack");
+  assert.deepEqual(readContext(store,null,"2026-11-29"),{day:"2026-11-28",meal:"snack"});
+  assert.deepEqual(readContext(store,"abc","2026-11-29"),{day:"2026-11-29",meal:""});
+  saveContext(store,"abc","2026-02-31","??");
+  assert.deepEqual(readContext(store,"abc","2026-11-29"),{day:"2026-11-29",meal:""});
+});

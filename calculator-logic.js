@@ -4,11 +4,8 @@
   const meals = ["breakfast", "lunch", "dinner", "snack"];
   const resultLimit = 6;
 
-  function normalize(text) {
-    return String(text ?? "").toLowerCase().normalize("NFD")
-      .replace(/[\u0300-\u036f]/g, "").replaceAll("ß", "ss")
-      .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
-  }
+  const { normalize } = typeof module === "object" && module.exports
+    ? require("./text-search.js") : root.MeloralabTextSearch;
 
   function matchScore(name, query, words) {
     if (name === query) return 4;
@@ -58,6 +55,18 @@
     return { grams, errors };
   }
 
+  function readContext(storage, scope, fallbackDay) {
+    try {
+      const saved = JSON.parse(storage.getItem("foodlab-portion-context-v1:" + (scope || "guest")));
+      return { day: validDiaryDate(saved?.day) ? saved.day : fallbackDay, meal: meals.includes(saved?.meal) ? saved.meal : "" };
+    } catch { return { day: fallbackDay, meal: "" }; }
+  }
+
+  function saveContext(storage, scope, day, meal) {
+    try { storage.setItem("foodlab-portion-context-v1:" + (scope || "guest"), JSON.stringify({day,meal})); }
+    catch { /* Form values are still available until the page closes. */ }
+  }
+
   function calculatePortion(per100, grams) {
     function metric(name, precision) {
       const value = per100[name];
@@ -69,7 +78,7 @@
     return { grams, kcal: metric("kcal", 0), p: metric("p", 1), fat: metric("fat", 1), carb: metric("carb", 1) };
   }
 
-  const api = { searchProducts, massValue, validDiaryDate, validatePortion, calculatePortion };
+  const api = { searchProducts, massValue, validDiaryDate, validatePortion, calculatePortion, readContext, saveContext };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.MeloralabCalculatorLogic = api;
 })(globalThis);

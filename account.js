@@ -11,17 +11,22 @@
   const $ = id => document.getElementById(id);
   const keys = { diary: "foodlab-nutrition-diary-v1", favorites: "foodlab-favorites-v1", notes: "foodlab-free-notes-v1", settings: "foodlab-diary-settings-v1" };
   const undoKey = "foodlab-diary-undo-v1";
+  const dishesKey = "foodlab-dishes-v1";
+  let deletingAccount = false;
   const diaryBackupKey = "foodlab-nutrition-diary-v1-backup-v2";
   const datasetOf = key => Object.keys(keys).find(name => keys[name] === key);
   const prefix = id => "foodlab-user:" + id + ":";
-  const scoped = key => user && (datasetOf(key) || key === undoKey || key === diaryBackupKey) ? prefix(user.id) + key : key;
+  const scoped = key => user && (datasetOf(key) || key === undoKey || key === diaryBackupKey || key === dishesKey) ? prefix(user.id) + key : key;
   const lang = () => document.documentElement.lang === "de" ? "de" : "ru";
   const tr = (ru, de) => lang() === "de" ? de : ru;
   const esc = value => String(value).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   function status(message, kind = "") {
     lastStatus = message; lastKind = kind;
     const el = $("accountStatus");
-    if (el) { el.textContent = message; el.dataset.kind = kind; }
+    if (el) {
+      if (el.textContent !== message) el.textContent = message;
+      el.dataset.kind = kind;
+    }
     const btn = $("accountBtn");
     if (btn) btn.title = message;
   }
@@ -70,23 +75,43 @@
     const btn = $("accountBtn");
     if (btn) { btn.textContent = user ? tr("Аккаунт", "Konto") : tr("Войти", "Anmelden"); btn.setAttribute("aria-label", btn.textContent); }
   }
-  function openDialog() { const d = $("accountDialog"); if (d && !d.open) d.showModal(); }
-  function closeDialog() { $("accountDialog")?.close(); }
+  function openDialog() {
+    const dialog = $("accountDialog");
+    if (!dialog || dialog.open) return;
+    const opener = document.activeElement;
+    dialog.showModal();
+    window.MeloralabModalFocus?.open(dialog, opener);
+  }
+  function closeDialog() {
+    const dialog = $("accountDialog");
+    if (!dialog?.open) return;
+    const focus = window.MeloralabModalFocus;
+    const opener = focus?.release(dialog);
+    dialog.close();
+    if (opener) focus.focus(opener, $("accountBtn"), $("mobileMoreBtn"));
+  }
   function ensureUI() {
     $("accountBtn")?.addEventListener("click", () => user ? showAccount() : showAuth("login"));
     $("accountClose")?.addEventListener("click", closeDialog);
     $("accountDialog")?.addEventListener("click", e => { if (e.target === $("accountDialog")) closeDialog(); });
+    $("accountDialog")?.addEventListener("cancel", event => {
+      event.preventDefault();
+      closeDialog();
+    });
     window.addEventListener("meloralab:account-language", renderButton);
+    window.addEventListener("online", updateDeleteConfirmation);
+    window.addEventListener("offline", updateDeleteConfirmation);
     renderButton();
   }
-  function showAuth(mode = "login") {
+  function showAuth(mode = "login", email = "") {
     const box = $("accountContent"); if (!box) return;
     if (!client) { box.innerHTML = '<h2 id="accountDialogTitle">'+tr("Аккаунты недоступны", "Konten nicht verfügbar")+'</h2><p>'+tr("Проверь настройку Supabase и подключение к сети.", "Supabase-Konfiguration und Netzwerk prüfen.")+'</p>'; openDialog(); return; }
     const titles = { login: tr("Вход в MELORA","Bei MELORA anmelden"), register: tr("Создать аккаунт","Konto erstellen"), reset: tr("Восстановить пароль","Passwort zurücksetzen"), password: tr("Новый пароль","Neues Passwort") };
-    let fields = mode === "password" ? "" : '<label for="authEmail">Email</label><input id="authEmail" type="email" autocomplete="email" required maxlength="254">';
-    if (mode !== "reset") fields += '<label for="authPassword">'+tr("Пароль","Passwort")+'</label><div class="auth-password"><input id="authPassword" type="password" autocomplete="'+(mode === "login" ? "current-password" : "new-password")+'" minlength="8" required><button type="button" id="toggleAuthPassword" aria-label="'+tr("Показать пароль","Passwort anzeigen")+'">◉</button></div>';
+    let fields = mode === "password" ? "" : '<label for="authEmail">Email</label><input id="authEmail" name="email" type="email" spellcheck="false" autocomplete="email" required maxlength="254">';
+    if (mode !== "reset") fields += '<label for="authPassword">'+tr("Пароль","Passwort")+'</label><div class="auth-password"><input id="authPassword" name="password" type="password" autocomplete="'+(mode === "login" ? "current-password" : "new-password")+'" minlength="8" required><button type="button" id="toggleAuthPassword" aria-label="'+tr("Показать пароль","Passwort anzeigen")+'">◉</button></div>';
     box.innerHTML = '<div class="kicker">MELORA / ACCOUNT</div><h2 class="account-title" id="accountDialogTitle">'+titles[mode]+'</h2><form class="auth-form" id="authForm">'+fields+'<p id="authMessage" role="status" aria-live="polite"></p><button class="btn" type="submit" data-auth-submit>'+tr("Продолжить","Weiter")+'</button></form><div class="auth-links">'+(mode === "password" ? "" : ["login","register","reset"].filter(x => x !== mode).map(x => '<button type="button" data-auth-mode="'+x+'">'+titles[x]+'</button>').join(""))+'</div>';
-    box.querySelectorAll("[data-auth-mode]").forEach(b => b.onclick = () => { if (!busy) showAuth(b.dataset.authMode); });
+    box.querySelectorAll("[data-auth-mode]").forEach(b => b.onclick = () => { if (!busy) showAuth(b.dataset.authMode, $("authEmail")?.value); });
+    if ($("authEmail")) $("authEmail").value = email;
     $("toggleAuthPassword")?.addEventListener("click", e => {
       const input = $("authPassword"), show = input.type === "password";
       input.type = show ? "text" : "password";
@@ -95,8 +120,9 @@
     $("authForm").onsubmit = async e => {
       e.preventDefault(); if (busy) return;
       busy = true; const button = e.currentTarget.querySelector("[data-auth-submit]"), message = $("authMessage"); button.disabled = true;
+      const passwordInput = $("authPassword");
       try {
-        const email = $("authEmail")?.value.trim(), password = $("authPassword")?.value;
+        const email = $("authEmail")?.value.trim(), password = passwordInput?.value;
         const redirect = location.origin + location.pathname;
         let result;
         if (mode === "register") result = await client.auth.signUp({email,password,options:{emailRedirectTo:redirect}});
@@ -107,8 +133,14 @@
         if (mode === "register") message.textContent = tr("Проверь почту для подтверждения адреса.","Bitte bestätige deine E-Mail-Adresse im Postfach.");
         else if (mode === "reset") message.textContent = tr("Если адрес зарегистрирован, придёт письмо для восстановления.","Falls die Adresse registriert ist, erhältst du eine E-Mail.");
         else { if (mode === "password") { recovery = false; history.replaceState(null,"",location.pathname+location.hash); } closeDialog(); }
-      } catch (error) { message.textContent = friendlyError(error); }
-      finally { busy = false; button.disabled = false; }
+      } catch (error) {
+        message.textContent = friendlyError(error);
+      }
+      finally {
+        if (passwordInput) passwordInput.value = "";
+        busy = false;
+        button.disabled = false;
+      }
     };
     openDialog(); ($("authEmail") || $("authPassword"))?.focus();
   }
@@ -124,6 +156,10 @@
   function showAccount() {
     if (!user) return showAuth();
     $("accountContent").innerHTML = '<div class="kicker">MELORA / ACCOUNT</div><h2 id="accountDialogTitle" class="account-title">'+tr("Личный кабинет","Mein Konto")+'</h2><p>'+esc(user.email || "")+'</p><p id="accountStatus" role="status" aria-live="polite"></p><p class="account-copy">'+tr("При обычном выходе копия данных аккаунта остаётся в этом браузере.","Bei der normalen Abmeldung bleibt eine Kopie der Kontodaten in diesem Browser.")+'</p><div class="account-actions"><button type="button" class="btn ghost" id="accountSync">'+tr("Синхронизировать","Synchronisieren")+'</button><button type="button" class="btn ghost" id="accountReviewConflicts" hidden>'+tr("Выбрать версии","Versionen auswählen")+'</button><button type="button" class="btn ghost" id="accountImport">'+tr("Перенести гостевые данные","Gastdaten übertragen")+'</button><button type="button" class="btn ghost" id="accountExport">'+tr("Экспортировать мои данные","Meine Daten exportieren")+'</button><button type="button" class="btn" id="accountLogout">'+tr("Выйти","Abmelden")+'</button><button type="button" class="btn ghost" id="accountLogoutDelete" hidden>'+tr("Выйти и удалить копию","Abmelden und lokale Kopie löschen")+'</button></div>';
+    $("accountContent").insertAdjacentHTML("beforeend", `<div class="account-danger"><button type="button" class="btn ghost" id="accountDelete">${tr(
+      "Удалить аккаунт и облачные данные", "Konto und Cloud-Daten löschen"
+    )}</button></div>`);
+    $("accountDelete").onclick = showDeleteAccount;
     $("accountSync").onclick = () => { if (!busy) syncNow(); };
     $("accountImport").onclick = showImport;
     $("accountExport").onclick = exportData;
@@ -134,6 +170,136 @@
     publishState();
     openDialog();
   }
+  function deletionConfirmed(value, email) {
+    const input = String(value ?? "").trim();
+    return input.toLocaleUpperCase(lang()) === tr("УДАЛИТЬ", "LÖSCHEN") ||
+      Boolean(email && input.toLowerCase() === email.toLowerCase());
+  }
+
+  function updateDeleteConfirmation() {
+    const submit = $("accountDeleteSubmit");
+    if (!submit) return;
+    submit.disabled = busy || offline() || !deletionConfirmed($("accountDeleteConfirm").value, user?.email);
+    const message = $("accountDeleteMessage");
+    if (offline()) {
+      message.dataset.kind = "offline";
+      message.textContent = tr("Для удаления нужно подключение к интернету.", "Zum Löschen ist eine Internetverbindung erforderlich.");
+    } else if (message.dataset.kind === "offline") {
+      message.dataset.kind = "";
+      message.textContent = "";
+    }
+  }
+
+  function showDeleteAccount() {
+    if (!user || busy) return;
+    const heading = tr("Удалить аккаунт и облачные данные", "Konto und Cloud-Daten löschen");
+    $("accountContent").innerHTML = '<h2 class="account-title" id="accountDialogTitle">'+heading+'</h2>'+
+      '<p>'+tr(
+        "Будут удалены аккаунт, email, дневник, избранное, блокнот и цель калорий в облаке. Действие нельзя отменить.",
+        "Dein Konto, deine E-Mail-Adresse sowie Tagebuch, Favoriten, Notizbuch und Kalorienziel in der Cloud werden dauerhaft gelöscht."
+      )+'</p><p>'+tr(
+        "Копия в этом браузере останется, если не отметить её удаление. Гостевые данные сохранятся. После удаления снова войти в этот аккаунт нельзя.",
+        "Die Kopie in diesem Browser bleibt erhalten, wenn du ihre Löschung nicht auswählst. Gastdaten bleiben erhalten. Eine erneute Anmeldung bei diesem Konto ist danach nicht möglich."
+      )+'</p><p class="account-copy">'+tr(
+        "Сначала экспортируй данные, если хочешь сохранить доступ к ним. Неотправленные изменения есть только в браузере.",
+        "Exportiere deine Daten zuerst, wenn du sie behalten möchtest. Nicht synchronisierte Änderungen liegen nur im Browser."
+      )+'</p><button type="button" class="btn ghost" id="accountDeleteExport">'+tr(
+        "Экспортировать мои данные","Meine Daten exportieren"
+      )+'</button><form class="auth-form" id="accountDeleteForm"><label for="accountDeleteConfirm">'+tr(
+        "Введи УДАЛИТЬ или email аккаунта", "Gib LÖSCHEN oder die E-Mail-Adresse deines Kontos ein"
+      )+'</label><input id="accountDeleteConfirm" name="confirmation" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="254" aria-describedby="accountDeleteMessage">'+
+      '<label class="account-delete-copy"><input type="checkbox" id="accountDeleteCopy" name="removeCopy"> '+tr(
+        "Удалить данные этого аккаунта также из браузера", "Kontodaten auch aus diesem Browser löschen"
+      )+'</label><p id="accountDeleteMessage" class="auth-message" role="status"></p><button type="submit" id="accountDeleteSubmit" class="btn" disabled>'+heading+
+      '</button><button type="button" id="accountDeleteBack" class="btn ghost">'+tr("Назад", "Zurück")+'</button></form>';
+    $("accountDeleteExport").onclick = exportData;
+    $("accountDeleteBack").onclick = () => { if (!busy) { showAccount(); $("accountDelete").focus(); } };
+    $("accountDeleteConfirm").oninput = updateDeleteConfirmation;
+    $("accountDeleteForm").onsubmit = event => {
+      event.preventDefault();
+      deleteAccount($("accountDeleteConfirm").value, $("accountDeleteCopy").checked);
+    };
+    updateDeleteConfirmation();
+    $("accountDeleteConfirm").focus();
+  }
+
+  function deletionNotice(message) {
+    status(message, "success");
+    if (!document.createElement) return;
+    let notice = $("accountNotice");
+    if (!notice) {
+      notice = document.createElement("p");
+      notice.id = "accountNotice";
+      notice.className = "account-notice";
+      notice.setAttribute("role", "status");
+      document.body.appendChild(notice);
+    }
+    notice.textContent = message;
+    notice.hidden = false;
+    clearTimeout(deletionNotice.timer);
+    deletionNotice.timer = setTimeout(() => { notice.hidden = true; }, 8000);
+  }
+
+  async function deleteAccount(confirmation, removeCopy = false) {
+    if (!user || !client || busy || resolving || offline() || !deletionConfirmed(confirmation, user.email)) return false;
+    const id = user.id, token = epoch, authClient = client;
+    const submit = $("accountDeleteSubmit"), message = $("accountDeleteMessage");
+    busy = true;
+    deletingAccount = true;
+    clearTimeout(syncTimer);
+    if (submit) submit.disabled = true;
+    if (message) message.textContent = tr("Удаляем…", "Konto wird gelöscht…");
+    try {
+      if (syncTask) await bounded(syncTask, 5000);
+      guard(id, token);
+      const { data, error } = await bounded(authClient.auth.getSession(), 5000);
+      if (error) throw error;
+      guard(id, token);
+      const session = data?.session;
+      if (session?.user?.id !== id || !session.access_token || offline()) throw new Error("Session unavailable");
+
+      const result = await authClient.functions.invoke("delete-account", {
+        method: "POST", headers: { Authorization: "Bearer " + session.access_token },
+        timeout: 30000
+      });
+      if (result.error || result.data?.data?.deleted !== true) throw new Error("Account deletion not confirmed");
+      await finishAccountDeletion(id, token, authClient, removeCopy);
+      return true;
+    } catch {
+      if (user?.id === id && epoch === token) {
+        const failure = tr("Подтверждение удаления не получено. Проверь подключение и состояние аккаунта.",
+          "Die Löschung wurde nicht bestätigt. Prüfe deine Verbindung und den Kontostatus.");
+        if (message) { message.dataset.kind = "error"; message.textContent = failure; }
+        status(failure, "error");
+      }
+      return false;
+    } finally {
+      busy = false;
+      deletingAccount = false;
+      if (user) scheduleSync();
+      updateDeleteConfirmation();
+    }
+  }
+
+  async function finishAccountDeletion(id, token, authClient, removeCopy) {
+    let cleanupFailed = false;
+    if (user?.id === id && epoch === token && client === authClient) {
+      try { await leaveOffline(authClient); }
+      catch {
+        cleanupFailed = true;
+        if (user?.id === id && epoch === token) await onAuthChange(null).catch(() => {});
+      }
+    }
+    try { if (removeCopy) clearUserCache(id, true, true); }
+    catch { cleanupFailed = true; }
+    if (user) return;
+    closeDialog();
+    deletionNotice(cleanupFailed
+      ? tr("Аккаунт удалён. Не удалось полностью очистить данные сеанса или локальную копию.",
+        "Das Konto wurde gelöscht. Die Sitzungsdaten oder die lokale Kopie konnten nicht vollständig entfernt werden.")
+      : tr("Аккаунт удалён.", "Das Konto wurde gelöscht."));
+  }
+
   function validGoal(value) { return value === null || typeof value === "number" && Number.isFinite(value) && value > 0 && value <= 100000; }
   function readValues(id) {
     const out = {};
@@ -342,7 +508,7 @@
     return !pending;
   }
   async function syncNow() {
-    if (!client || !user || !window.MeloralabSync || resolving) return false;
+    if (!client || !user || !window.MeloralabSync || resolving || deletingAccount) return false;
     if (syncTask) { again = true; return syncTask; }
     const id = user.id, token = epoch;
     cleanEpoch = -1;
@@ -367,7 +533,7 @@
     }).finally(()=>{ syncTask=null; if(again && user?.id===id && epoch===token){again=false;scheduleSync();} });
     return syncTask;
   }
-  function scheduleSync() { clearTimeout(syncTimer); if (syncTask || resolving) again=true; else syncTimer=setTimeout(syncNow,700); }
+  function scheduleSync() { clearTimeout(syncTimer); if (syncTask || resolving || deletingAccount) again=true; else syncTimer=setTimeout(syncNow,700); }
   function conflictValue(values, item) {
     return definitions[item.dataset].collection ? values[item.dataset]?.find(row=>row.id===item.id) : values[item.dataset];
   }
@@ -436,9 +602,17 @@
     }
   }
   window.MeloralabAccountSync = {getState,resolveConflict,isDiaryDeletionConfirmed};
-  function clearUserCache(id, confirmed) {
+  function clearUserCache(id, confirmed, includeDishes = false) {
     if (!confirmed) return false;
-    for (const key of Object.values(keys).concat(undoKey,diaryBackupKey)) localStorage.removeItem(prefix(id)+key);
+    const scope = prefix(id);
+    if (includeDishes) {
+      for (let index = localStorage.length - 1; index >= 0; index--) {
+        const key = localStorage.key(index);
+        if (key?.startsWith(scope)) localStorage.removeItem(key);
+      }
+      return true;
+    }
+    for (const key of [...Object.values(keys), undoKey, diaryBackupKey]) localStorage.removeItem(scope + key);
     localStorage.removeItem(baseKey(id));
     localStorage.removeItem(conflictKey(id));
     return true;
@@ -485,8 +659,8 @@
   async function logout(removeCopy = false) {
     if (!user || !client || busy || resolving) return false;
     if (removeCopy && (cleanEpoch !== epoch || !confirm(tr(
-      "Удалить данные этого аккаунта из браузера? Записи в аккаунте и гостевые данные останутся.",
-      "Kontodaten aus diesem Browser löschen? Daten im Konto und Gastdaten bleiben erhalten."
+      "Удалить синхронизированную копию аккаунта из браузера? Облачные записи, гостевые данные и локальные блюда останутся.",
+      "Synchronisierte Kontokopie aus diesem Browser löschen? Cloud-Daten, Gastdaten und lokale Gerichte bleiben erhalten."
     )))) return false;
     const id=user.id, token=epoch;
     busy=true; clearTimeout(syncTimer);
@@ -571,10 +745,24 @@
     } catch(error) { if(user?.id===id && epoch===token) { showAccount();status(friendlyError(error),"error"); } }
     finally {busy=false;if(button)button.disabled=false;}
   }
+  function exportSnapshot(id) {
+    const rawDishes = localStorage.getItem(prefix(id) + dishesKey);
+    let dishes;
+    if (rawDishes !== null) {
+      try { dishes = { dishes: JSON.parse(rawDishes) }; }
+      catch { dishes = { dishesRaw: rawDishes }; }
+    }
+    return {
+      version: 1, exportedAt: new Date().toISOString(), ...readValues(id),
+      syncBase: readBase(id),
+      conflicts: JSON.parse(localStorage.getItem(conflictKey(id)) || "null"),
+      ...dishes
+    };
+  }
   function exportData() {
-    if(!user)return;
+    if (!user) return;
     try {
-      const data={version:1,exportedAt:new Date().toISOString(),...readValues(user.id),syncBase:readBase(user.id),conflicts:JSON.parse(localStorage.getItem(prefix(user.id)+"foodlab-sync-conflicts-v1")||"null")};
+      const data = exportSnapshot(user.id);
       const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
       const a=document.createElement("a");a.href=url;a.download="melora-export.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
     } catch(error) {status(friendlyError(error),"error");}

@@ -9,8 +9,9 @@ function setup() {
   vm.runInContext(`
     globalThis.window=globalThis;
     const memory=new Map();
-    globalThis.localStorage={getItem:k=>memory.has(k)?memory.get(k):null,setItem:(k,v)=>memory.set(k,String(v)),removeItem:k=>memory.delete(k)};
-    globalThis.document={getElementById:()=>null,currentScript:null,documentElement:{lang:'ru'}};
+    globalThis.localStorage={get length(){return memory.size;},key:index=>[...memory.keys()][index]??null,getItem:k=>memory.has(k)?memory.get(k):null,setItem:(k,v)=>memory.set(k,String(v)),removeItem:k=>memory.delete(k)};
+    globalThis.ui={};
+    globalThis.document={getElementById:id=>ui[id]??null,currentScript:null,documentElement:{lang:'ru'}};
     globalThis.Event=class{constructor(type){this.type=type;}};globalThis.CustomEvent=class extends Event{constructor(type,opts){super(type);this.detail=opts?.detail;}};
     globalThis.events=[];globalThis.dispatchEvent=event=>events.push(event);
     globalThis.addEventListener=()=>{};
@@ -22,7 +23,9 @@ function setup() {
     globalThis.fail=false;globalThis.race=false;globalThis.inflight=false;globalThis.writes=0;
     let revision=1;
     globalThis.authMode="ok";globalThis.signOutCalls=0;
+    globalThis.deletions=[];globalThis.deleteError=null;globalThis.delayDelete=null;globalThis.sessionUser="a";
     globalThis.clientMock={auth:{
+      async getSession(){return {data:{session:{user:{id:sessionUser},access_token:"jwt-"+sessionUser}},error:null};},
       stopAutoRefresh(){}, onAuthStateChange(){return {data:{subscription:{unsubscribe(){}}}};},
       async signOut(opts){
         signOutCalls++;
@@ -31,7 +34,11 @@ function setup() {
         if(authMode!=="ok")return {error:new Error("network")};
         return {error:null};
       }
-    },from(table){
+    },functions:{async invoke(name,options){
+      deletions.push([name,options.method,options.headers.Authorization]);
+      if(delayDelete)await delayDelete;
+      return deleteError ? {error:deleteError} : {data:{data:{deleted:true}},error:null};
+    }},from(table){
       let operation='select',payload,filters=[],start=0,end=Infinity;
       const q={select(){return this},eq(k,v){filters.push(r=>r[k]===v);return this},order(){return this},range(a,b){start=a;end=b;return this},update(v){operation='update';payload=v;return this},insert(v){operation='insert';payload=v;return this},then(resolve,reject){
         try{
@@ -52,7 +59,7 @@ function setup() {
   assert.equal(source.split(marker).length,2);
   source=source.replace("  ensureUI();","  // Headless UI.");
   assert.ok(source.includes("  initialize();"));
-  source=source.replace("  initialize();","  globalThis.api={syncNow,clearUserCache,onAuthChange,logout,bind(){client=clientMock;user={id:'a'};}};api.bind();");
+  source=source.replace("  initialize();","  globalThis.api={syncNow,clearUserCache,onAuthChange,logout,deleteAccount,exportSnapshot,bind(){client=clientMock;user={id:'a',email:'Owner@example.test'};}};api.bind();");
   vm.runInContext(source,context);
   return code=>vm.runInContext(code,context);
 }
@@ -186,4 +193,139 @@ test("a network error during sign-out cannot authorize local copy removal",async
   assert.equal(await run("api.logout(true)"),true);
   assert.equal(run("MeloralabAccountSync.getState().scope"),null);
   assert.equal(run("localStorage.getItem('foodlab-user:a:foodlab-free-notes-v1')"),"old");
+});
+
+test("only a confirmed baseline exposes logout with cache removal", async () => {
+  const run = setup();
+  run("ui.accountLogoutDelete={}; MeloralabStore.setItem('foodlab-nutrition-diary-v1',JSON.stringify({version:2,entries:[]}))");
+  assert.equal(run("ui.accountLogoutDelete.hidden"), true);
+  assert.equal(await run("api.syncNow()"), true);
+  assert.equal(run("ui.accountLogoutDelete.hidden"), false);
+  run("MeloralabStore.setItem('foodlab-free-notes-v1','another change')");
+  assert.equal(run("ui.accountLogoutDelete.hidden"), true);
+});
+
+test("dishes are scoped, exported and never counted as pending cloud data", async () => {
+  const run = setup();
+  assert.equal(await run("api.syncNow()"), true);
+  run(`localStorage.setItem('foodlab-dishes-v1','guest dishes');
+    MeloralabStore.setItem('foodlab-dishes-v1',JSON.stringify({version:1,items:[{id:'dish-a'}]}))`);
+  assert.equal(run("api.exportSnapshot('a').dishes.items[0].id"), "dish-a");
+  assert.equal(run("MeloralabAccountSync.getState().datasets.dishes"), undefined);
+  assert.equal(await run("api.syncNow()"), true);
+  assert.equal(run("writes"), 0);
+  await run("api.onAuthChange({id:'b'})");
+  assert.equal(run("MeloralabStore.getItem('foodlab-dishes-v1')"), null);
+  await run("api.onAuthChange(null)");
+  assert.equal(run("MeloralabStore.getItem('foodlab-dishes-v1')"), "guest dishes");
+});
+
+test("export includes the stored baseline and both versions of diary conflicts", async () => {
+  const run = setup();
+  await diaryConflict(run);
+  const data = run("api.exportSnapshot('a')");
+  assert.equal(data.syncBase.diary[0].grams, 100);
+  assert.equal(data.conflicts.items[0].local.grams, 150);
+  assert.equal(data.conflicts.items[0].remote.grams, 200);
+});
+
+test("manual diary data round-trips through cloud without inventing missing values", async () => {
+  const run = setup();
+  await run("api.syncNow()");
+  const entry = { id: "manual", source: "manual", name: "Soup", kcal: 120, p: null, fat: 0, day: "2026-11-29", meal: "lunch" };
+  run(`const entry = ${JSON.stringify(entry)};
+    localStorage.setItem('foodlab-user:a:foodlab-nutrition-diary-v1', JSON.stringify({version:2,entries:[...api.exportSnapshot('a').diary,entry]}));`);
+  assert.equal(await run("api.syncNow()"), true);
+  assert.deepEqual(JSON.parse(run("JSON.stringify(db.diary_entries.find(row=>row.entry_id==='manual').data)")), entry);
+  run("localStorage.removeItem('foodlab-user:a:foodlab-nutrition-diary-v1'); localStorage.removeItem('foodlab-user:a:foodlab-sync-base-v1')");
+  assert.equal(await run("api.syncNow()"), true);
+  assert.deepEqual(JSON.parse(run("JSON.stringify(api.exportSnapshot('a').diary.find(row=>row.id==='manual'))")), entry);
+});
+
+test("deletion refuses invalid confirmation, offline state and a changed authentication session", async () => {
+  const run = setup();
+  assert.equal(await run("api.deleteAccount('wrong', true)"), false);
+  run("navigator.onLine=false");
+  assert.equal(await run("api.deleteAccount('УДАЛИТЬ', true)"), false);
+  run("navigator.onLine=true; sessionUser='b'");
+  assert.equal(await run("api.deleteAccount('УДАЛИТЬ', true)"), false);
+  assert.equal(run("deletions.length"), 0);
+  assert.equal(run("MeloralabAccountSync.getState().scope"), "a");
+});
+
+test("deletion failure retains the signed-in account and local copy", async () => {
+  const run = setup();
+  run("MeloralabStore.setItem('foodlab-free-notes-v1','pending');deleteError=new Error('upstream')");
+  assert.equal(await run("api.deleteAccount('owner@example.test',true)"), false);
+  assert.equal(run("deletions.length"), 1);
+  assert.equal(run("deletions[0].join(' ')"), "delete-account POST Bearer jwt-a");
+  assert.equal(run("MeloralabAccountSync.getState().scope"), "a");
+  assert.equal(run("MeloralabStore.getItem('foodlab-free-notes-v1')"), "pending");
+});
+
+test("successful deletion logs out without clearing the browser copy by default", async () => {
+  const run = setup();
+  run("document.documentElement.lang='de'; MeloralabStore.setItem('foodlab-free-notes-v1','keep')");
+  assert.equal(await run("api.deleteAccount('löschen')"), true);
+  assert.equal(run("MeloralabAccountSync.getState().signedIn"), false);
+  assert.equal(run("localStorage.getItem('foodlab-user:a:foodlab-free-notes-v1')"), "keep");
+  assert.equal(run("signOutCalls"), 0);
+});
+
+test("double submit sends one request and deleting with a cache choice preserves other scopes", async () => {
+  const run = setup();
+  await run("api.syncNow()");
+  run(`for (const key of ['foodlab-free-notes-v1','foodlab-dishes-v1','foodlab-diary-undo-v1','foodlab-sync-conflicts-v1','old-scoped-key']) {
+    localStorage.setItem('foodlab-user:a:'+key,'mine');
+    localStorage.setItem('foodlab-user:b:'+key,'other');
+    localStorage.setItem(key,'guest');
+  }
+  delayDelete=new Promise(resolve=>{globalThis.finishDelete=resolve});`);
+  const first = run("api.deleteAccount('УДАЛИТЬ',true)");
+  assert.equal(await run("api.deleteAccount('УДАЛИТЬ',true)"), false);
+  run("finishDelete()");
+  assert.equal(await first, true);
+  assert.equal(run("deletions.length"), 1);
+  assert.equal(run("MeloralabAccountSync.getState().signedIn"), false);
+  for (const key of ["foodlab-free-notes-v1","foodlab-dishes-v1","foodlab-diary-undo-v1","foodlab-sync-conflicts-v1","old-scoped-key","foodlab-sync-base-v1"]) {
+    assert.equal(run(`localStorage.getItem('foodlab-user:a:${key}')`), null);
+    if (key !== "foodlab-sync-base-v1") {
+      assert.equal(run(`localStorage.getItem('foodlab-user:b:${key}')`), "other");
+      assert.equal(run(`localStorage.getItem('${key}')`), "guest");
+    }
+  }
+});
+
+test("deletion response for the old account does not sign out a different current account", async () => {
+  const run = setup();
+  run(`delayDelete=new Promise(resolve=>{globalThis.finishDelete=resolve});
+    localStorage.setItem('foodlab-user:b:foodlab-dishes-v1','other-account');`);
+  const first = run("api.deleteAccount('УДАЛИТЬ',true)");
+  while (!run("deletions.length")) await Promise.resolve();
+  await run("api.onAuthChange({id:'b'})");
+  run("finishDelete()");
+  assert.equal(await first, true);
+  assert.equal(run("MeloralabAccountSync.getState().scope"), "b");
+  assert.equal(run("MeloralabStore.getItem('foodlab-dishes-v1')"), "other-account");
+});
+
+test("a local deletion and another device's edit remain an explicit conflict", async () => {
+  const run = setup();
+  assert.equal(await run("api.syncNow()"), true);
+  run(setDiary(null));
+  run("db.diary_entries[0].data.grams=250; db.diary_entries[0].updated_at='device-b'");
+  assert.equal(await run("api.syncNow()"), false);
+  assert.equal(run("db.diary_entries[0].deleted_at"), null);
+  assert.equal(run("MeloralabAccountSync.getState().conflicts[0].local"), undefined);
+  assert.equal(run("MeloralabAccountSync.getState().conflicts[0].remote.grams"), 250);
+});
+
+test("corrupt local dishes cannot block exporting the synchronized account data", async () => {
+  const run = setup();
+  assert.equal(await run("api.syncNow()"), true);
+  run("MeloralabStore.setItem('foodlab-dishes-v1','partial JSON')");
+  const snapshot = run("api.exportSnapshot('a')");
+  assert.equal(snapshot.dishesRaw, "partial JSON");
+  assert.equal(snapshot.diary[0].id, "one");
+  assert.equal(snapshot.syncBase.diary[0].id, "one");
 });
