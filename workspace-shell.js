@@ -40,8 +40,7 @@
   }
 
   function showCatalog() {
-    window.MeloralabNavigation.showCatalog(false);
-    document.querySelector("#catalog").scrollIntoView({ block: "start" });
+    window.MeloralabNavigation.showProducts();
   }
 
   sidebar.addEventListener("click", event => {
@@ -51,7 +50,7 @@
     if (action === "language") return languageButton.click();
     if (action === "account") return document.querySelector("#accountBtn").click();
     if (action === "overview") {
-      window.MeloralabNavigation.showCatalog(false);
+      showCatalog();
       window.scrollTo({ top: 0 });
     } else if (action === "products") showCatalog();
     else if (action === "favorites") document.querySelector("#navFavorites").click();

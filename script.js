@@ -171,7 +171,7 @@ function renderSelect(){let s=$("#foodSelect"),old=s.value;s.innerHTML=data.map(
 function calc(){let f=data.find(x=>x.id===$("#foodSelect").value)||data[0],g=Math.max(0,Math.min(5000,Number($("#grams").value)||0)),m=g/100;$("#result").innerHTML=`<small>${t("portionResult")} · ${g} g</small><strong>${scaledMetric(f.cal,m,0)} kcal</strong><small>${scaledMetric(f.cal,m*4.184,0)} ${t("kJ")}</small><div class="macros"><div class="macro"><strong>${scaledMetric(f.p,m)} g</strong><span>${t("protein")}</span></div><div class="macro"><strong>${scaledMetric(f.fat,m)} g</strong><span>${t("fat")}</span></div><div class="macro"><strong>${scaledMetric(f.carb,m)} g</strong><span>${t("carbs")}</span></div></div>`}
 let openProductKey="",openProductRecord=null;
 const modalFocus = window.MeloralabModalFocus;
-function openProduct(key, trigger = document.activeElement){let f=findProductByKey(key)||(openProductRecord&&openProductKey===key?openProductRecord:null),ru=lang==="ru";if(!f)return;openProductKey=key;openProductRecord=f;$("#modalContent").innerHTML=`<div class="kicker">${t(catKey[f.cat]||"catOther")}</div><div class="workspace-modal-art">${productArt(f)}</div><div class="modal-title-row"><h2 class="modal-title" id="modalTitle">${esc(ru?(f.ru||f.de):(f.de||f.ru))}</h2>${favoriteButton(f,"modal-favorite")}</div><div class="modal-sub">${esc(ru?(f.de||f.ru):(f.ru||f.de))}</div><div class="modal-cols"><div><h4>${t("description")}</h4><p>${esc(ru?(f.descRu||""):(f.descDe||""))}</p><h4>${t("allergens")}</h4><p>${esc(ru?(f.allRu||""):(f.allDe||""))}</p><h4>${t("storage")}</h4><p>${esc(ru?(f.storeRu||""):(f.storeDe||""))}</p></div><div><h4>${t("energy")} · 100 g</h4><table class="nutri-table"><tr><td>${t("energy")}</td><td>${displayMetric(f.cal,0)} kcal</td></tr><tr><td>${t("protein")}</td><td>${displayMetric(f.p,1)} g</td></tr><tr><td>${t("fat")}</td><td>${displayMetric(f.fat,1)} g</td></tr><tr><td>${t("carbs")}</td><td>${displayMetric(f.carb,1)} g</td></tr></table><h4 style="margin-top:18px">${t("production")}</h4><p>${esc(ru?(f.procRu||""):(f.procDe||""))}</p></div></div><div class="disclaimer">${esc(t("sourceNote"))}</div>`;
+function openProduct(key, trigger = document.activeElement){let f=findProductByKey(key)||(openProductRecord&&openProductKey===key?openProductRecord:null),ru=lang==="ru";if(!f)return;openProductKey=key;openProductRecord=f;$("#modalContent").innerHTML=`<div class="kicker">${t(catKey[f.cat]||"catOther")}</div><div class="workspace-modal-art">${productArt(f)}</div><div class="modal-title-row"><h2 class="modal-title" id="modalTitle">${esc(ru?(f.ru||f.de):(f.de||f.ru))}</h2>${favoriteButton(f,"modal-favorite")}</div><div class="modal-sub">${esc(ru?(f.de||f.ru):(f.ru||f.de))}</div><div class="modal-cols"><div><h4>${t("description")}</h4><p>${esc(ru?(f.descRu||""):(f.descDe||""))}</p><h4>${t("allergens")}</h4><p>${esc(ru?(f.allRu||""):(f.allDe||""))}</p><h4>${t("storage")}</h4><p>${esc(ru?(f.storeRu||""):(f.storeDe||""))}</p></div><div><h4>${t("energy")} · 100 g</h4><table class="nutri-table"><tr><td>${t("energy")}</td><td>${displayMetric(f.cal,0)} kcal</td></tr><tr><td>${t("protein")}</td><td>${displayMetric(f.p,1)} g</td></tr><tr><td>${t("fat")}</td><td>${displayMetric(f.fat,1)} g</td></tr><tr><td>${t("carbs")}</td><td>${displayMetric(f.carb,1)} g</td></tr></table><h4 style="margin-top:18px">${t("production")}</h4><p>${esc(ru?(f.procRu||""):(f.procDe||""))}</p></div></div><div class="disclaimer">${esc(t("sourceNote"))}</div><div class="modal-actions">${comparison.cardButton(f)}<button type="button" class="btn" data-modal-portion>${t("portionCalculate")}</button></div>`;
   const modal = $("#modal");
   if (modal.classList.contains("show")) return;
   modal.removeAttribute("aria-hidden");
@@ -181,6 +181,15 @@ function openProduct(key, trigger = document.activeElement){let f=findProductByK
   modalFocus.open(modal, trigger);
   $("#closeModal").focus();
 }
+$("#modalContent").addEventListener("click", event => {
+  const compare = event.target.closest("[data-compare-id]");
+  if (compare) { comparison.change(compare.dataset.compareId); return; }
+  const portion = event.target.closest("[data-modal-portion]");
+  if (!portion) return;
+  const id = openProductRecord?.id || openProductKey;
+  closeProduct();
+  if (id) window.MeloralabNavigation.openCalculator({ productId: id, grams: 100, trigger: portion });
+});
 function closeProduct() {
   const modal = $("#modal");
   if (!modal.classList.contains("show")) return;
@@ -1265,6 +1274,12 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     toggleMore(false);
     return restore && restoreCatalogState();
   }
+  function showProducts() {
+    clearCatalogReturnState();
+    setCatalogFilters('all', false);
+    showCatalog(false);
+    $('catalog').scrollIntoView({ block: 'start', behavior: 'instant' });
+  }
   function openCatalog(focusId) {
     if (focusId) clearCatalogReturnState();
     const restored = showCatalog(!focusId);
@@ -1329,7 +1344,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     teaPage.hidden = true;
     if (teaReturn === 'diary') showDiary(); else showCatalog();
   }
-  window.MeloralabNavigation = { openCalculator, openDiary, showCatalog };
+  window.MeloralabNavigation = { openCalculator, openDiary, showCatalog, showProducts };
   document.addEventListener('meloralab:open-calculator', event => openCalculator(event.detail || {}));
   document.addEventListener('meloralab:open-diary', event => openDiary(event.detail || {}));
   document.addEventListener('click', event => {

@@ -78,7 +78,7 @@ body.drawer-open,body.product-modal-open{overflow:hidden}
 @media(max-width:420px){.note-head{display:block}.note-form{grid-template-columns:1fr 1fr}.note-form button{grid-column:1/-1}}
 
 
-/* Separate tea corner — intentionally isolated from the meloralab catalogue */
+/* Separate tea corner вЂ” intentionally isolated from the meloralab catalogue */
 .tea-page[hidden]{display:none!important}.tea-page{min-height:calc(100vh - 70px);background:#f5eee5;color:#3a302b;padding:26px 0 60px}
 .tea-wrap{width:min(1060px,calc(100% - 34px));margin:auto}.tea-topline{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px}
 .tea-back{border:1px solid #ded1c2;background:#f4e6d3;border-radius:99px;padding:9px 14px;color:#55453a;cursor:pointer}.tea-count{font-size:12px;color:#8c7868}
@@ -172,7 +172,7 @@ section{scroll-margin-top:calc(82px + env(safe-area-inset-top,0px))}
 }
 
 
-/* meloralab 1.6.1 — responsive and interaction hardening */
+/* meloralab 1.6.1 вЂ” responsive and interaction hardening */
 :root{scroll-padding-top:88px}
 html,body{max-width:100%;overflow-x:hidden}
 body{ -webkit-text-size-adjust:100%; }
@@ -203,7 +203,7 @@ input,select,textarea{font:inherit;max-width:100%}
 
 
 
-/* meloralab 1.5.1 — robust mobile menu interaction */
+/* meloralab 1.5.1 вЂ” robust mobile menu interaction */
 header{position:fixed;top:0;left:0;right:0;width:100%;z-index:70;padding-top:env(safe-area-inset-top,0px)}
 .drawer-backdrop{z-index:82;pointer-events:none}
 .drawer-backdrop.show{pointer-events:auto}
@@ -1514,3 +1514,86 @@ body .diary-page #diaryList .btn:active { background: var(--green2); }
   body > header .nav :is(.brand,.account-btn,.lang,.calculator-nav) { padding-inline: var(--space-1); }
   body > header .nav .brand { gap: var(--space-1); font-size: 1rem; }
 }
+
+/* ---- Workspace reconciliation pass: finish the Codex redesign ---- */
+
+/* Legacy hero decoration (torn paper flag) */
+body .hero::after { display: none; }
+
+/* Card children must fill the card: titles left aligned, macros full width */
+body #catalog .product { align-items: stretch; }
+body #catalog .product > * { min-width: 0; }
+body #catalog .product .macros,
+body #catalog .product .product-card-actions { width: 100%; }
+
+/* Secondary actions return to workspace surfaces instead of the warm palette */
+body .btn.ghost { background: var(--paper); border: 1px solid var(--outline); color: var(--green); }
+body .btn.ghost:hover { background: var(--sage); border-color: var(--green); color: var(--green); }
+body :is(#dishCreateInCalculator, #calculatorOpenDiary, #dishBack, #dishSaveUse, #dishExport, #dishImport) {
+  background: var(--paper); color: var(--green); border: 1px solid var(--outline);
+}
+body :is(#dishCreateInCalculator, #calculatorOpenDiary, #dishBack, #dishSaveUse, #dishExport, #dishImport):hover {
+  background: var(--sage); border-color: var(--green);
+}
+body #repeatQuick { background: var(--paper); color: var(--ink); border: 1px solid var(--outline); }
+body #repeatQuick:hover { background: var(--sage); border-color: var(--green); color: var(--green); }
+body .note-clear { background: var(--paper); border: 1px solid var(--outline); color: var(--muted); }
+body .note-clear:hover { background: var(--sage); border-color: var(--green); color: var(--green); }
+body :is(.calculator-context, #calculatorSummaryContext, .tea-rec) { color: var(--muted); }
+body .footer :is(p, span, small, strong, label, a, li) { color: var(--muted); }
+body .footer a:hover { color: var(--green); }
+body .catalog-skip-link { background: var(--paper); color: var(--ink); border: 1px solid var(--outline); }
+body .account-btn, body header .account-btn { background: var(--paper); border: 1px solid var(--outline); color: var(--green); }
+body .favorite-filter.active svg { color: currentColor; }
+
+/* Diary uses the workspace palette instead of the paper theme */
+.diary-page {
+  --diary-paper: var(--bg);
+  --diary-panel: var(--paper);
+  --diary-entry: var(--bg);
+  --diary-control: var(--paper);
+  --diary-hover: var(--sage);
+  --diary-ink: var(--ink);
+  --diary-muted: var(--muted);
+  --diary-border: var(--line);
+  --diary-accent: var(--green);
+  --diary-danger: var(--rust);
+  background-image: none;
+}
+
+/* Overview hero: compact, two-line headline, no oversized showcase */
+#home .hero h1 { font-size: clamp(1.9rem, 3.2vw, 2.6rem); line-height: 1.08; letter-spacing: -.03em; }
+body .hero { grid-template-columns: minmax(0, 1.1fr) minmax(200px, .6fr); gap: var(--space-6); align-items: center; }
+body .hero .lead { max-width: 44ch; }
+body .hero-guide { color: var(--green); }
+body .hero-art { height: 200px; min-height: 0; border-radius: var(--card-radius); background: var(--sage); }
+body .hero-art::before, body .hero-art::after { display: none; }
+body .calculator-context { background: var(--bg); border: 1px solid var(--line); color: var(--ink); }
+
+
+
+/* Very narrow phones: keep the compact header readable without clipping labels */
+@media (max-width: 360px) {
+  body > header .nav { gap: var(--space-1); width: calc(100% - 12px); }
+  body > header .nav :is(.account-btn, .lang, .calculator-nav) {
+    font-size: .6875rem; padding-inline: 5px; min-height: 34px;
+  }
+  body > header .nav .brand { font-size: 1rem; gap: 5px; }
+  body > header .mark { width: 28px; height: 28px; border-radius: 9px; font-size: 15px; }
+}
+
+/* Product panel actions from the reference: compare + portion */
+body #modalContent .modal-actions {
+  position: sticky; bottom: 0; display: flex; gap: var(--space-2); align-items: stretch;
+  margin-top: var(--space-4); padding-top: var(--space-3);
+  background: var(--paper); border-top: 1px solid var(--line);
+}
+body #modalContent .modal-actions :is(.portion-action, .btn) {
+  flex: 1 1 auto; min-height: 44px; padding: 10px 14px; font: 600 .8125rem var(--workspace-font);
+  border: 1px solid var(--outline); border-radius: var(--control-radius);
+  background: var(--paper); color: var(--green); cursor: pointer;
+}
+body #modalContent .modal-actions .portion-action { background: var(--green); border-color: var(--green); color: var(--paper); }
+body #modalContent .modal-actions .portion-action[aria-pressed=true] { background: var(--green2); border-color: var(--green2); color: var(--paper); }
+body #modalContent .modal-actions .btn { background: var(--paper); border-color: var(--outline); color: var(--green); }
+body #modalContent .modal-actions .btn:hover { background: var(--sage); border-color: var(--green); }

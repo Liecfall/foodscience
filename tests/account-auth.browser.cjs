@@ -56,9 +56,18 @@ async function browse(browseTest, { width = 1280, height = 850, signedIn = false
   }
 }
 
+const accountEntry = page => page.locator('#workspaceSidebar [data-workspace="account"]');
+
+async function openAccount(page) {
+  const entry = accountEntry(page);
+  if (await entry.isVisible()) return entry.click();
+  return page.locator("#accountBtn").click();
+}
+
 test("account preserves email across all modes and a failed submission", async () => {
   await browse(async page => {
-    await page.locator("#accountBtn").click();
+    const fromSidebar = await accountEntry(page).isVisible();
+    await openAccount(page);
     const email = page.locator("#authEmail");
     const password = page.locator("#authPassword");
     await email.fill("reader@example.test");
@@ -80,7 +89,8 @@ test("account preserves email across all modes and a failed submission", async (
     assert.equal(await password.inputValue(), "");
     await page.keyboard.press("Escape");
     assert.equal(await page.locator("#accountDialog").evaluate(dialog => dialog.open), false);
-    assert.equal(await page.locator(":focus").getAttribute("id"), "accountBtn");
+    if (fromSidebar) assert.equal(await page.locator(":focus").getAttribute("data-workspace"), "account");
+    else assert.equal(await page.locator(":focus").getAttribute("id"), "accountBtn");
   });
 });
 
@@ -106,7 +116,7 @@ test("account deletion uses explicit confirmation and preserves the local copy b
       window.MeloralabStore.setItem("foodlab-dishes-v1", '{"version":1,"items":[]}');
       localStorage.setItem("foodlab-free-notes-v1", "guest copy");
     });
-    await page.locator("#accountBtn").click();
+    await openAccount(page);
     await page.locator("#accountDelete").click();
     const confirm = page.locator("#accountDeleteConfirm");
     const submit = page.locator("#accountDeleteSubmit");
