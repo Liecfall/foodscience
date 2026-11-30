@@ -6,7 +6,7 @@
     dishes: ["Мои блюда", "Meine Gerichte"],
     own: ["Моё блюдо", "Eigenes Gericht"],
     back: ["Назад к списку", "Zurück zur Liste"],
-    intro: ["Сохранённые рецептуры: состав, масса и пищевая ценность. Данные хранятся в этом браузере и синхронизируются с аккаунтом.", "Gespeicherte Rezepte: Zutaten, Gewicht und Nährwerte. Die Daten liegen in diesem Browser und werden mit dem Konto synchronisiert."],
+    intro: ["Сохранённые рецептуры: состав, масса и пищевая ценность. Хранятся в этом браузере и входят в экспорт данных аккаунта.", "Gespeicherte Rezepte: Zutaten, Gewicht und Nährwerte. Sie liegen in diesem Browser und sind im Datenexport des Kontos enthalten."],
     search: ["Поиск по блюдам", "Gerichte suchen"],
     searchEmpty: ["Ничего не найдено. Измени запрос.", "Nichts gefunden. Ändere die Suche."],
     ingredientsCount: ["ингредиентов", "Zutaten"],
