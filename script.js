@@ -110,7 +110,7 @@ const foodIconGroups=[
  ["sushi.png",["🍣"]],["pancakes.png",["🥞"]],["ice-cream.png",["🍨"]],["prepared.png",["🍫","🍪","🍬"]]
 ];
 const emojiIllustrations=Object.fromEntries(foodIconGroups.flatMap(([file,emojis])=>emojis.map(emoji=>[emoji,file])));
-function productArt(f){const src=productIllustrations[f.id]||emojiIllustrations[f.emoji];return src?`<img class="product-art" src="assets/meloralab-watercolor/icons/${src}" alt="" loading="lazy" decoding="async">`:`<span class="product-icon-fallback">${esc(f.emoji||"📦")}</span>`}
+function productArt(f){const soft=window.MeloraImages?.product(f.id);const legacy=productIllustrations[f.id]||emojiIllustrations[f.emoji];const src=soft||(legacy?`assets/meloralab-watercolor/icons/${legacy}`:"");if(!src)return `<span class="product-icon-fallback">${esc(f.emoji||"📦")}</span>`;return `<img class="product-art${soft?" product-art--soft":""}" src="${src}" alt="" width="256" height="256" loading="lazy" decoding="async">`}
 function renderCatalogControls(query, count) {
   const categoryActive = activeCat !== "all";
   const allCategories = $("#catalogAllCategories");
@@ -1157,10 +1157,14 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   const savedCategory=cats.indexOf(savedFilters.teaCategory);
   category.value=savedCategory<0?"all":String(savedCategory);
  }
+ function teaArt(row){
+  const src=window.MeloraImages?.tea(TEAS.indexOf(row));
+  return src?`<img class="tea-art" src="${src}" alt="" width="256" height="256" loading="lazy" decoding="async">`:`<span aria-hidden="true">🍵</span>`;
+ }
  function render(){
   const selected=category.value==='all'?'all':cats[Number(category.value)];
   const list=findTea(search.value,selected);
-  grid.innerHTML=list.map(x=>`<article class="tea-card"><div class="tea-card-top"><div><div class="tea-group">${ru()?x[0]:x[1]}</div><h3>${ru()?x[2]:x[3]}</h3><div class="tea-de" lang="${ru()?"de":"ru"}">${ru()?x[3]:x[2]}</div></div><span aria-hidden="true">🍵</span></div><p lang="ru">${x[4]}</p><div class="tea-rec"><b>${tr('Рекомендация:','Empfehlung:')}</b> <span lang="ru">${x[5]}</span></div></article>`).join('');
+  grid.innerHTML=list.map(x=>`<article class="tea-card"><div class="tea-card-top"><div><div class="tea-group">${ru()?x[0]:x[1]}</div><h3>${ru()?x[2]:x[3]}</h3><div class="tea-de" lang="${ru()?"de":"ru"}">${ru()?x[3]:x[2]}</div></div>${teaArt(x)}</div><p lang="ru">${x[4]}</p><div class="tea-rec"><b>${tr('Рекомендация:','Empfehlung:')}</b> <span lang="ru">${x[5]}</span></div></article>`).join('');
   $id('teaCount').textContent=tr(list.length+' из '+TEAS.length+' чаёв',list.length+' von '+TEAS.length+' Tees');
   $id('teaEmpty').hidden=!!list.length;
  }
