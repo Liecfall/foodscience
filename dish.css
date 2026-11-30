@@ -7,7 +7,7 @@
   margin: 0;
   padding: .75rem;
   border: 1px solid var(--outline);
-  border-radius: 12px;
+  border-radius: var(--card-radius);
 }
 .dish-ingredient legend { padding-inline: .35rem; font-weight: 800; }
 .dish-field { display: grid; gap: .25rem; min-width: 0; }
@@ -18,9 +18,9 @@
   min-height: 44px;
   padding: .5rem .65rem;
   color: var(--ink);
-  background: var(--bg);
+  background: var(--paper);
   border: 1px solid var(--outline);
-  border-radius: 9px;
+  border-radius: var(--control-radius);
   font: inherit;
   scroll-margin-block: 1rem;
 }
