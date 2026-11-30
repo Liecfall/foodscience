@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
-<link rel="stylesheet" href="style.css?v=melora-workspace-3">
+<link rel="stylesheet" href="style.css?v=melora-workspace-4">
 <link rel="stylesheet" href="account.css?v=3">
 <link rel="stylesheet" href="dish.css?v=2">
 </head><body>
@@ -109,6 +109,89 @@
 <div hidden aria-hidden="true"><select id="foodSelect"></select><input id="grams" type="number" value="150"><div id="result"></div></div>
 <section id="about"><div class="section-head"><div><div class="kicker">04 / ABOUT MELORA</div><h2 data-t="aboutTitle">Знания о еде без лишнего шума.</h2></div><p data-t="aboutDesc">MELORA — независимый образовательный проект о пищевых продуктах. Мы объясняем термины и помогаем ориентироваться в маркировке.</p></div><div class="detail-grid"><article class="info-card"><h3 data-t="trustTitle">Как мы работаем с данными</h3><ul><li data-t="trust1">Справочные значения обозначаются как ориентировочные.</li><li data-t="trust2">Данные конкретного бренда нужно сверять с его упаковкой.</li><li data-t="trust3">Информация о безопасности не заменяет официальные рекомендации и требования.</li></ul></article><article class="info-card"><h3 data-t="scopeTitle">Что будет дальше</h3><p data-t="scopeDesc">Следующие обновления расширят базу продуктов, добавят подробный справочник пищевых добавок, объяснения аллергенов и больше материалов о хранении.</p></article></div></section>
 </div></main>
+<section id="recipesPage" class="recipes-page" hidden aria-labelledby="recipesPageTitle">
+ <div class="wrap recipes-page-wrap">
+  <div class="recipes-head">
+   <div class="recipes-head-copy">
+    <div class="kicker">MELORA / RECIPES</div>
+    <h1 id="recipesPageTitle" tabindex="-1" data-dish-t="dishes">Мои блюда</h1>
+    <p data-dish-t="intro">Сохранённые рецептуры: состав, масса и пищевая ценность. Данные хранятся в этом браузере и синхронизируются с аккаунтом.</p>
+   </div>
+   <div class="recipes-toolbar">
+    <label class="recipes-search" for="dishSearch">
+     <i class="bi bi-search" aria-hidden="true"></i>
+     <input id="dishSearch" type="search" autocomplete="off" data-dish-placeholder="search" aria-label="Поиск по блюдам">
+    </label>
+    <div class="recipes-toolbar-actions">
+     <button type="button" class="btn" id="dishCreateInDiary" data-dish-t="create">Создать блюдо</button>
+     <button type="button" class="btn ghost" id="dishExport" data-dish-t="export">Экспорт JSON</button>
+     <button type="button" class="btn ghost" id="dishImport" data-dish-t="import">Импорт JSON</button>
+    </div>
+    <input type="file" id="dishImportFile" accept="application/json,.json" hidden>
+   </div>
+  </div>
+  <div id="dishListView">
+   <p id="dishListStatus" role="status"></p>
+   <ul id="dishList" class="dish-list"></ul>
+   <p id="dishEmpty" class="recipes-empty" hidden></p>
+   <div class="dish-actions recipes-list-actions">
+    <button type="button" class="btn ghost" id="dishUndo" data-dish-t="undo" hidden>Отменить удаление</button>
+   </div>
+  </div>
+  <section id="dishBuilder" class="dish-builder" aria-labelledby="dishBuilderTitle" hidden>
+  <button id="dishBack" type="button" class="btn ghost" data-dish-t="back">Назад к калькулятору</button>
+  <h2 id="dishBuilderTitle" data-dish-t="create">Создать блюдо</h2>
+  <form id="dishForm" novalidate>
+   <div class="dish-field">
+    <label for="dishTitleRu" data-dish-t="ru">Название (RU)</label>
+    <input name="ru" id="dishTitleRu" data-dish-field="ru" maxlength="80" aria-describedby="dishTitleRu-error">
+    <small class="calculator-error" id="dishTitleRu-error"></small>
+   </div>
+   <div class="dish-field">
+    <label for="dishTitleDe" data-dish-t="de">Название (DE, необязательно)</label>
+    <input name="de" id="dishTitleDe" data-dish-field="de" maxlength="80" aria-describedby="dishTitleDe-error">
+    <small class="calculator-error" id="dishTitleDe-error"></small>
+   </div>
+   <h3 data-dish-t="ingredients">Ингредиенты</h3>
+   <div id="dishIngredients"></div>
+   <div class="dish-actions">
+    <button type="button" class="btn ghost" data-dish-add-row="catalog" data-dish-t="catalogAdd">Продукт из каталога</button>
+    <button type="button" class="btn ghost" data-dish-add-row="custom" data-dish-t="customAdd">Свой ингредиент</button>
+   </div>
+   <p id="dishIngredientError" class="calculator-error" role="status"></p>
+   <div class="dish-field">
+    <label for="dishCookedMass" data-dish-t="cookedMass">Масса готового блюда, г (необязательно)</label>
+    <input id="dishCookedMass" name="cookedMass" inputmode="decimal" data-dish-field="cookedMass" aria-describedby="dishCookedHint dishCookedMass-error">
+    <small id="dishCookedHint" data-dish-t="cookedHint">Если при готовке вес меняется, укажи вес готового блюда.</small>
+    <small class="calculator-error" id="dishCookedMass-error"></small>
+   </div>
+   <div class="dish-field">
+    <label for="dishPortionMode" data-dish-t="portionMode">Размер порции по</label>
+    <select id="dishPortionMode" name="portionMode">
+     <option value="count" data-dish-t="count">Числу порций</option>
+     <option value="weight" data-dish-t="weight">Массе порции</option>
+    </select>
+   </div>
+   <div class="dish-field">
+    <label for="dishPortionCount" data-dish-t="portions">Число порций</label>
+    <input id="dishPortionCount" name="portions" value="1" inputmode="numeric" data-dish-field="portions" aria-describedby="dishPortionCount-error">
+    <small class="calculator-error" id="dishPortionCount-error"></small>
+   </div>
+   <div class="dish-field" hidden>
+    <label for="dishPortionMass" data-dish-t="portionMass">Масса порции, г</label>
+    <input id="dishPortionMass" name="portionMass" inputmode="decimal" data-dish-field="portionMass" aria-describedby="dishPortionMass-error">
+    <small class="calculator-error" id="dishPortionMass-error"></small>
+   </div>
+   <div id="dishNutrition" class="dish-nutrition"></div>
+   <div class="dish-actions">
+    <button type="submit" class="btn" data-dish-t="save">Сохранить блюдо</button>
+    <button type="submit" id="dishSaveUse" class="btn ghost" data-dish-t="saveUse">Сохранить и добавить в дневник</button>
+   </div>
+   <p id="dishBuilderStatus" role="status"></p>
+  </form>
+ </section>
+ </div>
+</section>
 <section id="teaPage" class="tea-page" hidden>
  <div class="tea-wrap">
   <div class="tea-topline"><button type="button" id="teaBack" class="tea-back">← <span data-ru="Назад к MELORA" data-de="Zurück zu MELORA">Назад к MELORA</span></button><span class="tea-count" id="teaCount" aria-live="polite">100 чаёв</span></div>
@@ -188,58 +271,7 @@
  </form>
  <form id="calculatorManualForm" class="calculator-manual-form" novalidate hidden></form>
  </section>
- <section id="dishBuilder" class="dish-builder" aria-labelledby="dishBuilderTitle" hidden>
-  <button id="dishBack" type="button" class="btn ghost" data-dish-t="back">Назад к калькулятору</button>
-  <h2 id="dishBuilderTitle" data-dish-t="create">Создать блюдо</h2>
-  <form id="dishForm" novalidate>
-   <div class="dish-field">
-    <label for="dishTitleRu" data-dish-t="ru">Название (RU)</label>
-    <input name="ru" id="dishTitleRu" data-dish-field="ru" maxlength="80" aria-describedby="dishTitleRu-error">
-    <small class="calculator-error" id="dishTitleRu-error"></small>
-   </div>
-   <div class="dish-field">
-    <label for="dishTitleDe" data-dish-t="de">Название (DE, необязательно)</label>
-    <input name="de" id="dishTitleDe" data-dish-field="de" maxlength="80" aria-describedby="dishTitleDe-error">
-    <small class="calculator-error" id="dishTitleDe-error"></small>
-   </div>
-   <h3 data-dish-t="ingredients">Ингредиенты</h3>
-   <div id="dishIngredients"></div>
-   <div class="dish-actions">
-    <button type="button" class="btn ghost" data-dish-add-row="catalog" data-dish-t="catalogAdd">Продукт из каталога</button>
-    <button type="button" class="btn ghost" data-dish-add-row="custom" data-dish-t="customAdd">Свой ингредиент</button>
-   </div>
-   <p id="dishIngredientError" class="calculator-error" role="status"></p>
-   <div class="dish-field">
-    <label for="dishCookedMass" data-dish-t="cookedMass">Масса готового блюда, г (необязательно)</label>
-    <input id="dishCookedMass" name="cookedMass" inputmode="decimal" data-dish-field="cookedMass" aria-describedby="dishCookedHint dishCookedMass-error">
-    <small id="dishCookedHint" data-dish-t="cookedHint">Если при готовке вес меняется, укажи вес готового блюда.</small>
-    <small class="calculator-error" id="dishCookedMass-error"></small>
-   </div>
-   <div class="dish-field">
-    <label for="dishPortionMode" data-dish-t="portionMode">Размер порции по</label>
-    <select id="dishPortionMode" name="portionMode">
-     <option value="count" data-dish-t="count">Числу порций</option>
-     <option value="weight" data-dish-t="weight">Массе порции</option>
-    </select>
-   </div>
-   <div class="dish-field">
-    <label for="dishPortionCount" data-dish-t="portions">Число порций</label>
-    <input id="dishPortionCount" name="portions" value="1" inputmode="numeric" data-dish-field="portions" aria-describedby="dishPortionCount-error">
-    <small class="calculator-error" id="dishPortionCount-error"></small>
-   </div>
-   <div class="dish-field" hidden>
-    <label for="dishPortionMass" data-dish-t="portionMass">Масса порции, г</label>
-    <input id="dishPortionMass" name="portionMass" inputmode="decimal" data-dish-field="portionMass" aria-describedby="dishPortionMass-error">
-    <small class="calculator-error" id="dishPortionMass-error"></small>
-   </div>
-   <div id="dishNutrition" class="dish-nutrition"></div>
-   <div class="dish-actions">
-    <button type="submit" class="btn" data-dish-t="save">Сохранить блюдо</button>
-    <button type="submit" id="dishSaveUse" class="btn ghost" data-dish-t="saveUse">Сохранить и добавить в дневник</button>
-   </div>
-   <p id="dishBuilderStatus" role="status"></p>
-  </form>
- </section>
+ 
 </aside>
 <section id="diaryPage" class="diary-page" hidden aria-labelledby="diaryPageTitle">
  <div class="wrap diary-page-wrap">
@@ -260,18 +292,7 @@
   <section class="diary-goal"><h2 data-t="goalTitle">Цель калорий (необязательно)</h2><small data-t="goalNote">Цель — общая настройка и не применяется задним числом.</small><label for="diaryGoal" data-t="goalLabel">ккал в день</label><input id="diaryGoal" type="number" min="1" max="100000"><div class="diary-goal-actions"><button id="diaryGoalSave" type="button" data-t="goalSave">Сохранить цель</button><button id="diaryGoalClear" type="button" data-t="goalClear">Убрать цель</button></div><div id="diaryGoalStatus"></div></section>
   <details class="diary-collapsible"><summary data-t="diaryWeek">Неделя</summary><p id="diaryWeekAnnouncement" class="visually-hidden" role="status"></p><div id="diaryWeek"></div></details>
   <section class="diary-recent-panel"><h2 data-t="recentProducts">Недавно добавленные</h2><div id="diaryRecent" class="diary-recent"></div></section>
-  <section class="diary-recent-panel dish-list-panel" aria-labelledby="dishListTitle">
-   <h2 id="dishListTitle" data-dish-t="dishes">Мои блюда</h2>
-   <p id="dishListStatus" role="status"></p>
-   <ul id="dishList" class="dish-list"></ul>
-   <div class="dish-actions">
-    <button type="button" class="btn" id="dishCreateInDiary" data-dish-t="create">Создать блюдо</button>
-    <button type="button" class="btn ghost" id="dishUndo" data-dish-t="undo" hidden>Отменить удаление</button>
-    <button type="button" class="btn ghost" id="dishExport" data-dish-t="export">Экспорт JSON</button>
-    <button type="button" class="btn ghost" id="dishImport" data-dish-t="import">Импорт JSON</button>
-    <input type="file" id="dishImportFile" accept="application/json,.json" hidden>
-   </div>
-  </section>
+  
   <details class="diary-collapsible diary-repeat-panel"><summary data-t="repeatPanel">Повторить приём пищи</summary><div class="diary-repeat-content"><button id="repeatQuick" type="button" data-t="repeatQuick">Повторить вчерашний завтрак</button><label for="repeatSourceDay" data-t="repeatSource">День-источник</label><input id="repeatSourceDay" type="date"><label for="repeatSourceMeal" data-t="meal">Приём пищи</label><select id="repeatSourceMeal"><option value="breakfast">Завтрак</option><option value="lunch">Обед</option><option value="dinner">Ужин</option><option value="snack">Перекус</option></select><div id="repeatPreview" class="repeat-preview"></div><label for="repeatTargetDay" data-t="repeatTarget">Добавить в день</label><input id="repeatTargetDay" type="date"><label for="repeatTargetMeal" data-t="meal">Приём пищи назначения</label><select id="repeatTargetMeal"><option value="">Выбери приём пищи</option><option value="breakfast">Завтрак</option><option value="lunch">Обед</option><option value="dinner">Ужин</option><option value="snack">Перекус</option></select><button id="repeatConfirm" class="btn" type="button" data-t="repeatConfirm">Повторить</button><small id="repeatMessage" aria-live="polite"></small></div></details>
   <section class="diary-notebook" id="diaryNotebook" aria-labelledby="diaryNotebookTitle">
    <div class="kicker">MELORA / NOTES</div><h2 id="diaryNotebookTitle" data-t="notebookTitle">Мой блокнот</h2>
@@ -313,9 +334,9 @@
 <script src="account-sync-ui.js?v=3" defer></script>
 <script src="modal-focus.js?v=1" defer></script>
 <script src="dish-logic.js?v=1" defer></script>
-<script src="dish-ui.js?v=1" defer></script>
-<script src="script.js?v=329" defer></script>
-<script src="workspace-shell.js?v=2" defer></script>
+<script src="dish-ui.js?v=2" defer></script>
+<script src="script.js?v=330" defer></script>
+<script src="workspace-shell.js?v=3" defer></script>
 <nav class="mobile-journal-nav" aria-label="Быстрая навигация" data-aria-label-ru="Быстрая навигация" data-aria-label-de="Schnellnavigation"><a href="#catalog" id="mobileCatalogNav"><span aria-hidden="true">⌕</span><small data-t="mobileCatalog">Каталог</small></a><button type="button" data-open-diary><span aria-hidden="true">▤</span><small data-t="diaryShort">Дневник</small></button><button type="button" data-open-nutrition><span aria-hidden="true">⚖</span><small data-t="mobileCalc">КБЖУ</small></button><button type="button" id="mobileMoreBtn" aria-expanded="false" aria-controls="mobileMoreMenu"><span aria-hidden="true">•••</span><small data-t="more">Ещё</small></button></nav>
 <div class="mobile-more-menu" id="mobileMoreMenu" role="group" aria-label="Дополнительные разделы" data-aria-label-ru="Дополнительные разделы" data-aria-label-de="Weitere Bereiche" hidden><button type="button" data-open-tea><span aria-hidden="true">♨</span><span data-t="moreTea">Чайный уголок</span></button><button type="button" data-open-diary data-open-notebook><span aria-hidden="true">▤</span><span data-t="moreNotebook">Блокнот</span></button><button type="button" id="mobileAccountBtn"><span aria-hidden="true">◉</span><span data-t="moreAccount">Аккаунт</span></button><a href="#label" data-show-catalog><span aria-hidden="true">ⓘ</span><span data-t="moreHelp">Как читать этикетку</span></a><a href="#about" data-show-catalog><span aria-hidden="true">⌂</span><span data-t="moreAbout">О проекте</span></a></div>
 </body></html>

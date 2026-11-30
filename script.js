@@ -1183,7 +1183,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   'use strict';
   const $ = (id) => document.getElementById(id);
   const nutrition = $('nutritionDrawer'), nutritionBackdrop = $('drawerBackdrop');
-  const productModal = $('modal'), teaPage = $('teaPage'), diaryPage = $('diaryPage');
+  const productModal = $('modal'), teaPage = $('teaPage'), diaryPage = $('diaryPage'), recipesPage = $('recipesPage');
   const main = document.querySelector('main'), footer = document.querySelector('footer.footer');
   const moreButton = $('mobileMoreBtn'), moreMenu = $('mobileMoreMenu');
   let teaReturn = 'catalog', catalogReturnMemory = null;
@@ -1200,7 +1200,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     }
     if (!nutrition.classList.contains('open')) return;
     const opener = modalFocus.release(nutrition);
-    const fallback = !main.hidden ? $('catalogTitle') : !diaryPage.hidden ? $('diaryPageTitle') : $('teaBack');
+    const fallback = !main.hidden ? $('catalogTitle') : !diaryPage.hidden ? $('diaryPageTitle') : !recipesPage?.hidden ? $('recipesPageTitle') : $('teaBack');
     if (!modalFocus.focus(opener, fallback) && nutrition.contains(document.activeElement)) document.activeElement.blur();
     nutrition.classList.remove('open');
     nutritionBackdrop.classList.remove('show');
@@ -1268,6 +1268,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   function showCatalog(restore = true) {
     setDrawer(false);
     if (teaPage) teaPage.hidden = true;
+    if (recipesPage) recipesPage.hidden = true;
     diaryPage.hidden = true;
     main.hidden = false;
     footer.hidden = false;
@@ -1289,10 +1290,23 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     }
     history.replaceState(null, '', '#catalog');
   }
+  function showRecipes() {
+    if (recipesPage.hidden && !main.hidden) saveCatalogState();
+    setDrawer(false);
+    if (teaPage) teaPage.hidden = true;
+    diaryPage.hidden = true;
+    main.hidden = true;
+    footer.hidden = true;
+    recipesPage.hidden = false;
+    toggleMore(false);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    $('recipesPageTitle').focus({ preventScroll: true });
+  }
   function showDiary(options = {}) {
     if (diaryPage.hidden && !main.hidden) saveCatalogState();
     setDrawer(false);
     if (teaPage) teaPage.hidden = true;
+    if (recipesPage) recipesPage.hidden = true;
     main.hidden = true;
     footer.hidden = true;
     diaryPage.hidden = false;
@@ -1332,6 +1346,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     else { saveCatalogState(); teaReturn = 'catalog'; }
     setDrawer(false);
     diaryPage.hidden = true;
+    if (recipesPage) recipesPage.hidden = true;
     main.hidden = true;
     footer.hidden = true;
     teaPage.hidden = false;
@@ -1344,7 +1359,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     teaPage.hidden = true;
     if (teaReturn === 'diary') showDiary(); else showCatalog();
   }
-  window.MeloralabNavigation = { openCalculator, openDiary, showCatalog, showProducts };
+  window.MeloralabNavigation = { openCalculator, openDiary, showCatalog, showProducts, showRecipes, closeDrawer };
   document.addEventListener('meloralab:open-calculator', event => openCalculator(event.detail || {}));
   document.addEventListener('meloralab:open-diary', event => openDiary(event.detail || {}));
   document.addEventListener('click', event => {

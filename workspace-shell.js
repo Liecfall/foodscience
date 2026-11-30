@@ -61,10 +61,7 @@
       else document.querySelector("#products [data-compare-id]")?.focus({ preventScroll: true });
     } else if (action === "calculator") window.MeloralabNavigation.openCalculator({ trigger: event.target.closest("button") });
     else if (action === "diary") window.MeloralabNavigation.openDiary();
-    else if (action === "recipes") {
-      window.MeloralabNavigation.openDiary();
-      document.querySelector("#dishCreateInDiary").click();
-    } else if (action === "tea") document.querySelector("header [data-open-tea]").click();
+    else if (action === "recipes") window.MeloralabNavigation.showRecipes(); else if (action === "tea") document.querySelector("header [data-open-tea]").click();
     else if (action === "notes") document.querySelector("#mobileMoreMenu [data-open-notebook]").click();
     activate(action);
   });
