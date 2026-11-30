@@ -1,0 +1,40 @@
+/* MELORA Workspace design tokens.
+   Single source of truth for colour, spacing, radii and typography.
+   Loaded before style.css, so legacy rules resolve the values they had after the redesign. */
+:root {
+  accent-color: var(--green2);
+  scroll-padding-top: 88px;
+  color-scheme: only light;
+
+  --bg: #f7f8f5;
+  --paper: #fff;
+  --ink: #202723;
+  --muted: #545e57;
+  --green: #244b3c;
+  --green2: #19382c;
+  --sage: #e8efea;
+  --lime: var(--sage);
+  --line: #dde3dd;
+  --outline: #aeb9b0;
+  --rust: #963c31;
+  --warning: #76520f;
+  --success: #265642;
+  --shadow: 0 2px 6px #2027230c;
+  --panel-shadow: 0 16px 48px #2027231f;
+  --journal-blue: #5C9DB5;
+  --paper-shadow: 2px 3px 7px #735b4614;
+  --workspace-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --control-radius: 8px;
+  --card-radius: 12px;
+  --panel-radius: 16px;
+  --workspace-sidebar: 232px;
+  --workspace-context: 360px;
+}

@@ -1,5 +1,5 @@
 
-:root{--bg:#f4e7d7;--paper:#f0e0ca;--ink:#1d2923;--muted:#657169;--green:#9d472f;--green2:#a95438;--sage:#ead6c4;--lime:#efcdbb;--line:#e4e5da;--rust:#b96f4b;--shadow:0 18px 48px #25392a10}
+
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:85px}body{margin:0;padding-top:calc(70px + env(safe-area-inset-top,0px));background:var(--bg);color:var(--ink);font:15px/1.65 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}button,input,select{font:inherit}a{color:inherit;text-decoration:none}.wrap{width:min(1160px,calc(100% - 40px));margin:auto}
 header{position:fixed;top:0;left:0;right:0;width:100%;z-index:20;padding-top:env(safe-area-inset-top,0px);background:#f3e4d3ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.05em;font-size:22px}.mark{width:35px;height:35px;border-radius:12px;background:var(--green);color:var(--lime);display:grid;place-items:center;font:22px Georgia}.navlinks{display:flex;gap:22px;color:var(--muted);font-size:13px}.navlinks a:hover{color:var(--green)}.lang{border:1px solid #d5d5c9;background:var(--paper);border-radius:99px;padding:8px 13px;color:var(--green);font-weight:800;cursor:pointer}
 .hero{padding:70px 0 42px;display:grid;grid-template-columns:1.15fr .85fr;gap:45px;align-items:center}.eyebrow,.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--green2);font-weight:900}.eyebrow:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ca8d68;margin:0 9px 1px 0}h1,h2,h3,p{margin-top:0}h1{font:500 clamp(44px,6.6vw,78px)/.98 Georgia,serif;letter-spacing:-.055em;margin:18px 0 22px}h1 em{font-style:italic;color:var(--green2)}.lead{font-size:17px;color:var(--muted);max-width:580px}.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border-radius:10px;background:var(--green);color:white;border:1px solid var(--green);font-weight:800;cursor:pointer}.btn.ghost{background:transparent;color:var(--green);border-color:#cbd1c5}.hero-art{height:350px;background:var(--green);border-radius:5px 90px 5px 5px;position:relative;overflow:hidden;padding:27px;color:white}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ffffff2b;border-radius:50%;width:330px;height:330px;right:-65px;top:50px}.hero-art:after{width:245px;height:245px;right:-22px;top:93px}.art-caption{font-size:11px;letter-spacing:.18em;color:#d8e3c9}.hero-emoji{position:absolute;inset:45px 0 0;display:grid;place-items:center;font-size:142px;filter:drop-shadow(0 20px 14px #0004)}.art-foot{position:absolute;bottom:22px;left:27px;color:#d8e3c9;font-size:11px;letter-spacing:.14em}.introline{display:flex;justify-content:space-between;gap:18px;padding:16px 0 32px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}.introline strong{font-size:16px;color:var(--green)}
@@ -91,21 +91,7 @@ body.drawer-open,body.product-modal-open{overflow:hidden}
 @media(max-width:620px){.tea-controls{grid-template-columns:1fr}.tea-grid{grid-template-columns:1fr}.tea-hero{padding:29px 21px}.tea-card{padding:14px}.tea-intro{display:block}.tea-intro strong{display:block;margin-bottom:4px}}
 
 /* meloralab visual refinement: clearer paper surfaces, stronger type and touch states. */
-:root{
-  --bg:#f3e4d3;
-  --paper:#f5ead9;
-  --ink:#202b25;
-  --muted:#58645c;
-  --green:#9d472f;
-  --green2:#a95438;
-  --sage:#f0dfcf;
-  --lime:#efcdbb;
-  --line:#ddd9cb;
-  --rust:#a95434;
-  --shadow:0 12px 32px #25392a0d;
-  --outline:#b9b19e;
-  accent-color:var(--green2);
-}
+
 html{scroll-padding-top:calc(82px + env(safe-area-inset-top,0px))}
 body{font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
 ::selection{background:#efcdbb;color:#9d472f}
@@ -173,7 +159,7 @@ section{scroll-margin-top:calc(82px + env(safe-area-inset-top,0px))}
 
 
 /* meloralab 1.6.1 вЂ” responsive and interaction hardening */
-:root{scroll-padding-top:88px}
+
 html,body{max-width:100%;overflow-x:hidden}
 body{ -webkit-text-size-adjust:100%; }
 button,a,[role="button"],input,select,textarea{ -webkit-tap-highlight-color:transparent; }
@@ -281,7 +267,7 @@ header{position:fixed;top:0;left:0;right:0;width:100%;z-index:70;padding-top:env
 
 
 /* Warm hand-drawn food journal theme */
-:root{--bg:#F6F0E6;--paper:#FFFCF6;--ink:#392B22;--muted:#76685A;--green:#426B4F;--green2:#4F9861;--sage:#E8EBDD;--lime:#D9E5B8;--line:#D9C7A7;--rust:#E8873B;--journal-blue:#5C9DB5;--shadow:3px 5px 0 #735b4612,0 16px 36px #392b2210;--outline:#735B46}
+
 html{scroll-padding-top:88px}
 body{background-color:var(--bg);color:var(--ink);font-family:"Nunito Sans",Inter,system-ui,sans-serif;background-image:radial-gradient(#735b4609 .7px,transparent .7px);background-size:9px 9px}
 header{background:#F6F0E6f2;border-bottom:2px solid var(--outline);box-shadow:0 3px 0 #735b4610}
@@ -366,7 +352,7 @@ h1,h2,h3,.product h3,.tea-hero h1,.kicker,.eyebrow{font-family:"Caveat","Comic S
 
 
 /* Typography, spacing, illustration and paper-shadow refinement */
-:root{--shadow:2px 3px 8px #735b4614;--paper-shadow:2px 3px 7px #735b4614}
+
 html,body{max-width:100%;overflow-x:clip}
 body{font-family:"Nunito Sans",Inter,system-ui,sans-serif;font-synthesis:none}
 h1,h2,h3,.diary-day-head h4{font-family:"Caveat",cursive;font-weight:600;letter-spacing:0}
@@ -573,7 +559,7 @@ h1,h2,h3,.diary-day-head h4{font-family:"Caveat",cursive;font-weight:600;letter-
 /* Account-specific styling is isolated in account.css. */
 
 /* Watercolor paper edition */
-:root{--bg:#f8efdf;--paper:#f0e0ca;--ink:#382416;--muted:#705b48;--green:#a84a31;--green2:#8f3f2b;--lime:#f0d7c8;--line:#b79b79;--rust:#b66535;--shadow:0 5px 14px #5c3d1c20}
+
 html{scroll-padding-top:76px}
 body{padding-top:calc(64px + env(safe-area-inset-top,0px));background:#f8efdf url("assets/meloralab-watercolor/paper.jpg") repeat;color:var(--ink);font-family:"Nunito Sans",Inter,system-ui,sans-serif}
 .wrap{width:min(1440px,calc(100% - 48px))}
@@ -666,10 +652,6 @@ main>.wrap{width:min(1440px,100%)}
 @media(max-width:700px){body{padding-top:calc(60px + env(safe-area-inset-top,0px))}.nav{height:60px}.wrap{width:calc(100% - 28px)}.brand{font-size:23px}.mark{width:35px;height:35px}.hero{grid-template-columns:minmax(0,1fr);gap:2px;padding:24px 22px 18px}.hero h1{font-size:clamp(48px,12vw,62px)}.hero .lead{font-size:15px}.hero-art{min-height:170px;height:180px;max-height:180px}.hero-produce{width:min(100%,330px);height:180px}.actions .btn{font-size:12px;padding:9px 12px}.catalog-tools{grid-template-columns:minmax(0,1fr) auto;gap:7px}.catalog-tools .btn{min-width:76px;padding-inline:12px;font-size:12px}.catalog-status-row{align-items:flex-start}.catalog-status-row .filters{width:100%;order:1}.catalog-status-row .count{order:2;margin:0;font-size:12px}.catalog-status-row .favorites-status{order:3}.products{gap:9px}.product{grid-template-columns:90px minmax(0,1fr);grid-template-rows:auto auto auto auto auto;gap:2px 12px;min-height:0;padding:12px 11px}.product .prod-top{grid-column:1;grid-row:1/span 5;min-height:128px;padding:0 9px 0 0}.product .emoji{height:92px;font-size:36px}.product .emoji img,.product-art{max-height:86px}.product .tag{left:0;bottom:0;max-width:100%;font-size:8px}.product .favorite-btn{top:4px;right:8px;width:38px;height:38px}.product h3{grid-column:2;grid-row:1;margin:0 38px 0 0;font-size:26px}.product .sub{grid-column:2;grid-row:2;font-size:11px}.product .desc{grid-column:2;grid-row:3;font-size:11px;margin:5px 0}.product .macros{grid-column:2;grid-row:4;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px;padding-top:4px}.product .macro{border-right:0;padding:4px 5px}.product .macro:nth-child(odd){border-right:1px solid #c9b49a}.product .macro:last-child{background:#f5e8d2}.product .macro strong{font-size:13px}.product .macro span{font-size:10px}.product .open-label{grid-column:2;grid-row:5;justify-self:start;padding:4px 0;font-size:12px}#catalog{padding:24px 14px 38px}.catalog-tools .search{min-height:44px;padding:9px 10px;font-size:13px}.mobile-journal-nav{padding-bottom:env(safe-area-inset-bottom,0px)}}
 @media(max-width:390px){.product{grid-template-columns:72px minmax(0,1fr);gap:2px 9px;padding-inline:9px}.product .emoji{height:78px}.product .emoji img,.product-art{max-height:74px}.product h3{font-size:24px}.catalog-tools .btn{min-width:69px;padding-inline:9px}}
 @media(prefers-reduced-motion:reduce){.hero,.hero-art,.hero-quick,.product,.category{scroll-behavior:auto;transition:none!important;animation:none!important}}
-
-/* Separate journal screen and compact four-item mobile navigation. */
-.product-card-actions{grid-column:3;grid-row:4;display:flex;flex-direction:column;align-items:stretch;gap:4px;min-width:0}
-.product .product-card-actions .open-label{grid-column:auto;grid-row:auto;justify-self:auto;align-self:stretch;margin:0;padding:5px 2px}
 .product .portion-action{min-height:30px;padding:5px 6px;border:1px solid #a98268;border-radius:10px;background:#f3e4d3;color:#7b3928;font:700 11px/1.2 "Nunito Sans",Inter,system-ui,sans-serif;cursor:pointer}
 .product .portion-action:hover{background:#efd5c3;border-color:#b85c3b}
 .diary-page{min-height:calc(100vh - 72px);padding:34px 0 54px;background:#f8efdf url("assets/meloralab-watercolor/paper.jpg") center/cover fixed;color:var(--ink)}
@@ -728,14 +710,11 @@ main>.wrap{width:min(1440px,100%)}
  .diary-goal input{width:100%}
  .diary-goal-actions{grid-column:1/-1}
  .diary-goal-actions button{flex:1}
- .product-card-actions{grid-column:2;grid-row:5;justify-self:start;flex-direction:row;align-items:center;flex-wrap:wrap;gap:5px 12px}
- .product .product-card-actions .portion-action{min-height:34px;padding:6px 9px}
- .product .product-card-actions .open-label{align-self:center}
  .diary-meal-head{flex-wrap:wrap}
  .week-grid{grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
  .week-day{min-width:0;padding:5px 2px}
 }
-@media(max-width:390px){.mobile-more-menu{right:8px}.diary-page-wrap{width:calc(100% - 20px)}.product-card-actions{gap:4px 8px}.product .portion-action{font-size:10px}}
+@media(max-width:390px){.mobile-more-menu{right:8px}.diary-page-wrap{width:calc(100% - 20px)}.product .portion-action{font-size:10px}}
 @media(prefers-reduced-motion:reduce){.diary-page *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 
 /* Meal groups and entry controls. */
@@ -754,7 +733,7 @@ main>.wrap{width:min(1440px,100%)}
 }
 
 /* Terracotta edition: paper replaces sterile white surfaces across every section. */
-:root{--bg:#f8efdf;--paper:#f1e2cc;--ink:#382416;--muted:#765a48;--green:#b85c3b;--green2:#91432d;--rust:#b85c3b;--sage:#f0d7c8;--lime:#f1cdb9;--line:#bb8b6c;--outline:#a98268;--shadow:0 5px 14px #5c3d1c20}
+
 header{background:#f3e4d3ed url("assets/meloralab-watercolor/paper.jpg") center/cover;border-bottom:1px solid #987353;box-shadow:0 2px 8px #5133131c}
 .calculator-nav{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:42px;padding:8px 11px;border:1px solid #a94e34;border-radius:11px 13px 10px 14px;background:#f0d9c8;color:#963f2b;font-size:12px;font-weight:900;white-space:nowrap;cursor:pointer}
 .calculator-nav i{font-size:17px}
@@ -979,9 +958,7 @@ body *:is(h1,h2,h3,h4,h5,h6) em{font-style:normal!important}
 .product .macro:nth-child(4) strong,.nutri-table td:last-child{color:#783b25}
 .product .favorite-btn{
  width:44px;height:44px;min-width:44px;min-height:44px;flex-basis:44px;
-}
-.product .product-card-actions :is(.open-label,.portion-action){min-width:44px;min-height:44px}
-.product .product-card-actions .open-label{white-space:normal}
+}.portion-action){min-width:44px;min-height:44px}
 .modal .close,.drawer-close,.account-dialog .close{width:44px;height:44px;min-width:44px;min-height:44px}
 #diaryList .diary-item-actions button,.diary-date-tools button,.week-head button,.week-day{min-height:44px;min-width:44px}
 .week-head{grid-template-columns:44px minmax(0,1fr) 44px}
@@ -1116,7 +1093,7 @@ body *:is(h1,h2,h3,h4,h5,h6) em{font-style:normal!important}
 @media(max-width:390px){.calculator-context{grid-template-columns:1fr}}
 
 /* Keep the authored meloralab palette light across browser color preferences. */
-:root{color-scheme:only light}
+
 
 /* Keep controls and focus indicators legible in user-requested high contrast mode. */
 @media(forced-colors:active){
@@ -1154,7 +1131,6 @@ body *:is(h1,h2,h3,h4,h5,h6) em{font-style:normal!important}
 .compare-scroll small,.compare-scroll .product-art { display:block; }
 .compare-scroll .product-art { width:3rem; height:3rem; object-fit:contain; }
 .compare-scroll button { max-width:100%; margin:.15rem 0; }
-.product-card-actions { flex-wrap:wrap; }
 #langBtn,#mobileMoreMenu :is(a,button),#diaryList button { min-height:44px; min-width:44px; }
 #mobileMoreMenu { max-height:calc(100dvh - 9rem - env(safe-area-inset-bottom)); overflow-y:auto; }
 html { scroll-padding-block:5rem calc(5rem + env(safe-area-inset-bottom)); }
@@ -1195,37 +1171,7 @@ html { scroll-padding-block:5rem calc(5rem + env(safe-area-inset-bottom)); }
 
 
 /* Workspace design tokens and components */
-:root {
-  --bg: #f7f8f5;
-  --paper: #fff;
-  --ink: #202723;
-  --muted: #545e57;
-  --green: #244b3c;
-  --green2: #19382c;
-  --sage: #e8efea;
-  --lime: var(--sage);
-  --line: #dde3dd;
-  --outline: #aeb9b0;
-  --rust: #963c31;
-  --warning: #76520f;
-  --success: #265642;
-  --shadow: 0 2px 6px #2027230c;
-  --panel-shadow: 0 16px 48px #2027231f;
-  --workspace-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --space-1: 4px;
-  --space-2: 8px;
-  --space-3: 12px;
-  --space-4: 16px;
-  --space-5: 24px;
-  --space-6: 32px;
-  --space-7: 48px;
-  --space-8: 64px;
-  --control-radius: 8px;
-  --card-radius: 12px;
-  --panel-radius: 16px;
-  --workspace-sidebar: 232px;
-  --workspace-context: 360px;
-}
+
 
 body { background: var(--bg); color: var(--ink); font-family: var(--workspace-font); }
 body :is(h1,h2,h3,h4,h5,h6,.modal-title,.account-title),
@@ -1411,17 +1357,13 @@ body #catalog .product .macro span { color: var(--muted); font-size: .6875rem; o
   body #catalog .product .macro:nth-child(2) { border-inline-end: 0; }
 }
 body #catalog .catalog-status-row .chip:not(.active) { background: var(--paper); color: var(--green); border-color: var(--line); }
-body #catalog .catalog-status-row .chip .favorites-count { background: var(--sage); color: var(--green); }
-body #catalog .product-card-actions { flex-direction: row; align-items: stretch; gap: var(--space-1); flex-wrap: wrap; }
-body #catalog .product-card-actions :is(.portion-action,.open-label) {
+body #catalog .catalog-status-row .chip .favorites-count { background: var(--sage); color: var(--green); }.open-label){
   flex: 1 1 auto; padding: var(--space-2); min-height: 44px; margin: 0; border: 1px solid var(--line);
   background: var(--paper); color: var(--green); font-size: .75rem; line-height: 1.2; text-decoration: none;
-}
-
-body #catalog .product-card-actions :is(.portion-action,.open-label):is(:hover,[aria-pressed=true]) {
+}.open-label):is(:hover,
+[aria-pressed=true]){
   background: var(--sage); border-color: var(--green);
 }
-body #catalog .product-card-actions .open-label::after { display: none; }
 
 /* Context panels and supporting screens */
 body #modal { justify-content: flex-end; align-items: stretch; padding: 0; }
@@ -1522,9 +1464,7 @@ body .hero::after { display: none; }
 
 /* Card children must fill the card: titles left aligned, macros full width */
 body #catalog .product { align-items: stretch; }
-body #catalog .product > * { min-width: 0; }
-body #catalog .product .macros,
-body #catalog .product .product-card-actions { width: 100%; }
+body #catalog .product > * { min-width: 0; }body #catalog .product .macros{ width: 100%; }
 
 /* Secondary actions return to workspace surfaces instead of the warm palette */
 body .btn.ghost { background: var(--paper); border: 1px solid var(--outline); color: var(--green); }
