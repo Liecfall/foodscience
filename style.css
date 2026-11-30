@@ -1750,3 +1750,6 @@ body #catalog .prod-top .emoji .product-art--soft {
   aspect-ratio: auto;
   object-fit: contain;
 }
+
+/* Card macro labels: hyphenate long German words instead of breaking mid-syllable */
+body #catalog .product .macro span { font-size: .6875rem; line-height: 1.2; overflow-wrap: normal; }
