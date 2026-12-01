@@ -491,7 +491,7 @@
     document.getElementById("dishUndo").addEventListener("click", () => {
       try {
         const restored = store.restore();
-        if (restored && root.MeloraDishSync) root.MeloraDishSync.markRestore(storage, restored.id);
+        if (restored && root.MeloraDishSync) root.MeloraDishSync.markRestore(storage, root.MeloralabAccountSync?.getState?.().scope || "guest", restored.id);
         renderList();
         if (restored) notifyChanged();
         if (restored) {

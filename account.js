@@ -6,6 +6,8 @@
   let resolveReady;
   READY.promise = new Promise(resolve => { resolveReady = resolve; });
   let client = null, user = null, busy = false, syncTimer = 0, syncTask = null;
+  let retryAttempt = 0, retryTimer = 0;
+  const RETRY_MAX = 5;
   let epoch = 0, again = false, lastStatus = "", lastKind = "", recovery = false;
   let conflicts = [], statuses = {}, cleanEpoch = -1, resolving = false;
   const $ = id => document.getElementById(id);
@@ -416,12 +418,12 @@
   function rowFor(cloud, dataset, id, userId) {
     const {pk,collection} = definitions[dataset];
     const key = dataset === "favorites" ? "catalog:" + id : collection ? id : userId;
-    return cloud.rows[dataset].find(row => row[pk] === key);
+    return (cloud.rows[dataset] || []).find(row => row[pk] === key);
   }
   function preview(base, local, cloud, userId) {
     const plan = plans(base, local, cloud.values);
     const items = plan.conflicts.slice();
-    const dishBaseUnknown = base !== null && !Object.prototype.hasOwnProperty.call(base, "dishes");
+    const dishBaseUnknown = base === null || !Object.prototype.hasOwnProperty.call(base, "dishes");
     if (base === null) {
       for (const name of ["diary", "favorites"]) {
         if (!plan.result[name]) continue;
@@ -443,7 +445,22 @@
     }
     if (dishBaseUnknown && dishesEnabled()) {
       for (const op of plan.result.dishes?.operations || []) {
-        if (!window.MeloraDishSync?.hasRestore(localStorage, op.id) && rowFor(cloud, "dishes", op.id, userId)?.deleted_at) items.push({ dataset: "dishes", id: op.id, local: op.value, reason: "unknown-baseline-tombstone" });
+        const entry = window.MeloraDishSync?.restoreEntry(localStorage, userId, op.id);
+        const remoteRow = rowFor(cloud, "dishes", op.id, userId);
+        const deletedAt = remoteRow?.deleted_at;
+        const changedAfterIntent = entry && remoteRow && Date.parse(remoteRow.updated_at) > entry.at;
+        if (deletedAt && (!entry || Date.parse(deletedAt) > entry.at || changedAfterIntent)) items.push({ dataset: "dishes", id: op.id, local: op.value, reason: "unknown-baseline-tombstone" });
+      }
+    }
+    if (dishesEnabled()) {
+      for (const dish of local.dishes || []) {
+        const row = rowFor(cloud, "dishes", dish.id, userId);
+        if (!row?.deleted_at) continue;
+        const entry = window.MeloraDishSync?.restoreEntry(localStorage, userId, dish.id);
+        const stale = !entry || Date.parse(row.deleted_at) > entry.at || (row.updated_at && Date.parse(row.updated_at) > entry.at);
+        if (stale && !items.some(item => item.dataset === "dishes" && item.id === dish.id)) {
+          items.push({ dataset: "dishes", id: dish.id, local: dish, remote: row.data, reason: "tombstone-conflict" });
+        }
       }
     }
     return {
@@ -477,8 +494,13 @@
       const def = definitions[name];
       const pk = name === "favorites" ? "catalog:"+op.id : def.collection ? op.id : id;
       const existing = rowFor(remote, name, op.id, id);
+      const restoreEntry = name === "dishes" && op.action !== "delete" ? window.MeloraDishSync?.restoreEntry(localStorage, id, op.id) : null;
       if (name === "dishes" && existing?.deleted_at && op.action !== "delete") {
-        if (!window.MeloraDishSync?.consumeRestore(localStorage, op.id)) stale();
+        if (!restoreEntry || Date.parse(existing.deleted_at) > restoreEntry.at) stale();
+      }
+      if (name === "dishes" && existing && !existing.deleted_at && op.action !== "delete" && window.MeloralabSync.equal(existing.data, op.value)) {
+        if (restoreEntry) window.MeloraDishSync.consumeRestore(localStorage, id, op.id);
+        return;
       }
       let payload;
       if (name === "dishes") payload = {data:op.value,deleted_at:null};
@@ -502,6 +524,7 @@
       if (result.error?.code === "23505") stale();
       if (result.error) throw result.error;
       if (!Array.isArray(result.data) || result.data.length !== 1) stale();
+      if (restoreEntry) window.MeloraDishSync.consumeRestore(localStorage, id, op.id);
   }
   function writeValue(id, name, value) {
       const keyName = name === "dishes" ? prefix(id)+dishesKey : prefix(id)+keys[name];
@@ -545,19 +568,21 @@
     guard(id,token); changed();
     const localDishes = (() => { try { return window.MeloraDishSync.parse(localStorage.getItem(prefix(id)+dishesKey)).items; } catch { return []; } })();
     const dishesUnavailable = dishesEnabled() && dishesChecked && !dishesAvailable && localDishes.length > 0;
-    const pending = Object.values(final.result).some(p=>p.operations.length) || dishesUnavailable;
+    const pending = Object.values(final.result).some(p=>p.operations.length);
     if (pending) again = true;
     statuses = Object.fromEntries(Object.entries(final.result).map(([name,plan]) => [name,plan.operations.length ? "pending" : "synced"]));
     if (dishesEnabled()) statuses.dishes = dishesAvailable ? (statuses.dishes || "synced") : (localDishes.length ? "unavailable" : "local");
-    cleanEpoch = pending ? -1 : epoch;
+    cleanEpoch = pending || dishesUnavailable ? -1 : epoch;
     if (conflicts.length) conflicts = [];
     localStorage.removeItem(conflictKey(id));
     publishState();
     if (dishesUnavailable) status(tr("Сохранено на устройстве. Облачное хранилище рецептур недоступно.","Auf diesem Gerät gespeichert. Der Cloud-Speicher für Gerichte ist nicht verfügbar."), "pending");
     else status(pending ? tr("Новые изменения ожидают отправки.","Neue Änderungen warten auf Übertragung.") : tr("Сохранено в аккаунте.","Im Konto gespeichert."),pending?"pending":"success");
-    return !pending;
+    retryAttempt = 0;
+    return !pending && !dishesUnavailable;
   }
-  async function syncNow() {
+  async function syncNow(fromRetry = false) {
+    if (!fromRetry) retryAttempt = 0;
     if (!client || !user || !window.MeloralabSync || resolving || deletingAccount) return false;
     if (syncTask) { again = true; return syncTask; }
     const id = user.id, token = epoch;
@@ -578,12 +603,20 @@
         if (error?.code !== "SYNC_CONFLICT") for (const name of activeNames()) statuses[name] = "error";
         status(friendlyError(error),error?.code === "SYNC_CONFLICT" ? "conflict" : "error");
         publishState();
+        if (error?.code !== "SYNC_CONFLICT") scheduleRetry();
       }
       return false;
     }).finally(()=>{ syncTask=null; if(again && user?.id===id && epoch===token){again=false;scheduleSync();} });
     return syncTask;
   }
-  function scheduleSync() { clearTimeout(syncTimer); if (syncTask || resolving || deletingAccount) again=true; else syncTimer=setTimeout(syncNow,700); }
+  function scheduleSync() { clearTimeout(syncTimer); retryAttempt = 0; if (syncTask || resolving || deletingAccount) again=true; else syncTimer=setTimeout(syncNow,700); }
+  function scheduleRetry() {
+    if (retryAttempt >= RETRY_MAX) { status(tr("Синхронизация приостановлена после нескольких попыток.","Synchronisierung nach mehreren Versuchen pausiert."), "error"); return; }
+    clearTimeout(retryTimer);
+    const delay = 700 * Math.pow(2, retryAttempt);
+    retryAttempt++;
+    retryTimer = setTimeout(() => syncNow(true), delay);
+  }
   function conflictValue(values, item) {
     return definitions[item.dataset].collection ? values[item.dataset]?.find(row=>row.id===item.id) : values[item.dataset];
   }
@@ -611,6 +644,7 @@
 
       if (choice==="local") {
         const existing=rowFor(cloud,current.dataset,current.id,id);
+        if (current.dataset === "dishes" && current.local !== undefined && existing?.deleted_at) window.MeloraDishSync?.markRestore(localStorage, id, current.id);
         if (current.local===undefined && !definitions[current.dataset].collection) throw new Error("Missing local singleton");
         await applyOperation(id,token,current.dataset,{
           id:current.id, value:current.local,
@@ -833,7 +867,7 @@
     } catch(error) {status(friendlyError(error),"error");}
   }
   window.addEventListener("meloralab:local-data-changed",scheduleSync);
-  window.addEventListener("online",scheduleSync);
+  window.addEventListener("online",()=>{ retryAttempt = 0; scheduleSync(); });
   ensureUI();
   let authSubscription = null, retireAuthStorage = () => {};
   function authStorageKey() {

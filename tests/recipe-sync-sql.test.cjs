@@ -56,7 +56,9 @@ test("missing table is never reported as available", () => {
 });
 
 test("unknown dish baseline and tombstones are guarded", () => {
-  assert.match(account, /const dishBaseUnknown = base !== null && !Object\.prototype\.hasOwnProperty\.call\(base, "dishes"\)/);
+  assert.match(account, /const dishBaseUnknown = base === null \|\| !Object\.prototype\.hasOwnProperty\.call\(base, "dishes"\)/);
+  assert.match(account, /restoreEntry\(localStorage, userId, dish\.id\)/);
+  assert.match(account, /tombstone-conflict/);
   assert.match(account, /name === "dishes" && existing\?\.deleted_at && op\.action !== "delete"/);
 });
 

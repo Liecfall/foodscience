@@ -13,23 +13,35 @@
   const isValidId = value => typeof value === "string" && ID_PATTERN.test(value);
   const storageKey = accountId => "foodlab-user:" + accountId + ":" + STORAGE_KEY;
   const RESTORE_KEY = "melora-dish-restores-v1";
-  function restoreList(storage) {
-    try { const list = JSON.parse(storage.getItem(RESTORE_KEY) || "[]"); return Array.isArray(list) ? list.filter(id => typeof id === "string") : []; }
-    catch { return []; }
+  const restoreKey = scope => RESTORE_KEY + ":" + String(scope || "guest");
+  const LEGACY_RESTORE_KEY = RESTORE_KEY;
+  function restoreEntry(storage, scope, id) {
+    try {
+      const list = JSON.parse(storage.getItem(restoreKey(scope)) || "[]");
+      if (!Array.isArray(list)) return null;
+      const entry = list.find(item => item && item.id === id && Number.isFinite(item.at));
+      return entry || null;
+    } catch { return null; }
   }
-  function markRestore(storage, id) {
+  function markRestore(storage, scope, id) {
     if (!isValidId(id)) return false;
-    try { storage.setItem(RESTORE_KEY, JSON.stringify([...new Set([...restoreList(storage), id])].slice(-50))); return true; }
-    catch { return false; }
+    try {
+      const list = JSON.parse(storage.getItem(restoreKey(scope)) || "[]");
+      const rows = Array.isArray(list) ? list.filter(item => item && item.id !== id) : [];
+      rows.push({ id, at: Date.now() });
+      storage.setItem(restoreKey(scope), JSON.stringify(rows.slice(-50)));
+      return true;
+    } catch { return false; }
   }
-  function hasRestore(storage, id) { return restoreList(storage).includes(id); }
-  function consumeRestore(storage, id) {
-    const list = restoreList(storage);
-    if (!list.includes(id)) return false;
-    try { storage.setItem(RESTORE_KEY, JSON.stringify(list.filter(value => value !== id))); return true; }
-    catch { return false; }
+  function hasRestore(storage, scope, id) { return Boolean(restoreEntry(storage, scope, id)); }
+  function consumeRestore(storage, scope, id) {
+    try {
+      const list = JSON.parse(storage.getItem(restoreKey(scope)) || "[]");
+      if (!Array.isArray(list) || !list.some(item => item && item.id === id)) return false;
+      storage.setItem(restoreKey(scope), JSON.stringify(list.filter(item => !item || item.id !== id)));
+      return true;
+    } catch { return false; }
   }
-
   function enabled(storage) {
     try {
       return storage.getItem(FLAG_KEY) === "1";
@@ -61,5 +73,5 @@
     return { dish_id: dish.id, data: dish, updated_at: dish.updatedAt || null };
   }
 
-  return Object.freeze({ FLAG_KEY, STORAGE_KEY, ID_PATTERN, isValidId, storageKey, RESTORE_KEY, markRestore, hasRestore, consumeRestore, enabled, parse, serialize, plan, toRemoteRow });
+  return Object.freeze({ FLAG_KEY, STORAGE_KEY, ID_PATTERN, isValidId, storageKey, RESTORE_KEY, LEGACY_RESTORE_KEY, restoreKey, restoreEntry, markRestore, hasRestore, consumeRestore, enabled, parse, serialize, plan, toRemoteRow });
 });
