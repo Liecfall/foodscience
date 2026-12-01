@@ -37,7 +37,7 @@ test("science home shows categories and the additives directory", async () => {
     assert.match(await page.locator("#scienceTitle").innerText(), /Наука о пище/);
     assert.equal(await page.locator(".science-cat").count(), 7);
     assert.ok(await page.locator('a[href="#science/additives"]').count() > 0);
-    assert.match(await page.locator(".science-planned").innerText(), /Аллергены/);
+    assert.ok(await page.locator('a[href="#science/allergens"]').count() > 0);
   });
 });
 

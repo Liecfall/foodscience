@@ -61,13 +61,14 @@
       var count = DATA.filter(function (item) { return item.category === cat.key; }).length;
       return '<article class="science-cat"><h3>' + esc(cat[lang()]) + "</h3><p>" + count + " " + esc(tr("добавок", "Zusatzstoffe")) + "</p></article>";
     }).join("");
-    var planned = [["allergens", "Аллергены", "Allergene"], ["chemistry", "Пищевая химия", "Lebensmittelchemie"], ["technology", "Пищевые технологии", "Lebensmitteltechnologie"], ["microbiology", "Микробиология", "Mikrobiologie"], ["articles", "Научные статьи", "Wissenschaftliche Artikel"], ["nutrients", "Нутриенты", "Nährstoffe"]]
+    var planned = [["chemistry", "Пищевая химия", "Lebensmittelchemie"], ["technology", "Пищевые технологии", "Lebensmitteltechnologie"], ["microbiology", "Микробиология", "Mikrobiologie"], ["articles", "Научные статьи", "Wissenschaftliche Artikel"], ["nutrients", "Нутриенты", "Nährstoffe"]]
       .map(function (row) { return '<li><span>' + esc(row[lang() === "de" ? 2 : 1]) + '</span><small>' + esc(tr("в разработке", "in Vorbereitung")) + "</small></li>"; }).join("");
     return '<div class="science-wrap">' +
       '<div class="science-hero"><p class="kicker">MELORA SCIENCE</p><h1 id="scienceTitle">' + esc(tr("Наука о пище", "Lebensmittelwissenschaft")) + "</h1><p>" + esc(tr("Проверяемые справочные материалы о составе и технологии пищевых продуктов. Начните с пищевых добавок ЕС.", "Geprüfte Nachschlagewerke zu Zusammensetzung und Technologie von Lebensmitteln. Beginnen Sie mit den EU-Lebensmittelzusatzstoffen.")) + "</p>" +
       '<form class="science-search" data-science-search><label for="scienceHomeSearch">' + esc(tr("Поиск по названию или E-номеру", "Suche nach Name oder E-Nummer")) + '</label><input id="scienceHomeSearch" name="q" type="search" placeholder="E330, лимонная кислота, Citronensäure" value="' + esc(state.q) + '"><button type="submit">' + esc(tr("Найти", "Suchen")) + "</button></form></div>" +
       '<section aria-labelledby="scienceCatsTitle"><h2 id="scienceCatsTitle">' + esc(tr("Категории материалов", "Materialkategorien")) + '</h2><div class="science-cats">' + cards + "</div></section>" +
       '<section class="science-feature" aria-labelledby="scienceDirTitle"><div><h2 id="scienceDirTitle">' + esc(tr("Справочник пищевых добавок", "Verzeichnis der Lebensmittelzusatzstoffe")) + "</h2><p>" + DATA.length + " " + esc(tr("проверенных записей с источниками и датой проверки.", "geprüfte Einträge mit Quellen und Prüfdatum.")) + '</p></div><a class="btn" href="#science/additives">' + esc(tr("Открыть справочник", "Verzeichnis öffnen")) + "</a></section>" +
+      '<section class="science-feature"><div><h2>' + esc(tr("Справочник аллергенов", "Allergenverzeichnis")) + "</h2><p>" + ((window.MELORA_ALLERGENS || []).length) + " " + esc(tr("групп по Приложению II Регламента (ЕС) 1169/2011.", "Gruppen nach Anhang II der Verordnung (EU) 1169/2011.")) + '</p></div><a class="btn" href="#science/allergens">' + esc(tr("Открыть справочник", "Verzeichnis öffnen")) + "</a></section>" +
       '<section><h2>' + esc(tr("Материалы для быстрого перехода", "Schnellzugriff")) + '</h2><ul class="science-quick">' + ["e330", "e300", "e621"].map(function (id) {
         var item = DATA.find(function (row) { return row.id === id; });
         return item ? '<li><a href="#science/additives/' + esc(item.eNumber.replace(/\s/g, "")) + '">' + esc(item.eNumber) + " · " + esc(item.names[lang()]) + "</a></li>" : "";
@@ -151,6 +152,7 @@
   }
 
   function render() {
+    if (window.MeloraAllergens && window.MeloraAllergens.handles(location.hash)) { window.MeloraAllergens.render(); return; }
     var current = route();
     if (!current) { showPage(false); return; }
     var page = document.getElementById("sciencePage");

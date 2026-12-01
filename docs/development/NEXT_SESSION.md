@@ -2,21 +2,17 @@
 
 ## Состояние
 - Ветка: feature/food-technology
-- C3.1: завершён (нутриенты, DE-локализация, UI, тесты).
-- C3.2: следующий этап (Allergen Explorer).
-- C3.3: не начинать до завершения C3.2.
+- C3.1: завершён (нутриенты, DE-локализация, UI).
+- C3.2: завершён (Allergen Explorer, 14 групп, тесты).
+- C3.3 Food Technology: НЕ начинать — по заданию следующий этап только после независимой проверки.
 
 ## Проверки
-- unit: 199
-- browser: 43
-- CI: после push C3.1
+- unit: 202
+- browser: 46
+- CI проверять по финальному SHA после push.
 
-## Файлы C3.1
-- scripts/import-usda.mjs, scripts/import-bls.py, food-nutrients.js
-- science/science-data.js, science/science.js, index.html
-- tests/food-nutrients.test.cjs, tests/science-data.test.cjs, tests/science.browser.cjs
-
-## Следующие шаги C3.2
-1. science/allergens/allergen-data.js (14 групп ЕС, RU/DE, источники).
-2. UI-маршруты #science/allergens и #science/allergens/{id}.
-3. Unit + browser тесты, отчёт docs/allergen-explorer-report.md, скриншоты.
+## C3.3 — план на следующую сессию
+1. science/technology/technology-data.js — 12 статей, RU/DE, источники.
+2. technology-logic.js — поиск/сравнение/глоссарий.
+3. technology-ui.js + technology.css — маршруты #science/technology, /compare, /glossary.
+4. 12 SVG-схем, тесты, отчёт docs/food-technology-report.md, скриншоты.
