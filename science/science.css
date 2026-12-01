@@ -55,3 +55,8 @@ body.science-mode > section#recipesPage { display: none !important; }
 .science-lead { max-width: 780px; color: #5b645e; line-height: 1.55; }
 .allergen-card .science-e { color: #244B3C; }
 @media (max-width: 700px) { #sciencePage .science-detail { padding: 0; } }
+
+/* Science page layout: footer below content, above mobile navigation. */
+body.science-mode #sciencePage { padding-bottom: 48px; }
+body.science-mode .footer { position: static; margin-top: 24px; }
+@media (max-width: 700px) { body.science-mode #sciencePage { padding-bottom: 96px; } }

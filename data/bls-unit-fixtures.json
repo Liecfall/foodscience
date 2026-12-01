@@ -38,6 +38,15 @@
  {
   "productId": "milk",
   "blsCode": "M111300",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 1.6,
+  "rawUnit": "µg",
+  "expectedValue": 1.6,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
   "nutrient": "thiamin",
   "rawValue": 0.065,
   "rawUnit": "mg",
@@ -214,6 +223,15 @@
   "rawUnit": "mg",
   "expectedValue": 0.725,
   "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.1,
+  "rawUnit": "µg",
+  "expectedValue": 0.1,
+  "expectedUnit": "µg"
  },
  {
   "productId": "orange-reference",
@@ -398,6 +416,15 @@
  {
   "productId": "mango",
   "blsCode": "F516100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 4.2,
+  "rawUnit": "µg",
+  "expectedValue": 4.2,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
   "nutrient": "thiamin",
   "rawValue": 0.04,
   "rawUnit": "mg",
@@ -574,6 +601,15 @@
   "rawUnit": "mg",
   "expectedValue": 0.89,
   "expectedUnit": "mg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 6.0,
+  "rawUnit": "µg",
+  "expectedValue": 6.0,
+  "expectedUnit": "µg"
  },
  {
   "productId": "tomato-alias",
@@ -758,6 +794,15 @@
  {
   "productId": "rye_bread",
   "blsCode": "B221000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.7,
+  "rawUnit": "µg",
+  "expectedValue": 0.7,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
   "nutrient": "thiamin",
   "rawValue": 0.18,
   "rawUnit": "mg",
@@ -938,6 +983,15 @@
  {
   "productId": "olive_oil",
   "blsCode": "Q120000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 58.0,
+  "rawUnit": "µg",
+  "expectedValue": 58.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
   "nutrient": "thiamin",
   "rawValue": 0.0,
   "rawUnit": "mg",
@@ -1092,6 +1146,15 @@
   "productId": "honey",
   "blsCode": "S120000",
   "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "vitaminKTotal",
   "rawValue": 0.0,
   "rawUnit": "µg",
   "expectedValue": 0.0,
@@ -1267,6 +1330,15 @@
   "rawUnit": "mg",
   "expectedValue": 0.08,
   "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.06,
+  "rawUnit": "µg",
+  "expectedValue": 0.06,
+  "expectedUnit": "µg"
  },
  {
   "productId": "orange_juice",
@@ -1451,6 +1523,15 @@
  {
   "productId": "milk_chocolate",
   "blsCode": "S539900",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 7.491,
+  "rawUnit": "µg",
+  "expectedValue": 7.49,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
   "nutrient": "thiamin",
   "rawValue": 0.092,
   "rawUnit": "mg",
@@ -1618,6 +1699,15 @@
   "rawUnit": "mg",
   "expectedValue": 0.537,
   "expectedUnit": "mg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 14.0,
+  "rawUnit": "µg",
+  "expectedValue": 14.0,
+  "expectedUnit": "µg"
  },
  {
   "productId": "french_fries",
@@ -1802,6 +1892,15 @@
  {
   "productId": "sausage",
   "blsCode": "W211200",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 12.6,
+  "rawUnit": "µg",
+  "expectedValue": 12.6,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
   "nutrient": "thiamin",
   "rawValue": 0.1,
   "rawUnit": "mg",
@@ -1964,6 +2063,15 @@
  {
   "productId": "ice_cream",
   "blsCode": "S241000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 3.75,
+  "rawUnit": "µg",
+  "expectedValue": 3.75,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "ice_cream",
+  "blsCode": "S241000",
   "nutrient": "thiamin",
   "rawValue": 0.05,
   "rawUnit": "mg",
@@ -2122,6 +2230,15 @@
   "rawUnit": "mg",
   "expectedValue": 0.041,
   "expectedUnit": "mg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.5,
+  "rawUnit": "µg",
+  "expectedValue": 0.5,
+  "expectedUnit": "µg"
  },
  {
   "productId": "corn-sweet-cooked",
@@ -2306,6 +2423,15 @@
  {
   "productId": "usda-169911",
   "blsCode": "F533100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 3.7,
+  "rawUnit": "µg",
+  "expectedValue": 3.7,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
   "nutrient": "thiamin",
   "rawValue": 0.07,
   "rawUnit": "mg",
@@ -2482,6 +2608,15 @@
   "rawUnit": "mg",
   "expectedValue": 0.07,
   "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 24.0,
+  "rawUnit": "µg",
+  "expectedValue": 24.0,
+  "expectedUnit": "µg"
  },
  {
   "productId": "usda-169977",
@@ -2666,6 +2801,15 @@
  {
   "productId": "usda-169986",
   "blsCode": "G311100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 21.0,
+  "rawUnit": "µg",
+  "expectedValue": 21.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
   "nutrient": "thiamin",
   "rawValue": 0.054,
   "rawUnit": "mg",
@@ -2842,6 +2986,15 @@
   "rawUnit": "mg",
   "expectedValue": 0.83,
   "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 186.0,
+  "rawUnit": "µg",
+  "expectedValue": 186.0,
+  "expectedUnit": "µg"
  },
  {
   "productId": "usda-170383",
@@ -3026,6 +3179,15 @@
  {
   "productId": "usda-169276",
   "blsCode": "G691100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 7.0,
+  "rawUnit": "µg",
+  "expectedValue": 7.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
   "nutrient": "thiamin",
   "rawValue": 0.033,
   "rawUnit": "mg",
@@ -3202,6 +3364,15 @@
   "rawUnit": "mg",
   "expectedValue": 0.03,
   "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 1.0,
+  "rawUnit": "µg",
+  "expectedValue": 1.0,
+  "expectedUnit": "µg"
  },
  {
   "productId": "usda-169228",
@@ -3386,6 +3557,15 @@
  {
   "productId": "usda-168389",
   "blsCode": "G450100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 103.9,
+  "rawUnit": "µg",
+  "expectedValue": 104.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
   "nutrient": "thiamin",
   "rawValue": 0.114,
   "rawUnit": "mg",
@@ -3562,6 +3742,15 @@
   "rawUnit": "mg",
   "expectedValue": 0.01,
   "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.076,
+  "rawUnit": "µg",
+  "expectedValue": 0.076,
+  "expectedUnit": "µg"
  },
  {
   "productId": "usda-169230",
@@ -3746,6 +3935,15 @@
  {
   "productId": "usda-168421",
   "blsCode": "G322100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 1139.0,
+  "rawUnit": "µg",
+  "expectedValue": 1139.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
   "nutrient": "thiamin",
   "rawValue": 0.1,
   "rawUnit": "mg",
@@ -3922,6 +4120,15 @@
   "rawUnit": "mg",
   "expectedValue": 2.86,
   "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 129.0,
+  "rawUnit": "µg",
+  "expectedValue": 129.0,
+  "expectedUnit": "µg"
  },
  {
   "productId": "usda-169387",
@@ -4106,6 +4313,15 @@
  {
   "productId": "usda-169998",
   "blsCode": "G570100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.5,
+  "rawUnit": "µg",
+  "expectedValue": 0.5,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
   "nutrient": "thiamin",
   "rawValue": 0.15,
   "rawUnit": "mg",
@@ -4286,6 +4502,15 @@
  {
   "productId": "usda-170388",
   "blsCode": "G343100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 68.8,
+  "rawUnit": "µg",
+  "expectedValue": 68.8,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
   "nutrient": "thiamin",
   "rawValue": 0.059,
   "rawUnit": "mg",
@@ -4452,6 +4677,15 @@
   "rawValue": 0.0,
   "rawUnit": "µg",
   "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 31.3,
+  "rawUnit": "µg",
+  "expectedValue": 31.3,
   "expectedUnit": "µg"
  },
  {
@@ -4624,6 +4858,15 @@
   "rawUnit": "mg",
   "expectedValue": 0.0625,
   "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 7.0,
+  "rawUnit": "µg",
+  "expectedValue": 7.0,
+  "expectedUnit": "µg"
  },
  {
   "productId": "usda-168424",
@@ -4808,6 +5051,15 @@
  {
   "productId": "usda-168513",
   "blsCode": "G332132",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 175.0,
+  "rawUnit": "µg",
+  "expectedValue": 175.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
   "nutrient": "thiamin",
   "rawValue": 0.05,
   "rawUnit": "mg",
@@ -4975,6 +5227,15 @@
   "rawUnit": "mg",
   "expectedValue": 0.1,
   "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 19.0,
+  "rawUnit": "µg",
+  "expectedValue": 19.0,
+  "expectedUnit": "µg"
  },
  {
   "productId": "usda-168520",
@@ -5159,6 +5420,15 @@
  {
   "productId": "usda-169975",
   "blsCode": "G342100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 90.0,
+  "rawUnit": "µg",
+  "expectedValue": 90.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
   "nutrient": "thiamin",
   "rawValue": 0.23,
   "rawUnit": "mg",
@@ -5335,6 +5605,15 @@
   "rawUnit": "mg",
   "expectedValue": 0.237,
   "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 116.0,
+  "rawUnit": "µg",
+  "expectedValue": 116.0,
+  "expectedUnit": "µg"
  },
  {
   "productId": "usda-169993",
@@ -5519,6 +5798,15 @@
  {
   "productId": "usda-170379",
   "blsCode": "G350100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 21.0,
+  "rawUnit": "µg",
+  "expectedValue": 21.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
   "nutrient": "thiamin",
   "rawValue": 0.054,
   "rawUnit": "mg",
@@ -5699,6 +5987,15 @@
  {
   "productId": "usda-172676",
   "blsCode": "B231000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 1.0,
+  "rawUnit": "µg",
+  "expectedValue": 1.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
   "nutrient": "thiamin",
   "rawValue": 0.22,
   "rawUnit": "mg",
@@ -5866,6 +6163,15 @@
   "rawUnit": "mg",
   "expectedValue": 0.0,
   "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 3.55,
+  "rawUnit": "µg",
+  "expectedValue": 3.55,
+  "expectedUnit": "µg"
  },
  {
   "productId": "usda-169414",
@@ -6041,6 +6347,15 @@
  {
   "productId": "usda-171964",
   "blsCode": "T206100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.12,
+  "rawUnit": "µg",
+  "expectedValue": 0.12,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
   "nutrient": "thiamin",
   "rawValue": 0.13,
   "rawUnit": "mg",
@@ -6208,6 +6523,15 @@
   "rawUnit": "mg",
   "expectedValue": 1.81,
   "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.1,
+  "rawUnit": "µg",
+  "expectedValue": 0.1,
+  "expectedUnit": "µg"
  },
  {
   "productId": "usda-174209",
@@ -6392,6 +6716,15 @@
  {
   "productId": "usda-171025",
   "blsCode": "Q320000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 8.0,
+  "rawUnit": "µg",
+  "expectedValue": 8.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
   "nutrient": "thiamin",
   "rawValue": 0.0,
   "rawUnit": "mg",
@@ -6554,6 +6887,15 @@
  {
   "productId": "usda-171412",
   "blsCode": "Q550000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 1.5,
+  "rawUnit": "µg",
+  "expectedValue": 1.5,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171412",
+  "blsCode": "Q550000",
   "nutrient": "vitaminB12",
   "rawValue": 0.0,
   "rawUnit": "µg",
@@ -6640,6 +6982,15 @@
   "rawUnit": "mg",
   "expectedValue": 0.37,
   "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 15.5,
+  "rawUnit": "µg",
+  "expectedValue": 15.5,
+  "expectedUnit": "µg"
  },
  {
   "productId": "usda-171016",
@@ -6802,6 +7153,15 @@
   "rawUnit": "mg",
   "expectedValue": 12.0,
   "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 1.1,
+  "rawUnit": "µg",
+  "expectedValue": 1.1,
+  "expectedUnit": "µg"
  },
  {
   "productId": "usda-171410",
@@ -6977,6 +7337,15 @@
  {
   "productId": "usda-169867",
   "blsCode": "Q260000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 2.6,
+  "rawUnit": "µg",
+  "expectedValue": 2.6,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
   "nutrient": "thiamin",
   "rawValue": 0.0,
   "rawUnit": "mg",
@@ -7135,6 +7504,15 @@
   "rawUnit": "mg",
   "expectedValue": 0.0,
   "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
  },
  {
   "productId": "usda-169661",
@@ -7319,6 +7697,15 @@
  {
   "productId": "usda-168820",
   "blsCode": "S152000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
   "nutrient": "thiamin",
   "rawValue": 0.041,
   "rawUnit": "mg",
@@ -7495,6 +7882,15 @@
   "rawUnit": "mg",
   "expectedValue": 16.5,
   "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 4.105,
+  "rawUnit": "µg",
+  "expectedValue": 4.11,
+  "expectedUnit": "µg"
  },
  {
   "productId": "usda-168854",

@@ -51,6 +51,7 @@
       "<h2>" + esc(tr("Синонимы", "Synonyme")) + "</h2><p>" + esc((item.synonyms[lang()] || []).join(", ")) + "</p>" +
       "<h2>" + esc(tr("Примеры продуктов", "Beispiele für Lebensmittel")) + "</h2><p>" + esc(item.examples[lang()]) + "</p>" +
       "<h2>" + esc(tr("Пример маркировки", "Beispiel der Kennzeichnung")) + "</h2><p>" + esc(item.labeling[lang()]) + "</p>" +
+      (window.MELORA_ALLERGEN_EXCEPTIONS && window.MELORA_ALLERGEN_EXCEPTIONS[item.id] ? "<h2>" + esc(tr("Исключения из маркировки", "Ausnahmen von der Kennzeichnung")) + "</h2><p>" + esc(window.MELORA_ALLERGEN_EXCEPTIONS[item.id][lang()]) + '</p><p class="product-note">' + esc(window.MELORA_ALLERGEN_EXCEPTION_NOTE[lang()]) + "</p>" : "") +
       "<h2>" + esc(tr("Источники", "Quellen")) + '</h2><ul class="science-sources">' + sources + "</ul>" +
       '<p class="science-source">' + esc(tr("Дата проверки", "Prüfdatum")) + ": 2026-12-01 · " + esc(tr("статус", "Status")) + ": checked</p>" +
       '<p><a class="btn ghost" href="#science/allergens">' + esc(tr("Назад к списку", "Zurück zur Liste")) + "</a></p></div>";
@@ -77,8 +78,15 @@
     page.innerHTML = content;
     page.hidden = false;
     document.body.classList.add("science-mode");
-    var link = document.querySelector('[data-workspace="science"]');
-    if (link) { link.classList.add("active"); link.setAttribute("aria-current", "page"); }
+    document.querySelectorAll("#workspaceSidebar .workspace-link").forEach(function (link) {
+      if (link.matches('[data-workspace="science"]')) {
+        link.classList.add("active");
+        link.setAttribute("aria-current", "page");
+      } else {
+        link.classList.remove("active");
+        link.removeAttribute("aria-current");
+      }
+    });
     var heading = page.querySelector("h1");
     if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus(); }
   }

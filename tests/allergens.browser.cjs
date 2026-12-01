@@ -44,6 +44,8 @@ test("allergen list, search and direct detail", async () => {
     assert.match(await page.locator("#scienceTitle").innerText(), /Молоко/);
     assert.match(await page.locator(".science-detail").innerText(), /лактоз|Laktose/i);
     assert.match(await page.locator(".science-sources").innerText(), /1169\/2011/);
+    assert.match(await page.locator(".science-detail").innerText(), /Исключения из маркировки/);
+    assert.match(await page.locator(".science-detail").innerText(), /не означает/);
     assert.equal(await page.locator(".science-sources a").first().getAttribute("target"), "_blank");
     await page.goBack();
     await page.waitForTimeout(600);

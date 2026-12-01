@@ -8,6 +8,7 @@ const vm = require("node:vm");
 const root = path.resolve(__dirname, "..");
 const context = { window: {} };
 vm.runInNewContext(fs.readFileSync(path.join(root, "science/allergens/allergen-data.js"), "utf8"), context);
+vm.runInNewContext(fs.readFileSync(path.join(root, "science/allergens/allergen-exceptions.js"), "utf8"), context);
 const allergens = context.window.MELORA_ALLERGENS;
 const source = context.window.MELORA_ALLERGEN_SOURCE;
 
@@ -34,4 +35,15 @@ test("official sources are linked", () => {
   assert.match(source.regulation.url, /eur-lex\.europa\.eu/);
   assert.match(source.regulation.title, /1169\/2011/);
   assert.match(source.guidance.url, /^https:\/\/food\.ec\.europa\.eu/);
+});
+
+
+test("statutory labelling exceptions exist for all 14 groups", () => {
+  const exceptions = context.window.MELORA_ALLERGEN_EXCEPTIONS;
+  for (const item of allergens) {
+    assert.ok(exceptions[item.id], item.id + " exceptions missing");
+    assert.ok(exceptions[item.id].ru && exceptions[item.id].de, item.id);
+    assert.equal(/[А-Яа-яЁё]/.test(exceptions[item.id].de), false, item.id + " DE Cyrillic");
+  }
+  assert.match(context.window.MELORA_ALLERGEN_EXCEPTION_NOTE.ru, /не означает|безопасен/i);
 });

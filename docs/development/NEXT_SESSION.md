@@ -1,18 +1,16 @@
-﻿# NEXT_SESSION
+﻿# NEXT_SESSION — C3.3
 
 ## Состояние
 - Ветка: feature/food-technology
-- C3.1: завершён (нутриенты, DE-локализация, UI).
-- C3.2: завершён (Allergen Explorer, 14 групп, тесты).
-- C3.3 Food Technology: НЕ начинать — по заданию следующий этап только после независимой проверки.
+- Исправления C3.3: закоммичены (BLS K, аллергены-исключения, UI).
+- Food Technology: партии A–D в работе.
 
-## Проверки
-- unit: 202
+## Проверки после исправлений
+- unit: 203
 - browser: 46
-- CI проверять по финальному SHA после push.
 
-## C3.3 — план на следующую сессию
-1. science/technology/technology-data.js — 12 статей, RU/DE, источники.
-2. technology-logic.js — поиск/сравнение/глоссарий.
-3. technology-ui.js + technology.css — маршруты #science/technology, /compare, /glossary.
-4. 12 SVG-схем, тесты, отчёт docs/food-technology-report.md, скриншоты.
+## Дальше
+1. technology-data.js: 12 статей RU/DE + источники + этапы схем.
+2. technology-logic.js: поиск, категории, сравнение, глоссарий.
+3. technology-ui.js + technology.css + маршруты.
+4. 12 SVG, тесты, скрипшоты, отчёт food-technology-report.md.

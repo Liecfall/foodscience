@@ -40,7 +40,7 @@ TARGET = {
 }
 
 GROUPS = {
-    "vitamins": ["vitaminA", "vitaminC", "vitaminD", "vitaminE", "vitaminK", "thiamin", "riboflavin", "niacin", "pantothenicAcid", "vitaminB6", "vitaminB12", "folate"],
+    "vitamins": ["vitaminA", "vitaminC", "vitaminD", "vitaminE", "vitaminKTotal", "thiamin", "riboflavin", "niacin", "pantothenicAcid", "vitaminB6", "vitaminB12", "folate"],
     "minerals": ["calcium", "iron", "magnesium", "phosphorus", "potassium", "sodium", "zinc", "copper", "manganese", "selenium"],
     "aminoAcids": ["tryptophan", "threonine", "isoleucine", "leucine", "lysine", "methionine", "cystine", "phenylalanine", "tyrosine", "valine", "arginine", "histidine", "alanine", "asparticAcid", "glutamicAcid", "glycine", "proline", "serine"],
     "fattyAcids": ["saturatedFat", "monounsaturatedFat", "polyunsaturatedFat", "omega3ALA", "omega3EPA", "omega3DHA", "cholesterol"],

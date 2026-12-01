@@ -734,6 +734,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 1.6,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 1.6,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.065,
           "unit": "mg",
@@ -11960,6 +11969,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 0.1,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 0.1,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.22,
           "unit": "mg",
@@ -12419,6 +12437,15 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.82,
             "unit": "mg"
+          }
+        },
+        "vitaminKTotal": {
+          "value": 4.2,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 4.2,
+            "unit": "µg"
           }
         },
         "thiamin": {
@@ -12882,6 +12909,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 6,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 6,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.044,
           "unit": "mg",
@@ -13341,6 +13377,15 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.7,
             "unit": "mg"
+          }
+        },
+        "vitaminKTotal": {
+          "value": 0.7,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 0.7,
+            "unit": "µg"
           }
         },
         "thiamin": {
@@ -13804,6 +13849,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 58,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 58,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0,
           "unit": "mg",
@@ -14247,6 +14301,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "µg"
           }
         },
+        "vitaminKTotal": {
+          "value": 0,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 0,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.003,
           "unit": "mg",
@@ -14524,6 +14587,15 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.08,
             "unit": "mg"
+          }
+        },
+        "vitaminKTotal": {
+          "value": 0.06,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 0.06,
+            "unit": "µg"
           }
         },
         "thiamin": {
@@ -14987,6 +15059,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 7.49,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 7.491,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.092,
           "unit": "mg",
@@ -15437,6 +15518,15 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.537,
             "unit": "mg"
+          }
+        },
+        "vitaminKTotal": {
+          "value": 14,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 14,
+            "unit": "µg"
           }
         },
         "thiamin": {
@@ -15900,6 +15990,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 12.6,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 12.6,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.1,
           "unit": "mg",
@@ -16341,6 +16440,15 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.97,
             "unit": "mg"
+          }
+        },
+        "vitaminKTotal": {
+          "value": 3.75,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 3.75,
+            "unit": "µg"
           }
         },
         "thiamin": {
@@ -16786,6 +16894,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 0.5,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 0.5,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.099,
           "unit": "mg",
@@ -17173,6 +17290,15 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.03,
             "unit": "mg"
+          }
+        },
+        "vitaminKTotal": {
+          "value": 3.7,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 3.7,
+            "unit": "µg"
           }
         },
         "thiamin": {
@@ -17636,6 +17762,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 24,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 24,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.063,
           "unit": "mg",
@@ -18032,6 +18167,15 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.08,
             "unit": "mg"
+          }
+        },
+        "vitaminKTotal": {
+          "value": 21,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 21,
+            "unit": "µg"
           }
         },
         "thiamin": {
@@ -18432,6 +18576,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 186,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 186,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.126,
           "unit": "mg",
@@ -18819,6 +18972,15 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.0625,
             "unit": "mg"
+          }
+        },
+        "vitaminKTotal": {
+          "value": 7,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 7,
+            "unit": "µg"
           }
         },
         "thiamin": {
@@ -19282,6 +19444,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 1,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 1,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.038,
           "unit": "mg",
@@ -19743,6 +19914,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 104,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 103.9,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.114,
           "unit": "mg",
@@ -20130,6 +20310,15 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.01,
             "unit": "mg"
+          }
+        },
+        "vitaminKTotal": {
+          "value": 0.076,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 0.076,
+            "unit": "µg"
           }
         },
         "thiamin": {
@@ -20584,6 +20773,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 1139,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 1139,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.1,
           "unit": "mg",
@@ -20989,6 +21187,15 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 2.86,
             "unit": "mg"
+          }
+        },
+        "vitaminKTotal": {
+          "value": 129,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 129,
+            "unit": "µg"
           }
         },
         "thiamin": {
@@ -21443,6 +21650,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 0.5,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 0.5,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.15,
           "unit": "mg",
@@ -21832,6 +22048,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 68.8,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 68.8,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.059,
           "unit": "mg",
@@ -22209,6 +22434,15 @@ window.MELORA_NUTRIENTS = {
           "origin": "Formelberechnung",
           "raw": {
             "value": 0,
+            "unit": "µg"
+          }
+        },
+        "vitaminKTotal": {
+          "value": 31.3,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 31.3,
             "unit": "µg"
           }
         },
@@ -22664,6 +22898,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 7,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 7,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.048,
           "unit": "mg",
@@ -23053,6 +23296,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 175,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 175,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.05,
           "unit": "mg",
@@ -23431,6 +23683,15 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.1,
             "unit": "mg"
+          }
+        },
+        "vitaminKTotal": {
+          "value": 19,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 19,
+            "unit": "µg"
           }
         },
         "thiamin": {
@@ -23831,6 +24092,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 90,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 90,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.23,
           "unit": "mg",
@@ -24218,6 +24488,15 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.237,
             "unit": "mg"
+          }
+        },
+        "vitaminKTotal": {
+          "value": 116,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 116,
+            "unit": "µg"
           }
         },
         "thiamin": {
@@ -24681,6 +24960,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 21,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 21,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.054,
           "unit": "mg",
@@ -25142,6 +25430,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 1,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 1,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.22,
           "unit": "mg",
@@ -25594,6 +25891,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 3.55,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 3.55,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.46,
           "unit": "mg",
@@ -26017,6 +26323,15 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.39,
             "unit": "mg"
+          }
+        },
+        "vitaminKTotal": {
+          "value": 0.12,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 0.12,
+            "unit": "µg"
           }
         },
         "thiamin": {
@@ -26469,6 +26784,15 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 1.815,
             "unit": "mg"
+          }
+        },
+        "vitaminKTotal": {
+          "value": 0.1,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 0.1,
+            "unit": "µg"
           }
         },
         "thiamin": {
@@ -26932,6 +27256,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 8,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 8,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0,
           "unit": "mg",
@@ -27366,6 +27699,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 1.5,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 1.5,
+            "unit": "µg"
+          }
+        },
         "vitaminB12": {
           "value": 0,
           "unit": "µg",
@@ -27553,6 +27895,15 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.37,
             "unit": "mg"
+          }
+        },
+        "vitaminKTotal": {
+          "value": 15.5,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 15.5,
+            "unit": "µg"
           }
         },
         "thiamin": {
@@ -27987,6 +28338,15 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 12,
             "unit": "mg"
+          }
+        },
+        "vitaminKTotal": {
+          "value": 1.1,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 1.1,
+            "unit": "µg"
           }
         },
         "thiamin": {
@@ -28432,6 +28792,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 2.6,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 2.6,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0,
           "unit": "mg",
@@ -28864,6 +29233,15 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0,
             "unit": "mg"
+          }
+        },
+        "vitaminKTotal": {
+          "value": 0,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 0,
+            "unit": "µg"
           }
         },
         "thiamin": {
@@ -29309,6 +29687,15 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
+        "vitaminKTotal": {
+          "value": 0,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 0,
+            "unit": "µg"
+          }
+        },
         "thiamin": {
           "value": 0.041,
           "unit": "mg",
@@ -29586,6 +29973,15 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 16.5,
             "unit": "mg"
+          }
+        },
+        "vitaminKTotal": {
+          "value": 4.11,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 4.105,
+            "unit": "µg"
           }
         },
         "thiamin": {

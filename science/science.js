@@ -134,17 +134,31 @@
     return null;
   }
 
+  function setActiveSidebar(active) {
+    document.querySelectorAll("#workspaceSidebar .workspace-link").forEach(function (link) {
+      if (link.matches('[data-workspace="science"]')) {
+        link.classList.toggle("active", active);
+        if (active) link.setAttribute("aria-current", "page");
+        else link.removeAttribute("aria-current");
+        return;
+      }
+      if (active) {
+        if (link.classList.contains("active")) link.dataset.restoreActive = "1";
+        link.classList.remove("active");
+        link.removeAttribute("aria-current");
+      } else if (link.dataset.restoreActive) {
+        link.classList.add("active");
+        delete link.dataset.restoreActive;
+      }
+    });
+  }
+
   function showPage(active) {
     var page = document.getElementById("sciencePage");
     if (!page) return;
     page.hidden = !active;
     document.body.classList.toggle("science-mode", active);
-    var sidebarLink = document.querySelector('[data-workspace="science"]');
-    if (sidebarLink) {
-      sidebarLink.classList.toggle("active", active);
-      if (active) sidebarLink.setAttribute("aria-current", "page");
-      else sidebarLink.removeAttribute("aria-current");
-    }
+    setActiveSidebar(active);
     if (active) {
       var heading = page.querySelector("h1");
       if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus(); }
