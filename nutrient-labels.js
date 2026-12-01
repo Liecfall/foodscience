@@ -1,0 +1,63 @@
+/* UI labels for the pilot nutrient dataset. Data itself lives in food-nutrients.js. */
+window.MELORA_NUTRIENT_LABELS = {
+  ru: {
+    tabs: {
+      overview: "Обзор",
+      nutrition: "Пищевая ценность",
+      micronutrients: "Витамины и минералы",
+      aminoAcids: "Аминокислоты",
+      fattyAcids: "Жирные кислоты",
+      sources: "Источники"
+    },
+    groups: { vitamins: "Витамины", minerals: "Минералы", aminoAcids: "Аминокислоты", fattyAcids: "Жирные кислоты", other: "Дополнительно" },
+    missing: "Данные пока не добавлены.",
+    sourceTitle: "Источник данных",
+    sourceNote: "Значения взяты из официальной базы USDA FoodData Central (SR Legacy), пересчитаны на 100 г съедобной части. Отсутствующие нутриенты не отображаются и не заменяются нулями.",
+    openSource: "Открыть запись в USDA FoodData Central",
+    names: {
+      vitaminA: "Витамин A (RAE)", vitaminC: "Витамин C", vitaminD: "Витамин D", vitaminE: "Витамин E", vitaminK: "Витамин K",
+      thiamin: "Тиамин (B1)", riboflavin: "Рибофлавин (B2)", niacin: "Ниацин (B3)", pantothenicAcid: "Пантотеновая кислота (B5)",
+      vitaminB6: "Витамин B6", vitaminB12: "Витамин B12", folate: "Фолат", choline: "Холин",
+      calcium: "Кальций", iron: "Железо", magnesium: "Магний", phosphorus: "Фосфор", potassium: "Калий", sodium: "Натрий",
+      zinc: "Цинк", copper: "Медь", manganese: "Марганец", selenium: "Селен",
+      tryptophan: "Триптофан", threonine: "Треонин", isoleucine: "Изолейцин", leucine: "Лейцин", lysine: "Лизин",
+      methionine: "Метионин", cystine: "Цистин", phenylalanine: "Фенилаланин", tyrosine: "Тирозин", valine: "Валин",
+      arginine: "Аргинин", histidine: "Гистидин", alanine: "Аланин", asparticAcid: "Аспарагиновая кислота",
+      glutamicAcid: "Глутаминовая кислота", glycine: "Глицин", proline: "Пролин", serine: "Серин",
+      saturatedFat: "Насыщенные жирные кислоты", monounsaturatedFat: "Мононенасыщенные жирные кислоты",
+      polyunsaturatedFat: "Полиненасыщенные жирные кислоты", transFat: "Трансжиры",
+      omega3ALA: "Омега-3 ALA (18:3)", omega3EPA: "Омега-3 EPA (20:5)", omega3DHA: "Омега-3 DHA (22:6)",
+      cholesterol: "Холестерин", fiber: "Клетчатка", sugars: "Сахара", water: "Вода"
+    }
+  },
+  de: {
+    tabs: {
+      overview: "Übersicht",
+      nutrition: "Nährwerte",
+      micronutrients: "Vitamine und Mineralstoffe",
+      aminoAcids: "Aminosäuren",
+      fattyAcids: "Fettsäuren",
+      sources: "Quellen"
+    },
+    groups: { vitamins: "Vitamine", minerals: "Mineralstoffe", aminoAcids: "Aminosäuren", fattyAcids: "Fettsäuren", other: "Weitere Werte" },
+    missing: "Noch keine Daten hinterlegt.",
+    sourceTitle: "Datenquelle",
+    sourceNote: "Werte aus der offiziellen USDA FoodData Central (SR Legacy), bezogen auf 100 g essbaren Anteil. Fehlende Nährstoffe werden weder angezeigt noch durch Null ersetzt.",
+    openSource: "Datensatz in USDA FoodData Central öffnen",
+    names: {
+      vitaminA: "Vitamin A (RAE)", vitaminC: "Vitamin C", vitaminD: "Vitamin D", vitaminE: "Vitamin E", vitaminK: "Vitamin K",
+      thiamin: "Thiamin (B1)", riboflavin: "Riboflavin (B2)", niacin: "Niacin (B3)", pantothenicAcid: "Pantothensäure (B5)",
+      vitaminB6: "Vitamin B6", vitaminB12: "Vitamin B12", folate: "Folat", choline: "Cholin",
+      calcium: "Calcium", iron: "Eisen", magnesium: "Magnesium", phosphorus: "Phosphor", potassium: "Kalium", sodium: "Natrium",
+      zinc: "Zink", copper: "Kupfer", manganese: "Mangan", selenium: "Selen",
+      tryptophan: "Tryptophan", threonine: "Threonin", isoleucine: "Isoleucin", leucine: "Leucin", lysine: "Lysin",
+      methionine: "Methionin", cystine: "Cystin", phenylalanine: "Phenylalanin", tyrosine: "Tyrosin", valine: "Valin",
+      arginine: "Arginin", histidine: "Histidin", alanine: "Alanin", asparticAcid: "Asparaginsäure",
+      glutamicAcid: "Glutaminsäure", glycine: "Glycin", proline: "Prolin", serine: "Serin",
+      saturatedFat: "Gesättigte Fettsäuren", monounsaturatedFat: "Einfach ungesättigte Fettsäuren",
+      polyunsaturatedFat: "Mehrfach ungesättigte Fettsäuren", transFat: "Transfettsäuren",
+      omega3ALA: "Omega-3 ALA (18:3)", omega3EPA: "Omega-3 EPA (20:5)", omega3DHA: "Omega-3 DHA (22:6)",
+      cholesterol: "Cholesterin", fiber: "Ballaststoffe", sugars: "Zucker", water: "Wasser"
+    }
+  }
+};

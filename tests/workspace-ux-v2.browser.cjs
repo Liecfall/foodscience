@@ -45,11 +45,11 @@ test("product routes accept plain, canonical and broken ids", async () => {
   await browse({ viewport: { width: 1280, height: 900 } }, async page => {
     await go(page, "/#product/chicken");
     assert.equal(await page.evaluate(() => location.hash), "#product/catalog%3Achicken");
-    assert.equal(await page.locator(".product-tab").count(), 5);
+    assert.equal(await page.locator(".product-tab").count(), 6);
     assert.match(await page.locator("#productPageTitle").innerText(), /Куриная грудка/);
 
     await go(page, "/#product/catalog%3Achicken");
-    assert.equal(await page.locator(".product-tab").count(), 5);
+    assert.equal(await page.locator(".product-tab").count(), 6);
 
     await go(page, "/#product/unknown-thing");
     assert.equal(await page.evaluate(() => location.hash), "#product/unknown-thing");
@@ -120,11 +120,8 @@ test("product processing and storage remain text when data contains markup", asy
     });
     await page.reload({ waitUntil: "domcontentloaded" });
     await go(page, "/#product/chicken");
-    await page.locator('.product-tab[data-tab="storage"]').click();
-    assert.equal(await page.locator('#ppanel-storage [data-untrusted]').count(), 0);
-    await page.locator('.product-tab[data-tab="technology"]').click();
-    assert.equal(await page.locator('#ppanel-technology [data-untrusted]').count(), 0);
-    assert.match(await page.locator('#ppanel-technology').innerText(), /<strong data-untrusted>/);
+    assert.equal(await page.locator('#ppanel-overview [data-untrusted]').count(), 0);
+    assert.match(await page.locator('#ppanel-overview').innerText(), /<strong data-untrusted>/);
   });
 });
 
@@ -225,16 +222,16 @@ test("browser Back restores catalog query, category, favorites, sort, view and f
 test("favourite and compare keep the open tab and move focus", async () => {
   await browse({ viewport: { width: 1280, height: 900 } }, async page => {
     await go(page, "/#product/chicken");
-    await page.locator('.product-tab[data-tab="technology"]').click();
+    await page.locator('.product-tab[data-tab="micronutrients"]').click();
     await page.locator(".product-actions [data-favorite-key]").click();
     await page.waitForTimeout(300);
-    assert.equal(await page.locator('.product-tab[aria-selected="true"]').getAttribute("data-tab"), "technology");
+    assert.equal(await page.locator('.product-tab[aria-selected="true"]').getAttribute("data-tab"), "micronutrients");
     assert.equal(await page.locator(".product-actions [data-favorite-key]").getAttribute("aria-pressed"), "true");
     assert.equal(await page.evaluate(() => document.activeElement?.hasAttribute("data-favorite-key")), true);
 
     await page.locator(".product-actions [data-compare-id]").click();
     await page.waitForTimeout(300);
-    assert.equal(await page.locator('.product-tab[aria-selected="true"]').getAttribute("data-tab"), "technology");
+    assert.equal(await page.locator('.product-tab[aria-selected="true"]').getAttribute("data-tab"), "micronutrients");
     assert.equal(await page.locator(".product-actions [data-compare-id]").getAttribute("aria-pressed"), "true");
     assert.equal(await page.evaluate(() => document.activeElement?.hasAttribute("data-compare-id")), true);
   });
@@ -243,12 +240,12 @@ test("favourite and compare keep the open tab and move focus", async () => {
 test("language switch keeps the product and its tab", async () => {
   await browse({ viewport: { width: 1280, height: 900 } }, async page => {
     await go(page, "/#product/chicken");
-    await page.locator('.product-tab[data-tab="storage"]').click();
+    await page.locator('.product-tab[data-tab="micronutrients"]').click();
     await page.locator('#workspaceSidebar .workspace-link[data-workspace="language"]').click();
     await page.waitForTimeout(500);
     assert.match(await page.locator("#productPageTitle").innerText(), /Hähnchenbrust/);
-    assert.equal(await page.locator('.product-tab[aria-selected="true"]').getAttribute("data-tab"), "storage");
-    assert.match(await page.locator('.product-tab[aria-selected="true"]').innerText(), /Lagerung/);
+    assert.equal(await page.locator('.product-tab[aria-selected="true"]').getAttribute("data-tab"), "micronutrients");
+    assert.match(await page.locator('.product-tab[aria-selected="true"]').innerText(), /Vitamine und Mineralstoffe/);
   });
 });
 

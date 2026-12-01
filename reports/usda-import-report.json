@@ -1,0 +1,243 @@
+{
+  "retrievedAt": "2026-12-01",
+  "provider": "USDA FoodData Central",
+  "license": "Public domain (CC0 1.0)",
+  "source": "SR Legacy dataset 2018-04",
+  "imported": [
+    {
+      "id": "chicken",
+      "fdcId": 171052,
+      "description": "Chicken, broilers or fryers, meat only, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "egg",
+      "fdcId": 171287,
+      "description": "Egg, whole, raw, fresh",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "salmon",
+      "fdcId": 175167,
+      "description": "Fish, salmon, Atlantic, farmed, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "milk",
+      "fdcId": 171265,
+      "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "oats",
+      "fdcId": 169705,
+      "description": "Oats (Includes foods for USDA's Food Distribution Program)",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "rice",
+      "fdcId": 169756,
+      "description": "Rice, white, long-grain, regular, raw, unenriched",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "bread",
+      "fdcId": 172688,
+      "description": "Bread, whole-wheat, commercially prepared",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "apple",
+      "fdcId": 168201,
+      "description": "Apples, raw, red delicious, with skin (Includes foods for USDA's Food Distribution Program)",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "banana",
+      "fdcId": 173944,
+      "description": "Bananas, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "broccoli",
+      "fdcId": 170379,
+      "description": "Broccoli, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "potato",
+      "fdcId": 170026,
+      "description": "Potatoes, flesh and skin, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "tomato",
+      "fdcId": 170457,
+      "description": "Tomatoes, red, ripe, raw, year round average",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "carrot",
+      "fdcId": 170393,
+      "description": "Carrots, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "orange",
+      "fdcId": 169097,
+      "description": "Oranges, raw, all commercial varieties",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "oliveoil",
+      "fdcId": 171413,
+      "description": "Oil, olive, salad or cooking",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "fattyAcids"
+      ]
+    },
+    {
+      "id": "lentils",
+      "fdcId": 172420,
+      "description": "Lentils, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "almond",
+      "fdcId": 170567,
+      "description": "Nuts, almonds",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "sugar",
+      "fdcId": 169655,
+      "description": "Sugars, granulated",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "other"
+      ]
+    },
+    {
+      "id": "butter",
+      "fdcId": 173430,
+      "description": "Butter, without salt",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "gouda",
+      "fdcId": 171241,
+      "description": "Cheese, gouda",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    }
+  ],
+  "skipped": []
+}
