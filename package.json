@@ -1,0 +1,16 @@
+{
+  "name": "melora",
+  "version": "1.5.0",
+  "private": true,
+  "description": "MELORA — статическая энциклопедия продуктов с Supabase-синхронизацией",
+  "scripts": {
+    "start": "python -m http.server 8777",
+    "check": "node --check script.js && node --check workspace-shell.js && node --check product-key.js && node --check dish-ui.js",
+    "test": "node --test tests/*.test.cjs",
+    "test:browser": "node --test tests/*.browser.cjs",
+    "test:all": "npm test && npm run test:browser"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

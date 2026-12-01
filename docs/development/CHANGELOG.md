@@ -49,3 +49,12 @@
 - Переименование FoodLab → MELORA с сохранением ключей `foodlab-*` и ID продуктов.
 - Синхронизация дневника, избранного, заметок и настроек с Supabase.
 - Unit-тесты логики и браузерные тесты аккаунта и дневника.
+
+## 01.12.2026 — стабилизация Workspace (A/B)
+
+- `product-key.js`: канонизация ключей продукта, устойчивость к повреждённым percent-escape.
+- Единый hash-роутер: `#home`, `#catalog`, `#diary`, `#recipes`, `#tea`, `#product/...`; `pushState` для разделов, `replaceState` для нормализации.
+- Страница продукта: сохранение вкладки/фокуса/языка, экранирование описаний, «Создать блюдо» в пустом состоянии.
+- Dashboard: история до 12 ID, показ 6, очистка при смене профиля.
+- Инфраструктура: `package.json`, CI-workflow, `README.md`, закреплены Playwright 1.65.1 и Supabase CDN 2.120.0.
+- Документация: `docs/workspace-stability-report.md`, `SECURITY-PLAN-staging.md`.
