@@ -27,18 +27,20 @@
     positive(targetMass, "targetMass");
     if (!Array.isArray(ingredients) || !ingredients.length) throw new TypeError("ingredients: empty");
     var factor = targetMass / baseMass;
+    var baseSum = ingredients.reduce(function (sum, item) { return sum + nonNegative(item.mass, "ingredient.mass"); }, 0);
     var rows = ingredients.map(function (item) {
       nonNegative(item.mass, "ingredient.mass");
       return { name: item.name || "", mass: item.mass * factor };
     });
     var total = rows.reduce(function (sum, item) { return sum + item.mass; }, 0);
-    return { factor: factor, rows: rows, total: total, target: targetMass, difference: total - targetMass };
+    return { factor: factor, rows: rows, total: total, target: targetMass, difference: total - targetMass, baseMismatch: baseSum - baseMass };
   }
 
   /* 5.2 Mass fraction and reverse */
   function massFraction(componentMass, totalMass) {
     nonNegative(componentMass, "componentMass");
     positive(totalMass, "totalMass");
+    if (componentMass > totalMass) throw new RangeError("componentMass: exceeds total mass");
     return { percent: componentMass / totalMass * 100, componentMass: componentMass, totalMass: totalMass };
   }
   function massForFraction(percentValue, totalMass) {
@@ -48,6 +50,16 @@
   }
 
   /* 5.3 Mixing and dilution (mass balance of solute) */
+  function mixSolutions(massA, percentA, massB, percentB) {
+    positive(massA, "massA");
+    percent(percentA, "percentA");
+    positive(massB, "massB");
+    percent(percentB, "percentB");
+    var solute = massA * percentA / 100 + massB * percentB / 100;
+    var total = massA + massB;
+    return { soluteMass: solute, totalMass: total, percent: solute / total * 100 };
+  }
+
   function dilutedConcentration(solutionMass, concentrationPercent, addedWaterMass) {
     positive(solutionMass, "solutionMass");
     percent(concentrationPercent, "concentration");
@@ -105,14 +117,15 @@
   function yieldAndLoss(inputMass, outputMass, addedMass) {
     positive(inputMass, "inputMass");
     nonNegative(outputMass, "outputMass");
-    nonNegative(addedMass || 0, "addedMass");
-    var totalIn = inputMass + (addedMass || 0);
+    var added = addedMass == null ? 0 : nonNegative(addedMass, "addedMass");
+    var totalIn = inputMass + added;
     return {
       totalIn: totalIn,
       outputMass: outputMass,
       yieldPercent: outputMass / totalIn * 100,
       difference: totalIn - outputMass,
-      addedMass: addedMass || 0
+      addedMass: added,
+      exceedsInput: outputMass > totalIn
     };
   }
 
@@ -133,17 +146,18 @@
       nonNegative(item.pricePerKg, "ingredient.pricePerKg");
       return sum + item.mass * item.pricePerKg;
     }, 0);
-    nonNegative(additionalCost || 0, "additionalCost");
+    var additional = additionalCost == null ? 0 : nonNegative(additionalCost, "additionalCost");
     positive(outputMass, "outputMass");
-    var total = materialCost + (additionalCost || 0);
+    var total = materialCost + additional;
     var result = {
       materialCost: materialCost,
-      additionalCost: additionalCost || 0,
+      additionalCost: additional,
       totalCost: total,
       costPerKg: total / outputMass
     };
     if (unitCount != null) {
       positive(unitCount, "unitCount");
+      if (!Number.isInteger(unitCount)) throw new RangeError("unitCount: must be an integer");
       result.costPerUnit = total / unitCount;
       result.unitCount = unitCount;
     }
@@ -154,6 +168,7 @@
     scaleRecipe: scaleRecipe,
     massFraction: massFraction,
     massForFraction: massForFraction,
+    mixSolutions: mixSolutions,
     dilutedConcentration: dilutedConcentration,
     waterToReachConcentration: waterToReachConcentration,
     dryMatter: dryMatter,

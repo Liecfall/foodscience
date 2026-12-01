@@ -40,10 +40,12 @@
 
   function validateMass(value, unit) {
     var parsed = parseNumber(value);
-    var checked = validateNumber(parsed, { min: 0, max: MAX_MASS_KG });
+    var checked = validateNumber(parsed, { min: 0, max: Number.MAX_SAFE_INTEGER });
     if (!checked.ok) return checked;
     if (!(unit in MASS_TO_KG)) return { ok: false, code: "incompatible_unit" };
-    return { ok: true, value: toKg(parsed, unit), unit: unit, display: parsed };
+    var kg = toKg(parsed, unit);
+    if (kg > MAX_MASS_KG) return { ok: false, code: "too_large" };
+    return { ok: true, value: kg, unit: unit, display: parsed };
   }
 
   function validatePercent(value, options) {

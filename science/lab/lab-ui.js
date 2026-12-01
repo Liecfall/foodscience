@@ -8,6 +8,7 @@
   var I18N = window.MELORA_LAB_I18N;
   var EXAMPLES = window.MELORA_LAB_EXAMPLES || {};
   var RECENT_KEY = "melora-lab-recent-v1";
+  var DRAFTS_KEY = "melora-lab-drafts-v1";
   var state = { q: "", category: "all" };
   try { Object.assign(state, JSON.parse(sessionStorage.getItem("melora-lab-state-v1") || "{}")); } catch (error) { /* ignore */ }
 
@@ -20,6 +21,10 @@
   function errorText(code) { return (I18N.errors[lang()] || {})[code] || I18N.errors[lang()].calc_error; }
   function byId(id) { return CATALOG.find(function (item) { return item.id === id; }); }
   function save() { try { sessionStorage.setItem("melora-lab-state-v1", JSON.stringify(state)); } catch (error) { /* ignore */ } }
+  function drafts() { try { return JSON.parse(sessionStorage.getItem(DRAFTS_KEY) || "{}"); } catch (error) { return {}; } }
+  function savedDraft(id) { return drafts()[id] || null; }
+  function saveDraft(id, data) { var all = drafts(); all[id] = data; try { sessionStorage.setItem(DRAFTS_KEY, JSON.stringify(all)); } catch (error) { /* ignore */ } }
+  function clearDraft(id) { var all = drafts(); delete all[id]; try { sessionStorage.setItem(DRAFTS_KEY, JSON.stringify(all)); } catch (error) { /* ignore */ } }
 
   function recent() {
     try { return JSON.parse(localStorage.getItem(RECENT_KEY) || "[]").filter(byId).slice(0, 4); } catch (error) { return []; }
@@ -65,6 +70,8 @@
     if (id === "dilution") {
       return massField(id, "solutionMass", "solutionUnit", "solutionMass", data.solutionMass, data.solutionUnit) +
         numberField(id, "initialPercent", "initialPercent", data.initialPercent, "%") +
+        massField(id, "solution2Mass", "solution2Unit", "solution2Mass", data.solution2Mass, data.solution2Unit) +
+        numberField(id, "secondPercent", "secondPercent", data.secondPercent, "%") +
         massField(id, "addedWater", "addedWaterUnit", "addedWater", data.addedWater, data.addedWaterUnit) +
         numberField(id, "targetPercent", "targetPercent", data.targetPercent, "%");
     }
@@ -98,7 +105,7 @@
   function pageCalc(id, prefill) {
     var item = byId(id);
     if (!item) return pageNotFound();
-    var data = prefill || EXAMPLES[id] || {};
+    var data = prefill || savedDraft(id) || {};
     return '<div class="science-wrap lab-wrap"><p><a href="#lab">' + esc(ui("back")) + '</a></p><h1 id="scienceTitle">' + esc(t(id, "title")) + "</h1>" +
       '<p class="science-lead">' + esc(t(id, "desc")) + "</p>" +
       '<div class="lab-formula"><strong>' + esc(ui("formula")) + ":</strong> " + esc(t(id, "formula")) + "</div>" +
@@ -169,12 +176,14 @@
         var items = ingredientData("scaling");
         if (!items.length) throw { code: "no_ingredients" };
         result = M.scaleRecipe(base, target, items);
-        return { title: t(id, "title"), rows: [[L.factor, F.formatNumber(result.factor, lang(), 4)], [L.total, massText(result.total)], [L.target, massText(result.target)], [L.difference, massText(result.difference)]].concat(result.rows.map(function (row) { return [row.name || ui("ingredient"), massText(row.mass)]; })) };
+        var warnings = Math.abs(result.baseMismatch) > 1e-6 ? [ui("warnings").baseMismatch.replace("{value}", massText(Math.abs(result.baseMismatch)))] : [];
+        return { title: t(id, "title"), warnings: warnings, rows: [[L.factor, F.formatNumber(result.factor, lang(), 4)], [L.total, massText(result.total)], [L.target, massText(result.target)], [L.difference, massText(result.difference)]].concat(result.rows.map(function (row) { return [row.name || ui("ingredient"), massText(row.mass)]; })) };
       }
       if (id === "mass-fraction") {
         var total = readMass("totalMass", "totalUnit");
         var out = [];
         var component = readMass("componentMass", "componentUnit", true);
+        if (component != null && component > total) throw { code: "component_exceeds_total" };
         if (component != null) { var fraction = M.massFraction(component, total); out.push([L.percent, F.formatNumber(fraction.percent, lang(), 3) + " %"]); }
         var targetPercent = readPercent("targetPercent", true);
         if (targetPercent != null) { var reverse = M.massForFraction(targetPercent, total); out.push([L.reverseMass, massText(reverse.componentMass)]); }
@@ -185,12 +194,22 @@
         var solution = readMass("solutionMass", "solutionUnit");
         var initial = readPercent("initialPercent");
         var water = readMass("addedWater", "addedWaterUnit", true) || 0;
-        var out = [];
-        if (water > 0) { var diluted = M.dilutedConcentration(solution, initial, water); out.push([L.finalPercent, F.formatNumber(diluted.percent, lang(), 3) + " %"], [L.soluteMass, massText(diluted.soluteMass)], [L.totalMass, massText(diluted.totalMass)]); }
+        var second = readMass("solution2Mass", "solution2Unit", true);
+        var secondPercent = readPercent("secondPercent", true);
+        var out = [], warnings = [];
+        var baseMass = solution, basePercent = initial;
+        if (second != null && secondPercent != null) {
+          var mixed = M.mixSolutions(solution, initial, second, secondPercent);
+          baseMass = mixed.totalMass; basePercent = mixed.percent;
+          out.push([L.finalPercent, F.formatNumber(mixed.percent, lang(), 3) + " %"], [L.soluteMass, massText(mixed.soluteMass)], [L.totalMass, massText(mixed.totalMass)]);
+        } else if ((second == null) !== (secondPercent == null)) {
+          warnings.push(ui("warnings").secondSolutionPartial);
+        }
+        if (water > 0) { var diluted = M.dilutedConcentration(baseMass, basePercent, water); out.push([L.finalPercent, F.formatNumber(diluted.percent, lang(), 3) + " %"], [L.totalMass, massText(diluted.totalMass)]); }
         var target = readPercent("targetPercent", true);
-        if (target != null) { var need = M.waterToReachConcentration(solution, initial, target); out.push([L.waterNeeded, massText(need.waterMass)], [L.finalMass, massText(need.finalMass)]); }
+        if (target != null) { var need = M.waterToReachConcentration(baseMass, basePercent, target); out.push([L.waterNeeded, massText(need.waterMass)], [L.finalMass, massText(need.finalMass)]); }
         if (!out.length) throw { code: "required" };
-        return { title: t(id, "title"), rows: out };
+        return { title: t(id, "title"), warnings: warnings, rows: out };
       }
       if (id === "dry-matter") {
         var product = readMass("productMass", "productUnit");
@@ -216,7 +235,8 @@
         var output = readMass("outputMass", "outputUnit");
         var added = readMass("addedMass", "addedUnit", true) || 0;
         var y = M.yieldAndLoss(input, output, added);
-        return { title: t(id, "title"), rows: [[L.totalIn, massText(y.totalIn)], [L.yieldPercent, F.formatNumber(y.yieldPercent, lang(), 2) + " %"], [L.difference, massText(y.difference)], [L.added, massText(y.addedMass)]] };
+        var warnings = y.exceedsInput ? [ui("warnings").yieldExceeds] : [];
+        return { title: t(id, "title"), warnings: warnings, rows: [[L.totalIn, massText(y.totalIn)], [L.yieldPercent, F.formatNumber(y.yieldPercent, lang(), 2) + " %"], [L.difference, massText(y.difference)], [L.added, massText(y.addedMass)]] };
       }
       if (id === "raw-material") {
         var target2 = readMass("targetOutput", "targetUnit");
@@ -229,8 +249,8 @@
       var additional = readMoney("additionalCost", true);
       var outputMass = readMass("outputMass", "outputUnit");
       var unitsRaw = readField("unitCount");
-      var unitCount = unitsRaw === "" ? null : F.validateNumber(F.parseNumber(unitsRaw), { min: 0.000001 });
-      if (unitCount && !unitCount.ok) throw unitCount;
+      var unitCount = unitsRaw === "" ? null : F.validateNumber(F.parseNumber(unitsRaw), { min: 1, integer: true, code: unitsRaw.trim() === "" ? "required" : "unit_count_integer" });
+      if (unitCount && !unitCount.ok) throw { code: unitCount.code === "not_integer" ? "unit_count_integer" : unitCount.code };
       var c = M.cost(ingredients, additional, outputMass, unitCount ? unitCount.value : null);
       var resultRows = [[L.materialCost, money(c.materialCost)], [L.additionalCost, money(c.additionalCost)], [L.totalCost, money(c.totalCost)], [L.costPerKg, money(c.costPerKg)]];
       if (c.costPerUnit != null) resultRows.push([L.costPerUnit, money(c.costPerUnit)]);
@@ -242,6 +262,29 @@
     }
   }
 
+  function clearResult() {
+    var box = document.getElementById("labResult");
+    if (box) { box.className = "lab-result"; box.innerHTML = ""; delete box.dataset.copy; }
+    var copy = document.querySelector('[data-lab-action="copy"]');
+    if (copy) copy.disabled = true;
+  }
+  function collectDraft(id) {
+    var form = document.getElementById("labForm");
+    if (!form) return null;
+    var data = {};
+    form.querySelectorAll("[data-field]").forEach(function (input) { data[input.getAttribute("data-field")] = input.value; });
+    form.querySelectorAll("[data-unit]").forEach(function (select) { data[select.getAttribute("data-unit")] = select.value; });
+    var rowsBox = form.querySelector("[data-rows]");
+    if (rowsBox) {
+      data.ingredients = Array.prototype.slice.call(rowsBox.querySelectorAll("[data-row]")).map(function (row) {
+        var entry = { name: row.querySelector('[data-field="name"]').value, mass: row.querySelector('[data-field="mass"]').value, unit: row.querySelector('[data-unit="unit"]').value };
+        var price = row.querySelector('[data-field="price"]');
+        if (price) entry.price = price.value;
+        return entry;
+      });
+    }
+    return data;
+  }
   function renderError(message) {
     var box = document.getElementById("labResult");
     if (!box) return;
@@ -252,10 +295,10 @@
     var box = document.getElementById("labResult");
     if (!box) return;
     box.className = "lab-result lab-success";
-    box.innerHTML = "<h2>" + esc(ui("result")) + "</h2>" + rows(result.rows) + '<p class="product-note">' + esc(ui("explanation")) + ": " + esc(t(document.getElementById("labForm").getAttribute("data-calc"), "explanation")) + "</p>";
+    box.innerHTML = "<h2>" + esc(ui("result")) + "</h2>" + (result.warnings && result.warnings.length ? result.warnings.map(function (warning) { return '<p class="lab-warning">' + esc(warning) + "</p>"; }).join("") : "") + rows(result.rows) + '<p class="product-note">' + esc(ui("explanation")) + ": " + esc(t(document.getElementById("labForm").getAttribute("data-calc"), "explanation")) + "</p>";
     var copy = document.querySelector('[data-lab-action="copy"]');
     if (copy) copy.disabled = false;
-    box.dataset.copy = result.rows.map(function (row) { return row[0] + ": " + row[1]; }).join("\n");
+    box.dataset.copy = (result.warnings || []).concat(result.rows.map(function (row) { return row[0] + ": " + row[1]; })).join("\n");
   }
 
   function pageHome() {
@@ -308,6 +351,18 @@
 
   function handles(hash) { return /^#lab(\/|$)/.test(hash || ""); }
 
+  document.addEventListener("input", function (event) {
+    var form = document.getElementById("labForm");
+    if (!form || !form.contains(event.target)) return;
+    clearResult();
+    saveDraft(form.getAttribute("data-calc"), collectDraft(form.getAttribute("data-calc")));
+  });
+  document.addEventListener("change", function (event) {
+    var form = document.getElementById("labForm");
+    if (!form || !form.contains(event.target)) return;
+    clearResult();
+    saveDraft(form.getAttribute("data-calc"), collectDraft(form.getAttribute("data-calc")));
+  });
   document.addEventListener("submit", function (event) {
     if (event.target.matches("[data-lab-search]")) {
       event.preventDefault();
@@ -337,8 +392,8 @@
     var formId = document.getElementById("labForm");
     if (!formId) return;
     var calc = formId.getAttribute("data-calc");
-    if (kind === "example") { pushRecent(calc); render(); fillExample(calc); return; }
-    if (kind === "reset") { render(); return; }
+    if (kind === "example") { pushRecent(calc); clearDraft(calc); render(); fillExample(calc); saveDraft(calc, collectDraft(calc)); return; }
+    if (kind === "reset") { clearDraft(calc); render(); return; }
     if (kind === "copy") {
       var box = document.getElementById("labResult");
       var text = box && box.dataset.copy ? box.dataset.copy : "";
