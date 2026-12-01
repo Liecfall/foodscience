@@ -15,11 +15,16 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Install test dependency
-        run: npm install --no-audit --no-fund
+      - name: Install test dependencies
+        run: npm ci
       - name: Syntax check
-        run: node --check script.js
+        run: npm run check
       - name: Unit tests
-        run: node --test tests/*.test.cjs
-      - name: Browser tests (Chrome is preinstalled on the runner)
-        run: node --test tests/*.browser.cjs
+        run: npm test
+      - name: Install Playwright Chromium
+        run: npx playwright install --with-deps --no-shell chromium
+      - name: Browser tests
+        run: |
+          CHROMIUM_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+          test -x "$CHROMIUM_PATH"
+          CHROMIUM_PATH="$CHROMIUM_PATH" npm run test:browser
