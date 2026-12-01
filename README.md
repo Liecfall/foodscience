@@ -32,13 +32,14 @@ python -m http.server 8777 --bind 127.0.0.1
 ## Тесты
 
 ```
-npm install          # один раз, ставит Playwright
+npm ci               # воспроизводимая установка по package-lock.json
+npx playwright install chromium # локальный Chromium для браузерных тестов
 npm test             # unit-тесты логики
 npm run test:browser # Playwright + установленный Chrome
 npm run check        # синтаксис JS
 ```
 
-Unit-тесты не требуют браузера. Браузерные тесты используют канал `chrome`; если Chrome установлен в нестандартном месте, задайте `CHROMIUM_PATH`.
+Unit-тесты не требуют браузера. Браузерные тесты используют канал `chrome`; для Chromium из Playwright задайте `CHROMIUM_PATH` на путь, возвращаемый `node -p "require('playwright').chromium.executablePath()"`.
 
 ## Данные и совместимость
 
@@ -51,3 +52,5 @@ Unit-тесты не требуют браузера. Браузерные те�
 GitHub Pages публикует ветку `main` из корня репозитория. Перед публикацией обязательны зелёные тесты и проверка страницы в браузере.
 
 Подробности процесса — в `docs/development/` и `docs/workspace-ux-v2-report.md`.
+
+Текущая стабилизация ветки `fix/workspace-stability` описана в [итоговом аудите](docs/final-stability-audit.md). Изменения ветки не опубликованы на сайте.
