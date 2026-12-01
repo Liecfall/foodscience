@@ -63,7 +63,7 @@
     const date = typeof value.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value.day) ? value.day : text.noDate;
     const nutrients = [value.p, value.fat, value.carb].map((metric, index) => text.macros[index] + ": " + number(metric, text.grams, language));
     const meal = Object.hasOwn(text.meals, value.meal) ? text.meals[value.meal] : text.noMeal;
-    return [value.name || text.types.diary,
+    return [value.name || text.types[dataset] || text.types.diary,
       number(value.grams, text.grams, language) + " · " + number(value.kcal, text.kcal, language),
       date + " · " + meal, nutrients.join(" · ")].join("\n");
   }

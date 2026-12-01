@@ -18,7 +18,7 @@
   const missingTable = error => ["42P01", "PGRST205"].includes(error?.code) ||
     error?.status === 404 || /does not exist|Could not find the table/i.test(error?.message || "");
   const diaryBackupKey = "foodlab-nutrition-diary-v1-backup-v2";
-  const datasetOf = key => Object.keys(keys).find(name => keys[name] === key);
+  const datasetOf = key => key === dishesKey ? (dishesEnabled() ? "dishes" : undefined) : Object.keys(keys).find(name => keys[name] === key);
   const prefix = id => "foodlab-user:" + id + ":";
   const scoped = key => user && (datasetOf(key) || key === undoKey || key === diaryBackupKey || key === dishesKey) ? prefix(user.id) + key : key;
   const lang = () => document.documentElement.lang === "de" ? "de" : "ru";
@@ -39,7 +39,7 @@
     return {
       signedIn: Boolean(user),
       scope: user?.id || null,
-      datasets: Object.fromEntries(Object.keys(keys).map(name => [
+      datasets: Object.fromEntries(activeNames().map(name => [
         name, user ? (conflicts.some(item => item.dataset === name) ? "conflict" : statuses[name] || "pending") : "local"
       ])),
       conflicts: conflicts.map(item => window.MeloralabSync.copy(item))
@@ -356,6 +356,7 @@
   };
   async function fetchCloud(id, token) {
     const cloud = {}, rows = {};
+    if (dishesEnabled()) { dishesChecked = false; dishesAvailable = false; }
     for (const [name,def] of Object.entries(definitions)) {
       if (def.optional && !dishesEnabled()) continue;
       let all = [], start = 0;
@@ -372,6 +373,7 @@
         if (result.data.length < 200) break;
         start += 200;
       }
+      if (def.optional && dishesChecked && !dishesAvailable) continue;
       rows[name] = all;
       if (def.optional) { dishesChecked = true; dishesAvailable = true; }
       const active = all.filter(x => !x.deleted_at);
@@ -415,8 +417,9 @@
   function preview(base, local, cloud, userId) {
     const plan = plans(base, local, cloud.values);
     const items = plan.conflicts.slice();
+    const dishBaseUnknown = base !== null && !Object.prototype.hasOwnProperty.call(base, "dishes");
     if (base === null) {
-      for (const name of ["diary", "favorites", "dishes"]) {
+      for (const name of ["diary", "favorites"]) {
         if (!plan.result[name]) continue;
         for (const op of plan.result[name].operations) {
           if (rowFor(cloud, name, op.id, userId)?.deleted_at) items.push({dataset:name,id:op.id,local:op.value,reason:"unknown-baseline-tombstone"});
@@ -432,6 +435,11 @@
         for (const remote of cloud.values.diary || []) {
           if (absent.has(remote.id)) items.push({dataset:"diary",id:remote.id,remote,reason:"unknown-baseline-local-delete"});
         }
+      }
+    }
+    if (dishBaseUnknown && dishesEnabled()) {
+      for (const op of plan.result.dishes?.operations || []) {
+        if (rowFor(cloud, "dishes", op.id, userId)?.deleted_at) items.push({ dataset: "dishes", id: op.id, local: op.value, reason: "unknown-baseline-tombstone" });
       }
     }
     return {
@@ -465,6 +473,7 @@
       const def = definitions[name];
       const pk = name === "favorites" ? "catalog:"+op.id : def.collection ? op.id : id;
       const existing = rowFor(remote, name, op.id, id);
+      if (name === "dishes" && existing?.deleted_at && op.action !== "delete") stale();
       let payload;
       if (name === "dishes") payload = {data:op.value,deleted_at:null};
       else if (name === "diary") payload = {data:op.value,deleted_at:null};
@@ -489,7 +498,7 @@
       if (!Array.isArray(result.data) || result.data.length !== 1) stale();
   }
   function writeValue(id, name, value) {
-      const keyName = prefix(id)+keys[name];
+      const keyName = name === "dishes" ? prefix(id)+dishesKey : prefix(id)+keys[name];
       if (name === "dishes") {
         if (value === undefined) return;
         const current = window.MeloraDishSync.parse(localStorage.getItem(keyName));
@@ -637,9 +646,12 @@
     if (!confirmed) return false;
     const scope = prefix(id);
     if (includeDishes) {
+      const keepDishes = dishesEnabled() && !canRemoveCache(id);
       for (let index = localStorage.length - 1; index >= 0; index--) {
         const key = localStorage.key(index);
-        if (key?.startsWith(scope)) localStorage.removeItem(key);
+        if (!key?.startsWith(scope)) continue;
+        if (keepDishes && key === scope + dishesKey) continue;
+        localStorage.removeItem(key);
       }
       return true;
     }
@@ -672,7 +684,7 @@
   function canRemoveCache(id) {
     try {
       const base=readBase(id), local=readValues(id);
-      return base!==null && Object.keys(keys).every(name => window.MeloralabSync.equal(
+      return base!==null && (!dishesEnabled() || !Object.prototype.hasOwnProperty.call(base, "dishes") || window.MeloralabSync.equal(local.dishes || [], base.dishes || [])) && Object.keys(keys).every(name => window.MeloralabSync.equal(
         local[name] ?? (definitions[name].collection ? [] : undefined),
         base[name] ?? (definitions[name].collection ? [] : undefined)
       ));
@@ -748,13 +760,16 @@
     window.MeloralabSync.planCollection({base:[],local:diary,remote:[]});
     window.MeloralabSync.planCollection({base:[],local:favorites,remote:[]});
     if(favorites.some(x=>x.source!=="catalog") || s && !validGoal(s.goal))throw new Error("Invalid guest data");
-    return {diary,favorites,notes:get(keys.notes)||"",settings:s?{goal:s.goal}:undefined};
+    const rawDishes = get(dishesKey);
+    const dishes = rawDishes === null ? [] : window.MeloraDishSync.parse(rawDishes).items;
+    window.MeloralabSync.planCollection({base:[],local:dishes,remote:[]});
+    return {diary,favorites,notes:get(keys.notes)||"",settings:s?{goal:s.goal}:undefined,dishes};
   }
   function showImport() {
     if (busy) return;
     try {
       const g=guestSnapshot();
-      $("accountContent").innerHTML='<h2 id="accountDialogTitle" class="account-title">'+tr("Гостевые данные","Gastdaten")+'</h2><p>'+tr("Дневник: ","Tagebuch: ")+g.diary.length+'; '+tr("избранное: ","Favoriten: ")+g.favorites.length+'</p><p>'+tr("Будут добавлены только отсутствующие записи. Локальный оригинал останется. Существующие заметки не заменяются.","Nur fehlende Einträge werden ergänzt. Das lokale Original bleibt. Vorhandene Notizen werden nicht ersetzt.")+'</p><button class="btn" id="confirmImport">'+tr("Подтвердить перенос","Import bestätigen")+'</button><button class="btn ghost" id="cancelImport">'+tr("Отмена","Abbrechen")+'</button><p id="importStatus" role="status"></p>';
+      $("accountContent").innerHTML='<h2 id="accountDialogTitle" class="account-title">'+tr("Гостевые данные","Gastdaten")+'</h2><p>'+tr("Дневник: ","Tagebuch: ")+g.diary.length+'; '+tr("избранное: ","Favoriten: ")+g.favorites.length+"; "+tr("блюда: ","Gerichte: ")+g.dishes.length+'</p><p>'+tr("Будут добавлены только отсутствующие записи. Локальный оригинал останется. Существующие заметки не заменяются.","Nur fehlende Einträge werden ergänzt. Das lokale Original bleibt. Vorhandene Notizen werden nicht ersetzt.")+'</p><button class="btn" id="confirmImport">'+tr("Подтвердить перенос","Import bestätigen")+'</button><button class="btn ghost" id="cancelImport">'+tr("Отмена","Abbrechen")+'</button><p id="importStatus" role="status"></p>';
       $("confirmImport").onclick=importGuest; $("cancelImport").onclick=showAccount;
     } catch(error) { status(friendlyError(error),"error"); }
   }
@@ -768,6 +783,14 @@
         const rows=local[name]||remote.values[name]||[], known=new Set([...rows,...(remote.values[name]||[])].map(x=>x.id));
         const extra=g[name].filter(x=>!known.has(x.id));
         if(extra.length) window.MeloralabStore.setItem(keys[name],JSON.stringify(name==="diary"?{version:2,entries:[...rows,...extra]}:{version:1,items:[...rows,...extra]}));
+      }
+      if (dishesEnabled() && g.dishes.length) {
+        const known = new Set([...(local.dishes||[]), ...(remote.values.dishes||[])].map(x=>x.id));
+        const extra = g.dishes.filter(x=>!known.has(x.id));
+        if (extra.length) {
+          const current = window.MeloraDishSync.parse(localStorage.getItem(prefix(id)+dishesKey));
+          window.MeloralabStore.setItem(dishesKey, window.MeloraDishSync.serialize([...(local.dishes||[]), ...extra], current.undo));
+        }
       }
       if (!Object.prototype.hasOwnProperty.call(local,"notes") && !Object.prototype.hasOwnProperty.call(remote.values,"notes") && g.notes) window.MeloralabStore.setItem(keys.notes,g.notes);
       if (!Object.prototype.hasOwnProperty.call(local,"settings") && !Object.prototype.hasOwnProperty.call(remote.values,"settings") && g.settings) window.MeloralabStore.setItem(keys.settings,JSON.stringify(g.settings));

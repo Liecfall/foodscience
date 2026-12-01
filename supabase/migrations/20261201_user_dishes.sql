@@ -9,7 +9,8 @@ create table if not exists public.user_dishes (
   updated_at timestamptz not null default now(),
   deleted_at timestamptz,
   primary key (user_id, dish_id),
-  constraint user_dishes_dish_id_format check (dish_id ~ '^[a-zA-Z0-9_-]{1,80}$'),
+  constraint user_dishes_dish_id_format check (dish_id ~ '^dish:[a-z0-9-]{1,80}$'),
+  constraint user_dishes_id_match check (data->>'id' = dish_id),
   constraint user_dishes_data_object check (jsonb_typeof(data) = 'object'),
   constraint user_dishes_data_size check (pg_column_size(data) <= 65536)
 );
@@ -48,7 +49,7 @@ returns trigger
 language plpgsql
 as $$
 begin
-  new.updated_at := now();
+  new.updated_at := greatest(now(), old.updated_at + interval '1 microsecond');
   return new;
 end;
 $$;

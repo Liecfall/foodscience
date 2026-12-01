@@ -9,6 +9,9 @@
 
   const FLAG_KEY = "melora-dishes-sync-v1";
   const STORAGE_KEY = "foodlab-dishes-v1";
+  const ID_PATTERN = /^dish:[a-z0-9-]{1,80}$/;
+  const isValidId = value => typeof value === "string" && ID_PATTERN.test(value);
+  const storageKey = accountId => "foodlab-user:" + accountId + ":" + STORAGE_KEY;
 
   function enabled(storage) {
     try {
@@ -41,5 +44,5 @@
     return { dish_id: dish.id, data: dish, updated_at: dish.updatedAt || null };
   }
 
-  return Object.freeze({ FLAG_KEY, STORAGE_KEY, enabled, parse, serialize, plan, toRemoteRow });
+  return Object.freeze({ FLAG_KEY, STORAGE_KEY, ID_PATTERN, isValidId, storageKey, enabled, parse, serialize, plan, toRemoteRow });
 });
