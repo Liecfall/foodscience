@@ -151,3 +151,23 @@ powershell -NoProfile -ExecutionPolicy Bypass -File staging/run-rls-checks.ps1 `
 7. После проверки удалить тестовые записи и аккаунты.
 
 Без `staging-target.json` скрипт откажется работать — это защита от случайного подключения не к тому проекту.
+
+## 8. Автоматическая проверка двух браузерных профилей
+
+Скрипт `staging/two-profile-sync.cjs` открывает один и тот же аккаунт A в двух независимых контекстах Playwright и проверяет: создание, редактирование, удаление, восстановление и изоляцию от аккаунта B.
+
+Требования: Playwright и Chrome, staging-проект, тестовые аккаунты.
+
+```powershell
+$env:STAGING_URL="https://<staging-site>"
+$env:SUPABASE_URL="https://<staging-ref>.supabase.co"
+$env:SUPABASE_ANON_KEY="<publishable-key>"
+$env:EMAIL_A="<email-a>"; $env:PASSWORD_A="<password-a>"
+$env:EMAIL_B="<email-b>"; $env:PASSWORD_B="<password-b>"
+$env:NODE_PATH="C:\Users\chill zone\Desktop\codex.work\.tools\pw\node_modules"
+node staging/two-profile-sync.cjs
+```
+
+Скрипт отказывается работать, если `SUPABASE_URL` указывает на production (`avgvvekorkdgwswrchxuf`). Пароли читаются из переменных окружения и не печатаются.
+
+Сценарии: пустое состояние → создание → редактирование → удаление → восстановление; при заданном B — проверка, что B не видит рецептуру A.
