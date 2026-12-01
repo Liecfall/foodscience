@@ -1,0 +1,53 @@
+/* MELORA Science — mêmes tokens Workspace, accent #244B3C */
+body.science-mode main#home,
+body.science-mode > section#recipesPage { display: none !important; }
+#sciencePage { background: #F7F8F5; color: #202723; min-height: 100vh; padding: 32px 0 64px; }
+.science-wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
+.science-hero { margin-bottom: 28px; }
+.science-hero .kicker { color: #244B3C; letter-spacing: .14em; font-size: .72rem; font-weight: 700; margin: 0 0 8px; }
+.science-hero h1 { font-size: clamp(1.8rem, 3vw, 2.6rem); margin: 0 0 10px; }
+.science-hero p { color: #5b645e; max-width: 720px; margin: 0 0 18px; }
+.science-search { display: flex; gap: 10px; flex-wrap: wrap; align-items: end; }
+.science-search label { display: grid; gap: 6px; font-size: .8rem; color: #5b645e; }
+.science-search input { min-width: min(420px, 70vw); min-height: 44px; padding: 10px 14px; border: 1px solid #DDE3DD; border-radius: 12px; background: #fff; color: inherit; font: inherit; }
+.science-search button, .science-feature .btn { min-height: 44px; padding: 10px 18px; border-radius: 12px; border: 1px solid #244B3C; background: #244B3C; color: #fff; font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; }
+.science-cats { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+.science-cat { background: #fff; border: 1px solid #DDE3DD; border-radius: 14px; padding: 14px; }
+.science-cat h3 { margin: 0 0 6px; font-size: .95rem; }
+.science-cat p { margin: 0; color: #5b645e; font-size: .8rem; }
+.science-feature { display: flex; gap: 20px; justify-content: space-between; align-items: center; background: #fff; border: 1px solid #DDE3DD; border-radius: 16px; padding: 20px; margin: 26px 0; flex-wrap: wrap; }
+.science-feature h2 { margin: 0 0 6px; }
+.science-feature p { margin: 0; color: #5b645e; }
+.science-quick { display: flex; gap: 10px; flex-wrap: wrap; list-style: none; margin: 0; padding: 0; }
+.science-quick a { display: inline-block; padding: 9px 14px; background: #fff; border: 1px solid #DDE3DD; border-radius: 999px; color: #244B3C; text-decoration: none; }
+.science-planned { margin-top: 30px; }
+.science-planned ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 10px; }
+.science-planned li { display: flex; justify-content: space-between; gap: 10px; padding: 10px 12px; background: #eef1ec; border-radius: 10px; color: #5b645e; }
+.science-planned small { font-size: .72rem; text-transform: uppercase; letter-spacing: .06em; }
+.science-filters { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
+.science-filters label { display: grid; gap: 6px; font-size: .8rem; color: #5b645e; }
+.science-filters input, .science-filters select { min-height: 42px; padding: 8px 12px; border: 1px solid #DDE3DD; border-radius: 10px; background: #fff; color: inherit; font: inherit; }
+.science-count { color: #5b645e; font-size: .85rem; }
+.science-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 14px; }
+.science-card { background: #fff; border: 1px solid #DDE3DD; border-radius: 14px; padding: 16px; }
+.science-card h3 { margin: 2px 0 4px; font-size: 1.02rem; }
+.science-card h3 a { color: #202723; text-decoration: none; }
+.science-card h3 a:hover { text-decoration: underline; }
+.science-e { margin: 0; color: #244B3C; font-weight: 700; font-size: .8rem; letter-spacing: .08em; }
+.science-cat-label { margin: 0 0 8px; color: #5b645e; font-size: .8rem; }
+.science-source { color: #6a736d; font-size: .75rem; margin: 10px 0 0; }
+.science-detail h1 { margin: 4px 0 6px; }
+.science-detail h2 { margin: 24px 0 6px; font-size: 1.05rem; }
+.science-detail p { max-width: 760px; line-height: 1.55; }
+.science-sources { padding-left: 18px; }
+.science-sources li { margin-bottom: 10px; }
+.science-sources a { color: #244B3C; }
+.science-empty { background: #fff; border: 1px dashed #DDE3DD; border-radius: 14px; padding: 22px; color: #5b645e; }
+@media (max-width: 700px) {
+  #sciencePage { padding: 20px 0 48px; }
+  .science-wrap { padding: 0 16px; }
+  .science-search input { min-width: 0; width: 100%; }
+  .science-search { display: grid; }
+  .science-search button { width: 100%; justify-content: center; }
+  .science-feature { padding: 16px; }
+}
