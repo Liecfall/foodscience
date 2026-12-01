@@ -96,3 +96,35 @@ test("German switch without reload localizes Science", async () => {
     assert.ok((await page.locator(".science-wrap").innerText()).includes("Lebensmittelzusatzstoffe"));
   });
 });
+
+
+test("spring clean-up: sorting, empty state and unknown additive", async () => {
+  await browse({ viewport: { width: 1280, height: 1000 } }, async page => {
+    await page.goto(origin + "/#science/additives", { waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(800);
+    const order = await page.locator(".science-card .science-e").allInnerTexts();
+    assert.equal(order[0], "E 100");
+    assert.equal(order[1], "E 160a");
+    await page.locator("#scienceListSearch").fill("zzzzzz");
+    await page.waitForTimeout(400);
+    assert.equal(await page.locator(".science-card").count(), 0);
+    assert.equal(await page.locator(".science-empty").count(), 1);
+    await page.locator("#scienceListSearch").fill("");
+    await page.waitForTimeout(400);
+    assert.equal(await page.locator(".science-card").count(), 20);
+    await page.goto(origin + "/#science/additives/E9999", { waitUntil: "domcontentloaded" });
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(700);
+    assert.match(await page.locator("#scienceTitle").innerText(), /не найдена|nicht gefunden/);
+  });
+});
+
+test("Science sidebar is active and accessible on mobile", async () => {
+  await browse({ viewport: { width: 1280, height: 1000 } }, async page => {
+    const link = page.locator('#workspaceSidebar [data-workspace="science"]');
+    assert.equal(await link.getAttribute("aria-current"), "page");
+  });
+  await browse({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, async page => {
+    assert.ok(await page.locator('#mobileMoreMenu [data-workspace="science"]').count() >= 1);
+  });
+});

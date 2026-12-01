@@ -35,6 +35,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.21,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 1.8,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.073,
           "unit": "mg"
@@ -57,6 +61,14 @@ window.MELORA_NUTRIENTS = {
         },
         "vitaminB12": {
           "value": 0.37,
+          "unit": "µg"
+        },
+        "folate": {
+          "value": 7,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 7,
           "unit": "µg"
         },
         "choline": {
@@ -242,6 +254,10 @@ window.MELORA_NUTRIENTS = {
           "value": 1.05,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 0.3,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.04,
           "unit": "mg"
@@ -264,6 +280,14 @@ window.MELORA_NUTRIENTS = {
         },
         "vitaminB12": {
           "value": 0.89,
+          "unit": "µg"
+        },
+        "folate": {
+          "value": 47,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 47,
           "unit": "µg"
         },
         "choline": {
@@ -461,6 +485,10 @@ window.MELORA_NUTRIENTS = {
           "value": 3.55,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 0.5,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.207,
           "unit": "mg"
@@ -483,6 +511,14 @@ window.MELORA_NUTRIENTS = {
         },
         "vitaminB12": {
           "value": 3.23,
+          "unit": "µg"
+        },
+        "folate": {
+          "value": 26,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 26,
           "unit": "µg"
         },
         "choline": {
@@ -646,12 +682,14 @@ window.MELORA_NUTRIENTS = {
   },
   "milk": {
     "source": {
-      "provider": "USDA FoodData Central",
-      "fdcId": 171265,
-      "ndbNumber": "1077",
-      "description": "Milk, whole, 3.25% milkfat, with added vitamin D",
-      "dataType": "SR Legacy",
-      "license": "Public domain (CC0 1.0)",
+      "provider": "Max Rubner-Institut",
+      "database": "Bundeslebensmittelschlüssel (BLS)",
+      "version": "4.0 (2025)",
+      "blsCode": "M111300",
+      "description": "Vollmilch frisch, 3,5 % Fett, pasteurisiert",
+      "descriptionEn": "Whole milk, fresh, 3.5 % fat, pasteurised",
+      "license": "CC BY 4.0",
+      "citation": "Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0. DOI 10.25826/Data20251217-134202-0",
       "retrievedAt": "2026-12-01"
     },
     "basis": {
@@ -661,188 +699,435 @@ window.MELORA_NUTRIENTS = {
     "groups": {
       "vitamins": {
         "vitaminA": {
-          "value": 46,
-          "unit": "µg"
+          "value": 24,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 24,
+            "unit": "µg"
+          }
+        },
+        "vitaminC": {
+          "value": 0.9557,
+          "unit": "mg",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.95572,
+            "unit": "mg"
+          }
         },
         "vitaminD": {
-          "value": 1.3,
-          "unit": "µg"
+          "value": 0,
+          "unit": "µg",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 0,
+            "unit": "µg"
+          }
         },
         "vitaminE": {
-          "value": 0.07,
-          "unit": "mg"
+          "value": 0.095,
+          "unit": "mg",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.095,
+            "unit": "mg"
+          }
         },
         "thiamin": {
-          "value": 0.046,
-          "unit": "mg"
+          "value": 0.065,
+          "unit": "mg",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.065,
+            "unit": "mg"
+          }
         },
         "riboflavin": {
-          "value": 0.169,
-          "unit": "mg"
+          "value": 0.138,
+          "unit": "mg",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.138,
+            "unit": "mg"
+          }
         },
         "niacin": {
-          "value": 0.089,
-          "unit": "mg"
+          "value": 0.456,
+          "unit": "mg",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.456,
+            "unit": "mg"
+          }
         },
         "pantothenicAcid": {
-          "value": 0.373,
-          "unit": "mg"
+          "value": 0.384,
+          "unit": "mg",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.384,
+            "unit": "mg"
+          }
         },
         "vitaminB6": {
-          "value": 0.036,
-          "unit": "mg"
+          "value": 0.039,
+          "unit": "mg",
+          "origin": "Nährstoffdatenbank",
+          "raw": {
+            "value": 39,
+            "unit": "µg"
+          }
         },
         "vitaminB12": {
-          "value": 0.45,
-          "unit": "µg"
+          "value": 0.37,
+          "unit": "µg",
+          "origin": "Aggregation",
+          "raw": {
+            "value": 0.37,
+            "unit": "µg"
+          }
         },
-        "choline": {
-          "value": 14.3,
-          "unit": "mg"
+        "folate": {
+          "value": 4.5,
+          "unit": "µg",
+          "origin": "Analyse",
+          "raw": {
+            "value": 4.5,
+            "unit": "µg"
+          }
         }
       },
       "minerals": {
         "calcium": {
-          "value": 113,
-          "unit": "mg"
+          "value": 117,
+          "unit": "mg",
+          "origin": "Analyse",
+          "raw": {
+            "value": 117,
+            "unit": "mg"
+          }
         },
         "iron": {
-          "value": 0.03,
-          "unit": "mg"
+          "value": 0.018,
+          "unit": "mg",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.018,
+            "unit": "mg"
+          }
         },
         "magnesium": {
-          "value": 10,
-          "unit": "mg"
+          "value": 11.2,
+          "unit": "mg",
+          "origin": "Analyse",
+          "raw": {
+            "value": 11.2,
+            "unit": "mg"
+          }
         },
         "phosphorus": {
-          "value": 84,
-          "unit": "mg"
+          "value": 93,
+          "unit": "mg",
+          "origin": "Analyse",
+          "raw": {
+            "value": 93,
+            "unit": "mg"
+          }
         },
         "potassium": {
-          "value": 132,
-          "unit": "mg"
+          "value": 154,
+          "unit": "mg",
+          "origin": "Analyse",
+          "raw": {
+            "value": 153.5,
+            "unit": "mg"
+          }
         },
         "sodium": {
-          "value": 43,
-          "unit": "mg"
+          "value": 34.9,
+          "unit": "mg",
+          "origin": "Analyse",
+          "raw": {
+            "value": 34.9,
+            "unit": "mg"
+          }
         },
         "zinc": {
-          "value": 0.37,
-          "unit": "mg"
+          "value": 0.34,
+          "unit": "mg",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.34,
+            "unit": "mg"
+          }
         },
         "copper": {
-          "value": 0.025,
-          "unit": "mg"
+          "value": 0.0064,
+          "unit": "mg",
+          "origin": "Analyse",
+          "raw": {
+            "value": 6.4,
+            "unit": "µg"
+          }
         },
         "manganese": {
-          "value": 0.004,
-          "unit": "mg"
-        },
-        "selenium": {
-          "value": 3.7,
-          "unit": "µg"
+          "value": 0.0022,
+          "unit": "mg",
+          "origin": "Analyse",
+          "raw": {
+            "value": 2.2,
+            "unit": "µg"
+          }
         }
       },
       "aminoAcids": {
         "tryptophan": {
-          "value": 0.04,
-          "unit": "g"
+          "value": 0.049,
+          "unit": "g",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.049,
+            "unit": "g"
+          }
         },
         "threonine": {
-          "value": 0.134,
-          "unit": "g"
+          "value": 0.14,
+          "unit": "g",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.14,
+            "unit": "g"
+          }
         },
         "isoleucine": {
-          "value": 0.163,
-          "unit": "g"
+          "value": 0.17,
+          "unit": "g",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.17,
+            "unit": "g"
+          }
         },
         "leucine": {
-          "value": 0.299,
-          "unit": "g"
+          "value": 0.31,
+          "unit": "g",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.31,
+            "unit": "g"
+          }
         },
         "lysine": {
-          "value": 0.264,
-          "unit": "g"
+          "value": 0.29,
+          "unit": "g",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.29,
+            "unit": "g"
+          }
         },
         "methionine": {
-          "value": 0.083,
-          "unit": "g"
-        },
-        "cystine": {
-          "value": 0.019,
-          "unit": "g"
+          "value": 0.08,
+          "unit": "g",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.08,
+            "unit": "g"
+          }
         },
         "phenylalanine": {
-          "value": 0.163,
-          "unit": "g"
+          "value": 0.16,
+          "unit": "g",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.16,
+            "unit": "g"
+          }
         },
         "tyrosine": {
-          "value": 0.159,
-          "unit": "g"
+          "value": 0.16,
+          "unit": "g",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.16,
+            "unit": "g"
+          }
         },
         "valine": {
-          "value": 0.206,
-          "unit": "g"
+          "value": 0.2,
+          "unit": "g",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.2,
+            "unit": "g"
+          }
         },
         "arginine": {
-          "value": 0.09,
-          "unit": "g"
+          "value": 0.11,
+          "unit": "g",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.11,
+            "unit": "g"
+          }
         },
         "histidine": {
-          "value": 0.095,
-          "unit": "g"
+          "value": 0.09,
+          "unit": "g",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.09,
+            "unit": "g"
+          }
         },
         "alanine": {
-          "value": 0.107,
-          "unit": "g"
+          "value": 0.11,
+          "unit": "g",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.11,
+            "unit": "g"
+          }
         },
         "asparticAcid": {
-          "value": 0.27,
-          "unit": "g"
+          "value": 0.25,
+          "unit": "g",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.25,
+            "unit": "g"
+          }
         },
         "glutamicAcid": {
-          "value": 0.708,
-          "unit": "g"
+          "value": 0.72,
+          "unit": "g",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.72,
+            "unit": "g"
+          }
         },
         "glycine": {
-          "value": 0.062,
-          "unit": "g"
+          "value": 0.06,
+          "unit": "g",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.06,
+            "unit": "g"
+          }
         },
         "proline": {
-          "value": 0.311,
-          "unit": "g"
+          "value": 0.32,
+          "unit": "g",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.32,
+            "unit": "g"
+          }
         },
         "serine": {
-          "value": 0.19,
-          "unit": "g"
+          "value": 0.18,
+          "unit": "g",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0.18,
+            "unit": "g"
+          }
         }
       },
       "fattyAcids": {
         "saturatedFat": {
-          "value": 1.86,
-          "unit": "g"
+          "value": 2.21,
+          "unit": "g",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 2.209,
+            "unit": "g"
+          }
         },
         "monounsaturatedFat": {
-          "value": 0.812,
-          "unit": "g"
+          "value": 0.777,
+          "unit": "g",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 0.777,
+            "unit": "g"
+          }
         },
         "polyunsaturatedFat": {
-          "value": 0.195,
-          "unit": "g"
+          "value": 0.068,
+          "unit": "g",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 0.068,
+            "unit": "g"
+          }
+        },
+        "omega3ALA": {
+          "value": 0.0231,
+          "unit": "g",
+          "origin": "Nährstoffdatenbank",
+          "raw": {
+            "value": 0.023052,
+            "unit": "g"
+          }
+        },
+        "omega3EPA": {
+          "value": 0,
+          "unit": "g",
+          "origin": "Musterberechnung",
+          "raw": {
+            "value": 0,
+            "unit": "g"
+          }
+        },
+        "omega3DHA": {
+          "value": 0,
+          "unit": "g",
+          "origin": "Musterberechnung",
+          "raw": {
+            "value": 0,
+            "unit": "g"
+          }
         },
         "cholesterol": {
-          "value": 10,
-          "unit": "mg"
+          "value": 13.9,
+          "unit": "mg",
+          "origin": "Literatur",
+          "raw": {
+            "value": 13.9,
+            "unit": "mg"
+          }
         }
       },
       "other": {
+        "fiber": {
+          "value": 0,
+          "unit": "g",
+          "origin": "Analyse",
+          "raw": {
+            "value": 0,
+            "unit": "g"
+          }
+        },
         "sugars": {
-          "value": 5.05,
-          "unit": "g"
+          "value": 4.03,
+          "unit": "g",
+          "origin": "Formelberechnung",
+          "raw": {
+            "value": 4.03,
+            "unit": "g"
+          }
         },
         "water": {
-          "value": 88.1,
-          "unit": "g"
+          "value": 87.5,
+          "unit": "g",
+          "origin": "Analyse",
+          "raw": {
+            "value": 87.5,
+            "unit": "g"
+          }
         }
       }
     }
@@ -882,6 +1167,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.119,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 56,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 56,
+          "unit": "µg"
         }
       },
       "minerals": {
@@ -1042,6 +1335,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.11,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 0.1,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.07,
           "unit": "mg"
@@ -1061,6 +1358,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.164,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 8,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 8,
+          "unit": "µg"
         },
         "choline": {
           "value": 5.8,
@@ -1233,6 +1538,10 @@ window.MELORA_NUTRIENTS = {
           "value": 2.66,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 7.8,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.394,
           "unit": "mg"
@@ -1252,6 +1561,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.215,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 42,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 42,
+          "unit": "µg"
         },
         "choline": {
           "value": 27.2,
@@ -1362,6 +1679,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.24,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 2.6,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.015,
           "unit": "mg"
@@ -1381,6 +1702,10 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.034,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 3,
+          "unit": "µg"
         },
         "choline": {
           "value": 3.4,
@@ -1543,6 +1868,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.1,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 0.5,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.031,
           "unit": "mg"
@@ -1562,6 +1891,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.367,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 20,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 20,
+          "unit": "µg"
         },
         "choline": {
           "value": 9.8,
@@ -1742,6 +2079,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.78,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 102,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.071,
           "unit": "mg"
@@ -1761,6 +2102,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.175,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 63,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 63,
+          "unit": "µg"
         },
         "choline": {
           "value": 18.7,
@@ -1937,6 +2286,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.01,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 2,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.081,
           "unit": "mg"
@@ -1956,6 +2309,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.298,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 15,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 15,
+          "unit": "µg"
         },
         "choline": {
           "value": 12.1,
@@ -2136,6 +2497,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.54,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 7.9,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.037,
           "unit": "mg"
@@ -2155,6 +2520,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.08,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 15,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 15,
+          "unit": "µg"
         },
         "choline": {
           "value": 6.7,
@@ -2331,6 +2704,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.66,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 13.2,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.066,
           "unit": "mg"
@@ -2350,6 +2727,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.138,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 19,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 19,
+          "unit": "µg"
         },
         "choline": {
           "value": 8.8,
@@ -2550,6 +2935,14 @@ window.MELORA_NUTRIENTS = {
           "value": 0.06,
           "unit": "mg"
         },
+        "folate": {
+          "value": 30,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 30,
+          "unit": "µg"
+        },
         "choline": {
           "value": 8.4,
           "unit": "mg"
@@ -2717,6 +3110,10 @@ window.MELORA_NUTRIENTS = {
           "value": 14.4,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 60.2,
+          "unit": "µg"
+        },
         "choline": {
           "value": 0.3,
           "unit": "mg"
@@ -2784,6 +3181,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.49,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 5,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.873,
           "unit": "mg"
@@ -2803,6 +3204,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.54,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 479,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 479,
+          "unit": "µg"
         },
         "choline": {
           "value": 96.4,
@@ -2994,6 +3403,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.137,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 44,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 44,
+          "unit": "µg"
         },
         "choline": {
           "value": 52.1,
@@ -3245,6 +3662,10 @@ window.MELORA_NUTRIENTS = {
           "value": 2.32,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 7,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.005,
           "unit": "mg"
@@ -3267,6 +3688,14 @@ window.MELORA_NUTRIENTS = {
         },
         "vitaminB12": {
           "value": 0.17,
+          "unit": "µg"
+        },
+        "folate": {
+          "value": 3,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 3,
           "unit": "µg"
         },
         "choline": {
@@ -3452,6 +3881,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.24,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 2.3,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.03,
           "unit": "mg"
@@ -3474,6 +3907,14 @@ window.MELORA_NUTRIENTS = {
         },
         "vitaminB12": {
           "value": 1.54,
+          "unit": "µg"
+        },
+        "folate": {
+          "value": 21,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 21,
           "unit": "µg"
         },
         "choline": {
@@ -3659,6 +4100,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.06,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 0.2,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.029,
           "unit": "mg"
@@ -3681,6 +4126,14 @@ window.MELORA_NUTRIENTS = {
         },
         "vitaminB12": {
           "value": 0.37,
+          "unit": "µg"
+        },
+        "folate": {
+          "value": 7,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 7,
           "unit": "µg"
         },
         "choline": {
@@ -3862,6 +4315,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.03,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 16.4,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.027,
           "unit": "mg"
@@ -3881,6 +4338,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.04,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 7,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 7,
+          "unit": "µg"
         },
         "choline": {
           "value": 6,
@@ -4061,6 +4526,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.12,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 4.4,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.012,
           "unit": "mg"
@@ -4080,6 +4549,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.029,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 7,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 7,
+          "unit": "µg"
         },
         "choline": {
           "value": 5.1,
@@ -4260,6 +4737,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.29,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 2.2,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.024,
           "unit": "mg"
@@ -4279,6 +4760,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.047,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 24,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 24,
+          "unit": "µg"
         },
         "choline": {
           "value": 5.7,
@@ -4459,6 +4948,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.57,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 19.3,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.037,
           "unit": "mg"
@@ -4478,6 +4971,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.052,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 6,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 6,
+          "unit": "µg"
         },
         "choline": {
           "value": 6,
@@ -4658,6 +5159,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.87,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 7.8,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.032,
           "unit": "mg"
@@ -4677,6 +5182,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.055,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 21,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 21,
+          "unit": "µg"
         },
         "choline": {
           "value": 12.3,
@@ -4783,6 +5296,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.19,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 14.6,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.069,
           "unit": "mg"
@@ -4802,6 +5319,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.086,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 2,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 2,
+          "unit": "µg"
         },
         "choline": {
           "value": 5.6,
@@ -4982,6 +5507,10 @@ window.MELORA_NUTRIENTS = {
           "value": 1.46,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 40.3,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.027,
           "unit": "mg"
@@ -5001,6 +5530,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.063,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 25,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 25,
+          "unit": "µg"
         },
         "choline": {
           "value": 7.8,
@@ -5181,6 +5718,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.05,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 0.1,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.033,
           "unit": "mg"
@@ -5200,6 +5741,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.045,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 3,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 3,
+          "unit": "µg"
         },
         "choline": {
           "value": 4.1,
@@ -5400,6 +5949,14 @@ window.MELORA_NUTRIENTS = {
           "value": 0.08,
           "unit": "mg"
         },
+        "folate": {
+          "value": 11,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 11,
+          "unit": "µg"
+        },
         "choline": {
           "value": 5.1,
           "unit": "mg"
@@ -5505,6 +6062,10 @@ window.MELORA_NUTRIENTS = {
           "value": 2.07,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 21,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.067,
           "unit": "mg"
@@ -5524,6 +6085,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.257,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 81,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 81,
+          "unit": "µg"
         },
         "choline": {
           "value": 14.2,
@@ -5708,6 +6277,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.02,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 0.7,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.079,
           "unit": "mg"
@@ -5727,6 +6300,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.112,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 18,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 18,
+          "unit": "µg"
         },
         "choline": {
           "value": 5.5,
@@ -5903,6 +6484,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.02,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 0.4,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.046,
           "unit": "mg"
@@ -5922,6 +6507,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.12,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 19,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 19,
+          "unit": "µg"
         },
         "choline": {
           "value": 6.1,
@@ -6102,6 +6695,10 @@ window.MELORA_NUTRIENTS = {
           "value": 1.58,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 4.9,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.054,
           "unit": "mg"
@@ -6121,6 +6718,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.291,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 46,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 46,
+          "unit": "µg"
         },
         "choline": {
           "value": 5.6,
@@ -6301,6 +6906,10 @@ window.MELORA_NUTRIENTS = {
           "value": 2.03,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 483,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.078,
           "unit": "mg"
@@ -6320,6 +6929,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.195,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 194,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 194,
+          "unit": "µg"
         },
         "choline": {
           "value": 19.3,
@@ -6500,6 +7117,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.18,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 24.1,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.041,
           "unit": "mg"
@@ -6519,6 +7140,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.042,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 29,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 29,
+          "unit": "µg"
         },
         "choline": {
           "value": 6.7,
@@ -6723,6 +7352,14 @@ window.MELORA_NUTRIENTS = {
           "value": 0.04,
           "unit": "µg"
         },
+        "folate": {
+          "value": 17,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 17,
+          "unit": "µg"
+        },
         "choline": {
           "value": 17.3,
           "unit": "mg"
@@ -6898,6 +7535,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.12,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 4.3,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.045,
           "unit": "mg"
@@ -6917,6 +7558,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.163,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 24,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 24,
+          "unit": "µg"
         },
         "choline": {
           "value": 9.5,
@@ -7093,6 +7742,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.36,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 1.4,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.063,
           "unit": "mg"
@@ -7115,6 +7768,14 @@ window.MELORA_NUTRIENTS = {
         },
         "vitaminB12": {
           "value": 1.05,
+          "unit": "µg"
+        },
+        "folate": {
+          "value": 11,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 11,
           "unit": "µg"
         },
         "choline": {
@@ -7519,6 +8180,14 @@ window.MELORA_NUTRIENTS = {
           "value": 1.24,
           "unit": "µg"
         },
+        "folate": {
+          "value": 7,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 7,
+          "unit": "µg"
+        },
         "choline": {
           "value": 60.2,
           "unit": "mg"
@@ -7720,6 +8389,14 @@ window.MELORA_NUTRIENTS = {
         },
         "vitaminB12": {
           "value": 2.99,
+          "unit": "µg"
+        },
+        "folate": {
+          "value": 4,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 4,
           "unit": "µg"
         }
       },
@@ -8016,6 +8693,14 @@ window.MELORA_NUTRIENTS = {
           "value": 0.47,
           "unit": "µg"
         },
+        "folate": {
+          "value": 8,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 8,
+          "unit": "µg"
+        },
         "choline": {
           "value": 16.3,
           "unit": "mg"
@@ -8199,6 +8884,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.11,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 0.1,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.09,
           "unit": "mg"
@@ -8218,6 +8907,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.142,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 18,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 18,
+          "unit": "µg"
         }
       },
       "minerals": {
@@ -8414,6 +9111,14 @@ window.MELORA_NUTRIENTS = {
           "value": 0.487,
           "unit": "mg"
         },
+        "folate": {
+          "value": 184,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 184,
+          "unit": "µg"
+        },
         "choline": {
           "value": 70.2,
           "unit": "mg"
@@ -8585,6 +9290,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.06,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 1.9,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.232,
           "unit": "mg"
@@ -8604,6 +9313,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.342,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 27,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 27,
+          "unit": "µg"
         },
         "choline": {
           "value": 28.1,
@@ -8776,6 +9493,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.06,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 0.3,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.12,
           "unit": "mg"
@@ -8795,6 +9516,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.044,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 26,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 26,
+          "unit": "µg"
         },
         "choline": {
           "value": 10.4,
@@ -8975,6 +9704,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.7,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 2.7,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.341,
           "unit": "mg"
@@ -8994,6 +9727,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.537,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 98,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 98,
+          "unit": "µg"
         },
         "choline": {
           "value": 39.2,
@@ -9186,6 +9927,14 @@ window.MELORA_NUTRIENTS = {
           "value": 0.348,
           "unit": "mg"
         },
+        "folate": {
+          "value": 240,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 240,
+          "unit": "µg"
+        },
         "choline": {
           "value": 52.5,
           "unit": "mg"
@@ -9372,6 +10121,10 @@ window.MELORA_NUTRIENTS = {
         "niacin": {
           "value": 8.83,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 49,
+          "unit": "µg"
         }
       },
       "minerals": {
@@ -9552,6 +10305,10 @@ window.MELORA_NUTRIENTS = {
           "value": 2.18,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 7.3,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.273,
           "unit": "mg"
@@ -9571,6 +10328,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.143,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 58,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 58,
+          "unit": "µg"
         },
         "choline": {
           "value": 63,
@@ -9779,6 +10544,14 @@ window.MELORA_NUTRIENTS = {
           "value": 1.34,
           "unit": "mg"
         },
+        "folate": {
+          "value": 227,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 227,
+          "unit": "µg"
+        },
         "choline": {
           "value": 55.1,
           "unit": "mg"
@@ -9958,6 +10731,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.59,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 7.3,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.034,
           "unit": "mg"
@@ -10091,6 +10868,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.29,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 1.2,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.104,
           "unit": "mg"
@@ -10110,6 +10891,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.157,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 31,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 31,
+          "unit": "µg"
         },
         "choline": {
           "value": 21.2,
@@ -10278,6 +11067,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.01,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 0.1,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.014,
           "unit": "mg"
@@ -10297,6 +11090,14 @@ window.MELORA_NUTRIENTS = {
         "vitaminB6": {
           "value": 0.001,
           "unit": "mg"
+        },
+        "folate": {
+          "value": 2,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 2,
+          "unit": "µg"
         },
         "choline": {
           "value": 2.6,
@@ -10453,6 +11254,14 @@ window.MELORA_NUTRIENTS = {
           "value": 0.011,
           "unit": "mg"
         },
+        "folate": {
+          "value": 5,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 5,
+          "unit": "µg"
+        },
         "choline": {
           "value": 0.4,
           "unit": "mg"
@@ -10542,6 +11351,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.14,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 1.6,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.018,
           "unit": "mg"
@@ -10564,6 +11377,14 @@ window.MELORA_NUTRIENTS = {
         },
         "vitaminB12": {
           "value": 0.82,
+          "unit": "µg"
+        },
+        "folate": {
+          "value": 9,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 9,
           "unit": "µg"
         },
         "choline": {
@@ -10745,6 +11566,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.22,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 1.7,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.039,
           "unit": "mg"
@@ -10767,6 +11592,14 @@ window.MELORA_NUTRIENTS = {
         },
         "vitaminB12": {
           "value": 1.2,
+          "unit": "µg"
+        },
+        "folate": {
+          "value": 7,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 7,
           "unit": "µg"
         },
         "choline": {
@@ -10952,6 +11785,10 @@ window.MELORA_NUTRIENTS = {
           "value": 0.02,
           "unit": "mg"
         },
+        "vitaminK1": {
+          "value": 0.1,
+          "unit": "µg"
+        },
         "thiamin": {
           "value": 0.03,
           "unit": "mg"
@@ -10974,6 +11811,14 @@ window.MELORA_NUTRIENTS = {
         },
         "vitaminB12": {
           "value": 0.29,
+          "unit": "µg"
+        },
+        "folate": {
+          "value": 13,
+          "unit": "µg"
+        },
+        "folateDFE": {
+          "value": 13,
           "unit": "µg"
         },
         "choline": {
@@ -11113,15 +11958,6 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.725,
             "unit": "mg"
-          }
-        },
-        "vitaminK": {
-          "value": 0.1,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 0.1,
-            "unit": "µg"
           }
         },
         "thiamin": {
@@ -11585,15 +12421,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 4.2,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 4.2,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.04,
           "unit": "mg",
@@ -12053,15 +12880,6 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.89,
             "unit": "mg"
-          }
-        },
-        "vitaminK": {
-          "value": 6,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 6,
-            "unit": "µg"
           }
         },
         "thiamin": {
@@ -12525,15 +13343,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 0.7,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 0.7,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.18,
           "unit": "mg",
@@ -12995,15 +13804,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 58,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 58,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0,
           "unit": "mg",
@@ -13447,15 +14247,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "µg"
           }
         },
-        "vitaminK": {
-          "value": 0,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 0,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.003,
           "unit": "mg",
@@ -13733,15 +14524,6 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.08,
             "unit": "mg"
-          }
-        },
-        "vitaminK": {
-          "value": 0.06,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 0.06,
-            "unit": "µg"
           }
         },
         "thiamin": {
@@ -14205,15 +14987,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 7.49,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 7.491,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.092,
           "unit": "mg",
@@ -14664,15 +15437,6 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.537,
             "unit": "mg"
-          }
-        },
-        "vitaminK": {
-          "value": 14,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 14,
-            "unit": "µg"
           }
         },
         "thiamin": {
@@ -15136,15 +15900,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 12.6,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 12.6,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.1,
           "unit": "mg",
@@ -15586,15 +16341,6 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.97,
             "unit": "mg"
-          }
-        },
-        "vitaminK": {
-          "value": 3.75,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 3.75,
-            "unit": "µg"
           }
         },
         "thiamin": {
@@ -16040,15 +16786,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 0.5,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 0.5,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.099,
           "unit": "mg",
@@ -16436,15 +17173,6 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.03,
             "unit": "mg"
-          }
-        },
-        "vitaminK": {
-          "value": 3.7,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 3.7,
-            "unit": "µg"
           }
         },
         "thiamin": {
@@ -16908,15 +17636,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 24,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 24,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.063,
           "unit": "mg",
@@ -17313,15 +18032,6 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.08,
             "unit": "mg"
-          }
-        },
-        "vitaminK": {
-          "value": 21,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 21,
-            "unit": "µg"
           }
         },
         "thiamin": {
@@ -17722,15 +18432,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 186,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 186,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.126,
           "unit": "mg",
@@ -18118,15 +18819,6 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.0625,
             "unit": "mg"
-          }
-        },
-        "vitaminK": {
-          "value": 7,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 7,
-            "unit": "µg"
           }
         },
         "thiamin": {
@@ -18590,15 +19282,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 1,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 1,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.038,
           "unit": "mg",
@@ -19060,15 +19743,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 104,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 103.9,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.114,
           "unit": "mg",
@@ -19456,15 +20130,6 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.01,
             "unit": "mg"
-          }
-        },
-        "vitaminK": {
-          "value": 0.076,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 0.076,
-            "unit": "µg"
           }
         },
         "thiamin": {
@@ -19919,15 +20584,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 1139,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 1139,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.1,
           "unit": "mg",
@@ -20333,15 +20989,6 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 2.86,
             "unit": "mg"
-          }
-        },
-        "vitaminK": {
-          "value": 129,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 129,
-            "unit": "µg"
           }
         },
         "thiamin": {
@@ -20796,15 +21443,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 0.5,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 0.5,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.15,
           "unit": "mg",
@@ -21194,15 +21832,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 68.8,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 68.8,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.059,
           "unit": "mg",
@@ -21580,15 +22209,6 @@ window.MELORA_NUTRIENTS = {
           "origin": "Formelberechnung",
           "raw": {
             "value": 0,
-            "unit": "µg"
-          }
-        },
-        "vitaminK": {
-          "value": 31.3,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 31.3,
             "unit": "µg"
           }
         },
@@ -22044,15 +22664,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 7,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 7,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.048,
           "unit": "mg",
@@ -22442,15 +23053,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 175,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 175,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.05,
           "unit": "mg",
@@ -22829,15 +23431,6 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.1,
             "unit": "mg"
-          }
-        },
-        "vitaminK": {
-          "value": 19,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 19,
-            "unit": "µg"
           }
         },
         "thiamin": {
@@ -23238,15 +23831,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 90,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 90,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.23,
           "unit": "mg",
@@ -23634,15 +24218,6 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.237,
             "unit": "mg"
-          }
-        },
-        "vitaminK": {
-          "value": 116,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 116,
-            "unit": "µg"
           }
         },
         "thiamin": {
@@ -24106,15 +24681,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 21,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 21,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.054,
           "unit": "mg",
@@ -24576,15 +25142,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 1,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 1,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.22,
           "unit": "mg",
@@ -25037,15 +25594,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 3.55,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 3.55,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.46,
           "unit": "mg",
@@ -25469,15 +26017,6 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.39,
             "unit": "mg"
-          }
-        },
-        "vitaminK": {
-          "value": 0.12,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 0.12,
-            "unit": "µg"
           }
         },
         "thiamin": {
@@ -25930,15 +26469,6 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 1.815,
             "unit": "mg"
-          }
-        },
-        "vitaminK": {
-          "value": 0.1,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 0.1,
-            "unit": "µg"
           }
         },
         "thiamin": {
@@ -26402,15 +26932,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 8,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 8,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0,
           "unit": "mg",
@@ -26845,15 +27366,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 1.5,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 1.5,
-            "unit": "µg"
-          }
-        },
         "vitaminB12": {
           "value": 0,
           "unit": "µg",
@@ -27041,15 +27553,6 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0.37,
             "unit": "mg"
-          }
-        },
-        "vitaminK": {
-          "value": 15.5,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 15.5,
-            "unit": "µg"
           }
         },
         "thiamin": {
@@ -27484,15 +27987,6 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 12,
             "unit": "mg"
-          }
-        },
-        "vitaminK": {
-          "value": 1.1,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 1.1,
-            "unit": "µg"
           }
         },
         "thiamin": {
@@ -27938,15 +28432,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 2.6,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 2.6,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0,
           "unit": "mg",
@@ -28379,15 +28864,6 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 0,
             "unit": "mg"
-          }
-        },
-        "vitaminK": {
-          "value": 0,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 0,
-            "unit": "µg"
           }
         },
         "thiamin": {
@@ -28833,15 +29309,6 @@ window.MELORA_NUTRIENTS = {
             "unit": "mg"
           }
         },
-        "vitaminK": {
-          "value": 0,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 0,
-            "unit": "µg"
-          }
-        },
         "thiamin": {
           "value": 0.041,
           "unit": "mg",
@@ -29119,15 +29586,6 @@ window.MELORA_NUTRIENTS = {
           "raw": {
             "value": 16.5,
             "unit": "mg"
-          }
-        },
-        "vitaminK": {
-          "value": 4.11,
-          "unit": "µg",
-          "origin": "Formelberechnung",
-          "raw": {
-            "value": 4.105,
-            "unit": "µg"
           }
         },
         "thiamin": {

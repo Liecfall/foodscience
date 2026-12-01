@@ -45,3 +45,14 @@ test("E-number candidates from the task are all present", () => {
   const actual = additives.map(item => item.eNumber);
   for (const eNumber of expected) assert.ok(actual.includes(eNumber), eNumber);
 });
+
+
+test("German fields are original translations, not copied Russian", () => {
+  for (const item of additives) {
+    const text = [item.description.de, item.function.de, item.uses.de, item.notes.de, item.mechanism ? item.mechanism.de : ""].join(" ");
+    assert.equal(/[А-Яа-яЁё]/.test(text), false, item.id + " DE text contains Cyrillic");
+    assert.notEqual(item.description.de, item.description.ru, item.id + " description must differ");
+    assert.notEqual(item.function.de, item.function.ru, item.id + " function must differ");
+    assert.ok(item.description.de.length > 20, item.id + " DE description too short");
+  }
+});

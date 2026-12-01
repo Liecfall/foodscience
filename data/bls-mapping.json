@@ -5,6 +5,13 @@
  "doi": "10.25826/Data20251217-134202-0",
  "products": [
   {
+   "id": "milk",
+   "de": "Vollmilch 3,5 %",
+   "blsCode": "M111300",
+   "description": "Vollmilch frisch, 3,5 % Fett, pasteurisiert",
+   "match": "manual"
+  },
+  {
    "id": "orange-reference",
    "de": "Orange",
    "blsCode": "F603100",

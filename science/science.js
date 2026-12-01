@@ -28,6 +28,10 @@
     var cat = CATS.find(function (item) { return item.key === key; });
     return cat ? cat[lang()] : key;
   }
+  function eKey(item) {
+    var match = canonical(item.eNumber).match(/^(\d+)([a-z]?)$/);
+    return match ? [Number(match[1]), match[2] || ""] : [99999, ""];
+  }
   function canonical(value) {
     return String(value || "").trim().toLowerCase().replace(/^e[\s-]*/, "").replace(/\s+/g, "");
   }
@@ -46,8 +50,9 @@
       if (state.category !== "all" && item.category !== state.category) return false;
       return queryMatches(item, state.q);
     }).sort(function (a, b) {
-      var left = Number(canonical(a.eNumber)), right = Number(canonical(b.eNumber));
-      return state.sort === "desc" ? right - left : left - right;
+      var left = eKey(a), right = eKey(b);
+      var compare = left[0] - right[0] || left[1].localeCompare(right[1]);
+      return state.sort === "desc" ? -compare : compare;
     });
   }
 
@@ -59,8 +64,8 @@
     var planned = [["allergens", "Аллергены", "Allergene"], ["chemistry", "Пищевая химия", "Lebensmittelchemie"], ["technology", "Пищевые технологии", "Lebensmitteltechnologie"], ["microbiology", "Микробиология", "Mikrobiologie"], ["articles", "Научные статьи", "Wissenschaftliche Artikel"], ["nutrients", "Нутриенты", "Nährstoffe"]]
       .map(function (row) { return '<li><span>' + esc(row[lang() === "de" ? 2 : 1]) + '</span><small>' + esc(tr("в разработке", "in Vorbereitung")) + "</small></li>"; }).join("");
     return '<div class="science-wrap">' +
-      '<header class="science-hero"><p class="kicker">MELORA SCIENCE</p><h1 id="scienceTitle">' + esc(tr("Наука о пище", "Lebensmittelwissenschaft")) + "</h1><p>" + esc(tr("Проверяемые справочные материалы о составе и технологии пищевых продуктов. Начните с пищевых добавок ЕС.", "Geprüfte Nachschlagewerke zu Zusammensetzung und Technologie von Lebensmitteln. Beginnen Sie mit den EU-Lebensmittelzusatzstoffen.")) + "</p>" +
-      '<form class="science-search" data-science-search><label for="scienceHomeSearch">' + esc(tr("Поиск по названию или E-номеру", "Suche nach Name oder E-Nummer")) + '</label><input id="scienceHomeSearch" name="q" type="search" placeholder="E330, лимонная кислота, Citronensäure" value="' + esc(state.q) + '"><button type="submit">' + esc(tr("Найти", "Suchen")) + "</button></form></header>" +
+      '<div class="science-hero"><p class="kicker">MELORA SCIENCE</p><h1 id="scienceTitle">' + esc(tr("Наука о пище", "Lebensmittelwissenschaft")) + "</h1><p>" + esc(tr("Проверяемые справочные материалы о составе и технологии пищевых продуктов. Начните с пищевых добавок ЕС.", "Geprüfte Nachschlagewerke zu Zusammensetzung und Technologie von Lebensmitteln. Beginnen Sie mit den EU-Lebensmittelzusatzstoffen.")) + "</p>" +
+      '<form class="science-search" data-science-search><label for="scienceHomeSearch">' + esc(tr("Поиск по названию или E-номеру", "Suche nach Name oder E-Nummer")) + '</label><input id="scienceHomeSearch" name="q" type="search" placeholder="E330, лимонная кислота, Citronensäure" value="' + esc(state.q) + '"><button type="submit">' + esc(tr("Найти", "Suchen")) + "</button></form></div>" +
       '<section aria-labelledby="scienceCatsTitle"><h2 id="scienceCatsTitle">' + esc(tr("Категории материалов", "Materialkategorien")) + '</h2><div class="science-cats">' + cards + "</div></section>" +
       '<section class="science-feature" aria-labelledby="scienceDirTitle"><div><h2 id="scienceDirTitle">' + esc(tr("Справочник пищевых добавок", "Verzeichnis der Lebensmittelzusatzstoffe")) + "</h2><p>" + DATA.length + " " + esc(tr("проверенных записей с источниками и датой проверки.", "geprüfte Einträge mit Quellen und Prüfdatum.")) + '</p></div><a class="btn" href="#science/additives">' + esc(tr("Открыть справочник", "Verzeichnis öffnen")) + "</a></section>" +
       '<section><h2>' + esc(tr("Материалы для быстрого перехода", "Schnellzugriff")) + '</h2><ul class="science-quick">' + ["e330", "e300", "e621"].map(function (id) {
@@ -75,6 +80,12 @@
     return '<article class="science-card"><p class="science-e">' + esc(item.eNumber) + '</p><h3><a href="#science/additives/' + esc(item.eNumber.replace(/\s/g, "")) + '">' + esc(item.names[lang()]) + "</a></h3><p class=\"science-cat-label\">" + esc(catName(item.category)) + "</p><p>" + esc(item.description[lang()]) + "</p><p class=\"science-source\">" + esc(tr("Проверено", "Geprüft")) + ": " + esc(item.checkedAt) + "</p></article>";
   }
 
+  function resultsHtml(list) {
+    return list.length
+      ? '<div class="science-grid">' + list.map(card).join("") + "</div>"
+      : '<p class="science-empty">' + esc(tr("Ничего не найдено. Попробуйте E330, E 330 или 330.", "Nichts gefunden. Versuchen Sie E330, E 330 oder 330.")) + "</p>";
+  }
+
   function pageList() {
     var list = filtered();
     var options = '<option value="all">' + esc(tr("Все категории", "Alle Kategorien")) + "</option>" + CATS.map(function (cat) {
@@ -83,7 +94,11 @@
     return '<div class="science-wrap"><p><a href="#science">← ' + esc(tr("Наука о пище", "Lebensmittelwissenschaft")) + '</a></p><h1 id="scienceTitle">' + esc(tr("Пищевые добавки", "Lebensmittelzusatzstoffe")) + "</h1>" +
       '<div class="science-filters"><label>' + esc(tr("Поиск", "Suche")) + '<input data-science-filter-input type="search" id="scienceListSearch" value="' + esc(state.q) + '" placeholder="E330 / E 330 / 330"></label><label>' + esc(tr("Категория", "Kategorie")) + '<select data-science-filter-cat id="scienceListCategory">' + options + "</select></label><label>" + esc(tr("Сортировка", "Sortierung")) + '<select data-science-filter-sort id="scienceListSort"><option value="asc"' + (state.sort === "asc" ? " selected" : "") + ">E 100 → E 621</option><option value=\"desc\"" + (state.sort === "desc" ? " selected" : "") + ">E 621 → E 100</option></select></label></div>" +
       '<p class="science-count">' + esc(tr("Найдено", "Gefunden")) + ": " + list.length + "</p>" +
-      (list.length ? '<div class="science-grid">' + list.map(card).join("") + "</div>" : '<p class="science-empty">' + esc(tr("Ничего не найдено. Попробуйте E330, E 330 или 330.", "Nichts gefunden. Versuchen Sie E330, E 330 oder 330.")) + "</p>") + "</div>";
+      '<div class="science-results">' + resultsHtml(list) + "</div></div>";
+  }
+
+  function pageNotFound() {
+    return '<div class="science-wrap"><p><a href="#science">← ' + esc(tr("Наука о пище", "Lebensmittelwissenschaft")) + '</a></p><h1 id="scienceTitle">' + esc(tr("Добавка не найдена", "Zusatzstoff nicht gefunden")) + "</h1><p>" + esc(tr("Такой E-номер отсутствует в справочнике. Вернитесь к списку проверенных добавок.", "Diese E-Nummer ist im Verzeichnis nicht vorhanden. Kehren Sie zur Liste geprüfter Zusatzstoffe zurück.")) + '</p><p><a class="btn" href="#science/additives">' + esc(tr("К списку добавок", "Zur Liste der Zusatzstoffe")) + "</a></p></div>";
   }
 
   function pageDetail(item) {
@@ -92,7 +107,7 @@
     }).join("");
     function block(title, value) { return value ? "<h2>" + esc(title) + "</h2><p>" + esc(value) + "</p>" : ""; }
     return '<div class="science-wrap science-detail"><p><a href="#science/additives" data-science-back>← ' + esc(tr("К списку добавок", "Zur Liste")) + "</a></p>" +
-      '<header><p class="science-e">' + esc(item.eNumber) + '</p><h1 id="scienceTitle">' + esc(item.names[lang()]) + '</h1><p class="science-cat-label">' + esc(catName(item.category)) + "</p></header>" +
+      '<div class="science-detail-head"><p class="science-e">' + esc(item.eNumber) + '</p><h1 id="scienceTitle">' + esc(item.names[lang()]) + '</h1><p class="science-cat-label">' + esc(catName(item.category)) + "</p></div>" +
       block(tr("Краткое описание", "Kurzbeschreibung"), item.description[lang()]) +
       block(tr("Технологическая функция", "Technologische Funktion"), item.function[lang()]) +
       block(tr("Типичные области применения", "Typische Anwendungen"), item.uses[lang()]) +
@@ -123,6 +138,12 @@
     if (!page) return;
     page.hidden = !active;
     document.body.classList.toggle("science-mode", active);
+    var sidebarLink = document.querySelector('[data-workspace="science"]');
+    if (sidebarLink) {
+      sidebarLink.classList.toggle("active", active);
+      if (active) sidebarLink.setAttribute("aria-current", "page");
+      else sidebarLink.removeAttribute("aria-current");
+    }
     if (active) {
       var heading = page.querySelector("h1");
       if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus(); }
@@ -134,9 +155,10 @@
     if (!current) { showPage(false); return; }
     var page = document.getElementById("sciencePage");
     if (!page) return;
-    page.innerHTML = current.name === "home" ? pageHome() : current.name === "list" ? pageList() : current.name === "detail" ? pageDetail(current.item) : pageHome();
+    page.innerHTML = current.name === "home" ? pageHome() : current.name === "list" ? pageList() : current.name === "detail" ? pageDetail(current.item) : current.name === "notfound" ? pageNotFound() : pageHome();
     showPage(true);
-    document.title = current.name === "home" ? tr("Наука о пище", "Lebensmittelwissenschaft") + " · MELORA" : current.name === "list" ? tr("Пищевые добавки", "Lebensmittelzusatzstoffe") + " · MELORA" : current.item.names[lang()] + " · MELORA Science";
+    var pageTitle = current.name === "home" ? tr("Наука о пище", "Lebensmittelwissenschaft") : current.name === "list" ? tr("Пищевые добавки", "Lebensmittelzusatzstoffe") : current.name === "notfound" ? tr("Добавка не найдена", "Zusatzstoff nicht gefunden") : current.item.names[lang()];
+    document.title = pageTitle + " · MELORA";
   }
 
   document.addEventListener("click", function (event) {
@@ -168,8 +190,8 @@
     var list = filtered();
     var count = page.querySelector(".science-count");
     if (count) count.textContent = tr("Найдено", "Gefunden") + ": " + list.length;
-    var grid = page.querySelector(".science-grid");
-    if (grid) grid.innerHTML = list.map(card).join("");
+    var results = page.querySelector(".science-results");
+    if (results) results.innerHTML = resultsHtml(list);
   }
 
   window.MeloraScience = { data: DATA, categories: CATS, filtered: filtered, queryMatches: queryMatches, canonical: canonical, state: state, render: render };

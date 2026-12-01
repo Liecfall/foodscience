@@ -1,6 +1,13 @@
 {
  "imported": [
   {
+   "id": "milk",
+   "de": "Vollmilch 3,5 %",
+   "blsCode": "M111300",
+   "description": "Vollmilch frisch, 3,5 % Fett, pasteurisiert",
+   "match": "manual"
+  },
+  {
    "id": "orange-reference",
    "de": "Orange",
    "blsCode": "F603100",
@@ -306,7 +313,6 @@
   "chicken",
   "egg",
   "salmon",
-  "milk",
   "quark",
   "yogurt",
   "oats",

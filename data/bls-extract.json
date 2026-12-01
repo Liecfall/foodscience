@@ -1,4 +1,456 @@
 {
+ "milk": {
+  "source": {
+   "provider": "Max Rubner-Institut",
+   "database": "Bundeslebensmittelschlüssel (BLS)",
+   "version": "4.0 (2025)",
+   "blsCode": "M111300",
+   "description": "Vollmilch frisch, 3,5 % Fett, pasteurisiert",
+   "descriptionEn": "Whole milk, fresh, 3.5 % fat, pasteurised",
+   "license": "CC BY 4.0",
+   "citation": "Max Rubner-Institut (2025): Bundeslebensmittelschlüssel (BLS), Version 4.0. DOI 10.25826/Data20251217-134202-0",
+   "retrievedAt": "2026-12-01"
+  },
+  "basis": {
+   "amount": 100,
+   "unit": "g"
+  },
+  "groups": {
+   "vitamins": {
+    "vitaminA": {
+     "value": 24.0,
+     "unit": "µg",
+     "origin": "Formelberechnung",
+     "raw": {
+      "value": 24.0,
+      "unit": "µg"
+     }
+    },
+    "vitaminC": {
+     "value": 0.9557,
+     "unit": "mg",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.95572,
+      "unit": "mg"
+     }
+    },
+    "vitaminD": {
+     "value": 0.0,
+     "unit": "µg",
+     "origin": "Formelberechnung",
+     "raw": {
+      "value": 0.0,
+      "unit": "µg"
+     }
+    },
+    "vitaminE": {
+     "value": 0.095,
+     "unit": "mg",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.095,
+      "unit": "mg"
+     }
+    },
+    "thiamin": {
+     "value": 0.065,
+     "unit": "mg",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.065,
+      "unit": "mg"
+     }
+    },
+    "riboflavin": {
+     "value": 0.138,
+     "unit": "mg",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.138,
+      "unit": "mg"
+     }
+    },
+    "niacin": {
+     "value": 0.456,
+     "unit": "mg",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.456,
+      "unit": "mg"
+     }
+    },
+    "pantothenicAcid": {
+     "value": 0.384,
+     "unit": "mg",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.384,
+      "unit": "mg"
+     }
+    },
+    "vitaminB6": {
+     "value": 0.039,
+     "unit": "mg",
+     "origin": "Nährstoffdatenbank",
+     "raw": {
+      "value": 39.0,
+      "unit": "µg"
+     }
+    },
+    "vitaminB12": {
+     "value": 0.37,
+     "unit": "µg",
+     "origin": "Aggregation",
+     "raw": {
+      "value": 0.37,
+      "unit": "µg"
+     }
+    },
+    "folate": {
+     "value": 4.5,
+     "unit": "µg",
+     "origin": "Analyse",
+     "raw": {
+      "value": 4.5,
+      "unit": "µg"
+     }
+    }
+   },
+   "minerals": {
+    "calcium": {
+     "value": 117.0,
+     "unit": "mg",
+     "origin": "Analyse",
+     "raw": {
+      "value": 117.0,
+      "unit": "mg"
+     }
+    },
+    "iron": {
+     "value": 0.018,
+     "unit": "mg",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.018,
+      "unit": "mg"
+     }
+    },
+    "magnesium": {
+     "value": 11.2,
+     "unit": "mg",
+     "origin": "Analyse",
+     "raw": {
+      "value": 11.2,
+      "unit": "mg"
+     }
+    },
+    "phosphorus": {
+     "value": 93.0,
+     "unit": "mg",
+     "origin": "Analyse",
+     "raw": {
+      "value": 93.0,
+      "unit": "mg"
+     }
+    },
+    "potassium": {
+     "value": 154.0,
+     "unit": "mg",
+     "origin": "Analyse",
+     "raw": {
+      "value": 153.5,
+      "unit": "mg"
+     }
+    },
+    "sodium": {
+     "value": 34.9,
+     "unit": "mg",
+     "origin": "Analyse",
+     "raw": {
+      "value": 34.9,
+      "unit": "mg"
+     }
+    },
+    "zinc": {
+     "value": 0.34,
+     "unit": "mg",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.34,
+      "unit": "mg"
+     }
+    },
+    "copper": {
+     "value": 0.0064,
+     "unit": "mg",
+     "origin": "Analyse",
+     "raw": {
+      "value": 6.4,
+      "unit": "µg"
+     }
+    },
+    "manganese": {
+     "value": 0.0022,
+     "unit": "mg",
+     "origin": "Analyse",
+     "raw": {
+      "value": 2.2,
+      "unit": "µg"
+     }
+    }
+   },
+   "aminoAcids": {
+    "tryptophan": {
+     "value": 0.049,
+     "unit": "g",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.049,
+      "unit": "g"
+     }
+    },
+    "threonine": {
+     "value": 0.14,
+     "unit": "g",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.14,
+      "unit": "g"
+     }
+    },
+    "isoleucine": {
+     "value": 0.17,
+     "unit": "g",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.17,
+      "unit": "g"
+     }
+    },
+    "leucine": {
+     "value": 0.31,
+     "unit": "g",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.31,
+      "unit": "g"
+     }
+    },
+    "lysine": {
+     "value": 0.29,
+     "unit": "g",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.29,
+      "unit": "g"
+     }
+    },
+    "methionine": {
+     "value": 0.08,
+     "unit": "g",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.08,
+      "unit": "g"
+     }
+    },
+    "phenylalanine": {
+     "value": 0.16,
+     "unit": "g",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.16,
+      "unit": "g"
+     }
+    },
+    "tyrosine": {
+     "value": 0.16,
+     "unit": "g",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.16,
+      "unit": "g"
+     }
+    },
+    "valine": {
+     "value": 0.2,
+     "unit": "g",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.2,
+      "unit": "g"
+     }
+    },
+    "arginine": {
+     "value": 0.11,
+     "unit": "g",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.11,
+      "unit": "g"
+     }
+    },
+    "histidine": {
+     "value": 0.09,
+     "unit": "g",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.09,
+      "unit": "g"
+     }
+    },
+    "alanine": {
+     "value": 0.11,
+     "unit": "g",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.11,
+      "unit": "g"
+     }
+    },
+    "asparticAcid": {
+     "value": 0.25,
+     "unit": "g",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.25,
+      "unit": "g"
+     }
+    },
+    "glutamicAcid": {
+     "value": 0.72,
+     "unit": "g",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.72,
+      "unit": "g"
+     }
+    },
+    "glycine": {
+     "value": 0.06,
+     "unit": "g",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.06,
+      "unit": "g"
+     }
+    },
+    "proline": {
+     "value": 0.32,
+     "unit": "g",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.32,
+      "unit": "g"
+     }
+    },
+    "serine": {
+     "value": 0.18,
+     "unit": "g",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.18,
+      "unit": "g"
+     }
+    }
+   },
+   "fattyAcids": {
+    "saturatedFat": {
+     "value": 2.21,
+     "unit": "g",
+     "origin": "Formelberechnung",
+     "raw": {
+      "value": 2.209,
+      "unit": "g"
+     }
+    },
+    "monounsaturatedFat": {
+     "value": 0.777,
+     "unit": "g",
+     "origin": "Formelberechnung",
+     "raw": {
+      "value": 0.777,
+      "unit": "g"
+     }
+    },
+    "polyunsaturatedFat": {
+     "value": 0.068,
+     "unit": "g",
+     "origin": "Formelberechnung",
+     "raw": {
+      "value": 0.068,
+      "unit": "g"
+     }
+    },
+    "omega3ALA": {
+     "value": 0.0231,
+     "unit": "g",
+     "origin": "Nährstoffdatenbank",
+     "raw": {
+      "value": 0.023052,
+      "unit": "g"
+     }
+    },
+    "omega3EPA": {
+     "value": 0.0,
+     "unit": "g",
+     "origin": "Musterberechnung",
+     "raw": {
+      "value": 0.0,
+      "unit": "g"
+     }
+    },
+    "omega3DHA": {
+     "value": 0.0,
+     "unit": "g",
+     "origin": "Musterberechnung",
+     "raw": {
+      "value": 0.0,
+      "unit": "g"
+     }
+    },
+    "cholesterol": {
+     "value": 13.9,
+     "unit": "mg",
+     "origin": "Literatur",
+     "raw": {
+      "value": 13.9,
+      "unit": "mg"
+     }
+    }
+   },
+   "other": {
+    "fiber": {
+     "value": 0.0,
+     "unit": "g",
+     "origin": "Analyse",
+     "raw": {
+      "value": 0.0,
+      "unit": "g"
+     }
+    },
+    "sugars": {
+     "value": 4.03,
+     "unit": "g",
+     "origin": "Formelberechnung",
+     "raw": {
+      "value": 4.03,
+      "unit": "g"
+     }
+    },
+    "water": {
+     "value": 87.5,
+     "unit": "g",
+     "origin": "Analyse",
+     "raw": {
+      "value": 87.5,
+      "unit": "g"
+     }
+    }
+   }
+  }
+ },
  "orange-reference": {
   "source": {
    "provider": "Max Rubner-Institut",
@@ -51,15 +503,6 @@
      "raw": {
       "value": 0.725,
       "unit": "mg"
-     }
-    },
-    "vitaminK": {
-     "value": 0.1,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 0.1,
-      "unit": "µg"
      }
     },
     "thiamin": {
@@ -523,15 +966,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 4.2,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 4.2,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.04,
      "unit": "mg",
@@ -991,15 +1425,6 @@
      "raw": {
       "value": 0.89,
       "unit": "mg"
-     }
-    },
-    "vitaminK": {
-     "value": 6.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 6.0,
-      "unit": "µg"
      }
     },
     "thiamin": {
@@ -1463,15 +1888,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 0.7,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 0.7,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.18,
      "unit": "mg",
@@ -1933,15 +2349,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 58.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 58.0,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.0,
      "unit": "mg",
@@ -2385,15 +2792,6 @@
       "unit": "µg"
      }
     },
-    "vitaminK": {
-     "value": 0.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 0.0,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.003,
      "unit": "mg",
@@ -2671,15 +3069,6 @@
      "raw": {
       "value": 0.08,
       "unit": "mg"
-     }
-    },
-    "vitaminK": {
-     "value": 0.06,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 0.06,
-      "unit": "µg"
      }
     },
     "thiamin": {
@@ -3143,15 +3532,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 7.49,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 7.491,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.092,
      "unit": "mg",
@@ -3602,15 +3982,6 @@
      "raw": {
       "value": 0.537,
       "unit": "mg"
-     }
-    },
-    "vitaminK": {
-     "value": 14.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 14.0,
-      "unit": "µg"
      }
     },
     "thiamin": {
@@ -4074,15 +4445,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 12.6,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 12.6,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.1,
      "unit": "mg",
@@ -4524,15 +4886,6 @@
      "raw": {
       "value": 0.97,
       "unit": "mg"
-     }
-    },
-    "vitaminK": {
-     "value": 3.75,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 3.75,
-      "unit": "µg"
      }
     },
     "thiamin": {
@@ -4978,15 +5331,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 0.5,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 0.5,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.099,
      "unit": "mg",
@@ -5374,15 +5718,6 @@
      "raw": {
       "value": 0.03,
       "unit": "mg"
-     }
-    },
-    "vitaminK": {
-     "value": 3.7,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 3.7,
-      "unit": "µg"
      }
     },
     "thiamin": {
@@ -5846,15 +6181,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 24.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 24.0,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.063,
      "unit": "mg",
@@ -6251,15 +6577,6 @@
      "raw": {
       "value": 0.08,
       "unit": "mg"
-     }
-    },
-    "vitaminK": {
-     "value": 21.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 21.0,
-      "unit": "µg"
      }
     },
     "thiamin": {
@@ -6660,15 +6977,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 186.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 186.0,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.126,
      "unit": "mg",
@@ -7056,15 +7364,6 @@
      "raw": {
       "value": 0.0625,
       "unit": "mg"
-     }
-    },
-    "vitaminK": {
-     "value": 7.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 7.0,
-      "unit": "µg"
      }
     },
     "thiamin": {
@@ -7528,15 +7827,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 1.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 1.0,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.038,
      "unit": "mg",
@@ -7998,15 +8288,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 104.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 103.9,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.114,
      "unit": "mg",
@@ -8394,15 +8675,6 @@
      "raw": {
       "value": 0.01,
       "unit": "mg"
-     }
-    },
-    "vitaminK": {
-     "value": 0.076,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 0.076,
-      "unit": "µg"
      }
     },
     "thiamin": {
@@ -8857,15 +9129,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 1139.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 1139.0,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.1,
      "unit": "mg",
@@ -9271,15 +9534,6 @@
      "raw": {
       "value": 2.86,
       "unit": "mg"
-     }
-    },
-    "vitaminK": {
-     "value": 129.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 129.0,
-      "unit": "µg"
      }
     },
     "thiamin": {
@@ -9734,15 +9988,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 0.5,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 0.5,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.15,
      "unit": "mg",
@@ -10132,15 +10377,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 68.8,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 68.8,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.059,
      "unit": "mg",
@@ -10518,15 +10754,6 @@
      "origin": "Formelberechnung",
      "raw": {
       "value": 0.0,
-      "unit": "µg"
-     }
-    },
-    "vitaminK": {
-     "value": 31.3,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 31.3,
       "unit": "µg"
      }
     },
@@ -10982,15 +11209,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 7.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 7.0,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.048,
      "unit": "mg",
@@ -11380,15 +11598,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 175.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 175.0,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.05,
      "unit": "mg",
@@ -11767,15 +11976,6 @@
      "raw": {
       "value": 0.1,
       "unit": "mg"
-     }
-    },
-    "vitaminK": {
-     "value": 19.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 19.0,
-      "unit": "µg"
      }
     },
     "thiamin": {
@@ -12176,15 +12376,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 90.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 90.0,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.23,
      "unit": "mg",
@@ -12572,15 +12763,6 @@
      "raw": {
       "value": 0.237,
       "unit": "mg"
-     }
-    },
-    "vitaminK": {
-     "value": 116.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 116.0,
-      "unit": "µg"
      }
     },
     "thiamin": {
@@ -13044,15 +13226,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 21.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 21.0,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.054,
      "unit": "mg",
@@ -13514,15 +13687,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 1.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 1.0,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.22,
      "unit": "mg",
@@ -13975,15 +14139,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 3.55,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 3.55,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.46,
      "unit": "mg",
@@ -14407,15 +14562,6 @@
      "raw": {
       "value": 0.39,
       "unit": "mg"
-     }
-    },
-    "vitaminK": {
-     "value": 0.12,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 0.12,
-      "unit": "µg"
      }
     },
     "thiamin": {
@@ -14868,15 +15014,6 @@
      "raw": {
       "value": 1.815,
       "unit": "mg"
-     }
-    },
-    "vitaminK": {
-     "value": 0.1,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 0.1,
-      "unit": "µg"
      }
     },
     "thiamin": {
@@ -15340,15 +15477,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 8.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 8.0,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.0,
      "unit": "mg",
@@ -15783,15 +15911,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 1.5,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 1.5,
-      "unit": "µg"
-     }
-    },
     "vitaminB12": {
      "value": 0.0,
      "unit": "µg",
@@ -15979,15 +16098,6 @@
      "raw": {
       "value": 0.37,
       "unit": "mg"
-     }
-    },
-    "vitaminK": {
-     "value": 15.5,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 15.5,
-      "unit": "µg"
      }
     },
     "thiamin": {
@@ -16422,15 +16532,6 @@
      "raw": {
       "value": 12.0,
       "unit": "mg"
-     }
-    },
-    "vitaminK": {
-     "value": 1.1,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 1.1,
-      "unit": "µg"
      }
     },
     "thiamin": {
@@ -16876,15 +16977,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 2.6,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 2.6,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.0,
      "unit": "mg",
@@ -17317,15 +17409,6 @@
      "raw": {
       "value": 0.0,
       "unit": "mg"
-     }
-    },
-    "vitaminK": {
-     "value": 0.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 0.0,
-      "unit": "µg"
      }
     },
     "thiamin": {
@@ -17771,15 +17854,6 @@
       "unit": "mg"
      }
     },
-    "vitaminK": {
-     "value": 0.0,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 0.0,
-      "unit": "µg"
-     }
-    },
     "thiamin": {
      "value": 0.041,
      "unit": "mg",
@@ -18057,15 +18131,6 @@
      "raw": {
       "value": 16.5,
       "unit": "mg"
-     }
-    },
-    "vitaminK": {
-     "value": 4.11,
-     "unit": "µg",
-     "origin": "Formelberechnung",
-     "raw": {
-      "value": 4.105,
-      "unit": "µg"
      }
     },
     "thiamin": {

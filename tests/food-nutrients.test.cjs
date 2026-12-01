@@ -110,3 +110,19 @@ test("non-equivalent BLS and USDA nutrients stay separate", () => {
     }
   }
 });
+
+
+test("USDA vitamin K1 and folate fields are present in generated data", () => {
+  const egg = nutrients.egg;
+  assert.equal(egg.source.provider, "USDA FoodData Central");
+  assert.ok(egg.groups.vitamins.vitaminK1, "USDA K1 missing");
+  assert.ok(egg.groups.vitamins.folate, "USDA folate missing");
+  assert.ok(egg.groups.vitamins.folateDFE, "USDA folate DFE missing");
+  assert.equal(egg.groups.vitamins.vitaminKTotal, undefined);
+  const milk = nutrients.milk;
+  assert.equal(milk.source.provider, "Max Rubner-Institut");
+  assert.equal(milk.source.blsCode, "M111300");
+  const bls = Object.values(nutrients).filter(entry => entry.source.provider === "Max Rubner-Institut");
+  assert.equal(bls.some(entry => entry.groups.vitamins && entry.groups.vitamins.vitaminK1), false, "BLS must not use USDA vitamin K1");
+  assert.ok(fs.readFileSync(path.join(root, "nutrient-labels.js"), "utf8").includes("vitaminKTotal"), "vitaminKTotal label missing");
+});

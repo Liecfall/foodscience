@@ -22,7 +22,7 @@ import openpyxl
 TARGET = {
     "WATER": ("water", "g"), "FIBT": ("fiber", "g"), "SUGAR": ("sugars", "g"), "NA": ("sodium", "mg"),
     "VITAA": ("vitaminA", "µg"), "VITC": ("vitaminC", "mg"), "VITD": ("vitaminD", "µg"),
-    "VITE": ("vitaminE", "mg"), "VITK": ("vitaminK", "µg"), "THIA": ("thiamin", "mg"),
+    "VITE": ("vitaminE", "mg"), "VITK": ("vitaminKTotal", "µg"), "THIA": ("thiamin", "mg"),
     "RIBF": ("riboflavin", "mg"), "NIA": ("niacin", "mg"), "PANTAC": ("pantothenicAcid", "mg"),
     "VITB6": ("vitaminB6", "mg"), "VITB12": ("vitaminB12", "µg"), "FOLFD": ("folate", "µg"),
     "CA": ("calcium", "mg"), "FE": ("iron", "mg"), "MG": ("magnesium", "mg"), "P": ("phosphorus", "mg"),
@@ -142,13 +142,20 @@ def main():
             continue
         foods.append({"code": str(row[0]), "de": str(row[1] or ""), "en": str(row[2] or ""), "norm": norm(row[1]), "row": row})
 
-    overrides = {}  # products with an FDC ID are served by USDA first
+    overrides = {"milk": "M111300"}  # verified BLS fresh pasteurised whole milk
     used_codes = set()
     selected = []
     skipped = []
     for product in products:
         if len(selected) >= 100:
             break
+        if product["id"] in overrides:
+            code = overrides[product["id"]]
+            food = next((item for item in foods if item["code"] == code), None)
+            if food and code not in used_codes:
+                selected.append({"id": product["id"], "de": product["de"], "blsCode": code, "blsName": food["de"], "match": "manual"})
+                used_codes.add(code)
+            continue
         if product["id"] in usda_ids:
             skipped.append(product["id"])
             continue
