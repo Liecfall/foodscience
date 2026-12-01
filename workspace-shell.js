@@ -21,6 +21,9 @@
       }
     }
     sidebar.setAttribute("aria-label", language === "de" ? "MELORA-Bereiche" : "Разделы MELORA");
+    for (const group of sidebar.querySelectorAll("[data-workspace-label-ru]")) {
+      group.textContent = group.dataset[language === "de" ? "workspaceLabelDe" : "workspaceLabelRu"];
+    }
     collapse.querySelector("span").textContent = document.body.classList.contains("workspace-collapsed")
       ? language === "de" ? "Menü ausklappen" : "Развернуть меню"
       : language === "de" ? "Menü einklappen" : "Свернуть меню";
@@ -43,27 +46,41 @@
     window.MeloralabNavigation.showProducts();
   }
 
-  sidebar.addEventListener("click", event => {
-    const action = event.target.closest("[data-workspace]")?.dataset.workspace;
-    if (!action) return;
-    event.preventDefault();
+  function handleAction(action, trigger) {
     if (action === "language") return languageButton.click();
     if (action === "account") return document.querySelector("#accountBtn").click();
     if (action === "overview") {
-      showCatalog();
-      window.scrollTo({ top: 0 });
-    } else if (action === "products") showCatalog();
+      window.MeloralabNavigation.showOverview ? window.MeloralabNavigation.showOverview() : (showCatalog(), window.scrollTo({ top: 0 }));
+      activate(action);
+      return;
+    }
+    if (action === "products") showCatalog();
     else if (action === "favorites") document.querySelector("#navFavorites").click();
     else if (action === "compare") {
       showCatalog();
       const open = document.querySelector("#comparePanel [data-compare-open]");
       if (!open.disabled) open.click();
       else document.querySelector("#products [data-compare-id]")?.focus({ preventScroll: true });
-    } else if (action === "calculator") window.MeloralabNavigation.openCalculator({ trigger: event.target.closest("button") });
+    } else if (action === "calculator") window.MeloralabNavigation.openCalculator({ trigger: trigger?.closest?.("button") || document.activeElement });
     else if (action === "diary") window.MeloralabNavigation.openDiary();
-    else if (action === "recipes") window.MeloralabNavigation.showRecipes(); else if (action === "tea") document.querySelector("header [data-open-tea]").click();
+    else if (action === "recipes") window.MeloralabNavigation.showRecipes();
+    else if (action === "tea") document.querySelector("header [data-open-tea]").click();
     else if (action === "notes") document.querySelector("#mobileMoreMenu [data-open-notebook]").click();
     activate(action);
+  }
+
+  sidebar.addEventListener("click", event => {
+    const action = event.target.closest("[data-workspace]")?.dataset.workspace;
+    if (!action) return;
+    event.preventDefault();
+    handleAction(action, event.target);
+  });
+
+  document.addEventListener("click", event => {
+    const entry = event.target.closest("[data-nav]");
+    if (!entry || sidebar.contains(entry)) return;
+    event.preventDefault();
+    handleAction(entry.dataset.nav, entry);
   });
 
   collapse.addEventListener("click", () => {

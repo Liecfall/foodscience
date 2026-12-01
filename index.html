@@ -9,24 +9,33 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="tokens.css?v=1">
-<link rel="stylesheet" href="style.css?v=melora-workspace-11">
+<link rel="stylesheet" href="style.css?v=melora-workspace-12">
 <link rel="stylesheet" href="account.css?v=3">
 <link rel="stylesheet" href="dish.css?v=2">
 </head><body>
 <a class="catalog-skip-link" href="#catalogTitle" data-catalog-jump="heading" data-t="skipToCatalog">Перейти к каталогу</a>
 <aside class="workspace-sidebar" id="workspaceSidebar" aria-label="Разделы MELORA">
  <a href="#home" class="workspace-brand" data-workspace="overview" aria-label="MELORA — обзор"><span class="workspace-brand-icon" aria-hidden="true"><i class="bi bi-flower1"></i></span><span class="workspace-brand-text">MELORA<small>WORKSPACE</small></span></a>
- <nav class="workspace-nav" aria-label="Основные разделы">
-  <button type="button" class="workspace-link" data-workspace="overview"><i class="bi bi-house" aria-hidden="true"></i><span data-workspace-ru="Обзор" data-workspace-de="Übersicht">Обзор</span></button>
+ <nav class="workspace-nav" aria-label="Разделы MELORA">
+ <button type="button" class="workspace-link" data-workspace="overview"><i class="bi bi-house" aria-hidden="true"></i><span data-workspace-ru="Обзор" data-workspace-de="Übersicht">Обзор</span></button>
+ <div class="workspace-group" role="group" aria-labelledby="workspaceGroupEncyclopedia">
+  <p class="workspace-group-label" id="workspaceGroupEncyclopedia" data-workspace-label-ru="Энциклопедия" data-workspace-label-de="Lexikon">Энциклопедия</p>
   <button type="button" class="workspace-link" data-workspace="products"><i class="bi bi-apple" aria-hidden="true"></i><span data-workspace-ru="Продукты" data-workspace-de="Lebensmittel">Продукты</span></button>
-  <button type="button" class="workspace-link" data-workspace="favorites"><i class="bi bi-heart" aria-hidden="true"></i><span data-workspace-ru="Избранное" data-workspace-de="Favoriten">Избранное</span></button>
+  <button type="button" class="workspace-link" data-workspace="tea"><i class="bi bi-cup-hot" aria-hidden="true"></i><span data-workspace-ru="Чай" data-workspace-de="Tee">Чай</span></button>
+ </div>
+ <div class="workspace-group" role="group" aria-labelledby="workspaceGroupTools">
+  <p class="workspace-group-label" id="workspaceGroupTools" data-workspace-label-ru="Инструменты" data-workspace-label-de="Werkzeuge">Инструменты</p>
   <button type="button" class="workspace-link" data-workspace="compare"><i class="bi bi-columns-gap" aria-hidden="true"></i><span data-workspace-ru="Сравнение" data-workspace-de="Vergleich">Сравнение</span></button>
   <button type="button" class="workspace-link" data-workspace="calculator"><i class="bi bi-calculator" aria-hidden="true"></i><span data-workspace-ru="Пищевая ценность" data-workspace-de="Nährwerte">Пищевая ценность</span></button>
-  <button type="button" class="workspace-link" data-workspace="diary"><i class="bi bi-journal-text" aria-hidden="true"></i><span data-workspace-ru="Дневник" data-workspace-de="Tagebuch">Дневник</span></button>
   <button type="button" class="workspace-link" data-workspace="recipes"><i class="bi bi-list-ul" aria-hidden="true"></i><span data-workspace-ru="Мои блюда" data-workspace-de="Meine Gerichte">Мои блюда</span></button>
-  <button type="button" class="workspace-link" data-workspace="tea"><i class="bi bi-cup-hot" aria-hidden="true"></i><span data-workspace-ru="Чай" data-workspace-de="Tee">Чай</span></button>
+ </div>
+ <div class="workspace-group" role="group" aria-labelledby="workspaceGroupPersonal">
+  <p class="workspace-group-label" id="workspaceGroupPersonal" data-workspace-label-ru="Личное" data-workspace-label-de="Persönlich">Личное</p>
+  <button type="button" class="workspace-link" data-workspace="diary"><i class="bi bi-journal-text" aria-hidden="true"></i><span data-workspace-ru="Дневник" data-workspace-de="Tagebuch">Дневник</span></button>
+  <button type="button" class="workspace-link" data-workspace="favorites"><i class="bi bi-heart" aria-hidden="true"></i><span data-workspace-ru="Избранное" data-workspace-de="Favoriten">Избранное</span></button>
   <button type="button" class="workspace-link" data-workspace="notes"><i class="bi bi-book" aria-hidden="true"></i><span data-workspace-ru="Заметки" data-workspace-de="Notizen">Заметки</span></button>
- </nav>
+ </div>
+</nav>
  <div class="workspace-sidebar-foot">
   <button type="button" class="workspace-link" data-workspace="language"><i class="bi bi-translate" aria-hidden="true"></i><span data-workspace-ru="DE / RU" data-workspace-de="DE / RU">DE / RU</span></button>
   <button type="button" class="workspace-link" data-workspace="account"><i class="bi bi-person-circle" aria-hidden="true"></i><span data-workspace-ru="Аккаунт" data-workspace-de="Konto">Аккаунт</span></button>
@@ -337,8 +346,8 @@
 <script src="dish-logic.js?v=1" defer></script>
 <script src="dish-ui.js?v=2" defer></script>
 <script src="melora-images.js?v=1" defer></script>
-<script src="script.js?v=333" defer></script>
-<script src="workspace-shell.js?v=3" defer></script>
-<nav class="mobile-journal-nav" aria-label="Быстрая навигация" data-aria-label-ru="Быстрая навигация" data-aria-label-de="Schnellnavigation"><a href="#catalog" id="mobileCatalogNav"><span aria-hidden="true">⌕</span><small data-t="mobileCatalog">Каталог</small></a><button type="button" data-open-diary><span aria-hidden="true">▤</span><small data-t="diaryShort">Дневник</small></button><button type="button" data-open-nutrition><span aria-hidden="true">⚖</span><small data-t="mobileCalc">КБЖУ</small></button><button type="button" id="mobileMoreBtn" aria-expanded="false" aria-controls="mobileMoreMenu"><span aria-hidden="true">•••</span><small data-t="more">Ещё</small></button></nav>
-<div class="mobile-more-menu" id="mobileMoreMenu" role="group" aria-label="Дополнительные разделы" data-aria-label-ru="Дополнительные разделы" data-aria-label-de="Weitere Bereiche" hidden><button type="button" data-open-tea><span aria-hidden="true">♨</span><span data-t="moreTea">Чайный уголок</span></button><button type="button" data-open-diary data-open-notebook><span aria-hidden="true">▤</span><span data-t="moreNotebook">Блокнот</span></button><button type="button" id="mobileAccountBtn"><span aria-hidden="true">◉</span><span data-t="moreAccount">Аккаунт</span></button><a href="#label" data-show-catalog><span aria-hidden="true">ⓘ</span><span data-t="moreHelp">Как читать этикетку</span></a><a href="#about" data-show-catalog><span aria-hidden="true">⌂</span><span data-t="moreAbout">О проекте</span></a></div>
+<script src="script.js?v=334" defer></script>
+<script src="workspace-shell.js?v=4" defer></script>
+<nav class="mobile-journal-nav" aria-label="Быстрая навигация" data-aria-label-ru="Быстрая навигация" data-aria-label-de="Schnellnavigation"><button type="button" data-nav="overview"><span aria-hidden="true">⌂</span><small data-t="navOverview">Обзор</small></button><a href="#catalog" id="mobileCatalogNav"><span aria-hidden="true">⌕</span><small data-t="mobileCatalog">Каталог</small></a><button type="button" data-open-diary><span aria-hidden="true">▤</span><small data-t="diaryShort">Дневник</small></button><button type="button" data-open-nutrition><span aria-hidden="true">⚖</span><small data-t="mobileCalc">КБЖУ</small></button><button type="button" id="mobileMoreBtn" aria-expanded="false" aria-controls="mobileMoreMenu"><span aria-hidden="true">•••</span><small data-t="more">Ещё</small></button></nav>
+<div class="mobile-more-menu" id="mobileMoreMenu" role="group" aria-label="Дополнительные разделы" data-aria-label-ru="Дополнительные разделы" data-aria-label-de="Weitere Bereiche" hidden><button type="button" data-nav="favorites"><i class="bi bi-heart" aria-hidden="true"></i><span data-t="moreFavorites">Избранное</span></button><button type="button" data-nav="compare"><i class="bi bi-columns-gap" aria-hidden="true"></i><span data-t="moreCompare">Сравнение</span></button><button type="button" data-nav="recipes"><i class="bi bi-list-ul" aria-hidden="true"></i><span data-t="moreRecipes">Мои блюда</span></button><button type="button" data-open-tea><span aria-hidden="true">♨</span><span data-t="moreTea">Чайный уголок</span></button><button type="button" data-open-diary data-open-notebook><span aria-hidden="true">▤</span><span data-t="moreNotebook">Блокнот</span></button><button type="button" data-nav="language"><i class="bi bi-translate" aria-hidden="true"></i><span data-t="moreLanguage">Язык</span></button><button type="button" id="mobileAccountBtn"><span aria-hidden="true">◉</span><span data-t="moreAccount">Аккаунт</span></button><a href="#label" data-show-catalog><span aria-hidden="true">ⓘ</span><span data-t="moreHelp">Как читать этикетку</span></a><a href="#about" data-show-catalog><span aria-hidden="true">⌂</span><span data-t="moreAbout">О проекте</span></a></div>
 </body></html>

@@ -1753,3 +1753,17 @@ body #catalog .prod-top .emoji .product-art--soft {
 
 /* Card macro labels: hyphenate long German words instead of breaking mid-syllable */
 body #catalog .product .macro span { font-size: .6875rem; line-height: 1.2; overflow-wrap: normal; }
+
+/* ===== Stage A: grouped navigation ===== */
+body .workspace-group { display: grid; gap: var(--space-1); }
+body .workspace-group + .workspace-group { margin-top: var(--space-3); }
+body .workspace-group-label {
+  margin: var(--space-2) var(--space-3) 0;
+  color: var(--muted);
+  font-size: .625rem;
+  font-weight: 700;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+body.workspace-collapsed .workspace-group-label { display: none; }
+body .mobile-more-menu i { font-size: 1.05rem; color: var(--green); }
