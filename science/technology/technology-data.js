@@ -15,7 +15,8 @@ const S = {
   faoMilk: { title: "FAO — Milk and dairy products in human nutrition", url: "https://www.fao.org/3/i3396e/i3396e.pdf", publisher: "FAO" },
   fdaPmo: { title: "FDA — Grade A Pasteurized Milk Ordinance", url: "https://www.fda.gov/food/milk-guidance-documents-regulatory-information/grade-pasteurized-milk-ordinance-pmo", publisher: "U.S. Food and Drug Administration" },
   faoFruit: { title: "FAO — Fruit and vegetable processing", url: "https://www.fao.org/3/v5030e/v5030e00.htm", publisher: "FAO" },
-  efsaAcrylamide: { title: "EFSA — Acrylamide", url: "https://www.efsa.europa.eu/en/topics/topic/acrylamide", publisher: "European Food Safety Authority" }
+  efsaAcrylamide: { title: "EFSA — Acrylamide", url: "https://www.efsa.europa.eu/en/topics/topic/acrylamide", publisher: "European Food Safety Authority" },
+  codexLowAcid: { title: "Codex Alimentarius — Code of Hygienic Practice for Low-Acid and Acidified Low-Acid Canned Foods (CXC 23-1979)", url: "https://www.fao.org/fao-who-codexalimentarius/codex-texts/codes-of-practice/en/", publisher: "FAO/WHO Codex Alimentarius" }
 };
 const sourceList = list => list.map(key => S[key]);
 const L = (ru, de) => ({ ru, de });
@@ -69,8 +70,8 @@ window.MELORA_TECHNOLOGIES = [
   }),
   article("sterilisation", "heat", L("Стерилизация", "Sterilisation"), {
     synonyms: L(["стерилизация", "тепловая стерилизация"], ["Sterilisieren", "Sterilisation"]),
-    simple: L("Обработка при температурах выше 100 °C, при которой продукт освобождается от жизнеспособных микроорганизмов.", "Behandlung bei Temperaturen über 100 °C, bei der das Produkt von lebensfähigen Mikroorganismen befreit wird."),
-    professional: L("Термическая обработка в герметичной упаковке или автоклаве, обеспечивающая инактивацию микробных клеток и спор в объёме продукта; режим валидируется для конкретной рецептуры и упаковки.", "Thermische Behandlung in hermetisch verschlossener Verpackung oder im Autoklaven, die Mikrobenzellen und Sporen im Produktvolumen inaktiviert; das Verfahren wird für Rezeptur und Verpackung validiert."),
+    simple: L("Обработка при температурах выше 100 °C, при которой достигается промышленная стерильность: в продукте нет микроорганизмов, способных расти при обычных условиях хранения. Это не абсолютная стерильность в лабораторном смысле.", "Behandlung bei Temperaturen über 100 °C, bei der kommerzielle Sterilität erreicht wird: Das Produkt enthält keine Mikroorganismen, die unter normalen Lagerbedingungen wachsen können. Das ist keine absolute Laborsterilität."),
+    professional: L("Термическая обработка в герметичной упаковке или автоклаве для достижения промышленной стерильности (commercial sterility) — состояния, при котором продукт не содержит микроорганизмов, способных размножаться при нормальных условиях хранения; режим валидируется для конкретной рецептуры и упаковки.", "Thermische Behandlung in hermetisch verschlossener Verpackung oder im Autoklaven zur Erreichung kommerzieller Sterilität — eines Zustands, in dem das Produkt keine unter normalen Lagerbedingungen vermehrungsfähigen Mikroorganismen enthält; das Verfahren wird für Rezeptur und Verpackung validiert."),
     principle: L("При температурах выше 100 °C денатурируют белки и разрушаются клеточные структуры, включая термоустойчивые споры.", "Bei Temperaturen über 100 °C werden Proteine denaturiert und Zellstrukturen einschließlich hitzeresistenter Sporen zerstört."),
     purpose: L("Получить микробиологически стабильный продукт длительного хранения без холодовой цепи.", "Ein mikrobiologisch stabiles, lange haltbares Produkt ohne Kühlkette erhalten."),
     stages: steps([
@@ -87,7 +88,7 @@ window.MELORA_TECHNOLOGIES = [
     advantages: L("Длительное хранение при комнатной температуре; высокая микробиологическая надёжность при валидированном режиме.", "Lange Lagerung bei Raumtemperatur; hohe mikrobiologische Sicherheit bei validiertem Verfahren."),
     limitations: L("Потери термолабильных витаминов и сенсорики; энергоёмкость; риск перегрева продукта.", "Verluste hitzeempfindlicher Vitamine und Sensorik; hoher Energiebedarf; Risiko der Überhitzung."),
     related: ["pasteurisation", "uht"],
-    sources: ["specific", "codex", "faoMilk"]
+    sources: ["specific", "codex", "codexLowAcid", "faoMilk"]
   }),
   article("uht", "heat", L("Ультравысокотемпературная обработка (UHT)", "Ultrahochtemperatur-Erhitzung (UHT)"), {
     synonyms: L(["UHT", "ультрапастеризация"], ["UHT", "Ultrahochtemperatur"]),

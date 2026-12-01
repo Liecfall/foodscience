@@ -169,6 +169,7 @@
   function render() {
     if (window.MeloraAllergens && window.MeloraAllergens.handles(location.hash)) { window.MeloraAllergens.render(); return; }
     if (window.MeloraTechnology && window.MeloraTechnology.handles(location.hash)) { window.MeloraTechnology.render(); return; }
+    if (window.MeloraLab && window.MeloraLab.handles(location.hash)) { window.MeloraLab.render(); return; }
     var current = route();
     if (!current) { showPage(false); return; }
     var page = document.getElementById("sciencePage");

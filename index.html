@@ -13,6 +13,7 @@
 <link rel="stylesheet" href="account.css?v=3">
 <link rel="stylesheet" href="dish.css?v=2">
 <link rel="stylesheet" href="science/science.css?v=1">
+<link rel="stylesheet" href="science/lab/lab.css?v=1">
 </head><body>
 <a class="catalog-skip-link" href="#catalogTitle" data-catalog-jump="heading" data-t="skipToCatalog">Перейти к каталогу</a>
 <aside class="workspace-sidebar" id="workspaceSidebar" aria-label="Разделы MELORA">
@@ -35,7 +36,8 @@
   <button type="button" class="workspace-link" data-workspace="diary"><i class="bi bi-journal-text" aria-hidden="true"></i><span data-workspace-ru="Дневник" data-workspace-de="Tagebuch">Дневник</span></button>
   <button type="button" class="workspace-link" data-workspace="favorites"><i class="bi bi-heart" aria-hidden="true"></i><span data-workspace-ru="Избранное" data-workspace-de="Favoriten">Избранное</span></button>
 <button type="button" class="workspace-link" data-workspace="science"><i class="bi bi-journal-text" aria-hidden="true"></i><span data-workspace-ru="Наука о пище" data-workspace-de="Lebensmittelwissenschaft">Наука о пище</span></button>
-  <button type="button" class="workspace-link" data-workspace="notes"><i class="bi bi-book" aria-hidden="true"></i><span data-workspace-ru="Заметки" data-workspace-de="Notizen">Заметки</span></button>
+  <button type="button" class="workspace-link" data-workspace="lab"><i class="bi bi-calculator" aria-hidden="true"></i><span data-workspace-ru="MELORA Lab" data-workspace-de="MELORA Lab">MELORA Lab</span></button>
+<button type="button" class="workspace-link" data-workspace="notes"><i class="bi bi-book" aria-hidden="true"></i><span data-workspace-ru="Заметки" data-workspace-de="Notizen">Заметки</span></button>
  </div>
 </nav>
  <div class="workspace-sidebar-foot">
@@ -390,7 +392,7 @@
 <script src="script.js?v=355" defer></script>
 <script src="workspace-shell.js?v=8" defer></script>
 <nav class="mobile-journal-nav" aria-label="Быстрая навигация" data-aria-label-ru="Быстрая навигация" data-aria-label-de="Schnellnavigation"><button type="button" data-nav="overview"><span aria-hidden="true">⌂</span><small data-t="navOverview">Обзор</small></button><a href="#catalog" id="mobileCatalogNav"><span aria-hidden="true">⌕</span><small data-t="mobileCatalog">Каталог</small></a><button type="button" data-open-diary><span aria-hidden="true">▤</span><small data-t="diaryShort">Дневник</small></button><button type="button" data-open-nutrition><span aria-hidden="true">⚖</span><small data-t="mobileCalc">КБЖУ</small></button><button type="button" id="mobileMoreBtn" aria-expanded="false" aria-controls="mobileMoreMenu"><span aria-hidden="true">•••</span><small data-t="more">Ещё</small></button></nav>
-<div class="mobile-more-menu" id="mobileMoreMenu" role="group" aria-label="Дополнительные разделы" data-aria-label-ru="Дополнительные разделы" data-aria-label-de="Weitere Bereiche" hidden><button type="button" data-workspace="science" id="mobileScienceLink"><i class="bi bi-journal-text" aria-hidden="true"></i><span data-t="navScience">Наука о пище</span></button><button type="button" data-nav="favorites"><i class="bi bi-heart" aria-hidden="true"></i><span data-t="moreFavorites">Избранное</span></button><button type="button" data-nav="compare"><i class="bi bi-columns-gap" aria-hidden="true"></i><span data-t="moreCompare">Сравнение</span></button><button type="button" data-nav="recipes"><i class="bi bi-list-ul" aria-hidden="true"></i><span data-t="moreRecipes">Мои блюда</span></button><button type="button" data-open-tea><span aria-hidden="true">♨</span><span data-t="moreTea">Чайный уголок</span></button><button type="button" data-open-diary data-open-notebook><span aria-hidden="true">▤</span><span data-t="moreNotebook">Блокнот</span></button><button type="button" data-nav="language"><i class="bi bi-translate" aria-hidden="true"></i><span data-t="moreLanguage">Язык</span></button><button type="button" id="mobileAccountBtn"><span aria-hidden="true">◉</span><span data-t="moreAccount">Аккаунт</span></button><a href="#label" data-show-catalog><span aria-hidden="true">ⓘ</span><span data-t="moreHelp">Как читать этикетку</span></a><a href="#about" data-show-catalog><span aria-hidden="true">⌂</span><span data-t="moreAbout">О проекте</span></a></div>
+<div class="mobile-more-menu" id="mobileMoreMenu" role="group" aria-label="Дополнительные разделы" data-aria-label-ru="Дополнительные разделы" data-aria-label-de="Weitere Bereiche" hidden><button type="button" data-workspace="lab" id="mobileLabLink"><i class="bi bi-calculator" aria-hidden="true"></i><span>MELORA Lab</span></button><button type="button" data-workspace="science" id="mobileScienceLink"><i class="bi bi-journal-text" aria-hidden="true"></i><span data-t="navScience">Наука о пище</span></button><button type="button" data-nav="favorites"><i class="bi bi-heart" aria-hidden="true"></i><span data-t="moreFavorites">Избранное</span></button><button type="button" data-nav="compare"><i class="bi bi-columns-gap" aria-hidden="true"></i><span data-t="moreCompare">Сравнение</span></button><button type="button" data-nav="recipes"><i class="bi bi-list-ul" aria-hidden="true"></i><span data-t="moreRecipes">Мои блюда</span></button><button type="button" data-open-tea><span aria-hidden="true">♨</span><span data-t="moreTea">Чайный уголок</span></button><button type="button" data-open-diary data-open-notebook><span aria-hidden="true">▤</span><span data-t="moreNotebook">Блокнот</span></button><button type="button" data-nav="language"><i class="bi bi-translate" aria-hidden="true"></i><span data-t="moreLanguage">Язык</span></button><button type="button" id="mobileAccountBtn"><span aria-hidden="true">◉</span><span data-t="moreAccount">Аккаунт</span></button><a href="#label" data-show-catalog><span aria-hidden="true">ⓘ</span><span data-t="moreHelp">Как читать этикетку</span></a><a href="#about" data-show-catalog><span aria-hidden="true">⌂</span><span data-t="moreAbout">О проекте</span></a></div>
 <section id="sciencePage" hidden aria-labelledby="scienceTitle"></section>
 <script src="science/science-data.js?v=1" defer></script>
 <script src="science/allergens/allergen-data.js?v=1" defer></script>
@@ -400,5 +402,10 @@
 <script src="science/technology/glossary-data.js?v=1" defer></script>
 <script src="science/technology/technology-logic.js?v=1" defer></script>
 <script src="science/technology/technology-ui.js?v=1" defer></script>
-<script src="science/science.js?v=3" defer></script>
+<script src="science/lab/lab-catalog.js?v=1" defer></script>
+<script src="science/lab/lab-i18n.js?v=1" defer></script>
+<script src="science/lab/lab-format.js?v=1" defer></script>
+<script src="science/lab/lab-math.js?v=1" defer></script>
+<script src="science/lab/lab-ui.js?v=1" defer></script>
+<script src="science/science.js?v=4" defer></script>
 </body></html>
