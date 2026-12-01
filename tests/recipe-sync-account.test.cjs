@@ -334,7 +334,7 @@ test("deduplicates repeated dish conflicts and continues after a choice", async 
   assert.equal(run("api.getState().conflicts.length"), 0);
 });
 
-test("unavailable table keeps restore intents, revisions and local recipes", async () => {
+test("unavailable table keeps restore intents, revisions and local recipes, then recovers", async () => {
   const { run } = setup();
   putDishes(run, [recipe("dish:aa", "Салат")]);
   await run("api.syncNow()");
@@ -348,4 +348,30 @@ test("unavailable table keeps restore intents, revisions and local recipes", asy
   assert.equal(getDishes(run).items.length, 1);
   assert.ok(run('window.MeloraDishSync.restoreEntry(localStorage, "a", "dish:aa")'));
   assert.equal(run('window.MeloraDishSync.revisionFor(localStorage, "a", "dish:aa")'), revision);
+
+  run("tableMissing = false");
+  assert.equal(await run("api.syncNow()"), true);
+  assert.equal(run("db.user_dishes.length"), 1);
+  assert.equal(run("db.user_dishes[0].deleted_at"), null);
+  assert.equal(getDishes(run).items.length, 1);
+  assert.equal(getDishes(run).items[0].id, "dish:aa");
+  assert.equal(run("api.getState().conflicts.length"), 0);
+  assert.equal(run('window.MeloraDishSync.restoreEntry(localStorage, "a", "dish:aa")'), null);
+});
+
+test("local choice for a duplicated dish conflict keeps one recipe and clears the conflict", async () => {
+  const { run } = setup();
+  putDishes(run, [recipe("dish:aa", "Салат")]);
+  await run("api.syncNow()");
+  putDishes(run, [recipe("dish:aa", "Салат с авокадо")], null);
+  run('db.user_dishes[0].deleted_at = "2026-12-02T10:00:00.000000+00:00"; db.user_dishes[0].updated_at = "2026-12-02T10:00:00.000000+00:00"');
+  assert.equal(await run("api.syncNow()"), false);
+  assert.equal(run("api.getState().conflicts.filter(item => item.dataset === 'dishes' && item.id === 'dish:aa').length"), 1);
+  const resolved = await run("api.resolveConflict(api.getState().conflicts.find(item => item.dataset === 'dishes'), 'local')");
+  assert.equal(resolved.status, "resolved");
+  assert.equal(run("db.user_dishes.length"), 1);
+  assert.equal(run("db.user_dishes[0].deleted_at"), null);
+  assert.equal(await run("api.syncNow()"), true);
+  assert.equal(run("api.getState().conflicts.length"), 0);
+  assert.equal(getDishes(run).items.length, 1);
 });
