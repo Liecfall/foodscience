@@ -84,7 +84,7 @@ function setup() {
   source = source.replace("  ensureUI();", "  // Headless UI.");
   assert.ok(source.includes("  initialize();"));
   source = source.replace("  initialize();",
-    "  globalThis.api = { syncNow, clearUserCache, onAuthChange, logout, exportSnapshot, readValues, canRemoveCache, getState, writeValue, bind(){ client = clientMock; user = { id: 'a', email: 'a@example.test' }; } }; api.bind();");
+    "  globalThis.api = { syncNow, clearUserCache, onAuthChange, logout, exportSnapshot, readValues, canRemoveCache, getState, writeValue, resolveConflict, retryState: () => ({ retryAttempt, retryTimer }), bind(){ client = clientMock; user = { id: 'a', email: 'a@example.test' }; } }; api.bind();");
   vm.runInContext(source, context);
   const run = code => vm.runInContext(code, context);
   run("localStorage.setItem('melora-dishes-sync-v1','1')");
@@ -154,7 +154,7 @@ test("intentional restore undeletes a recipe", async () => {
   putDishes(run, [], { item: recipe("dish:aa", "Салат"), index: 0 });
   await run("api.syncNow()");
   putDishes(run, [recipe("dish:aa", "Салат")], null);
-  run(`window.MeloraDishSync.markRestore(localStorage, "a", "dish:aa")`);
+  run(`window.MeloraDishSync.markRestore(localStorage, "a", "dish:aa", window.MeloraDishSync.revisionFor(localStorage, "a", "dish:aa"))`);
   assert.equal(await run("api.syncNow()"), true);
   assert.equal(run("db.user_dishes[0].deleted_at"), null);
   assert.equal(run("db.user_dishes[0].data.id"), "dish:aa");
@@ -213,7 +213,7 @@ test("restore intent survives a network failure and is consumed only after succe
   putDishes(run, [], { item: recipe("dish:aa", "Салат"), index: 0 });
   await run("api.syncNow()");
   putDishes(run, [recipe("dish:aa", "Салат")], null);
-  run('window.MeloraDishSync.markRestore(localStorage, "a", "dish:aa")');
+  run('window.MeloraDishSync.markRestore(localStorage, "a", "dish:aa", window.MeloraDishSync.revisionFor(localStorage, "a", "dish:aa"))');
   run("fail = true");
   assert.equal(await run("api.syncNow()"), false);
   assert.ok(run('window.MeloraDishSync.restoreEntry(localStorage, "a", "dish:aa")'), "intent must survive the failure");
@@ -230,7 +230,7 @@ test("a concurrent server change turns the restore into a conflict", async () =>
   putDishes(run, [], { item: recipe("dish:aa", "Салат"), index: 0 });
   await run("api.syncNow()");
   putDishes(run, [recipe("dish:aa", "Салат")], null);
-  run('window.MeloraDishSync.markRestore(localStorage, "a", "dish:aa")');
+  run('window.MeloraDishSync.markRestore(localStorage, "a", "dish:aa", window.MeloraDishSync.revisionFor(localStorage, "a", "dish:aa"))');
   run('db.user_dishes[0].deleted_at = new Date(Date.now() + 60000).toISOString(); db.user_dishes[0].updated_at = "r999"');
   const result = await run("api.syncNow()");
   assert.equal(result, false);
@@ -253,8 +253,68 @@ test("restore intents are scoped to the account and do not leak", async () => {
   const { run } = setup();
   putDishes(run, [recipe("dish:aa", "Салат")]);
   await run("api.syncNow()");
-  run('window.MeloraDishSync.markRestore(localStorage, "a", "dish:aa")');
+  run('window.MeloraDishSync.markRestore(localStorage, "a", "dish:aa", window.MeloraDishSync.revisionFor(localStorage, "a", "dish:aa"))');
   assert.ok(run('window.MeloraDishSync.restoreEntry(localStorage, "a", "dish:aa")'));
   assert.equal(run('window.MeloraDishSync.restoreEntry(localStorage, "b", "dish:aa")'), null);
   assert.equal(run('window.MeloraDishSync.restoreEntry(localStorage, "guest", "dish:aa")'), null);
+});
+
+test("cloud choice removes the local copy and the conflict does not repeat", async () => {
+  const { run } = setup();
+  run('localStorage.setItem("foodlab-user:a:foodlab-sync-base-v1", JSON.stringify({version:1,values:{},deletedDiary:[]}))');
+  putDishes(run, [recipe("dish:aa", "Салат")]);
+  run('db.user_dishes.push({user_id:"a", dish_id:"dish:aa", data:{id:"dish:aa",name:"Старый"}, updated_at:"2026-12-01T12:00:00.000000+00:00", deleted_at:"2026-12-01T12:00:00.000000+00:00"})');
+  await run("api.syncNow()");
+  assert.ok(run("api.getState().conflicts.length"));
+  const resolved = await run("api.resolveConflict(api.getState().conflicts[0], 'remote')");
+  assert.equal(resolved.status, "resolved");
+  assert.deepEqual(getDishes(run).items, []);
+  assert.equal(await run("api.syncNow()"), true);
+  assert.equal(run("api.getState().conflicts.length"), 0);
+});
+
+test("restore works with a skewed device clock", async () => {
+  const { run } = setup();
+  putDishes(run, [recipe("dish:aa", "Салат")]);
+  await run("api.syncNow()");
+  putDishes(run, [], { item: recipe("dish:aa", "Салат"), index: 0 });
+  await run("api.syncNow()");
+  putDishes(run, [recipe("dish:aa", "Салат")], null);
+  run("Date.now = () => 4102444800000");
+  run('window.MeloraDishSync.markRestore(localStorage, "a", "dish:aa", window.MeloraDishSync.revisionFor(localStorage, "a", "dish:aa"))');
+  assert.equal(await run("api.syncNow()"), true);
+  assert.equal(run("db.user_dishes[0].deleted_at"), null);
+});
+
+test("a lost response is idempotent and clears the intent", async () => {
+  const { run } = setup();
+  putDishes(run, [recipe("dish:aa", "Салат")]);
+  await run("api.syncNow()");
+  putDishes(run, [], { item: recipe("dish:aa", "Салат"), index: 0 });
+  await run("api.syncNow()");
+  putDishes(run, [recipe("dish:aa", "Салат")], null);
+  const revision = run('window.MeloraDishSync.revisionFor(localStorage, "a", "dish:aa")');
+  run('window.MeloraDishSync.markRestore(localStorage, "a", "dish:aa", ' + JSON.stringify(revision) + ')');
+  // server applied the restore but the response was lost
+  run('db.user_dishes[0].deleted_at = null; db.user_dishes[0].data = {id:"dish:aa",name:"Салат",ingredients:[{foodId:"chicken",grams:150}],portions:2,totals:{kcal:330}}; db.user_dishes[0].updated_at = "2026-12-02T09:00:00.000000+00:00"');
+  assert.equal(await run("api.syncNow()"), true);
+  assert.equal(run("db.user_dishes.length"), 1);
+  assert.equal(run('window.MeloraDishSync.restoreEntry(localStorage, "a", "dish:aa")'), null);
+});
+
+test("manual sync and account switch cancel pending retry timers", async () => {
+  const { run } = setup();
+  putDishes(run, [recipe("dish:aa", "Салат")]);
+  run("fail = true");
+  await run("api.syncNow()");
+  assert.ok(run("timers.some(item => !item.cancelled)"));
+  run("fail = false");
+  await run("api.syncNow()");
+  assert.equal(run("api.retryState().retryAttempt"), 0);
+  assert.equal(run("api.retryState().retryTimer"), 0);
+  run("fail = true");
+  await run("api.syncNow()");
+  run("fail = false");
+  await run("api.onAuthChange({ id: 'b', email: 'b@example.test' })");
+  assert.equal(run("timers.filter(item => !item.cancelled).length"), 0);
 });
