@@ -45,7 +45,8 @@
     restored: ["Блюдо восстановлено.", "Das Gericht wurde wiederhergestellt."],
     imported: ["Импортировано блюд", "Importierte Gerichte"],
     importError: ["Проверь файл и повтори импорт. Подходит JSON из раздела «Мои блюда».", "Prüfe die Datei und versuche es erneut. Verwende JSON aus „Meine Gerichte“."],
-    saveError: ["Не удалось сохранить блюдо. Проверь доступность хранилища браузера.", "Das Gericht konnte nicht gespeichert werden. Prüfe den Browserspeicher."],
+    copyCreated: ["Копия создана", "Kopie erstellt"],
+      saveError: ["Не удалось сохранить блюдо. Проверь доступность хранилища браузера.", "Das Gericht konnte nicht gespeichert werden. Prüfe den Browserspeicher."],
     readError: ["Не удалось прочитать сохранённые блюда.", "Die gespeicherten Gerichte konnten nicht gelesen werden."],
     nameError: ["Введи название длиной от 1 до 80 символов.", "Gib einen Namen mit 1 bis 80 Zeichen ein."],
     ingredientError: ["Выбери продукт из списка.", "Wähle ein Lebensmittel aus der Liste."],
@@ -97,11 +98,12 @@
     const form = document.getElementById("dishForm");
     const ingredients = document.getElementById("dishIngredients");
     const preview = document.getElementById("dishNutrition");
+ const intelligence = document.getElementById("dishIntelligence");
     const builderStatus = document.getElementById("dishBuilderStatus");
     const fileInput = document.getElementById("dishImportFile");
     const drawerEntry = document.getElementById("dishCreateInCalculator");
     const rows = new Map();
-    let nextRow = 0, editId = null, validateNow = false, originalTrigger = null;
+    let nextRow = 0, editId = null, draftKey = null, validateNow = false, originalTrigger = null;
     let scope = getScope(), cachedRaw, cachedProducts = [];
     const t = key => label(key, getLanguage());
     const number = value => value.toLocaleString(getLanguage(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -308,6 +310,37 @@
       }
       for (const button of form.querySelectorAll("[data-dish-add-row]")) button.disabled = rows.size >= logic.maxIngredients;
       renderNutrition(nutrition);
+      if (root.MeloraRecipeIntelligence && root.MeloraRecipeIntelligenceUI && intelligence) {
+        if (recipe && nutrition) {
+          const analysis = root.MeloraRecipeIntelligence.analyze(recipe, nutrition);
+          const saved = store.read().items.map(item => {
+            const built = logic.buildRecipe(item);
+            return built.nutrition ? { recipe: item, nutrition: built.nutrition, analysis: root.MeloraRecipeIntelligence.analyze(item, built.nutrition) } : null;
+          }).filter(Boolean);
+          root.MeloraRecipeIntelligenceUI.render(intelligence, {
+            recipe, nutrition, analysis, lang: getLanguage(), saved,
+            recipeId: editId,
+            draftKey,
+            scope,
+            onScaleCopy: scaled => {
+              const built = logic.buildRecipe({ ...scaled, id: undefined });
+              if (!built.recipe) return { error: "limits" };
+              try {
+                const savedCopy = store.save({ ...scaled, id: undefined });
+                renderList();
+                report(builderStatus, "copyCreated");
+                updatePreview();
+                return { saved: savedCopy };
+              } catch (error) {
+                return { error: "save" };
+              }
+            }
+          });
+        } else {
+          intelligence.hidden = true;
+          intelligence.innerHTML = "";
+        }
+      }
       return recipe;
     }
 
@@ -316,6 +349,7 @@
       if (document.getElementById("nutritionDrawer")?.classList.contains("open")) root.MeloralabNavigation.closeDrawer();
       originalTrigger = trigger;
       editId = recipe?.id ?? null;
+      draftKey = editId ? null : "draft:" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 9);
       const heading = document.getElementById("dishBuilderTitle");
       heading.dataset.dishT = editId ? "editTitle" : "create";
       heading.textContent = t(heading.dataset.dishT);
@@ -338,6 +372,8 @@
 
     function close(restoreFocus = false) {
       if (builder.hidden) return;
+      if (root.MeloraRecipeIntelligenceUI && draftKey) root.MeloraRecipeIntelligenceUI.onCancel(scope, draftKey);
+      draftKey = null;
       builder.hidden = true;
       listView.hidden = false;
       if (restoreFocus) {
@@ -440,6 +476,8 @@
       }
       try {
         const saved = store.save({ ...recipe, id: editId });
+        if (root.MeloraRecipeIntelligenceUI && draftKey) root.MeloraRecipeIntelligenceUI.onSaved(scope, draftKey, saved.id);
+        draftKey = null;
         editId = saved.id;
         renderList();
         notifyChanged();

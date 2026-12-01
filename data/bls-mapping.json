@@ -1,0 +1,316 @@
+{
+ "provider": "Max Rubner-Institut",
+ "version": "BLS 4.0 (2025)",
+ "license": "CC BY 4.0",
+ "doi": "10.25826/Data20251217-134202-0",
+ "products": [
+  {
+   "id": "milk",
+   "de": "Vollmilch 3,5 %",
+   "blsCode": "M111300",
+   "description": "Vollmilch frisch, 3,5 % Fett, pasteurisiert",
+   "match": "manual"
+  },
+  {
+   "id": "orange-reference",
+   "de": "Orange",
+   "blsCode": "F603100",
+   "description": "Orange roh",
+   "match": "raw"
+  },
+  {
+   "id": "mango",
+   "de": "Mango",
+   "blsCode": "F516100",
+   "description": "Mango roh",
+   "match": "raw"
+  },
+  {
+   "id": "tomato-alias",
+   "de": "Tomate",
+   "blsCode": "G561100",
+   "description": "Tomate roh",
+   "match": "raw"
+  },
+  {
+   "id": "rye_bread",
+   "de": "Roggenbrot",
+   "blsCode": "B221000",
+   "description": "Roggenbrot",
+   "match": "exact"
+  },
+  {
+   "id": "olive_oil",
+   "de": "Olivenöl",
+   "blsCode": "Q120000",
+   "description": "Olivenöl",
+   "match": "exact"
+  },
+  {
+   "id": "honey",
+   "de": "Honig",
+   "blsCode": "S120000",
+   "description": "Honig",
+   "match": "exact"
+  },
+  {
+   "id": "orange_juice",
+   "de": "Orangensaft",
+   "blsCode": "F603600",
+   "description": "Orangensaft",
+   "match": "exact"
+  },
+  {
+   "id": "milk_chocolate",
+   "de": "Vollmilchschokolade",
+   "blsCode": "S539900",
+   "description": "Vollmilchschokolade",
+   "match": "exact"
+  },
+  {
+   "id": "french_fries",
+   "de": "Pommes frites",
+   "blsCode": "X654042",
+   "description": "Pommes frites",
+   "match": "exact"
+  },
+  {
+   "id": "sausage",
+   "de": "Wiener Würstchen",
+   "blsCode": "W211200",
+   "description": "Wiener Würstchen",
+   "match": "exact"
+  },
+  {
+   "id": "ice_cream",
+   "de": "Vanilleeis",
+   "blsCode": "S241000",
+   "description": "Vanilleeis",
+   "match": "exact"
+  },
+  {
+   "id": "corn-sweet-cooked",
+   "de": "Zuckermais, gekocht",
+   "blsCode": "G570132",
+   "description": "Zuckermais gekocht",
+   "match": "exact"
+  },
+  {
+   "id": "usda-169911",
+   "de": "Honigmelone",
+   "blsCode": "F533100",
+   "description": "Honigmelone roh",
+   "match": "raw"
+  },
+  {
+   "id": "usda-169977",
+   "de": "Rotkohl",
+   "blsCode": "G341100",
+   "description": "Rotkohl roh",
+   "match": "raw"
+  },
+  {
+   "id": "usda-169986",
+   "de": "Blumenkohl",
+   "blsCode": "G311100",
+   "description": "Blumenkohl roh",
+   "match": "raw"
+  },
+  {
+   "id": "usda-170383",
+   "de": "Rosenkohl",
+   "blsCode": "G332100",
+   "description": "Rosenkohl roh",
+   "match": "raw"
+  },
+  {
+   "id": "usda-169276",
+   "de": "Radieschen",
+   "blsCode": "G691100",
+   "description": "Radieschen roh",
+   "match": "raw"
+  },
+  {
+   "id": "usda-169228",
+   "de": "Aubergine",
+   "blsCode": "G510100",
+   "description": "Aubergine roh",
+   "match": "raw"
+  },
+  {
+   "id": "usda-168389",
+   "de": "Spargel",
+   "blsCode": "G450100",
+   "description": "Spargel roh",
+   "match": "raw"
+  },
+  {
+   "id": "usda-169230",
+   "de": "Knoblauch, roh",
+   "blsCode": "G490100",
+   "description": "Knoblauch roh",
+   "match": "exact"
+  },
+  {
+   "id": "usda-168421",
+   "de": "Grünkohl",
+   "blsCode": "G322100",
+   "description": "Grünkohl roh",
+   "match": "raw"
+  },
+  {
+   "id": "usda-169387",
+   "de": "Rucola",
+   "blsCode": "G130100",
+   "description": "Rucola roh",
+   "match": "raw"
+  },
+  {
+   "id": "usda-169998",
+   "de": "Zuckermais, roh",
+   "blsCode": "G570100",
+   "description": "Zuckermais roh",
+   "match": "exact"
+  },
+  {
+   "id": "usda-170388",
+   "de": "Wirsing",
+   "blsCode": "G343100",
+   "description": "Wirsing roh",
+   "match": "raw"
+  },
+  {
+   "id": "usda-169260",
+   "de": "Okra",
+   "blsCode": "G530100",
+   "description": "Okra roh",
+   "match": "raw"
+  },
+  {
+   "id": "usda-168424",
+   "de": "Kohlrabi",
+   "blsCode": "G331100",
+   "description": "Kohlrabi roh",
+   "match": "raw"
+  },
+  {
+   "id": "usda-168513",
+   "de": "Rosenkohl, gekocht",
+   "blsCode": "G332132",
+   "description": "Rosenkohl gekocht",
+   "match": "exact"
+  },
+  {
+   "id": "usda-168520",
+   "de": "Blumenkohl, gekocht",
+   "blsCode": "G311132",
+   "description": "Blumenkohl gekocht",
+   "match": "exact"
+  },
+  {
+   "id": "usda-169975",
+   "de": "Weißkohl",
+   "blsCode": "G342100",
+   "description": "Weißkohl roh",
+   "match": "raw"
+  },
+  {
+   "id": "usda-169993",
+   "de": "Chicorée",
+   "blsCode": "G101100",
+   "description": "Chicoree roh",
+   "match": "raw"
+  },
+  {
+   "id": "usda-170379",
+   "de": "Romanesco",
+   "blsCode": "G350100",
+   "description": "Romanesco roh",
+   "match": "raw"
+  },
+  {
+   "id": "usda-172676",
+   "de": "Haferbrot",
+   "blsCode": "B231000",
+   "description": "Haferbrot",
+   "match": "exact"
+  },
+  {
+   "id": "usda-169414",
+   "de": "Leinsamen",
+   "blsCode": "H410100",
+   "description": "Leinsamen",
+   "match": "exact"
+  },
+  {
+   "id": "usda-171964",
+   "de": "Schellfisch, roh",
+   "blsCode": "T206100",
+   "description": "Schellfisch roh",
+   "match": "exact"
+  },
+  {
+   "id": "usda-174209",
+   "de": "Hummer, gekocht",
+   "blsCode": "T730132",
+   "description": "Hummer gekocht",
+   "match": "exact"
+  },
+  {
+   "id": "usda-171025",
+   "de": "Sonnenblumenöl",
+   "blsCode": "Q320000",
+   "description": "Sonnenblumenöl",
+   "match": "exact"
+  },
+  {
+   "id": "usda-171412",
+   "de": "Kokosöl",
+   "blsCode": "Q550000",
+   "description": "Kokosöl",
+   "match": "exact"
+  },
+  {
+   "id": "usda-171016",
+   "de": "Sesamöl",
+   "blsCode": "Q230000",
+   "description": "Sesamöl",
+   "match": "exact"
+  },
+  {
+   "id": "usda-171410",
+   "de": "Erdnussöl",
+   "blsCode": "Q210000",
+   "description": "Erdnussöl",
+   "match": "exact"
+  },
+  {
+   "id": "usda-169867",
+   "de": "Maiskeimöl",
+   "blsCode": "Q260000",
+   "description": "Maiskeimöl",
+   "match": "exact"
+  },
+  {
+   "id": "usda-169661",
+   "de": "Ahornsirup",
+   "blsCode": "S151100",
+   "description": "Ahornsirup",
+   "match": "exact"
+  },
+  {
+   "id": "usda-168820",
+   "de": "Melasse",
+   "blsCode": "S152000",
+   "description": "Melasse",
+   "match": "exact"
+  },
+  {
+   "id": "usda-168854",
+   "de": "Kartoffelsticks",
+   "blsCode": "K280200",
+   "description": "Kartoffelsticks",
+   "match": "exact"
+  }
+ ]
+}

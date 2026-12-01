@@ -1,0 +1,8039 @@
+[
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "vitaminA",
+  "rawValue": 24.0,
+  "rawUnit": "µg",
+  "expectedValue": 24.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "vitaminC",
+  "rawValue": 0.95572,
+  "rawUnit": "mg",
+  "expectedValue": 0.9557,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "vitaminE",
+  "rawValue": 0.095,
+  "rawUnit": "mg",
+  "expectedValue": 0.095,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 1.6,
+  "rawUnit": "µg",
+  "expectedValue": 1.6,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "thiamin",
+  "rawValue": 0.065,
+  "rawUnit": "mg",
+  "expectedValue": 0.065,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "riboflavin",
+  "rawValue": 0.138,
+  "rawUnit": "mg",
+  "expectedValue": 0.138,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "niacin",
+  "rawValue": 0.456,
+  "rawUnit": "mg",
+  "expectedValue": 0.456,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.384,
+  "rawUnit": "mg",
+  "expectedValue": 0.384,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "vitaminB6",
+  "rawValue": 39.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.039,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.37,
+  "rawUnit": "µg",
+  "expectedValue": 0.37,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "folate",
+  "rawValue": 4.5,
+  "rawUnit": "µg",
+  "expectedValue": 4.5,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "calcium",
+  "rawValue": 117.0,
+  "rawUnit": "mg",
+  "expectedValue": 117.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "iron",
+  "rawValue": 0.018,
+  "rawUnit": "mg",
+  "expectedValue": 0.018,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "magnesium",
+  "rawValue": 11.2,
+  "rawUnit": "mg",
+  "expectedValue": 11.2,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "phosphorus",
+  "rawValue": 93.0,
+  "rawUnit": "mg",
+  "expectedValue": 93.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "potassium",
+  "rawValue": 153.5,
+  "rawUnit": "mg",
+  "expectedValue": 154.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "sodium",
+  "rawValue": 34.9,
+  "rawUnit": "mg",
+  "expectedValue": 34.9,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "zinc",
+  "rawValue": 0.34,
+  "rawUnit": "mg",
+  "expectedValue": 0.34,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "copper",
+  "rawValue": 6.4,
+  "rawUnit": "µg",
+  "expectedValue": 0.0064,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk",
+  "blsCode": "M111300",
+  "nutrient": "manganese",
+  "rawValue": 2.2,
+  "rawUnit": "µg",
+  "expectedValue": 0.0022,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "vitaminA",
+  "rawValue": 8.0,
+  "rawUnit": "µg",
+  "expectedValue": 8.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "vitaminC",
+  "rawValue": 62.354,
+  "rawUnit": "mg",
+  "expectedValue": 62.4,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "vitaminE",
+  "rawValue": 0.725,
+  "rawUnit": "mg",
+  "expectedValue": 0.725,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.1,
+  "rawUnit": "µg",
+  "expectedValue": 0.1,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "thiamin",
+  "rawValue": 0.22,
+  "rawUnit": "mg",
+  "expectedValue": 0.22,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.03,
+  "rawUnit": "mg",
+  "expectedValue": 0.03,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "niacin",
+  "rawValue": 0.5,
+  "rawUnit": "mg",
+  "expectedValue": 0.5,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.27,
+  "rawUnit": "mg",
+  "expectedValue": 0.27,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "vitaminB6",
+  "rawValue": 41.15,
+  "rawUnit": "µg",
+  "expectedValue": 0.0411,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "folate",
+  "rawValue": 34.0,
+  "rawUnit": "µg",
+  "expectedValue": 34.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "calcium",
+  "rawValue": 39.0,
+  "rawUnit": "mg",
+  "expectedValue": 39.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "iron",
+  "rawValue": 0.181,
+  "rawUnit": "mg",
+  "expectedValue": 0.181,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "magnesium",
+  "rawValue": 11.0,
+  "rawUnit": "mg",
+  "expectedValue": 11.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "phosphorus",
+  "rawValue": 20.0,
+  "rawUnit": "mg",
+  "expectedValue": 20.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "potassium",
+  "rawValue": 156.0,
+  "rawUnit": "mg",
+  "expectedValue": 156.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "sodium",
+  "rawValue": 2.0,
+  "rawUnit": "mg",
+  "expectedValue": 2.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "zinc",
+  "rawValue": 0.08,
+  "rawUnit": "mg",
+  "expectedValue": 0.08,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "copper",
+  "rawValue": 46.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.046,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange-reference",
+  "blsCode": "F603100",
+  "nutrient": "manganese",
+  "rawValue": 36.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.036,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "vitaminA",
+  "rawValue": 63.0,
+  "rawUnit": "µg",
+  "expectedValue": 63.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "vitaminC",
+  "rawValue": 37.338,
+  "rawUnit": "mg",
+  "expectedValue": 37.3,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "vitaminE",
+  "rawValue": 0.82,
+  "rawUnit": "mg",
+  "expectedValue": 0.82,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 4.2,
+  "rawUnit": "µg",
+  "expectedValue": 4.2,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "thiamin",
+  "rawValue": 0.04,
+  "rawUnit": "mg",
+  "expectedValue": 0.04,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.03,
+  "rawUnit": "mg",
+  "expectedValue": 0.03,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "niacin",
+  "rawValue": 0.9,
+  "rawUnit": "mg",
+  "expectedValue": 0.9,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.19,
+  "rawUnit": "mg",
+  "expectedValue": 0.19,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "vitaminB6",
+  "rawValue": 100.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.1,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "folate",
+  "rawValue": 24.0,
+  "rawUnit": "µg",
+  "expectedValue": 24.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "calcium",
+  "rawValue": 25.0,
+  "rawUnit": "mg",
+  "expectedValue": 25.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "iron",
+  "rawValue": 0.65,
+  "rawUnit": "mg",
+  "expectedValue": 0.65,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "magnesium",
+  "rawValue": 15.0,
+  "rawUnit": "mg",
+  "expectedValue": 15.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "phosphorus",
+  "rawValue": 13.0,
+  "rawUnit": "mg",
+  "expectedValue": 13.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "potassium",
+  "rawValue": 160.0,
+  "rawUnit": "mg",
+  "expectedValue": 160.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "sodium",
+  "rawValue": 9.0,
+  "rawUnit": "mg",
+  "expectedValue": 9.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "zinc",
+  "rawValue": 0.11,
+  "rawUnit": "mg",
+  "expectedValue": 0.11,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "copper",
+  "rawValue": 80.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.08,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "mango",
+  "blsCode": "F516100",
+  "nutrient": "manganese",
+  "rawValue": 180.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.18,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "vitaminA",
+  "rawValue": 51.0,
+  "rawUnit": "µg",
+  "expectedValue": 51.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "vitaminC",
+  "rawValue": 24.76,
+  "rawUnit": "mg",
+  "expectedValue": 24.8,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "vitaminE",
+  "rawValue": 0.89,
+  "rawUnit": "mg",
+  "expectedValue": 0.89,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 6.0,
+  "rawUnit": "µg",
+  "expectedValue": 6.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "thiamin",
+  "rawValue": 0.044,
+  "rawUnit": "mg",
+  "expectedValue": 0.044,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.015,
+  "rawUnit": "mg",
+  "expectedValue": 0.015,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "niacin",
+  "rawValue": 0.5,
+  "rawUnit": "mg",
+  "expectedValue": 0.5,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.24,
+  "rawUnit": "mg",
+  "expectedValue": 0.24,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "vitaminB6",
+  "rawValue": 68.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.068,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "folate",
+  "rawValue": 26.0,
+  "rawUnit": "µg",
+  "expectedValue": 26.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "calcium",
+  "rawValue": 10.0,
+  "rawUnit": "mg",
+  "expectedValue": 10.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "iron",
+  "rawValue": 0.2,
+  "rawUnit": "mg",
+  "expectedValue": 0.2,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "magnesium",
+  "rawValue": 12.0,
+  "rawUnit": "mg",
+  "expectedValue": 12.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "phosphorus",
+  "rawValue": 21.721,
+  "rawUnit": "mg",
+  "expectedValue": 21.7,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "potassium",
+  "rawValue": 239.0,
+  "rawUnit": "mg",
+  "expectedValue": 239.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "sodium",
+  "rawValue": 4.0,
+  "rawUnit": "mg",
+  "expectedValue": 4.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "zinc",
+  "rawValue": 0.14,
+  "rawUnit": "mg",
+  "expectedValue": 0.14,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "copper",
+  "rawValue": 40.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.04,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "tomato-alias",
+  "blsCode": "G561100",
+  "nutrient": "manganese",
+  "rawValue": 110.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.11,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "vitaminA",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "vitaminC",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "vitaminE",
+  "rawValue": 0.7,
+  "rawUnit": "mg",
+  "expectedValue": 0.7,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.7,
+  "rawUnit": "µg",
+  "expectedValue": 0.7,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "thiamin",
+  "rawValue": 0.18,
+  "rawUnit": "mg",
+  "expectedValue": 0.18,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "riboflavin",
+  "rawValue": 0.051,
+  "rawUnit": "mg",
+  "expectedValue": 0.051,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "niacin",
+  "rawValue": 0.92,
+  "rawUnit": "mg",
+  "expectedValue": 0.92,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.47,
+  "rawUnit": "mg",
+  "expectedValue": 0.47,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "vitaminB6",
+  "rawValue": 79.5,
+  "rawUnit": "µg",
+  "expectedValue": 0.0795,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "folate",
+  "rawValue": 16.0,
+  "rawUnit": "µg",
+  "expectedValue": 16.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "calcium",
+  "rawValue": 23.22,
+  "rawUnit": "mg",
+  "expectedValue": 23.2,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "iron",
+  "rawValue": 1.55528,
+  "rawUnit": "mg",
+  "expectedValue": 1.56,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "magnesium",
+  "rawValue": 45.76,
+  "rawUnit": "mg",
+  "expectedValue": 45.8,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "phosphorus",
+  "rawValue": 138.3,
+  "rawUnit": "mg",
+  "expectedValue": 138.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "potassium",
+  "rawValue": 170.51,
+  "rawUnit": "mg",
+  "expectedValue": 171.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "sodium",
+  "rawValue": 448.0,
+  "rawUnit": "mg",
+  "expectedValue": 448.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "zinc",
+  "rawValue": 1.51151,
+  "rawUnit": "mg",
+  "expectedValue": 1.51,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "copper",
+  "rawValue": 187.03,
+  "rawUnit": "µg",
+  "expectedValue": 0.187,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "rye_bread",
+  "blsCode": "B221000",
+  "nutrient": "manganese",
+  "rawValue": 1324.16,
+  "rawUnit": "µg",
+  "expectedValue": 1.32,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "vitaminA",
+  "rawValue": 19.0,
+  "rawUnit": "µg",
+  "expectedValue": 19.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "vitaminC",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "vitaminE",
+  "rawValue": 20.205,
+  "rawUnit": "mg",
+  "expectedValue": 20.2,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 58.0,
+  "rawUnit": "µg",
+  "expectedValue": 58.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "thiamin",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "riboflavin",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "niacin",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "vitaminB6",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "calcium",
+  "rawValue": 0.231528,
+  "rawUnit": "mg",
+  "expectedValue": 0.2315,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "iron",
+  "rawValue": 0.131709,
+  "rawUnit": "mg",
+  "expectedValue": 0.1317,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "magnesium",
+  "rawValue": 0.809997,
+  "rawUnit": "mg",
+  "expectedValue": 0.81,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "phosphorus",
+  "rawValue": 2.498,
+  "rawUnit": "mg",
+  "expectedValue": 2.5,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "potassium",
+  "rawValue": 1.31,
+  "rawUnit": "mg",
+  "expectedValue": 1.31,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "sodium",
+  "rawValue": 1.49,
+  "rawUnit": "mg",
+  "expectedValue": 1.49,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "zinc",
+  "rawValue": 0.04469,
+  "rawUnit": "mg",
+  "expectedValue": 0.0447,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "copper",
+  "rawValue": 4.625,
+  "rawUnit": "µg",
+  "expectedValue": 0.0046,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "olive_oil",
+  "blsCode": "Q120000",
+  "nutrient": "manganese",
+  "rawValue": 1.391,
+  "rawUnit": "µg",
+  "expectedValue": 0.0014,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "vitaminA",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "vitaminC",
+  "rawValue": 0.389,
+  "rawUnit": "mg",
+  "expectedValue": 0.389,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "thiamin",
+  "rawValue": 0.003,
+  "rawUnit": "mg",
+  "expectedValue": 0.003,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "riboflavin",
+  "rawValue": 0.24,
+  "rawUnit": "mg",
+  "expectedValue": 0.24,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "niacin",
+  "rawValue": 0.681,
+  "rawUnit": "mg",
+  "expectedValue": 0.681,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.07,
+  "rawUnit": "mg",
+  "expectedValue": 0.07,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "vitaminB6",
+  "rawValue": 157.7,
+  "rawUnit": "µg",
+  "expectedValue": 0.1577,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "calcium",
+  "rawValue": 5.0,
+  "rawUnit": "mg",
+  "expectedValue": 5.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "iron",
+  "rawValue": 0.3,
+  "rawUnit": "mg",
+  "expectedValue": 0.3,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "magnesium",
+  "rawValue": 4.0,
+  "rawUnit": "mg",
+  "expectedValue": 4.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "phosphorus",
+  "rawValue": 4.933,
+  "rawUnit": "mg",
+  "expectedValue": 4.93,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "potassium",
+  "rawValue": 67.0,
+  "rawUnit": "mg",
+  "expectedValue": 67.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "sodium",
+  "rawValue": 3.0,
+  "rawUnit": "mg",
+  "expectedValue": 3.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "zinc",
+  "rawValue": 0.2,
+  "rawUnit": "mg",
+  "expectedValue": 0.2,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "copper",
+  "rawValue": 18.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.018,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "honey",
+  "blsCode": "S120000",
+  "nutrient": "manganese",
+  "rawValue": 220.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.22,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "vitaminA",
+  "rawValue": 3.0,
+  "rawUnit": "µg",
+  "expectedValue": 3.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "vitaminC",
+  "rawValue": 39.9,
+  "rawUnit": "mg",
+  "expectedValue": 39.9,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "vitaminE",
+  "rawValue": 0.08,
+  "rawUnit": "mg",
+  "expectedValue": 0.08,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.06,
+  "rawUnit": "µg",
+  "expectedValue": 0.06,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "thiamin",
+  "rawValue": 0.068,
+  "rawUnit": "mg",
+  "expectedValue": 0.068,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "riboflavin",
+  "rawValue": 0.008,
+  "rawUnit": "mg",
+  "expectedValue": 0.008,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "niacin",
+  "rawValue": 0.4,
+  "rawUnit": "mg",
+  "expectedValue": 0.4,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.17,
+  "rawUnit": "mg",
+  "expectedValue": 0.17,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "vitaminB6",
+  "rawValue": 27.5,
+  "rawUnit": "µg",
+  "expectedValue": 0.0275,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "folate",
+  "rawValue": 19.0,
+  "rawUnit": "µg",
+  "expectedValue": 19.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "calcium",
+  "rawValue": 20.0,
+  "rawUnit": "mg",
+  "expectedValue": 20.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "iron",
+  "rawValue": 0.1,
+  "rawUnit": "mg",
+  "expectedValue": 0.1,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "magnesium",
+  "rawValue": 10.0,
+  "rawUnit": "mg",
+  "expectedValue": 10.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "phosphorus",
+  "rawValue": 16.0,
+  "rawUnit": "mg",
+  "expectedValue": 16.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "potassium",
+  "rawValue": 137.0,
+  "rawUnit": "mg",
+  "expectedValue": 137.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "sodium",
+  "rawValue": 2.0,
+  "rawUnit": "mg",
+  "expectedValue": 2.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "zinc",
+  "rawValue": 0.03,
+  "rawUnit": "mg",
+  "expectedValue": 0.03,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "copper",
+  "rawValue": 24.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.024,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "orange_juice",
+  "blsCode": "F603600",
+  "nutrient": "manganese",
+  "rawValue": 20.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.02,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "vitaminA",
+  "rawValue": 14.8,
+  "rawUnit": "µg",
+  "expectedValue": 14.8,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "vitaminC",
+  "rawValue": 1.0,
+  "rawUnit": "mg",
+  "expectedValue": 1.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "vitaminD",
+  "rawValue": 1.91,
+  "rawUnit": "µg",
+  "expectedValue": 1.91,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "vitaminE",
+  "rawValue": 0.386,
+  "rawUnit": "mg",
+  "expectedValue": 0.386,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 7.491,
+  "rawUnit": "µg",
+  "expectedValue": 7.49,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "thiamin",
+  "rawValue": 0.092,
+  "rawUnit": "mg",
+  "expectedValue": 0.092,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "riboflavin",
+  "rawValue": 0.382,
+  "rawUnit": "mg",
+  "expectedValue": 0.382,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "niacin",
+  "rawValue": 0.34,
+  "rawUnit": "mg",
+  "expectedValue": 0.34,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.75,
+  "rawUnit": "mg",
+  "expectedValue": 0.75,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.79,
+  "rawUnit": "µg",
+  "expectedValue": 0.79,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "folate",
+  "rawValue": 13.5,
+  "rawUnit": "µg",
+  "expectedValue": 13.5,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "calcium",
+  "rawValue": 196.4,
+  "rawUnit": "mg",
+  "expectedValue": 196.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "iron",
+  "rawValue": 2.7931,
+  "rawUnit": "mg",
+  "expectedValue": 2.79,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "magnesium",
+  "rawValue": 53.1,
+  "rawUnit": "mg",
+  "expectedValue": 53.1,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "phosphorus",
+  "rawValue": 199.7,
+  "rawUnit": "mg",
+  "expectedValue": 200.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "potassium",
+  "rawValue": 410.6,
+  "rawUnit": "mg",
+  "expectedValue": 411.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "sodium",
+  "rawValue": 74.2,
+  "rawUnit": "mg",
+  "expectedValue": 74.2,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "zinc",
+  "rawValue": 1.0557,
+  "rawUnit": "mg",
+  "expectedValue": 1.06,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "copper",
+  "rawValue": 295.5,
+  "rawUnit": "µg",
+  "expectedValue": 0.2955,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "milk_chocolate",
+  "blsCode": "S539900",
+  "nutrient": "manganese",
+  "rawValue": 321.6,
+  "rawUnit": "µg",
+  "expectedValue": 0.3216,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "vitaminA",
+  "rawValue": 2.0,
+  "rawUnit": "µg",
+  "expectedValue": 2.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "vitaminC",
+  "rawValue": 26.057,
+  "rawUnit": "mg",
+  "expectedValue": 26.1,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "vitaminE",
+  "rawValue": 0.537,
+  "rawUnit": "mg",
+  "expectedValue": 0.537,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 14.0,
+  "rawUnit": "µg",
+  "expectedValue": 14.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "thiamin",
+  "rawValue": 0.108,
+  "rawUnit": "mg",
+  "expectedValue": 0.108,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "riboflavin",
+  "rawValue": 0.0109,
+  "rawUnit": "mg",
+  "expectedValue": 0.0109,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "niacin",
+  "rawValue": 0.495,
+  "rawUnit": "mg",
+  "expectedValue": 0.495,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.69,
+  "rawUnit": "mg",
+  "expectedValue": 0.69,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "vitaminB6",
+  "rawValue": 271.2,
+  "rawUnit": "µg",
+  "expectedValue": 0.2712,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "folate",
+  "rawValue": 18.0,
+  "rawUnit": "µg",
+  "expectedValue": 18.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "calcium",
+  "rawValue": 16.0,
+  "rawUnit": "mg",
+  "expectedValue": 16.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "iron",
+  "rawValue": 1.5573,
+  "rawUnit": "mg",
+  "expectedValue": 1.56,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "magnesium",
+  "rawValue": 37.8,
+  "rawUnit": "mg",
+  "expectedValue": 37.8,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "phosphorus",
+  "rawValue": 54.6,
+  "rawUnit": "mg",
+  "expectedValue": 54.6,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "potassium",
+  "rawValue": 662.0,
+  "rawUnit": "mg",
+  "expectedValue": 662.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "sodium",
+  "rawValue": 382.7,
+  "rawUnit": "mg",
+  "expectedValue": 383.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "zinc",
+  "rawValue": 0.74,
+  "rawUnit": "mg",
+  "expectedValue": 0.74,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "copper",
+  "rawValue": 170.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.17,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "french_fries",
+  "blsCode": "X654042",
+  "nutrient": "manganese",
+  "rawValue": 185.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.185,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "vitaminA",
+  "rawValue": 2.0,
+  "rawUnit": "µg",
+  "expectedValue": 2.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "vitaminC",
+  "rawValue": 23.0,
+  "rawUnit": "mg",
+  "expectedValue": 23.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "vitaminE",
+  "rawValue": 0.85,
+  "rawUnit": "mg",
+  "expectedValue": 0.85,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 12.6,
+  "rawUnit": "µg",
+  "expectedValue": 12.6,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "thiamin",
+  "rawValue": 0.1,
+  "rawUnit": "mg",
+  "expectedValue": 0.1,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "riboflavin",
+  "rawValue": 0.166,
+  "rawUnit": "mg",
+  "expectedValue": 0.166,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "niacin",
+  "rawValue": 2.765,
+  "rawUnit": "mg",
+  "expectedValue": 2.77,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.503,
+  "rawUnit": "mg",
+  "expectedValue": 0.503,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "vitaminB6",
+  "rawValue": 250.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.25,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "folate",
+  "rawValue": 0.99,
+  "rawUnit": "µg",
+  "expectedValue": 0.99,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "calcium",
+  "rawValue": 11.7,
+  "rawUnit": "mg",
+  "expectedValue": 11.7,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "iron",
+  "rawValue": 0.635,
+  "rawUnit": "mg",
+  "expectedValue": 0.635,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "magnesium",
+  "rawValue": 13.2,
+  "rawUnit": "mg",
+  "expectedValue": 13.2,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "phosphorus",
+  "rawValue": 150.5,
+  "rawUnit": "mg",
+  "expectedValue": 150.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "potassium",
+  "rawValue": 214.6,
+  "rawUnit": "mg",
+  "expectedValue": 215.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "sodium",
+  "rawValue": 816.2,
+  "rawUnit": "mg",
+  "expectedValue": 816.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "zinc",
+  "rawValue": 1.15,
+  "rawUnit": "mg",
+  "expectedValue": 1.15,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "copper",
+  "rawValue": 45.5,
+  "rawUnit": "µg",
+  "expectedValue": 0.0455,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "sausage",
+  "blsCode": "W211200",
+  "nutrient": "manganese",
+  "rawValue": 28.5,
+  "rawUnit": "µg",
+  "expectedValue": 0.0285,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "ice_cream",
+  "blsCode": "S241000",
+  "nutrient": "vitaminA",
+  "rawValue": 109.0,
+  "rawUnit": "µg",
+  "expectedValue": 109.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "ice_cream",
+  "blsCode": "S241000",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "ice_cream",
+  "blsCode": "S241000",
+  "nutrient": "vitaminE",
+  "rawValue": 0.97,
+  "rawUnit": "mg",
+  "expectedValue": 0.97,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "ice_cream",
+  "blsCode": "S241000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 3.75,
+  "rawUnit": "µg",
+  "expectedValue": 3.75,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "ice_cream",
+  "blsCode": "S241000",
+  "nutrient": "thiamin",
+  "rawValue": 0.05,
+  "rawUnit": "mg",
+  "expectedValue": 0.05,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "ice_cream",
+  "blsCode": "S241000",
+  "nutrient": "riboflavin",
+  "rawValue": 0.2,
+  "rawUnit": "mg",
+  "expectedValue": 0.2,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "ice_cream",
+  "blsCode": "S241000",
+  "nutrient": "niacin",
+  "rawValue": 0.07,
+  "rawUnit": "mg",
+  "expectedValue": 0.07,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "ice_cream",
+  "blsCode": "S241000",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.43,
+  "rawUnit": "mg",
+  "expectedValue": 0.43,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "ice_cream",
+  "blsCode": "S241000",
+  "nutrient": "folate",
+  "rawValue": 3.7,
+  "rawUnit": "µg",
+  "expectedValue": 3.7,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "ice_cream",
+  "blsCode": "S241000",
+  "nutrient": "calcium",
+  "rawValue": 79.6,
+  "rawUnit": "mg",
+  "expectedValue": 79.6,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "ice_cream",
+  "blsCode": "S241000",
+  "nutrient": "iron",
+  "rawValue": 0.067,
+  "rawUnit": "mg",
+  "expectedValue": 0.067,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "ice_cream",
+  "blsCode": "S241000",
+  "nutrient": "magnesium",
+  "rawValue": 9.2,
+  "rawUnit": "mg",
+  "expectedValue": 9.2,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "ice_cream",
+  "blsCode": "S241000",
+  "nutrient": "phosphorus",
+  "rawValue": 69.5,
+  "rawUnit": "mg",
+  "expectedValue": 69.5,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "ice_cream",
+  "blsCode": "S241000",
+  "nutrient": "potassium",
+  "rawValue": 144.3,
+  "rawUnit": "mg",
+  "expectedValue": 144.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "ice_cream",
+  "blsCode": "S241000",
+  "nutrient": "sodium",
+  "rawValue": 41.4,
+  "rawUnit": "mg",
+  "expectedValue": 41.4,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "ice_cream",
+  "blsCode": "S241000",
+  "nutrient": "zinc",
+  "rawValue": 0.22,
+  "rawUnit": "mg",
+  "expectedValue": 0.22,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "ice_cream",
+  "blsCode": "S241000",
+  "nutrient": "copper",
+  "rawValue": 8.1,
+  "rawUnit": "µg",
+  "expectedValue": 0.0081,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "ice_cream",
+  "blsCode": "S241000",
+  "nutrient": "manganese",
+  "rawValue": 12.5,
+  "rawUnit": "µg",
+  "expectedValue": 0.0125,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "vitaminA",
+  "rawValue": 2.31,
+  "rawUnit": "µg",
+  "expectedValue": 2.31,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "vitaminC",
+  "rawValue": 7.959,
+  "rawUnit": "mg",
+  "expectedValue": 7.96,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "vitaminE",
+  "rawValue": 0.041,
+  "rawUnit": "mg",
+  "expectedValue": 0.041,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.5,
+  "rawUnit": "µg",
+  "expectedValue": 0.5,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "thiamin",
+  "rawValue": 0.099,
+  "rawUnit": "mg",
+  "expectedValue": 0.099,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "riboflavin",
+  "rawValue": 0.08,
+  "rawUnit": "mg",
+  "expectedValue": 0.08,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "niacin",
+  "rawValue": 1.128,
+  "rawUnit": "mg",
+  "expectedValue": 1.13,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.636,
+  "rawUnit": "mg",
+  "expectedValue": 0.636,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "vitaminB6",
+  "rawValue": 146.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.146,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "folate",
+  "rawValue": 7.6,
+  "rawUnit": "µg",
+  "expectedValue": 7.6,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "calcium",
+  "rawValue": 2.156,
+  "rawUnit": "mg",
+  "expectedValue": 2.16,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "iron",
+  "rawValue": 0.308,
+  "rawUnit": "mg",
+  "expectedValue": 0.308,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "magnesium",
+  "rawValue": 16.569,
+  "rawUnit": "mg",
+  "expectedValue": 16.6,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "phosphorus",
+  "rawValue": 76.191,
+  "rawUnit": "mg",
+  "expectedValue": 76.2,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "potassium",
+  "rawValue": 147.38,
+  "rawUnit": "mg",
+  "expectedValue": 147.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "sodium",
+  "rawValue": 2.0,
+  "rawUnit": "mg",
+  "expectedValue": 2.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "zinc",
+  "rawValue": 0.5,
+  "rawUnit": "mg",
+  "expectedValue": 0.5,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "copper",
+  "rawValue": 83.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.083,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "corn-sweet-cooked",
+  "blsCode": "G570132",
+  "nutrient": "manganese",
+  "rawValue": 190.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.19,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "vitaminA",
+  "rawValue": 10.0,
+  "rawUnit": "µg",
+  "expectedValue": 10.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "vitaminC",
+  "rawValue": 24.079,
+  "rawUnit": "mg",
+  "expectedValue": 24.1,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "vitaminE",
+  "rawValue": 0.03,
+  "rawUnit": "mg",
+  "expectedValue": 0.03,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 3.7,
+  "rawUnit": "µg",
+  "expectedValue": 3.7,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "thiamin",
+  "rawValue": 0.07,
+  "rawUnit": "mg",
+  "expectedValue": 0.07,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.015,
+  "rawUnit": "mg",
+  "expectedValue": 0.015,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "niacin",
+  "rawValue": 0.405,
+  "rawUnit": "mg",
+  "expectedValue": 0.405,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.24,
+  "rawUnit": "mg",
+  "expectedValue": 0.24,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "vitaminB6",
+  "rawValue": 47.41,
+  "rawUnit": "µg",
+  "expectedValue": 0.0474,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "folate",
+  "rawValue": 13.0,
+  "rawUnit": "µg",
+  "expectedValue": 13.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "calcium",
+  "rawValue": 6.0,
+  "rawUnit": "mg",
+  "expectedValue": 6.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "iron",
+  "rawValue": 0.186,
+  "rawUnit": "mg",
+  "expectedValue": 0.186,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "magnesium",
+  "rawValue": 9.0,
+  "rawUnit": "mg",
+  "expectedValue": 9.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "phosphorus",
+  "rawValue": 17.0,
+  "rawUnit": "mg",
+  "expectedValue": 17.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "potassium",
+  "rawValue": 238.0,
+  "rawUnit": "mg",
+  "expectedValue": 238.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "sodium",
+  "rawValue": 14.0,
+  "rawUnit": "mg",
+  "expectedValue": 14.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "zinc",
+  "rawValue": 0.1,
+  "rawUnit": "mg",
+  "expectedValue": 0.1,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "copper",
+  "rawValue": 40.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.04,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169911",
+  "blsCode": "F533100",
+  "nutrient": "manganese",
+  "rawValue": 50.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.05,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "vitaminA",
+  "rawValue": 4.0,
+  "rawUnit": "µg",
+  "expectedValue": 4.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "vitaminC",
+  "rawValue": 67.28,
+  "rawUnit": "mg",
+  "expectedValue": 67.3,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "vitaminE",
+  "rawValue": 0.07,
+  "rawUnit": "mg",
+  "expectedValue": 0.07,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 24.0,
+  "rawUnit": "µg",
+  "expectedValue": 24.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "thiamin",
+  "rawValue": 0.063,
+  "rawUnit": "mg",
+  "expectedValue": 0.063,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.044,
+  "rawUnit": "mg",
+  "expectedValue": 0.044,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "niacin",
+  "rawValue": 0.43,
+  "rawUnit": "mg",
+  "expectedValue": 0.43,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.32,
+  "rawUnit": "mg",
+  "expectedValue": 0.32,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "vitaminB6",
+  "rawValue": 150.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.15,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "folate",
+  "rawValue": 24.0,
+  "rawUnit": "µg",
+  "expectedValue": 24.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "calcium",
+  "rawValue": 36.0,
+  "rawUnit": "mg",
+  "expectedValue": 36.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "iron",
+  "rawValue": 0.405,
+  "rawUnit": "mg",
+  "expectedValue": 0.405,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "magnesium",
+  "rawValue": 14.0,
+  "rawUnit": "mg",
+  "expectedValue": 14.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "phosphorus",
+  "rawValue": 29.0,
+  "rawUnit": "mg",
+  "expectedValue": 29.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "potassium",
+  "rawValue": 270.0,
+  "rawUnit": "mg",
+  "expectedValue": 270.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "sodium",
+  "rawValue": 11.0,
+  "rawUnit": "mg",
+  "expectedValue": 11.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "zinc",
+  "rawValue": 0.18,
+  "rawUnit": "mg",
+  "expectedValue": 0.18,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "copper",
+  "rawValue": 28.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.028,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169977",
+  "blsCode": "G341100",
+  "nutrient": "manganese",
+  "rawValue": 170.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.17,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "vitaminA",
+  "rawValue": 1.0,
+  "rawUnit": "µg",
+  "expectedValue": 1.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "vitaminC",
+  "rawValue": 64.0,
+  "rawUnit": "mg",
+  "expectedValue": 64.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "vitaminE",
+  "rawValue": 0.08,
+  "rawUnit": "mg",
+  "expectedValue": 0.08,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 21.0,
+  "rawUnit": "µg",
+  "expectedValue": 21.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "thiamin",
+  "rawValue": 0.054,
+  "rawUnit": "mg",
+  "expectedValue": 0.054,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.09,
+  "rawUnit": "mg",
+  "expectedValue": 0.09,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "niacin",
+  "rawValue": 0.6,
+  "rawUnit": "mg",
+  "expectedValue": 0.6,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 1.04,
+  "rawUnit": "mg",
+  "expectedValue": 1.04,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "vitaminB6",
+  "rawValue": 94.83,
+  "rawUnit": "µg",
+  "expectedValue": 0.0948,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "folate",
+  "rawValue": 76.0,
+  "rawUnit": "µg",
+  "expectedValue": 76.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "calcium",
+  "rawValue": 24.0,
+  "rawUnit": "mg",
+  "expectedValue": 24.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "iron",
+  "rawValue": 0.41,
+  "rawUnit": "mg",
+  "expectedValue": 0.41,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "magnesium",
+  "rawValue": 14.0,
+  "rawUnit": "mg",
+  "expectedValue": 14.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "phosphorus",
+  "rawValue": 49.0,
+  "rawUnit": "mg",
+  "expectedValue": 49.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "potassium",
+  "rawValue": 280.0,
+  "rawUnit": "mg",
+  "expectedValue": 280.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "sodium",
+  "rawValue": 12.0,
+  "rawUnit": "mg",
+  "expectedValue": 12.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "zinc",
+  "rawValue": 0.31,
+  "rawUnit": "mg",
+  "expectedValue": 0.31,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "copper",
+  "rawValue": 35.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.035,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169986",
+  "blsCode": "G311100",
+  "nutrient": "manganese",
+  "rawValue": 160.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.16,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "vitaminA",
+  "rawValue": 60.0,
+  "rawUnit": "µg",
+  "expectedValue": 60.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "vitaminC",
+  "rawValue": 128.52,
+  "rawUnit": "mg",
+  "expectedValue": 129.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "vitaminE",
+  "rawValue": 0.83,
+  "rawUnit": "mg",
+  "expectedValue": 0.83,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 186.0,
+  "rawUnit": "µg",
+  "expectedValue": 186.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "thiamin",
+  "rawValue": 0.126,
+  "rawUnit": "mg",
+  "expectedValue": 0.126,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.134,
+  "rawUnit": "mg",
+  "expectedValue": 0.134,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "niacin",
+  "rawValue": 0.67,
+  "rawUnit": "mg",
+  "expectedValue": 0.67,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 1.0,
+  "rawUnit": "mg",
+  "expectedValue": 1.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "vitaminB6",
+  "rawValue": 350.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.35,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "folate",
+  "rawValue": 138.0,
+  "rawUnit": "µg",
+  "expectedValue": 138.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "calcium",
+  "rawValue": 35.0,
+  "rawUnit": "mg",
+  "expectedValue": 35.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "iron",
+  "rawValue": 0.92,
+  "rawUnit": "mg",
+  "expectedValue": 0.92,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "magnesium",
+  "rawValue": 22.0,
+  "rawUnit": "mg",
+  "expectedValue": 22.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "phosphorus",
+  "rawValue": 83.6,
+  "rawUnit": "mg",
+  "expectedValue": 83.6,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "potassium",
+  "rawValue": 470.875,
+  "rawUnit": "mg",
+  "expectedValue": 471.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "sodium",
+  "rawValue": 9.0,
+  "rawUnit": "mg",
+  "expectedValue": 9.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "zinc",
+  "rawValue": 0.3,
+  "rawUnit": "mg",
+  "expectedValue": 0.3,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "copper",
+  "rawValue": 33.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.033,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170383",
+  "blsCode": "G332100",
+  "nutrient": "manganese",
+  "rawValue": 210.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.21,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "vitaminA",
+  "rawValue": 2.0,
+  "rawUnit": "µg",
+  "expectedValue": 2.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "vitaminC",
+  "rawValue": 29.0,
+  "rawUnit": "mg",
+  "expectedValue": 29.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "vitaminE",
+  "rawValue": 0.0625,
+  "rawUnit": "mg",
+  "expectedValue": 0.0625,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 7.0,
+  "rawUnit": "µg",
+  "expectedValue": 7.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "thiamin",
+  "rawValue": 0.033,
+  "rawUnit": "mg",
+  "expectedValue": 0.033,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.03,
+  "rawUnit": "mg",
+  "expectedValue": 0.03,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "niacin",
+  "rawValue": 0.25,
+  "rawUnit": "mg",
+  "expectedValue": 0.25,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.18,
+  "rawUnit": "mg",
+  "expectedValue": 0.18,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "vitaminB6",
+  "rawValue": 60.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.06,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "folate",
+  "rawValue": 24.0,
+  "rawUnit": "µg",
+  "expectedValue": 24.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "calcium",
+  "rawValue": 25.0,
+  "rawUnit": "mg",
+  "expectedValue": 25.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "iron",
+  "rawValue": 0.441,
+  "rawUnit": "mg",
+  "expectedValue": 0.441,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "magnesium",
+  "rawValue": 9.4,
+  "rawUnit": "mg",
+  "expectedValue": 9.4,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "phosphorus",
+  "rawValue": 17.0,
+  "rawUnit": "mg",
+  "expectedValue": 17.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "potassium",
+  "rawValue": 239.0,
+  "rawUnit": "mg",
+  "expectedValue": 239.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "sodium",
+  "rawValue": 22.0,
+  "rawUnit": "mg",
+  "expectedValue": 22.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "zinc",
+  "rawValue": 0.12,
+  "rawUnit": "mg",
+  "expectedValue": 0.12,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "copper",
+  "rawValue": 16.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.016,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169276",
+  "blsCode": "G691100",
+  "nutrient": "manganese",
+  "rawValue": 46.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.046,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "vitaminA",
+  "rawValue": 3.6,
+  "rawUnit": "µg",
+  "expectedValue": 3.6,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "vitaminC",
+  "rawValue": 4.09,
+  "rawUnit": "mg",
+  "expectedValue": 4.09,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "vitaminE",
+  "rawValue": 0.03,
+  "rawUnit": "mg",
+  "expectedValue": 0.03,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 1.0,
+  "rawUnit": "µg",
+  "expectedValue": 1.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "thiamin",
+  "rawValue": 0.038,
+  "rawUnit": "mg",
+  "expectedValue": 0.038,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.045,
+  "rawUnit": "mg",
+  "expectedValue": 0.045,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "niacin",
+  "rawValue": 0.6,
+  "rawUnit": "mg",
+  "expectedValue": 0.6,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.23,
+  "rawUnit": "mg",
+  "expectedValue": 0.23,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "vitaminB6",
+  "rawValue": 68.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.068,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "folate",
+  "rawValue": 41.0,
+  "rawUnit": "µg",
+  "expectedValue": 41.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "calcium",
+  "rawValue": 8.0,
+  "rawUnit": "mg",
+  "expectedValue": 8.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "iron",
+  "rawValue": 0.2,
+  "rawUnit": "mg",
+  "expectedValue": 0.2,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "magnesium",
+  "rawValue": 12.5,
+  "rawUnit": "mg",
+  "expectedValue": 12.5,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "phosphorus",
+  "rawValue": 21.4,
+  "rawUnit": "mg",
+  "expectedValue": 21.4,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "potassium",
+  "rawValue": 175.0,
+  "rawUnit": "mg",
+  "expectedValue": 175.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "sodium",
+  "rawValue": 4.0,
+  "rawUnit": "mg",
+  "expectedValue": 4.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "zinc",
+  "rawValue": 0.11,
+  "rawUnit": "mg",
+  "expectedValue": 0.11,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "copper",
+  "rawValue": 38.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.038,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169228",
+  "blsCode": "G510100",
+  "nutrient": "manganese",
+  "rawValue": 150.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.15,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "vitaminA",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "vitaminC",
+  "rawValue": 19.889,
+  "rawUnit": "mg",
+  "expectedValue": 19.9,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "vitaminE",
+  "rawValue": 1.14,
+  "rawUnit": "mg",
+  "expectedValue": 1.14,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 103.9,
+  "rawUnit": "µg",
+  "expectedValue": 104.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "thiamin",
+  "rawValue": 0.114,
+  "rawUnit": "mg",
+  "expectedValue": 0.114,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.105,
+  "rawUnit": "mg",
+  "expectedValue": 0.105,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "niacin",
+  "rawValue": 1.0,
+  "rawUnit": "mg",
+  "expectedValue": 1.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.62,
+  "rawUnit": "mg",
+  "expectedValue": 0.62,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "vitaminB6",
+  "rawValue": 54.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.054,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "folate",
+  "rawValue": 121.0,
+  "rawUnit": "µg",
+  "expectedValue": 121.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "calcium",
+  "rawValue": 19.945,
+  "rawUnit": "mg",
+  "expectedValue": 19.9,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "iron",
+  "rawValue": 0.4,
+  "rawUnit": "mg",
+  "expectedValue": 0.4,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "magnesium",
+  "rawValue": 10.914,
+  "rawUnit": "mg",
+  "expectedValue": 10.9,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "phosphorus",
+  "rawValue": 44.2,
+  "rawUnit": "mg",
+  "expectedValue": 44.2,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "potassium",
+  "rawValue": 241.7,
+  "rawUnit": "mg",
+  "expectedValue": 242.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "sodium",
+  "rawValue": 2.14,
+  "rawUnit": "mg",
+  "expectedValue": 2.14,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "zinc",
+  "rawValue": 0.41,
+  "rawUnit": "mg",
+  "expectedValue": 0.41,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "copper",
+  "rawValue": 77.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.077,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168389",
+  "blsCode": "G450100",
+  "nutrient": "manganese",
+  "rawValue": 100.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.1,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "vitaminA",
+  "rawValue": 45.0,
+  "rawUnit": "µg",
+  "expectedValue": 45.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "vitaminC",
+  "rawValue": 14.0,
+  "rawUnit": "mg",
+  "expectedValue": 14.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "vitaminE",
+  "rawValue": 0.01,
+  "rawUnit": "mg",
+  "expectedValue": 0.01,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.076,
+  "rawUnit": "µg",
+  "expectedValue": 0.076,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "thiamin",
+  "rawValue": 0.2,
+  "rawUnit": "mg",
+  "expectedValue": 0.2,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.08,
+  "rawUnit": "mg",
+  "expectedValue": 0.08,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "niacin",
+  "rawValue": 0.6,
+  "rawUnit": "mg",
+  "expectedValue": 0.6,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.15,
+  "rawUnit": "mg",
+  "expectedValue": 0.15,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "vitaminB6",
+  "rawValue": 140.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.14,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "folate",
+  "rawValue": 81.0,
+  "rawUnit": "µg",
+  "expectedValue": 81.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "calcium",
+  "rawValue": 14.42,
+  "rawUnit": "mg",
+  "expectedValue": 14.4,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "iron",
+  "rawValue": 0.6958,
+  "rawUnit": "mg",
+  "expectedValue": 0.6958,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "magnesium",
+  "rawValue": 16.382,
+  "rawUnit": "mg",
+  "expectedValue": 16.4,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "phosphorus",
+  "rawValue": 134.0,
+  "rawUnit": "mg",
+  "expectedValue": 134.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "potassium",
+  "rawValue": 384.7096,
+  "rawUnit": "mg",
+  "expectedValue": 385.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "sodium",
+  "rawValue": 7.8678,
+  "rawUnit": "mg",
+  "expectedValue": 7.87,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "zinc",
+  "rawValue": 0.88,
+  "rawUnit": "mg",
+  "expectedValue": 0.88,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "copper",
+  "rawValue": 153.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.153,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169230",
+  "blsCode": "G490100",
+  "nutrient": "manganese",
+  "rawValue": 340.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.34,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "vitaminA",
+  "rawValue": 479.0,
+  "rawUnit": "µg",
+  "expectedValue": 479.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "vitaminC",
+  "rawValue": 156.009,
+  "rawUnit": "mg",
+  "expectedValue": 156.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "vitaminE",
+  "rawValue": 1.92,
+  "rawUnit": "mg",
+  "expectedValue": 1.92,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 1139.0,
+  "rawUnit": "µg",
+  "expectedValue": 1139.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "thiamin",
+  "rawValue": 0.1,
+  "rawUnit": "mg",
+  "expectedValue": 0.1,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.25,
+  "rawUnit": "mg",
+  "expectedValue": 0.25,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "niacin",
+  "rawValue": 2.1,
+  "rawUnit": "mg",
+  "expectedValue": 2.1,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.09,
+  "rawUnit": "mg",
+  "expectedValue": 0.09,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "vitaminB6",
+  "rawValue": 250.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.25,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "folate",
+  "rawValue": 187.2,
+  "rawUnit": "µg",
+  "expectedValue": 187.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "calcium",
+  "rawValue": 286.0,
+  "rawUnit": "mg",
+  "expectedValue": 286.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "iron",
+  "rawValue": 1.102,
+  "rawUnit": "mg",
+  "expectedValue": 1.1,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "magnesium",
+  "rawValue": 43.0,
+  "rawUnit": "mg",
+  "expectedValue": 43.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "phosphorus",
+  "rawValue": 87.0,
+  "rawUnit": "mg",
+  "expectedValue": 87.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "potassium",
+  "rawValue": 576.0,
+  "rawUnit": "mg",
+  "expectedValue": 576.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "sodium",
+  "rawValue": 25.0,
+  "rawUnit": "mg",
+  "expectedValue": 25.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "zinc",
+  "rawValue": 0.92,
+  "rawUnit": "mg",
+  "expectedValue": 0.92,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "copper",
+  "rawValue": 60.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.06,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168421",
+  "blsCode": "G322100",
+  "nutrient": "manganese",
+  "rawValue": 440.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.44,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "vitaminA",
+  "rawValue": 232.0,
+  "rawUnit": "µg",
+  "expectedValue": 232.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "vitaminC",
+  "rawValue": 60.0,
+  "rawUnit": "mg",
+  "expectedValue": 60.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "vitaminE",
+  "rawValue": 2.86,
+  "rawUnit": "mg",
+  "expectedValue": 2.86,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 129.0,
+  "rawUnit": "µg",
+  "expectedValue": 129.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "thiamin",
+  "rawValue": 0.19,
+  "rawUnit": "mg",
+  "expectedValue": 0.19,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.18,
+  "rawUnit": "mg",
+  "expectedValue": 0.18,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "niacin",
+  "rawValue": 0.7,
+  "rawUnit": "mg",
+  "expectedValue": 0.7,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.29,
+  "rawUnit": "mg",
+  "expectedValue": 0.29,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "vitaminB6",
+  "rawValue": 80.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.08,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "folate",
+  "rawValue": 130.0,
+  "rawUnit": "µg",
+  "expectedValue": 130.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "calcium",
+  "rawValue": 216.0,
+  "rawUnit": "mg",
+  "expectedValue": 216.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "iron",
+  "rawValue": 1.6,
+  "rawUnit": "mg",
+  "expectedValue": 1.6,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "magnesium",
+  "rawValue": 28.0,
+  "rawUnit": "mg",
+  "expectedValue": 28.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "phosphorus",
+  "rawValue": 42.0,
+  "rawUnit": "mg",
+  "expectedValue": 42.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "potassium",
+  "rawValue": 326.0,
+  "rawUnit": "mg",
+  "expectedValue": 326.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "sodium",
+  "rawValue": 30.0,
+  "rawUnit": "mg",
+  "expectedValue": 30.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "zinc",
+  "rawValue": 0.36,
+  "rawUnit": "mg",
+  "expectedValue": 0.36,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "copper",
+  "rawValue": 126.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.126,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169387",
+  "blsCode": "G130100",
+  "nutrient": "manganese",
+  "rawValue": 350.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.35,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "vitaminA",
+  "rawValue": 2.51,
+  "rawUnit": "µg",
+  "expectedValue": 2.51,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "vitaminC",
+  "rawValue": 12.0,
+  "rawUnit": "mg",
+  "expectedValue": 12.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "vitaminE",
+  "rawValue": 0.04,
+  "rawUnit": "mg",
+  "expectedValue": 0.04,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.5,
+  "rawUnit": "µg",
+  "expectedValue": 0.5,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "thiamin",
+  "rawValue": 0.15,
+  "rawUnit": "mg",
+  "expectedValue": 0.15,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.12,
+  "rawUnit": "mg",
+  "expectedValue": 0.12,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "niacin",
+  "rawValue": 1.7,
+  "rawUnit": "mg",
+  "expectedValue": 1.7,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.89,
+  "rawUnit": "mg",
+  "expectedValue": 0.89,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "vitaminB6",
+  "rawValue": 220.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.22,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "folate",
+  "rawValue": 14.9,
+  "rawUnit": "µg",
+  "expectedValue": 14.9,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "calcium",
+  "rawValue": 2.224,
+  "rawUnit": "mg",
+  "expectedValue": 2.22,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "iron",
+  "rawValue": 0.403,
+  "rawUnit": "mg",
+  "expectedValue": 0.403,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "magnesium",
+  "rawValue": 27.062,
+  "rawUnit": "mg",
+  "expectedValue": 27.1,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "phosphorus",
+  "rawValue": 82.963,
+  "rawUnit": "mg",
+  "expectedValue": 83.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "potassium",
+  "rawValue": 288.864,
+  "rawUnit": "mg",
+  "expectedValue": 289.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "sodium",
+  "rawValue": 2.0,
+  "rawUnit": "mg",
+  "expectedValue": 2.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "zinc",
+  "rawValue": 0.65,
+  "rawUnit": "mg",
+  "expectedValue": 0.65,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "copper",
+  "rawValue": 86.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.086,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169998",
+  "blsCode": "G570100",
+  "nutrient": "manganese",
+  "rawValue": 210.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.21,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "vitaminA",
+  "rawValue": 4.0,
+  "rawUnit": "µg",
+  "expectedValue": 4.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "vitaminC",
+  "rawValue": 50.735,
+  "rawUnit": "mg",
+  "expectedValue": 50.7,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "vitaminE",
+  "rawValue": 2.5,
+  "rawUnit": "mg",
+  "expectedValue": 2.5,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 68.8,
+  "rawUnit": "µg",
+  "expectedValue": 68.8,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "thiamin",
+  "rawValue": 0.059,
+  "rawUnit": "mg",
+  "expectedValue": 0.059,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.064,
+  "rawUnit": "mg",
+  "expectedValue": 0.064,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "niacin",
+  "rawValue": 0.331,
+  "rawUnit": "mg",
+  "expectedValue": 0.331,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.21,
+  "rawUnit": "mg",
+  "expectedValue": 0.21,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "vitaminB6",
+  "rawValue": 156.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.156,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "folate",
+  "rawValue": 163.0,
+  "rawUnit": "µg",
+  "expectedValue": 163.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "calcium",
+  "rawValue": 64.222,
+  "rawUnit": "mg",
+  "expectedValue": 64.2,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "iron",
+  "rawValue": 0.55,
+  "rawUnit": "mg",
+  "expectedValue": 0.55,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "magnesium",
+  "rawValue": 12.0,
+  "rawUnit": "mg",
+  "expectedValue": 12.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "phosphorus",
+  "rawValue": 55.6,
+  "rawUnit": "mg",
+  "expectedValue": 55.6,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "potassium",
+  "rawValue": 236.0,
+  "rawUnit": "mg",
+  "expectedValue": 236.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "sodium",
+  "rawValue": 9.0,
+  "rawUnit": "mg",
+  "expectedValue": 9.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "zinc",
+  "rawValue": 0.34,
+  "rawUnit": "mg",
+  "expectedValue": 0.34,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "copper",
+  "rawValue": 48.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.048,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170388",
+  "blsCode": "G343100",
+  "nutrient": "manganese",
+  "rawValue": 260.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.26,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "vitaminA",
+  "rawValue": 32.816,
+  "rawUnit": "µg",
+  "expectedValue": 32.8,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "vitaminC",
+  "rawValue": 36.0,
+  "rawUnit": "mg",
+  "expectedValue": 36.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 31.3,
+  "rawUnit": "µg",
+  "expectedValue": 31.3,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "thiamin",
+  "rawValue": 0.07,
+  "rawUnit": "mg",
+  "expectedValue": 0.07,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.08,
+  "rawUnit": "mg",
+  "expectedValue": 0.08,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "niacin",
+  "rawValue": 0.8,
+  "rawUnit": "mg",
+  "expectedValue": 0.8,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.245,
+  "rawUnit": "mg",
+  "expectedValue": 0.245,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "vitaminB6",
+  "rawValue": 200.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.2,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "calcium",
+  "rawValue": 64.0,
+  "rawUnit": "mg",
+  "expectedValue": 64.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "iron",
+  "rawValue": 0.653,
+  "rawUnit": "mg",
+  "expectedValue": 0.653,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "magnesium",
+  "rawValue": 37.5,
+  "rawUnit": "mg",
+  "expectedValue": 37.5,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "phosphorus",
+  "rawValue": 75.0,
+  "rawUnit": "mg",
+  "expectedValue": 75.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "potassium",
+  "rawValue": 199.0,
+  "rawUnit": "mg",
+  "expectedValue": 199.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "sodium",
+  "rawValue": 4.0,
+  "rawUnit": "mg",
+  "expectedValue": 4.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "zinc",
+  "rawValue": 1.3,
+  "rawUnit": "mg",
+  "expectedValue": 1.3,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "copper",
+  "rawValue": 14.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.014,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169260",
+  "blsCode": "G530100",
+  "nutrient": "manganese",
+  "rawValue": 140.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.14,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "vitaminA",
+  "rawValue": 1.0,
+  "rawUnit": "µg",
+  "expectedValue": 1.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "vitaminC",
+  "rawValue": 63.3,
+  "rawUnit": "mg",
+  "expectedValue": 63.3,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "vitaminE",
+  "rawValue": 0.0625,
+  "rawUnit": "mg",
+  "expectedValue": 0.0625,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 7.0,
+  "rawUnit": "µg",
+  "expectedValue": 7.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "thiamin",
+  "rawValue": 0.048,
+  "rawUnit": "mg",
+  "expectedValue": 0.048,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.046,
+  "rawUnit": "mg",
+  "expectedValue": 0.046,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "niacin",
+  "rawValue": 1.8,
+  "rawUnit": "mg",
+  "expectedValue": 1.8,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.1,
+  "rawUnit": "mg",
+  "expectedValue": 0.1,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "vitaminB6",
+  "rawValue": 71.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.071,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "folate",
+  "rawValue": 70.2,
+  "rawUnit": "µg",
+  "expectedValue": 70.2,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "calcium",
+  "rawValue": 59.0,
+  "rawUnit": "mg",
+  "expectedValue": 59.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "iron",
+  "rawValue": 0.2,
+  "rawUnit": "mg",
+  "expectedValue": 0.2,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "magnesium",
+  "rawValue": 43.0,
+  "rawUnit": "mg",
+  "expectedValue": 43.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "phosphorus",
+  "rawValue": 49.7,
+  "rawUnit": "mg",
+  "expectedValue": 49.7,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "potassium",
+  "rawValue": 322.0,
+  "rawUnit": "mg",
+  "expectedValue": 322.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "sodium",
+  "rawValue": 20.0,
+  "rawUnit": "mg",
+  "expectedValue": 20.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "zinc",
+  "rawValue": 0.17,
+  "rawUnit": "mg",
+  "expectedValue": 0.17,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "copper",
+  "rawValue": 27.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.027,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168424",
+  "blsCode": "G331100",
+  "nutrient": "manganese",
+  "rawValue": 70.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.07,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "vitaminA",
+  "rawValue": 53.0,
+  "rawUnit": "µg",
+  "expectedValue": 53.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "vitaminC",
+  "rawValue": 61.835,
+  "rawUnit": "mg",
+  "expectedValue": 61.8,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "vitaminE",
+  "rawValue": 0.26,
+  "rawUnit": "mg",
+  "expectedValue": 0.26,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 175.0,
+  "rawUnit": "µg",
+  "expectedValue": 175.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "thiamin",
+  "rawValue": 0.05,
+  "rawUnit": "mg",
+  "expectedValue": 0.05,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "riboflavin",
+  "rawValue": 0.07,
+  "rawUnit": "mg",
+  "expectedValue": 0.07,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "niacin",
+  "rawValue": 0.4,
+  "rawUnit": "mg",
+  "expectedValue": 0.4,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.4,
+  "rawUnit": "mg",
+  "expectedValue": 0.4,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "vitaminB6",
+  "rawValue": 190.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.19,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "folate",
+  "rawValue": 124.0,
+  "rawUnit": "µg",
+  "expectedValue": 124.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "calcium",
+  "rawValue": 26.0,
+  "rawUnit": "mg",
+  "expectedValue": 26.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "iron",
+  "rawValue": 0.6,
+  "rawUnit": "mg",
+  "expectedValue": 0.6,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "magnesium",
+  "rawValue": 17.0,
+  "rawUnit": "mg",
+  "expectedValue": 17.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "phosphorus",
+  "rawValue": 71.0,
+  "rawUnit": "mg",
+  "expectedValue": 71.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "potassium",
+  "rawValue": 404.0,
+  "rawUnit": "mg",
+  "expectedValue": 404.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "sodium",
+  "rawValue": 5.0,
+  "rawUnit": "mg",
+  "expectedValue": 5.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "zinc",
+  "rawValue": 0.25,
+  "rawUnit": "mg",
+  "expectedValue": 0.25,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168513",
+  "blsCode": "G332132",
+  "nutrient": "manganese",
+  "rawValue": 230.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.23,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "vitaminA",
+  "rawValue": 0.69,
+  "rawUnit": "µg",
+  "expectedValue": 0.69,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "vitaminC",
+  "rawValue": 49.0,
+  "rawUnit": "mg",
+  "expectedValue": 49.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "vitaminE",
+  "rawValue": 0.1,
+  "rawUnit": "mg",
+  "expectedValue": 0.1,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 19.0,
+  "rawUnit": "µg",
+  "expectedValue": 19.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "thiamin",
+  "rawValue": 0.09,
+  "rawUnit": "mg",
+  "expectedValue": 0.09,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "riboflavin",
+  "rawValue": 0.03,
+  "rawUnit": "mg",
+  "expectedValue": 0.03,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "niacin",
+  "rawValue": 0.4,
+  "rawUnit": "mg",
+  "expectedValue": 0.4,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.48,
+  "rawUnit": "mg",
+  "expectedValue": 0.48,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "vitaminB6",
+  "rawValue": 101.6,
+  "rawUnit": "µg",
+  "expectedValue": 0.1016,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "folate",
+  "rawValue": 52.0,
+  "rawUnit": "µg",
+  "expectedValue": 52.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "calcium",
+  "rawValue": 19.0,
+  "rawUnit": "mg",
+  "expectedValue": 19.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "iron",
+  "rawValue": 0.45,
+  "rawUnit": "mg",
+  "expectedValue": 0.45,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "magnesium",
+  "rawValue": 12.0,
+  "rawUnit": "mg",
+  "expectedValue": 12.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "phosphorus",
+  "rawValue": 41.0,
+  "rawUnit": "mg",
+  "expectedValue": 41.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "potassium",
+  "rawValue": 215.0,
+  "rawUnit": "mg",
+  "expectedValue": 215.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "sodium",
+  "rawValue": 7.0,
+  "rawUnit": "mg",
+  "expectedValue": 7.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "zinc",
+  "rawValue": 0.24,
+  "rawUnit": "mg",
+  "expectedValue": 0.24,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "copper",
+  "rawValue": 16.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.016,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168520",
+  "blsCode": "G311132",
+  "nutrient": "manganese",
+  "rawValue": 127.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.127,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "vitaminA",
+  "rawValue": 4.0,
+  "rawUnit": "µg",
+  "expectedValue": 4.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "vitaminC",
+  "rawValue": 47.455,
+  "rawUnit": "mg",
+  "expectedValue": 47.5,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "vitaminE",
+  "rawValue": 0.293,
+  "rawUnit": "mg",
+  "expectedValue": 0.293,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 90.0,
+  "rawUnit": "µg",
+  "expectedValue": 90.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "thiamin",
+  "rawValue": 0.23,
+  "rawUnit": "mg",
+  "expectedValue": 0.23,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.02,
+  "rawUnit": "mg",
+  "expectedValue": 0.02,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "niacin",
+  "rawValue": 0.3,
+  "rawUnit": "mg",
+  "expectedValue": 0.3,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.21,
+  "rawUnit": "mg",
+  "expectedValue": 0.21,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "vitaminB6",
+  "rawValue": 81.28,
+  "rawUnit": "µg",
+  "expectedValue": 0.0813,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "folate",
+  "rawValue": 49.0,
+  "rawUnit": "µg",
+  "expectedValue": 49.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "calcium",
+  "rawValue": 44.0,
+  "rawUnit": "mg",
+  "expectedValue": 44.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "iron",
+  "rawValue": 0.312,
+  "rawUnit": "mg",
+  "expectedValue": 0.312,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "magnesium",
+  "rawValue": 12.0,
+  "rawUnit": "mg",
+  "expectedValue": 12.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "phosphorus",
+  "rawValue": 35.542,
+  "rawUnit": "mg",
+  "expectedValue": 35.5,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "potassium",
+  "rawValue": 254.0,
+  "rawUnit": "mg",
+  "expectedValue": 254.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "sodium",
+  "rawValue": 5.0,
+  "rawUnit": "mg",
+  "expectedValue": 5.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "zinc",
+  "rawValue": 0.16,
+  "rawUnit": "mg",
+  "expectedValue": 0.16,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "copper",
+  "rawValue": 23.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.023,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169975",
+  "blsCode": "G342100",
+  "nutrient": "manganese",
+  "rawValue": 190.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.19,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "vitaminA",
+  "rawValue": 313.0,
+  "rawUnit": "µg",
+  "expectedValue": 313.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "vitaminC",
+  "rawValue": 8.689,
+  "rawUnit": "mg",
+  "expectedValue": 8.69,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "vitaminE",
+  "rawValue": 0.237,
+  "rawUnit": "mg",
+  "expectedValue": 0.237,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 116.0,
+  "rawUnit": "µg",
+  "expectedValue": 116.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "thiamin",
+  "rawValue": 0.058,
+  "rawUnit": "mg",
+  "expectedValue": 0.058,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.036,
+  "rawUnit": "mg",
+  "expectedValue": 0.036,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "niacin",
+  "rawValue": 0.24,
+  "rawUnit": "mg",
+  "expectedValue": 0.24,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.15,
+  "rawUnit": "mg",
+  "expectedValue": 0.15,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "vitaminB6",
+  "rawValue": 48.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.048,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "folate",
+  "rawValue": 36.0,
+  "rawUnit": "µg",
+  "expectedValue": 36.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "calcium",
+  "rawValue": 80.0,
+  "rawUnit": "mg",
+  "expectedValue": 80.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "iron",
+  "rawValue": 1.123,
+  "rawUnit": "mg",
+  "expectedValue": 1.12,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "magnesium",
+  "rawValue": 22.0,
+  "rawUnit": "mg",
+  "expectedValue": 22.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "phosphorus",
+  "rawValue": 26.0,
+  "rawUnit": "mg",
+  "expectedValue": 26.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "potassium",
+  "rawValue": 470.0,
+  "rawUnit": "mg",
+  "expectedValue": 470.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "sodium",
+  "rawValue": 46.0,
+  "rawUnit": "mg",
+  "expectedValue": 46.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "zinc",
+  "rawValue": 0.291,
+  "rawUnit": "mg",
+  "expectedValue": 0.291,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "copper",
+  "rawValue": 101.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.101,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169993",
+  "blsCode": "G101100",
+  "nutrient": "manganese",
+  "rawValue": 300.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.3,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "vitaminA",
+  "rawValue": 1.0,
+  "rawUnit": "µg",
+  "expectedValue": 1.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "vitaminC",
+  "rawValue": 64.0,
+  "rawUnit": "mg",
+  "expectedValue": 64.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "vitaminE",
+  "rawValue": 0.08,
+  "rawUnit": "mg",
+  "expectedValue": 0.08,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 21.0,
+  "rawUnit": "µg",
+  "expectedValue": 21.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "thiamin",
+  "rawValue": 0.054,
+  "rawUnit": "mg",
+  "expectedValue": 0.054,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.09,
+  "rawUnit": "mg",
+  "expectedValue": 0.09,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "niacin",
+  "rawValue": 0.6,
+  "rawUnit": "mg",
+  "expectedValue": 0.6,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 1.04,
+  "rawUnit": "mg",
+  "expectedValue": 1.04,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "vitaminB6",
+  "rawValue": 94.83,
+  "rawUnit": "µg",
+  "expectedValue": 0.0948,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "folate",
+  "rawValue": 76.0,
+  "rawUnit": "µg",
+  "expectedValue": 76.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "calcium",
+  "rawValue": 24.0,
+  "rawUnit": "mg",
+  "expectedValue": 24.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "iron",
+  "rawValue": 0.41,
+  "rawUnit": "mg",
+  "expectedValue": 0.41,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "magnesium",
+  "rawValue": 14.0,
+  "rawUnit": "mg",
+  "expectedValue": 14.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "phosphorus",
+  "rawValue": 49.0,
+  "rawUnit": "mg",
+  "expectedValue": 49.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "potassium",
+  "rawValue": 280.0,
+  "rawUnit": "mg",
+  "expectedValue": 280.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "sodium",
+  "rawValue": 12.0,
+  "rawUnit": "mg",
+  "expectedValue": 12.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "zinc",
+  "rawValue": 0.31,
+  "rawUnit": "mg",
+  "expectedValue": 0.31,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "copper",
+  "rawValue": 35.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.035,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-170379",
+  "blsCode": "G350100",
+  "nutrient": "manganese",
+  "rawValue": 160.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.16,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "vitaminA",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "vitaminC",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "vitaminE",
+  "rawValue": 0.444,
+  "rawUnit": "mg",
+  "expectedValue": 0.444,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 1.0,
+  "rawUnit": "µg",
+  "expectedValue": 1.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "thiamin",
+  "rawValue": 0.22,
+  "rawUnit": "mg",
+  "expectedValue": 0.22,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "riboflavin",
+  "rawValue": 0.082,
+  "rawUnit": "mg",
+  "expectedValue": 0.082,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "niacin",
+  "rawValue": 0.8,
+  "rawUnit": "mg",
+  "expectedValue": 0.8,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.28,
+  "rawUnit": "mg",
+  "expectedValue": 0.28,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "vitaminB6",
+  "rawValue": 91.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.091,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "folate",
+  "rawValue": 21.0,
+  "rawUnit": "µg",
+  "expectedValue": 21.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "calcium",
+  "rawValue": 23.9,
+  "rawUnit": "mg",
+  "expectedValue": 23.9,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "iron",
+  "rawValue": 1.484,
+  "rawUnit": "mg",
+  "expectedValue": 1.48,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "magnesium",
+  "rawValue": 44.0,
+  "rawUnit": "mg",
+  "expectedValue": 44.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "phosphorus",
+  "rawValue": 149.0,
+  "rawUnit": "mg",
+  "expectedValue": 149.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "potassium",
+  "rawValue": 204.0,
+  "rawUnit": "mg",
+  "expectedValue": 204.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "sodium",
+  "rawValue": 470.0,
+  "rawUnit": "mg",
+  "expectedValue": 470.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "zinc",
+  "rawValue": 1.4,
+  "rawUnit": "mg",
+  "expectedValue": 1.4,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "copper",
+  "rawValue": 170.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.17,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-172676",
+  "blsCode": "B231000",
+  "nutrient": "manganese",
+  "rawValue": 1451.0,
+  "rawUnit": "µg",
+  "expectedValue": 1.45,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "vitaminA",
+  "rawValue": 4.0,
+  "rawUnit": "µg",
+  "expectedValue": 4.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "vitaminE",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 3.55,
+  "rawUnit": "µg",
+  "expectedValue": 3.55,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "thiamin",
+  "rawValue": 0.46,
+  "rawUnit": "mg",
+  "expectedValue": 0.46,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.15,
+  "rawUnit": "mg",
+  "expectedValue": 0.15,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "niacin",
+  "rawValue": 2.56,
+  "rawUnit": "mg",
+  "expectedValue": 2.56,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.9,
+  "rawUnit": "mg",
+  "expectedValue": 0.9,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "vitaminB6",
+  "rawValue": 430.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.43,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "folate",
+  "rawValue": 73.3,
+  "rawUnit": "µg",
+  "expectedValue": 73.3,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "calcium",
+  "rawValue": 206.0,
+  "rawUnit": "mg",
+  "expectedValue": 206.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "iron",
+  "rawValue": 6.75,
+  "rawUnit": "mg",
+  "expectedValue": 6.75,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "magnesium",
+  "rawValue": 323.0,
+  "rawUnit": "mg",
+  "expectedValue": 323.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "phosphorus",
+  "rawValue": 533.0,
+  "rawUnit": "mg",
+  "expectedValue": 533.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "potassium",
+  "rawValue": 731.0,
+  "rawUnit": "mg",
+  "expectedValue": 731.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "sodium",
+  "rawValue": 56.8,
+  "rawUnit": "mg",
+  "expectedValue": 56.8,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "zinc",
+  "rawValue": 4.17,
+  "rawUnit": "mg",
+  "expectedValue": 4.17,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "copper",
+  "rawValue": 1200.0,
+  "rawUnit": "µg",
+  "expectedValue": 1.2,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169414",
+  "blsCode": "H410100",
+  "nutrient": "manganese",
+  "rawValue": 2260.0,
+  "rawUnit": "µg",
+  "expectedValue": 2.26,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "vitaminA",
+  "rawValue": 17.0,
+  "rawUnit": "µg",
+  "expectedValue": 17.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "vitaminC",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "vitaminE",
+  "rawValue": 0.39,
+  "rawUnit": "mg",
+  "expectedValue": 0.39,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.12,
+  "rawUnit": "µg",
+  "expectedValue": 0.12,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "thiamin",
+  "rawValue": 0.13,
+  "rawUnit": "mg",
+  "expectedValue": 0.13,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "riboflavin",
+  "rawValue": 0.15,
+  "rawUnit": "mg",
+  "expectedValue": 0.15,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "niacin",
+  "rawValue": 4.9,
+  "rawUnit": "mg",
+  "expectedValue": 4.9,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.221,
+  "rawUnit": "mg",
+  "expectedValue": 0.221,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "vitaminB6",
+  "rawValue": 198.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.198,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "vitaminB12",
+  "rawValue": 1.9,
+  "rawUnit": "µg",
+  "expectedValue": 1.9,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "folate",
+  "rawValue": 10.0,
+  "rawUnit": "µg",
+  "expectedValue": 10.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "calcium",
+  "rawValue": 11.0,
+  "rawUnit": "mg",
+  "expectedValue": 11.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "iron",
+  "rawValue": 0.12,
+  "rawUnit": "mg",
+  "expectedValue": 0.12,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "magnesium",
+  "rawValue": 25.0,
+  "rawUnit": "mg",
+  "expectedValue": 25.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "phosphorus",
+  "rawValue": 176.0,
+  "rawUnit": "mg",
+  "expectedValue": 176.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "potassium",
+  "rawValue": 315.0,
+  "rawUnit": "mg",
+  "expectedValue": 315.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "sodium",
+  "rawValue": 68.0,
+  "rawUnit": "mg",
+  "expectedValue": 68.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "zinc",
+  "rawValue": 0.31,
+  "rawUnit": "mg",
+  "expectedValue": 0.31,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "copper",
+  "rawValue": 20.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.02,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171964",
+  "blsCode": "T206100",
+  "nutrient": "manganese",
+  "rawValue": 10.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.01,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "vitaminA",
+  "rawValue": 2.6,
+  "rawUnit": "µg",
+  "expectedValue": 2.6,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "vitaminC",
+  "rawValue": 1.83,
+  "rawUnit": "mg",
+  "expectedValue": 1.83,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "vitaminE",
+  "rawValue": 1.815,
+  "rawUnit": "mg",
+  "expectedValue": 1.81,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.1,
+  "rawUnit": "µg",
+  "expectedValue": 0.1,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "thiamin",
+  "rawValue": 0.132,
+  "rawUnit": "mg",
+  "expectedValue": 0.132,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "riboflavin",
+  "rawValue": 0.078,
+  "rawUnit": "mg",
+  "expectedValue": 0.078,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "niacin",
+  "rawValue": 1.618,
+  "rawUnit": "mg",
+  "expectedValue": 1.62,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 1.6,
+  "rawUnit": "mg",
+  "expectedValue": 1.6,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "vitaminB6",
+  "rawValue": 1165.0,
+  "rawUnit": "µg",
+  "expectedValue": 1.17,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.84,
+  "rawUnit": "µg",
+  "expectedValue": 0.84,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "folate",
+  "rawValue": 14.3,
+  "rawUnit": "µg",
+  "expectedValue": 14.3,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "calcium",
+  "rawValue": 75.0,
+  "rawUnit": "mg",
+  "expectedValue": 75.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "iron",
+  "rawValue": 1.049,
+  "rawUnit": "mg",
+  "expectedValue": 1.05,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "magnesium",
+  "rawValue": 25.0,
+  "rawUnit": "mg",
+  "expectedValue": 25.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "phosphorus",
+  "rawValue": 225.0,
+  "rawUnit": "mg",
+  "expectedValue": 225.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "potassium",
+  "rawValue": 196.0,
+  "rawUnit": "mg",
+  "expectedValue": 196.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "sodium",
+  "rawValue": 283.0,
+  "rawUnit": "mg",
+  "expectedValue": 283.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "zinc",
+  "rawValue": 1.975,
+  "rawUnit": "mg",
+  "expectedValue": 1.98,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "copper",
+  "rawValue": 778.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.778,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-174209",
+  "blsCode": "T730132",
+  "nutrient": "manganese",
+  "rawValue": 38.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.038,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "vitaminA",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "vitaminC",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "vitaminE",
+  "rawValue": 59.0,
+  "rawUnit": "mg",
+  "expectedValue": 59.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 8.0,
+  "rawUnit": "µg",
+  "expectedValue": 8.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "thiamin",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "riboflavin",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "niacin",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "vitaminB6",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "calcium",
+  "rawValue": 0.511833,
+  "rawUnit": "mg",
+  "expectedValue": 0.5118,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "iron",
+  "rawValue": 0.0711941,
+  "rawUnit": "mg",
+  "expectedValue": 0.0712,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "magnesium",
+  "rawValue": 0.339229,
+  "rawUnit": "mg",
+  "expectedValue": 0.3392,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "phosphorus",
+  "rawValue": 0.405438,
+  "rawUnit": "mg",
+  "expectedValue": 0.4054,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "potassium",
+  "rawValue": 0.6236,
+  "rawUnit": "mg",
+  "expectedValue": 0.6236,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "sodium",
+  "rawValue": 1.29,
+  "rawUnit": "mg",
+  "expectedValue": 1.29,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "zinc",
+  "rawValue": 0.0552731,
+  "rawUnit": "mg",
+  "expectedValue": 0.0553,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "copper",
+  "rawValue": 1.393,
+  "rawUnit": "µg",
+  "expectedValue": 0.0014,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171025",
+  "blsCode": "Q320000",
+  "nutrient": "manganese",
+  "rawValue": 0.260686,
+  "rawUnit": "µg",
+  "expectedValue": 0.0003,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171412",
+  "blsCode": "Q550000",
+  "nutrient": "vitaminA",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171412",
+  "blsCode": "Q550000",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171412",
+  "blsCode": "Q550000",
+  "nutrient": "vitaminE",
+  "rawValue": 0.05,
+  "rawUnit": "mg",
+  "expectedValue": 0.05,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171412",
+  "blsCode": "Q550000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 1.5,
+  "rawUnit": "µg",
+  "expectedValue": 1.5,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171412",
+  "blsCode": "Q550000",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171412",
+  "blsCode": "Q550000",
+  "nutrient": "iron",
+  "rawValue": 0.02,
+  "rawUnit": "mg",
+  "expectedValue": 0.02,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171412",
+  "blsCode": "Q550000",
+  "nutrient": "magnesium",
+  "rawValue": 0.2,
+  "rawUnit": "mg",
+  "expectedValue": 0.2,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171412",
+  "blsCode": "Q550000",
+  "nutrient": "phosphorus",
+  "rawValue": 0.9,
+  "rawUnit": "mg",
+  "expectedValue": 0.9,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171412",
+  "blsCode": "Q550000",
+  "nutrient": "zinc",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171412",
+  "blsCode": "Q550000",
+  "nutrient": "copper",
+  "rawValue": 2.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.002,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "vitaminA",
+  "rawValue": 12.0,
+  "rawUnit": "µg",
+  "expectedValue": 12.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "vitaminC",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "vitaminE",
+  "rawValue": 0.37,
+  "rawUnit": "mg",
+  "expectedValue": 0.37,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 15.5,
+  "rawUnit": "µg",
+  "expectedValue": 15.5,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "thiamin",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "riboflavin",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "niacin",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "vitaminB6",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "calcium",
+  "rawValue": 15.0,
+  "rawUnit": "mg",
+  "expectedValue": 15.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "iron",
+  "rawValue": 0.03,
+  "rawUnit": "mg",
+  "expectedValue": 0.03,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "magnesium",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "phosphorus",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "potassium",
+  "rawValue": 1.0,
+  "rawUnit": "mg",
+  "expectedValue": 1.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "sodium",
+  "rawValue": 1.0,
+  "rawUnit": "mg",
+  "expectedValue": 1.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "zinc",
+  "rawValue": 0.00501,
+  "rawUnit": "mg",
+  "expectedValue": 0.005,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171016",
+  "blsCode": "Q230000",
+  "nutrient": "copper",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "vitaminA",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "vitaminC",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "vitaminE",
+  "rawValue": 12.0,
+  "rawUnit": "mg",
+  "expectedValue": 12.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 1.1,
+  "rawUnit": "µg",
+  "expectedValue": 1.1,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "thiamin",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "riboflavin",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "niacin",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "vitaminB6",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "calcium",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "iron",
+  "rawValue": 0.064,
+  "rawUnit": "mg",
+  "expectedValue": 0.064,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "magnesium",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "phosphorus",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "potassium",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "sodium",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "zinc",
+  "rawValue": 0.033,
+  "rawUnit": "mg",
+  "expectedValue": 0.033,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "copper",
+  "rawValue": 3.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.003,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-171410",
+  "blsCode": "Q210000",
+  "nutrient": "manganese",
+  "rawValue": 2.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.002,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
+  "nutrient": "vitaminA",
+  "rawValue": 12.0,
+  "rawUnit": "µg",
+  "expectedValue": 12.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
+  "nutrient": "vitaminC",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
+  "nutrient": "vitaminE",
+  "rawValue": 25.69,
+  "rawUnit": "mg",
+  "expectedValue": 25.7,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 2.6,
+  "rawUnit": "µg",
+  "expectedValue": 2.6,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
+  "nutrient": "thiamin",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
+  "nutrient": "riboflavin",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
+  "nutrient": "niacin",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
+  "nutrient": "vitaminB6",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
+  "nutrient": "calcium",
+  "rawValue": 15.0,
+  "rawUnit": "mg",
+  "expectedValue": 15.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
+  "nutrient": "iron",
+  "rawValue": 0.03,
+  "rawUnit": "mg",
+  "expectedValue": 0.03,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
+  "nutrient": "magnesium",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
+  "nutrient": "phosphorus",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
+  "nutrient": "potassium",
+  "rawValue": 1.0,
+  "rawUnit": "mg",
+  "expectedValue": 1.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
+  "nutrient": "sodium",
+  "rawValue": 1.0,
+  "rawUnit": "mg",
+  "expectedValue": 1.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
+  "nutrient": "zinc",
+  "rawValue": 0.00501,
+  "rawUnit": "mg",
+  "expectedValue": 0.005,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169867",
+  "blsCode": "Q260000",
+  "nutrient": "copper",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "vitaminA",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "vitaminC",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "vitaminE",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "thiamin",
+  "rawValue": 0.066,
+  "rawUnit": "mg",
+  "expectedValue": 0.066,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "riboflavin",
+  "rawValue": 1.27,
+  "rawUnit": "mg",
+  "expectedValue": 1.27,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "niacin",
+  "rawValue": 0.081,
+  "rawUnit": "mg",
+  "expectedValue": 0.081,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.036,
+  "rawUnit": "mg",
+  "expectedValue": 0.036,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "vitaminB6",
+  "rawValue": 2.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.002,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "folate",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "calcium",
+  "rawValue": 102.0,
+  "rawUnit": "mg",
+  "expectedValue": 102.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "iron",
+  "rawValue": 0.11,
+  "rawUnit": "mg",
+  "expectedValue": 0.11,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "magnesium",
+  "rawValue": 21.0,
+  "rawUnit": "mg",
+  "expectedValue": 21.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "phosphorus",
+  "rawValue": 2.0,
+  "rawUnit": "mg",
+  "expectedValue": 2.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "potassium",
+  "rawValue": 212.0,
+  "rawUnit": "mg",
+  "expectedValue": 212.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "sodium",
+  "rawValue": 12.0,
+  "rawUnit": "mg",
+  "expectedValue": 12.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "zinc",
+  "rawValue": 1.47,
+  "rawUnit": "mg",
+  "expectedValue": 1.47,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "copper",
+  "rawValue": 18.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.018,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-169661",
+  "blsCode": "S151100",
+  "nutrient": "manganese",
+  "rawValue": 2600.0,
+  "rawUnit": "µg",
+  "expectedValue": 2.6,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "vitaminA",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "vitaminC",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "vitaminE",
+  "rawValue": 0.0,
+  "rawUnit": "mg",
+  "expectedValue": 0.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "thiamin",
+  "rawValue": 0.041,
+  "rawUnit": "mg",
+  "expectedValue": 0.041,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "riboflavin",
+  "rawValue": 0.002,
+  "rawUnit": "mg",
+  "expectedValue": 0.002,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "niacin",
+  "rawValue": 0.93,
+  "rawUnit": "mg",
+  "expectedValue": 0.93,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.804,
+  "rawUnit": "mg",
+  "expectedValue": 0.804,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "vitaminB6",
+  "rawValue": 670.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.67,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "folate",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "calcium",
+  "rawValue": 378.0,
+  "rawUnit": "mg",
+  "expectedValue": 378.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "iron",
+  "rawValue": 9.36,
+  "rawUnit": "mg",
+  "expectedValue": 9.36,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "magnesium",
+  "rawValue": 211.0,
+  "rawUnit": "mg",
+  "expectedValue": 211.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "phosphorus",
+  "rawValue": 30.0,
+  "rawUnit": "mg",
+  "expectedValue": 30.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "potassium",
+  "rawValue": 1610.0,
+  "rawUnit": "mg",
+  "expectedValue": 1610.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "sodium",
+  "rawValue": 108.0,
+  "rawUnit": "mg",
+  "expectedValue": 108.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "zinc",
+  "rawValue": 0.5,
+  "rawUnit": "mg",
+  "expectedValue": 0.5,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "copper",
+  "rawValue": 630.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.63,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168820",
+  "blsCode": "S152000",
+  "nutrient": "manganese",
+  "rawValue": 2100.0,
+  "rawUnit": "µg",
+  "expectedValue": 2.1,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "vitaminA",
+  "rawValue": 5.0,
+  "rawUnit": "µg",
+  "expectedValue": 5.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "vitaminC",
+  "rawValue": 8.0,
+  "rawUnit": "mg",
+  "expectedValue": 8.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "vitaminD",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "vitaminE",
+  "rawValue": 16.5,
+  "rawUnit": "mg",
+  "expectedValue": 16.5,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "vitaminKTotal",
+  "rawValue": 4.105,
+  "rawUnit": "µg",
+  "expectedValue": 4.11,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "thiamin",
+  "rawValue": 0.23,
+  "rawUnit": "mg",
+  "expectedValue": 0.23,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "riboflavin",
+  "rawValue": 0.1,
+  "rawUnit": "mg",
+  "expectedValue": 0.1,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "niacin",
+  "rawValue": 3.4,
+  "rawUnit": "mg",
+  "expectedValue": 3.4,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "pantothenicAcid",
+  "rawValue": 0.782,
+  "rawUnit": "mg",
+  "expectedValue": 0.782,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "vitaminB6",
+  "rawValue": 824.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.824,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "vitaminB12",
+  "rawValue": 0.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.0,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "folate",
+  "rawValue": 46.3,
+  "rawUnit": "µg",
+  "expectedValue": 46.3,
+  "expectedUnit": "µg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "calcium",
+  "rawValue": 60.0,
+  "rawUnit": "mg",
+  "expectedValue": 60.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "iron",
+  "rawValue": 2.6,
+  "rawUnit": "mg",
+  "expectedValue": 2.6,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "magnesium",
+  "rawValue": 74.0,
+  "rawUnit": "mg",
+  "expectedValue": 74.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "phosphorus",
+  "rawValue": 169.0,
+  "rawUnit": "mg",
+  "expectedValue": 169.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "potassium",
+  "rawValue": 1160.0,
+  "rawUnit": "mg",
+  "expectedValue": 1160.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "sodium",
+  "rawValue": 720.0,
+  "rawUnit": "mg",
+  "expectedValue": 720.0,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "zinc",
+  "rawValue": 1.073,
+  "rawUnit": "mg",
+  "expectedValue": 1.07,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "copper",
+  "rawValue": 840.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.84,
+  "expectedUnit": "mg"
+ },
+ {
+  "productId": "usda-168854",
+  "blsCode": "K280200",
+  "nutrient": "manganese",
+  "rawValue": 530.0,
+  "rawUnit": "µg",
+  "expectedValue": 0.53,
+  "expectedUnit": "mg"
+ }
+]

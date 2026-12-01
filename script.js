@@ -182,9 +182,13 @@ function render(){
    query, category: activeCat, sortMode: catalogSortMode, language: lang, categoryLabels: searchCategoryLabels
  });
  renderCatalogControls(query, products.length);
+ if (window.MeloraNutrientExplorer) {
+   const nutrientNames = ((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).names || {};
+   window.MeloraNutrientExplorer.refresh({ data, lang, nameOf: key => nutrientNames[key] || key });
+ }
   const cards=catalogView==="grid" ? products.map(f=>{
   const key=f._favoriteKey||favoriteKey(f),name=lang==="ru"?(f.ru||f.de):(f.de||f.ru);
-   return `<article class="product" data-id="${esc(f.id)}" data-product-key="${esc(key)}"><div class="prod-top"><span class="emoji">${productArt(f)}</span><span class="prod-tools">${favoriteButton(f)}${comparison.compactButton(f)}</span></div><span class="tag">${esc(t(catKey[f.cat]||"catOther"))}</span><h3><button type="button" class="product-open" data-open-product><span class="product-open-text">${esc(name)}</span></button></h3>${f.brand?`<div class="sub">${esc(f.brand)}</div>`:""}<div class="macros"><div class="macro"><strong>${displayMetric(f.p,1)} g</strong><span>${t("proteinShort")}</span></div><div class="macro"><strong>${displayMetric(f.fat,1)} g</strong><span>${t("fatShort")}</span></div><div class="macro"><strong>${displayMetric(f.carb,1)} g</strong><span>${t("carbsShort")}</span></div><div class="macro"><strong>${displayMetric(f.cal,0)}</strong><span>kcal</span></div></div></article>`;
+   return `<article class="product" data-id="${esc(f.id)}" data-product-key="${esc(key)}"><div class="prod-top"><span class="emoji">${productArt(f)}</span><span class="prod-tools">${favoriteButton(f)}${comparison.compactButton(f)}</span></div><span class="tag">${esc(t(catKey[f.cat]||"catOther"))}</span><h3><button type="button" class="product-open" data-open-product><span class="product-open-text">${esc(name)}</span></button></h3>${f.brand?`<div class="sub">${esc(f.brand)}</div>`:""}${window.MELORA_NUTRIENTS && window.MELORA_NUTRIENTS[f.id] ? '<span class="extended-badge">' + esc(((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).extended || "Расширенные данные") + '</span>' : ""}<div class="macros"><div class="macro"><strong>${displayMetric(f.p,1)} g</strong><span>${t("proteinShort")}</span></div><div class="macro"><strong>${displayMetric(f.fat,1)} g</strong><span>${t("fatShort")}</span></div><div class="macro"><strong>${displayMetric(f.carb,1)} g</strong><span>${t("carbsShort")}</span></div><div class="macro"><strong>${displayMetric(f.cal,0)}</strong><span>kcal</span></div></div></article>`;
  }).join("") : "";
   $("#products").innerHTML=cards;
   $("#products").hidden=catalogView!=="grid";
@@ -1555,20 +1559,48 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     const proc = isRu ? (f.procRu || '') : (f.procDe || '');
     const store = isRu ? (f.storeRu || '') : (f.storeDe || '');
     const allergens = isRu ? (f.allRu || '') : (f.allDe || '');
+    const nutrients = window.MELORA_NUTRIENTS?.[f.id] || null;
+    const labels = (window.MELORA_NUTRIENT_LABELS || {})[lang] || {};
+    const tabLabel = key => (labels.tabs && labels.tabs[key]) || key;
+    const nutrientName = key => (labels.names && labels.names[key]) || key;
+    const formatNutrient = item => esc(Number(item.value).toLocaleString(isRu ? 'ru-RU' : 'de-DE', { maximumFractionDigits: 3 })) + ' ' + esc(item.unit);
+    const groupPanel = (group, title) => {
+      const rows = nutrients?.groups?.[group];
+      if (!rows || !Object.keys(rows).length) return '<div class="product-panel"><h2>' + esc(title) + '</h2><p class="product-note">' + esc(labels.missing || t('noData')) + '</p></div>';
+      return '<div class="product-panel"><h2>' + esc(title) + '</h2><p class="product-note">' + esc(t('per100g')) + '</p><dl class="nutrient-list">' + Object.entries(rows).map(([key, item]) => '<dt>' + esc(nutrientName(key)) + '</dt><dd>' + formatNutrient(item) + '</dd>').join('') + '</dl></div>';
+    };
     const tabs = [
-      ['overview', t('tabOverview') || 'Обзор'],
-      ['composition', t('tabComposition') || 'Состав'],
-      ['technology', t('tabTechnology') || 'Технология'],
-      ['storage', t('tabStorage') || 'Хранение'],
-      ['sources', t('tabSources') || 'Источники']
+      ['overview', tabLabel('overview')],
+      ['nutrition', tabLabel('nutrition')],
+      ['micronutrients', tabLabel('micronutrients')],
+      ['aminoAcids', tabLabel('aminoAcids')],
+      ['fattyAcids', tabLabel('fattyAcids')],
+      ['sources', tabLabel('sources')]
     ];
-    const nutrition = '<div class="product-panel product-nutrition"><h2>' + esc(t('nutrition')) + '</h2><p>' + esc(t('per100g')) + '</p><span class="big">' + esc(displayMetric(f.cal, 0)) + ' ' + esc(t('kcalShort') || 'kcal') + '</span><dl><dt>' + esc(t('proteinShort')) + '</dt><dd>' + esc(displayMetric(f.p, 1)) + ' g</dd><dt>' + esc(t('fatShort')) + '</dt><dd>' + esc(displayMetric(f.fat, 1)) + ' g</dd><dt>' + esc(t('carbsShort')) + '</dt><dd>' + esc(displayMetric(f.carb, 1)) + ' g</dd></dl><p class="product-note">' + esc(t('sourceNote')) + '</p></div>';
+    const other = nutrients?.groups?.other || {};
+    const sodium = nutrients?.groups?.minerals?.sodium;
+    const extra = [['fiber', other.fiber], ['sugars', other.sugars], ['water', other.water], ['sodium', sodium]].filter(([, value]) => value);
+    const nutrition = '<div class="product-panel product-nutrition"><h2>' + esc(t('nutrition')) + '</h2><p>' + esc(t('per100g')) + '</p><span class="big">' + esc(displayMetric(f.cal, 0)) + ' ' + esc(t('kcalShort') || 'kcal') + '</span><dl class="nutrient-list"><dt>' + esc(t('proteinShort')) + '</dt><dd>' + esc(displayMetric(f.p, 1)) + ' g</dd><dt>' + esc(t('fatShort')) + '</dt><dd>' + esc(displayMetric(f.fat, 1)) + ' g</dd><dt>' + esc(t('carbsShort')) + '</dt><dd>' + esc(displayMetric(f.carb, 1)) + ' g</dd>' + extra.map(([key, item]) => '<dt>' + esc(nutrientName(key)) + '</dt><dd>' + formatNutrient(item) + '</dd>').join('') + '</dl><p class="product-note">' + esc(t('sourceNote')) + '</p></div>';
+    const source = nutrients?.source;
+    const sourceField = key => (labels.fields && labels.fields[key]) || key;
+    const sourceValue = (key, value) => '<dt>' + esc(sourceField(key)) + '</dt><dd>' + esc(value) + '</dd>';
+    const sourceRows = source ? [
+      ['provider', source.provider],
+      ['database', [source.database, source.version].filter(Boolean).join(' ')],
+      ['description', source.description],
+      ['identifier', source.fdcId ? ('FDC ' + source.fdcId) : (source.blsCode || '')],
+      ['license', source.license],
+      ['citation', source.citation],
+      ['retrieved', source.retrievedAt]
+    ].filter(([, value]) => value) : [];
+    const sourcePanel = '<div class="product-panel"><h2>' + esc(labels.sourceTitle || t('tabSources')) + '</h2>' + (source ? '<dl class="nutrient-list">' + sourceRows.map(([key, value]) => sourceValue(key, value)).join('') + '</dl>' + (source.fdcId ? '<p><a href="https://fdc.nal.usda.gov/fdc-app.html#/food-details/' + encodeURIComponent(source.fdcId) + '/nutrients" target="_blank" rel="noopener noreferrer">' + esc(labels.openSource) + '</a></p>' : '') : '<p class="product-note">' + esc(labels.missing || t('noData')) + '</p>') + '<p class="product-note">' + esc(labels.sourceNote || t('sourceNote')) + '</p></div>';
     const panels = {
-      overview: '<div class="product-panel"><h2>' + esc(t('aboutProduct') || 'О продукте') + '</h2><p>' + esc(desc) + '</p>' + (allergens ? '<h2>' + esc(t('allergens')) + '</h2><p>' + esc(allergens) + '</p>' : '') + '</div>' + nutrition,
-      composition: nutrition + '<div class="product-panel"><h2>' + esc(t('tabComposition') || 'Состав') + '</h2><p>' + esc(desc) + '</p><p>' + esc(t('noExtraNutrients') || 'Подробные источники пока не указаны.') + '</p></div>',
-      technology: '<div class="product-panel"><h2>' + esc(t('production') || 'Как производят') + '</h2><p>' + esc(proc || t('noData') || 'Нет данных') + '</p></div>' + nutrition,
-      storage: '<div class="product-panel"><h2>' + esc(t('storage')) + '</h2><p>' + esc(store || t('noData') || 'Нет данных') + '</p>' + (allergens ? '<h2>' + esc(t('allergens')) + '</h2><p>' + esc(allergens) + '</p>' : '') + '</div>' + nutrition,
-      sources: '<div class="product-panel"><h2>' + esc(t('tabSources') || 'Источники') + '</h2><p>' + esc(t('sourceNote')) + '</p><p>' + esc(t('noExtraSources') || 'Подробные источники пока не указаны.') + '</p></div>'
+      overview: '<div class="product-panel"><h2>' + esc(t('aboutProduct')) + '</h2><p>' + esc(desc) + '</p>' + (allergens ? '<h2>' + esc(t('allergens')) + '</h2><p>' + esc(allergens) + '</p>' : '') + '<h2>' + esc(t('storage')) + '</h2><p>' + esc(store) + '</p><h2>' + esc(t('production')) + '</h2><p>' + esc(proc) + '</p></div>',
+      nutrition: nutrition,
+      micronutrients: groupPanel('vitamins', labels.groups.vitamins) + groupPanel('minerals', labels.groups.minerals),
+      aminoAcids: groupPanel('aminoAcids', labels.groups.aminoAcids),
+      fattyAcids: groupPanel('fattyAcids', labels.groups.fattyAcids),
+      sources: sourcePanel
     };
     return '<div class="product-hero"><div class="product-hero-art">' + productArt(f) + '</div><div class="product-hero-copy"><div class="kicker">' + esc(category) + '</div><h1 tabindex="-1" id="productPageTitle">' + esc(name) + '</h1>' + (alt ? '<div class="product-alt" lang="' + (isRu ? 'de' : 'ru') + '">' + esc(alt) + '</div>' : '') + '<p>' + esc(desc) + '</p><div class="product-actions">' + favoriteButton(f) + comparison.cardButton(f) + '<button type="button" class="btn" data-product-portion>' + esc(t('portionCalculate')) + '</button></div></div></div>'
       + '<div class="product-tabs" role="tablist" aria-label="' + esc(t('tabsLabel') || 'Разделы') + '">' + tabs.map(([id, label], index) => '<button type="button" class="product-tab" role="tab" id="ptab-' + id + '" aria-controls="ppanel-' + id + '" aria-selected="' + (index === 0) + '" tabindex="' + (index === 0 ? 0 : -1) + '" data-tab="' + id + '">' + esc(label) + '</button>').join('') + '</div>'

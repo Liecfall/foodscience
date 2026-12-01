@@ -1980,3 +1980,35 @@ body .dish-sync-status[data-status="synced"]::before { background: #2f7d5b; }
 body .dish-sync-status[data-status="pending"]::before { background: #b8862f; }
 body .dish-sync-status[data-status="error"]::before { background: var(--rust); }
 body .dish-sync-status[data-status="conflict"]::before { background: #7a4b9d; }
+
+
+/* Food Database 2.0 pilot: nutrient tables */
+body .nutrient-list { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px 18px; margin: 0; }
+body .nutrient-list dt { color: var(--muted); }
+body .nutrient-list dd { margin: 0; font-weight: 600; text-align: end; white-space: nowrap; }
+body .product-panel a { color: var(--green); }
+
+/* Nutrient Explorer */
+body .nutrient-explorer { margin: 0 0 22px; padding: 18px; border: 1px solid var(--line); border-radius: 18px; background: var(--card); }
+body .ne-heading h2 { margin: 0 0 4px; font-size: 1.1rem; }
+body .ne-hint { margin: 0; color: var(--muted); font-size: .9rem; }
+body .ne-controls { display: flex; flex-wrap: wrap; gap: 14px; margin: 14px 0; align-items: end; }
+body .ne-field { display: grid; gap: 4px; font-size: .85rem; color: var(--muted); }
+body .ne-field select { min-height: 38px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--bg); color: inherit; }
+body .ne-check { display: flex; gap: 8px; align-items: center; min-height: 38px; }
+body .ne-ranking { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+body .ne-row { display: grid; grid-template-columns: 28px minmax(0,1fr) auto auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--soft); }
+body .ne-name { color: inherit; font-weight: 600; text-decoration: none; }
+body .ne-name:hover { text-decoration: underline; }
+body .ne-value { font-variant-numeric: tabular-nums; white-space: nowrap; }
+body .ne-source { color: var(--muted); font-size: .78rem; white-space: nowrap; }
+body .ne-empty { color: var(--muted); padding: 10px; }
+body .ne-compare { margin-top: 16px; overflow-x: auto; }
+body .ne-table { border-collapse: collapse; width: 100%; font-size: .85rem; }
+body .ne-table th, body .ne-table td { text-align: start; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
+body .extended-badge { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--muted); font-size: .72rem; }
+@media (max-width: 700px) {
+  body .nutrient-explorer { padding: 14px; }
+  body .ne-row { grid-template-columns: 26px minmax(0,1fr) auto; }
+  body .ne-source { display: none; }
+}
