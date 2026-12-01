@@ -1527,8 +1527,8 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       const mode = event.detail?.datasets?.dishes;
       if (!mode) { node.hidden = true; node.textContent = ''; return; }
       const labels = lang === 'de'
-        ? { local: 'Auf diesem Gerät gespeichert', pending: 'Wird synchronisiert', synced: 'Im Konto gespeichert', error: 'Synchronisierung fehlgeschlagen', conflict: 'Konflikt auflösen' }
-        : { local: 'Сохранено на устройстве', pending: 'Синхронизация', synced: 'Сохранено в аккаунте', error: 'Не удалось синхронизировать', conflict: 'Требуется разрешить конфликт' };
+        ? { local: 'Auf diesem Gerät gespeichert', pending: 'Wird synchronisiert', synced: 'Im Konto gespeichert', unavailable: 'Cloud-Speicher nicht verfügbar', error: 'Synchronisierung fehlgeschlagen', conflict: 'Konflikt auflösen' }
+        : { local: 'Сохранено на устройстве', pending: 'Синхронизация', synced: 'Сохранено в аккаунте', unavailable: 'Облачное хранилище недоступно', error: 'Не удалось синхронизировать', conflict: 'Требуется разрешить конфликт' };
       node.hidden = false;
       node.dataset.status = mode;
       node.textContent = labels[mode] || labels.local;

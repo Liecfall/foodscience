@@ -17,6 +17,8 @@ test("SQL accepts the existing dish:... identifier format", () => {
 });
 
 test("SQL checks that data.id matches dish_id on the server", () => {
+  assert.match(migration, /data \? 'id'/);
+  assert.match(migration, /jsonb_typeof\(data->'id'\) = 'string'/);
   assert.match(migration, /data->>'id' = dish_id/);
 });
 

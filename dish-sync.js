@@ -12,6 +12,23 @@
   const ID_PATTERN = /^dish:[a-z0-9-]{1,80}$/;
   const isValidId = value => typeof value === "string" && ID_PATTERN.test(value);
   const storageKey = accountId => "foodlab-user:" + accountId + ":" + STORAGE_KEY;
+  const RESTORE_KEY = "melora-dish-restores-v1";
+  function restoreList(storage) {
+    try { const list = JSON.parse(storage.getItem(RESTORE_KEY) || "[]"); return Array.isArray(list) ? list.filter(id => typeof id === "string") : []; }
+    catch { return []; }
+  }
+  function markRestore(storage, id) {
+    if (!isValidId(id)) return false;
+    try { storage.setItem(RESTORE_KEY, JSON.stringify([...new Set([...restoreList(storage), id])].slice(-50))); return true; }
+    catch { return false; }
+  }
+  function hasRestore(storage, id) { return restoreList(storage).includes(id); }
+  function consumeRestore(storage, id) {
+    const list = restoreList(storage);
+    if (!list.includes(id)) return false;
+    try { storage.setItem(RESTORE_KEY, JSON.stringify(list.filter(value => value !== id))); return true; }
+    catch { return false; }
+  }
 
   function enabled(storage) {
     try {
@@ -44,5 +61,5 @@
     return { dish_id: dish.id, data: dish, updated_at: dish.updatedAt || null };
   }
 
-  return Object.freeze({ FLAG_KEY, STORAGE_KEY, ID_PATTERN, isValidId, storageKey, enabled, parse, serialize, plan, toRemoteRow });
+  return Object.freeze({ FLAG_KEY, STORAGE_KEY, ID_PATTERN, isValidId, storageKey, RESTORE_KEY, markRestore, hasRestore, consumeRestore, enabled, parse, serialize, plan, toRemoteRow });
 });

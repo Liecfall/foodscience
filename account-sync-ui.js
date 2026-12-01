@@ -3,13 +3,13 @@
 
   const copy = {
     ru: {
-      labels: { local: "На устройстве", pending: "Ожидает отправки", synced: "В аккаунте", error: "Ошибка", conflict: "Конфликт версий" },
+      labels: { local: "На устройстве", pending: "Ожидает отправки", synced: "В аккаунте", unavailable: "Облачное хранилище недоступно", error: "Ошибка", conflict: "Конфликт версий" },
       details: {
         local: "Без входа записи сохраняются только в этом браузере. Войди, чтобы переносить их между устройствами.",
         pending: "Данные остаются в этом браузере до подтверждения синхронизации.",
         synced: "Данные сохранены в аккаунте.",
         error: "Синхронизация не завершилась. Сохранённые данные остались в этом браузере.",
-        conflict: "Обе версии доступны ниже. Выбери, какую оставить."
+        conflict: "Обе версии доступны ниже. Выбери, какую оставить.", unavailable: "Рецептуры останутся на этом устройстве, пока таблица недоступна."
       },
       localNoteError: "Не удалось сохранить изменения в браузере. Текст пока остаётся в поле.",
       types: { diary: "Запись дневника", notes: "Блокнот", settings: "Цель калорий", favorites: "Избранное", dishes: "Блюдо" },
@@ -26,13 +26,13 @@
       error: "Выбор не удалось подтвердить. Сохранённые версии можно сравнить снова."
     },
     de: {
-      labels: { local: "Auf diesem Gerät", pending: "Übertragung ausstehend", synced: "Im Konto", error: "Fehler", conflict: "Versionskonflikt" },
+      labels: { local: "Auf diesem Gerät", pending: "Übertragung ausstehend", synced: "Im Konto", unavailable: "Cloud-Speicher nicht verfügbar", error: "Fehler", conflict: "Versionskonflikt" },
       details: {
         local: "Ohne Anmeldung werden Einträge nur in diesem Browser gespeichert. Melde dich an, um sie zwischen Geräten zu übertragen.",
         pending: "Die Daten bleiben in diesem Browser, bis die Synchronisierung bestätigt ist.",
         synced: "Die Daten wurden im Konto gespeichert.",
         error: "Die Synchronisierung ist fehlgeschlagen. Gespeicherte Daten bleiben in diesem Browser.",
-        conflict: "Beide Versionen stehen unten. Wähle, welche du behalten möchtest."
+        conflict: "Beide Versionen stehen unten. Wähle, welche du behalten möchtest.", unavailable: "Gerichte bleiben auf diesem Gerät, bis die Tabelle verfügbar ist."
       },
       localNoteError: "Die Änderungen konnten nicht im Browser gespeichert werden. Der Text steht noch im Eingabefeld.",
       types: { diary: "Tagebucheintrag", notes: "Notizbuch", settings: "Kalorienziel", favorites: "Favoriten", dishes: "Gericht" },

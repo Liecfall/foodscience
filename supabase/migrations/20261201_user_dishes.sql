@@ -10,7 +10,7 @@ create table if not exists public.user_dishes (
   deleted_at timestamptz,
   primary key (user_id, dish_id),
   constraint user_dishes_dish_id_format check (dish_id ~ '^dish:[a-z0-9-]{1,80}$'),
-  constraint user_dishes_id_match check (data->>'id' = dish_id),
+  constraint user_dishes_id_match check (data ? 'id' and jsonb_typeof(data->'id') = 'string' and data->>'id' = dish_id),
   constraint user_dishes_data_object check (jsonb_typeof(data) = 'object'),
   constraint user_dishes_data_size check (pg_column_size(data) <= 65536)
 );
