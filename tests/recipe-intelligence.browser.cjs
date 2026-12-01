@@ -31,116 +31,137 @@ async function browse(options, callback) {
   }
 }
 
-async function openBuilder(page) {
+async function openRecipes(page) {
   const entry = page.locator('#workspaceSidebar .workspace-link[data-workspace="recipes"]');
   if (await entry.isVisible()) await entry.click();
   else { await page.locator("#mobileMoreBtn").click(); await page.locator('#mobileMoreMenu [data-nav="recipes"]').click(); }
   await page.locator("#recipesPage").waitFor();
+}
+async function openBuilder(page) {
+  await openRecipes(page);
   await page.locator("#dishCreateInDiary").click();
   await page.locator("#dishBuilder").waitFor();
   await page.waitForFunction(() => document.activeElement?.id === "dishTitleRu");
 }
-
-async function addIngredient(page, query, grams, rowIndex) {
-  const row = page.locator("#dishIngredients .dish-ingredient").nth(rowIndex);
+async function addIngredient(page, query, grams, index) {
+  const row = page.locator("#dishIngredients .dish-ingredient").nth(index);
   await row.locator('[data-dish-field="name"]').fill(query);
-  await page.locator("#dishIngredients .dish-ingredient").nth(rowIndex).locator("ul li").first().waitFor();
-  await page.locator("#dishIngredients .dish-ingredient").nth(rowIndex).locator("ul li").first().click();
+  await page.locator("#dishIngredients .dish-ingredient").nth(index).locator("ul li").first().waitFor();
+  await page.locator("#dishIngredients .dish-ingredient").nth(index).locator("ul li").first().click();
   await row.locator('[data-dish-field="grams"]').fill(grams);
 }
-
-async function createDish(page) {
+async function createDish(page, title, cookedMass) {
   await page.locator("#dishCreateInDiary").click();
   await page.locator("#dishBuilder").waitFor();
-  await page.locator("#dishTitleRu").fill("Аналитическое блюдо");
-  await page.locator("#dishTitleDe").fill("Analysegericht");
+  await page.locator("#dishTitleRu").fill(title);
+  await page.locator("#dishTitleDe").fill(title);
   await addIngredient(page, "Курин", "150", 0);
   await page.locator('[data-dish-add-row="catalog"]').click();
   await addIngredient(page, "Яйц", "50", 1);
-  await page.waitForTimeout(500);
+  if (cookedMass) await page.locator("#dishCookedMass").fill(cookedMass);
+  await page.waitForTimeout(400);
+}
+async function saveDish(page) {
+  await page.locator('#dishForm button[type="submit"]').first().click();
+  await page.locator("#dishListView").waitFor();
 }
 
-test("intelligence tabs show composition and nutrients with completeness", async () => {
-  await browse({ viewport: { width: 1280, height: 1100 } }, async page => {
+test("composition separates input and output mass; nutrients show completeness", async () => {
+  await browse({ viewport: { width: 1280, height: 1200 } }, async page => {
     await openBuilder(page);
-    await createDish(page);
+    await createDish(page, "Аналитическое блюдо", "150");
     assert.equal(await page.locator("#dishIntelligence").isVisible(), true);
     assert.equal(await page.locator("#dishIntelligence .ri-tab").count(), 5);
     const composition = await page.locator("#dishIntelligence .ri-panel").innerText();
-    assert.match(composition, /Курин|Курица/);
+    assert.match(composition, /Масса исходных ингредиентов/);
+    assert.match(composition, /Масса готового блюда/);
     assert.match(composition, /200/);
+    assert.match(composition, /150/);
     await page.locator('[data-ri-tab="nutrients"]').click();
     await page.waitForTimeout(300);
     const nutrients = await page.locator("#dishIntelligence .ri-panel").innerText();
     assert.match(nutrients, /Витамин/);
     assert.match(nutrients, /известно|bekannt/);
     assert.match(nutrients, /полные данные|vollständige/);
+    assert.match(nutrients, /не учитывает потери|berücksichtigt keine/);
   });
 });
 
-test("allergens tab allows explicit statuses and persists them", async () => {
-  await browse({ viewport: { width: 1280, height: 1100 } }, async page => {
+test("scaling by portions creates a real 4-portion copy and keeps the original", async () => {
+  await browse({ viewport: { width: 1280, height: 1200 } }, async page => {
     await openBuilder(page);
-    await createDish(page);
-    await page.locator('[data-ri-tab="allergens"]').click();
-    await page.waitForTimeout(300);
-    assert.equal(await page.locator("#dishIntelligence [data-allergen]").count(), 14);
-    await page.locator('[data-allergen="milk"]').selectOption("contains");
-    assert.match(await page.locator("#dishIntelligence .ri-note").innerText(), /не подтверждают безопасность|bestätigen keine Sicherheit/);
-    await page.reload({ waitUntil: "domcontentloaded" });
-    await openBuilder(page);
-    await createDish(page);
-    await page.locator('[data-ri-tab="allergens"]').click();
-    await page.waitForTimeout(300);
-    // a new unsaved draft is keyed "draft"; status is retained for the same draft key
-    assert.equal(await page.locator('[data-allergen="milk"]').inputValue(), "contains");
-  });
-});
-
-test("scaling creates a copy without changing the original", async () => {
-  await browse({ viewport: { width: 1280, height: 1100 } }, async page => {
-    await openBuilder(page);
-    await createDish(page);
-    await page.locator('#dishForm button[type="submit"]').first().click();
-    await page.locator("#dishListView").waitFor();
+    await createDish(page, "Порционное блюдо", "150");
+    await saveDish(page);
     await page.locator('#dishList [data-dish-action="edit"]').first().click();
     await page.locator("#dishBuilder").waitFor();
     await page.locator('[data-ri-tab="scaling"]').click();
     await page.waitForTimeout(300);
-    await page.locator("[data-scale-mode]").selectOption("mass");
-    await page.locator("[data-scale-value]").fill("400");
+    await page.locator("[data-scale-mode]").selectOption("portions");
+    await page.waitForTimeout(300);
+    await page.locator("[data-scale-value]").fill("4");
     await page.waitForTimeout(400);
+    const preview = await page.locator("#dishIntelligence .ri-panel").innerText();
+    assert.match(preview, /Порции копии:\s*4/);
     await page.locator("[data-scale-copy]").click();
     await page.waitForTimeout(600);
     await page.locator("#dishBack").click();
     await page.waitForTimeout(400);
-    assert.equal(await page.locator("#dishList li").count(), 2, "copy adds a recipe, original remains");
+    assert.equal(await page.locator("#dishList li").count(), 2);
+    await page.locator('#dishList [data-dish-action="edit"]').nth(1).click();
+    await page.locator("#dishBuilder").waitFor();
+    await page.locator('[data-ri-tab="composition"]').click();
+    await page.waitForTimeout(300);
+    assert.match(await page.locator("#dishIntelligence .ri-panel").innerText(), /Порции:\s*4/);
+    await page.locator("#dishBack").click();
+    await page.waitForTimeout(300);
     await page.locator('#dishList [data-dish-action="edit"]').first().click();
     await page.locator("#dishBuilder").waitFor();
     const grams = await page.locator('#dishIngredients .dish-ingredient [data-dish-field="grams"]').first().inputValue();
-    assert.equal(grams, "150", "original recipe stays unchanged");
+    assert.equal(grams, "150", "original recipe keeps its mass");
   });
 });
 
-test("comparison uses per-100 g basis and German labels work", async () => {
-  await browse({ viewport: { width: 1280, height: 1100 } }, async page => {
+test("allergen marks are isolated per saved recipe and per draft", async () => {
+  await browse({ viewport: { width: 1280, height: 1200 } }, async page => {
     await openBuilder(page);
-    await createDish(page);
-    await page.locator('#workspaceSidebar [data-workspace="language"]').click();
+    await createDish(page, "Первое блюдо", "");
+    await saveDish(page);
+    await page.locator('#dishList [data-dish-action="edit"]').first().click();
+    await page.locator("#dishBuilder").waitFor();
+    await page.locator('[data-ri-tab="allergens"]').click();
+    await page.waitForTimeout(300);
+    await page.locator('[data-allergen="milk"]').selectOption("contains");
+    await page.locator("#dishBack").click();
+    await page.waitForTimeout(300);
+
+    await page.locator("#dishCreateInDiary").click();
+    await page.locator("#dishBuilder").waitFor();
+    await page.locator("#dishTitleRu").fill("Второе блюдо");
+    await addIngredient(page, "Курин", "100", 0);
+    await page.waitForTimeout(400);
+    await page.locator('[data-ri-tab="allergens"]').click();
+    await page.waitForTimeout(300);
+    assert.equal(await page.locator('[data-allergen="milk"]').inputValue(), "unknown", "new draft must not inherit marks");
+    await page.locator('[data-allergen="milk"]').selectOption("cross");
+    await page.locator("#dishBack").click();
+    await page.waitForTimeout(300);
+
+    await page.locator('#dishList [data-dish-action="edit"]').first().click();
+    await page.locator("#dishBuilder").waitFor();
+    await page.locator('[data-ri-tab="allergens"]').click();
+    await page.waitForTimeout(300);
+    assert.equal(await page.locator('[data-allergen="milk"]').inputValue(), "contains");
+  });
+});
+
+test("German labels and mobile layout remain usable", async () => {
+  await browse({ viewport: { width: 390, height: 900 }, isMobile: true, hasTouch: true }, async page => {
+    await openBuilder(page);
+    await createDish(page, "Mobiles Gericht", "150");
+    await page.evaluate(() => document.querySelector('#workspaceSidebar [data-workspace="language"]')?.click());
     await page.waitForTimeout(700);
     const tabs = await page.locator("#dishIntelligence .ri-tab").allInnerTexts();
     assert.match(tabs.join(" "), /Zusammensetzung|Nährstoffe|Allergene/);
-    await page.locator('[data-ri-tab="composition"]').click();
-    await page.waitForTimeout(300);
-    assert.match(await page.locator("#dishIntelligence .ri-panel").innerText(), /Zutaten|Zusammensetzung/);
-  });
-});
-
-test("intelligence stays usable on mobile", async () => {
-  await browse({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, async page => {
-    await openBuilder(page);
-    await createDish(page);
-    assert.equal(await page.locator("#dishIntelligence").isVisible(), true);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
     assert.equal(overflow, false);
   });

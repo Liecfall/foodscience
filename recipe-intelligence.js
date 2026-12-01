@@ -8,16 +8,22 @@
   }
   function nutrientEntry(id) { return (root.MELORA_NUTRIENTS || {})[id] || null; }
   function ingredientName(ingredient) { return ingredient.name || ingredient.de || ingredient.productId || "—"; }
+  function findValue(entry, key) {
+    for (var group in entry.groups || {}) if (entry.groups[group][key]) return entry.groups[group][key];
+    return null;
+  }
+  function nutrientEntryMap() { return root.MELORA_NUTRIENTS || {}; }
 
   function analyze(recipe, nutrition) {
-    var ingredients = recipe.ingredients || [];
-    var totalGrams = nutrition && nutrition.totalGrams ? nutrition.totalGrams : ingredients.reduce(function (sum, item) { return sum + (item.grams || 0); }, 0);
-    var portionGrams = nutrition && nutrition.portionGrams ? nutrition.portionGrams : totalGrams;
-    var portions = recipe.portionMode === "count" && recipe.portions ? recipe.portions : (portionGrams ? totalGrams / portionGrams : null);
+    var ingredients = (recipe && recipe.ingredients) || [];
+    var inputMass = ingredients.reduce(function (sum, item) { return sum + (item.grams || 0); }, 0);
+    var cookedMass = recipe && recipe.cookedMass != null ? recipe.cookedMass : null;
+    var outputMass = cookedMass != null ? cookedMass : inputMass;
+    var portionGrams = nutrition && nutrition.portionGrams != null ? nutrition.portionGrams : outputMass;
+    var portions = recipe && recipe.portionMode === "count" && recipe.portions ? recipe.portions : (portionGrams ? outputMass / portionGrams : null);
     var shares = ingredients.map(function (ingredient) {
-      return { name: ingredientName(ingredient), grams: ingredient.grams, percent: totalGrams ? ingredient.grams / totalGrams * 100 : null };
+      return { name: ingredientName(ingredient), grams: ingredient.grams, percent: inputMass ? ingredient.grams / inputMass * 100 : null };
     });
-    var groups = { vitamins: [], minerals: [], aminoAcids: [], fattyAcids: [], other: [] };
     var keys = [];
     Object.keys(nutrientEntryMap()).forEach(function (id) {
       var entry = nutrientEntry(id);
@@ -29,8 +35,7 @@
       });
     });
     var nutrients = keys.map(function (item) {
-      var known = 0, unknown = 0, knownSum = 0, sources = {};
-      var missingNames = [];
+      var known = 0, unknown = 0, knownSum = 0, sources = {}, missingNames = [];
       ingredients.forEach(function (ingredient) {
         var entry = nutrientEntry(ingredient.productId);
         var value = entry && entry.groups && findValue(entry, item.key);
@@ -43,64 +48,91 @@
           missingNames.push(ingredientName(ingredient));
         }
       });
+      var status = known === 0 ? "none" : unknown > 0 ? "partial" : "complete";
       return {
         key: item.key, unit: item.unit, known: known, unknown: unknown,
-        complete: unknown === 0 && known > 0,
-        knownSum: knownSum,
-        per100: totalGrams ? knownSum / totalGrams * 100 : null,
-        perPortion: totalGrams ? knownSum * portionGrams / totalGrams : null,
-        perRecipe: knownSum,
+        status: status,
+        complete: status === "complete",
+        knownSum: known === 0 ? null : knownSum,
+        per100: known === 0 || !outputMass ? null : knownSum / outputMass * 100,
+        perPortion: known === 0 || !outputMass ? null : knownSum * portionGrams / outputMass,
+        perRecipe: known === 0 ? null : knownSum,
         sources: Object.keys(sources),
         missing: missingNames
       };
     });
+    var groups = { vitamins: [], minerals: [], aminoAcids: [], fattyAcids: [], other: [] };
     nutrients.forEach(function (item) {
-      var entry = null;
       for (var id in nutrientEntryMap()) {
         var candidate = nutrientEntry(id);
         if (!candidate) continue;
-        for (var group in candidate.groups) if (candidate.groups[group][item.key]) entry = group;
+        for (var group in candidate.groups) {
+          if (candidate.groups[group][item.key]) item.groupKey = group;
+        }
       }
-      item.groupKey = entry;
-      if (entry && groups[entry]) groups[entry].push(item.key);
+      if (item.groupKey) groups[item.groupKey].push(item.key);
     });
+    var macros = nutrition ? {
+      per100: nutrition.per100,
+      perPortion: nutrition.perPortion,
+      perRecipe: Object.fromEntries(Object.entries(nutrition.per100).map(function (entry) {
+        return [entry[0], entry[1] == null || !outputMass ? null : entry[1] * outputMass / 100];
+      }))
+    } : null;
     return {
-      totalGrams: totalGrams,
-      cookedMass: recipe.cookedMass != null ? recipe.cookedMass : totalGrams,
+      inputMass: inputMass,
+      outputMass: outputMass,
+      cookedMass: cookedMass,
+      totalGrams: outputMass,
       portions: portions,
       portionGrams: portionGrams,
       shares: shares,
-      macros: nutrition ? { per100: nutrition.per100, perPortion: nutrition.perPortion } : null,
+      macros: macros,
       nutrients: nutrients,
-      groups: groups
+      groups: groups,
+      nutrientAnalysis: true
     };
   }
 
-  function nutrientEntryMap() { return root.MELORA_NUTRIENTS || {}; }
-  function findValue(entry, key) {
-    for (var group in entry.groups || {}) if (entry.groups[group][key]) return entry.groups[group][key];
-    return null;
-  }
-
-  function scale(recipe, analysis, mode, value) {
-    var factors = {
-      factor: value,
-      mass: analysis.totalGrams ? value / analysis.totalGrams : null,
-      portions: analysis.portions ? value / analysis.portions : null
-    };
-    var factor = factors[mode === "mass" ? "mass" : mode === "portions" ? "portions" : "factor"];
+  function scale(recipe, analysis, mode, value, basis) {
+    var currentPortions = analysis.portions;
+    var factor;
+    if (mode === "portion" || mode === "portions") {
+      if (!currentPortions || currentPortions <= 0) throw new RangeError("portions unavailable");
+      factor = value / currentPortions;
+    } else if (mode === "mass") {
+      var base = basis === "input" ? analysis.inputMass : analysis.outputMass;
+      factor = base > 0 ? value / base : NaN;
+    } else {
+      factor = value;
+    }
     if (!Number.isFinite(factor) || factor <= 0) throw new RangeError("invalid scale factor");
+    var scaledCooked = recipe.cookedMass != null ? recipe.cookedMass * factor : null;
+    var scaledInput = analysis.inputMass * factor;
+    var scaledOutput = scaledCooked != null ? scaledCooked : scaledInput;
+    var scaledPortions = mode === "portion" || mode === "portions" ? value : (recipe.portions != null ? recipe.portions : null);
+    var scaledPortionMass;
+    if (recipe.portionMode === "weight") {
+      scaledPortionMass = recipe.portionMass != null ? recipe.portionMass : null;
+      if (scaledPortionMass != null && scaledPortionMass > 0) scaledPortions = scaledOutput / scaledPortionMass;
+    } else {
+      scaledPortionMass = scaledPortions ? scaledOutput / scaledPortions : null;
+    }
     return {
       ru: recipe.ru + " (масштаб)",
       de: (recipe.de || recipe.ru) + " (Skalierung)",
       ingredients: (recipe.ingredients || []).map(function (ingredient) {
         return Object.assign({}, ingredient, { grams: ingredient.grams * factor });
       }),
-      cookedMass: recipe.cookedMass != null ? recipe.cookedMass * factor : null,
+      cookedMass: scaledCooked,
       portionMode: recipe.portionMode,
-      portions: recipe.portions,
-      portionMass: recipe.portionMass,
-      factor: factor
+      portions: scaledPortions,
+      portionMass: scaledPortionMass,
+      factor: factor,
+      inputMass: scaledInput,
+      outputMass: scaledOutput,
+      scaleMode: mode,
+      scaleBasis: basis || (mode === "mass" ? "output" : null)
     };
   }
 
@@ -116,7 +148,17 @@
     first.nutrients.forEach(function (item) {
       var other = second.nutrients.find(function (candidate) { return candidate.key === item.key; });
       if (!other) return;
-      rows.push({ key: item.key, unit: item.unit, first: item.complete ? item.per100 : null, second: other.complete ? other.per100 : null, partialFirst: item.complete ? null : item.per100, partialSecond: other.complete ? null : other.per100, complete: item.complete && other.complete, knownFirst: item.known, unknownFirst: item.unknown, knownSecond: other.known, unknownSecond: other.unknown });
+      rows.push({
+        key: item.key, unit: item.unit,
+        first: item.complete ? item.per100 : null,
+        second: other.complete ? other.per100 : null,
+        partialFirst: item.status === "partial" ? item.per100 : null,
+        partialSecond: other.status === "partial" ? other.per100 : null,
+        complete: item.complete && other.complete,
+        statusFirst: item.status, statusSecond: other.status,
+        knownFirst: item.known, unknownFirst: item.unknown,
+        knownSecond: other.known, unknownSecond: other.unknown
+      });
     });
     return rows;
   }

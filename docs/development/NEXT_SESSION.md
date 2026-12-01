@@ -1,16 +1,17 @@
-﻿# NEXT_SESSION — C4.2 завершён
+﻿# NEXT_SESSION — C4.2 hardening завершён
 
 ## Состояние
-- Ветка: feature/recipe-intelligence (от 3a135cf)
-- Lab: исправления партии A (8 калькуляторов, 5.9 по-прежнему исключён).
-- Recipe Intelligence: вкладки Состав/Нутриенты/Аллергены/Масштабирование/Сравнение в существующем конструкторе.
-- Production Supabase, sync и формат рецептур не менялись.
+- Ветка: feature/recipe-intelligence
+- Composition: input/output/cooked разделены; per100 от outputMass.
+- Scaling: factor/mass(input|output)/portions; копия = предпросмотр.
+- Nutrients: complete/partial/no data; без моделирования потерь.
+- Allergens: изоляция по scope|recipeId/draftKey, пользовательские отметки.
+- Лаборатория: 8 калькуляторов, 5.9 не возвращён.
 
 ## Проверки
-- unit: 239
-- browser: 72
+- unit: 243
+- browser: 71
 - CI: см. финальный SHA.
 
-## Дальше (после проверки)
-1. Не расширять Lab девятым калькулятором без задания.
-2. Возможные направления: экспорт анализа, подтверждённые allergen-маппинги, коэффициенты удержания — только по запросу.
+## PR
+docs/pull-request-c4.2.md; compare link main...feature/recipe-intelligence.

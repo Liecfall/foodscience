@@ -103,7 +103,7 @@
     const fileInput = document.getElementById("dishImportFile");
     const drawerEntry = document.getElementById("dishCreateInCalculator");
     const rows = new Map();
-    let nextRow = 0, editId = null, validateNow = false, originalTrigger = null;
+    let nextRow = 0, editId = null, draftKey = null, validateNow = false, originalTrigger = null;
     let scope = getScope(), cachedRaw, cachedProducts = [];
     const t = key => label(key, getLanguage());
     const number = value => value.toLocaleString(getLanguage(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
@@ -319,10 +319,14 @@
           }).filter(Boolean);
           root.MeloraRecipeIntelligenceUI.render(intelligence, {
             recipe, nutrition, analysis, lang: getLanguage(), saved,
+            recipeId: editId,
+            draftKey,
+            scope,
             onScaleCopy: scaled => {
               const savedCopy = store.save({ ...scaled, id: undefined });
               renderList();
               report(builderStatus, "copyCreated");
+              updatePreview();
               return savedCopy;
             }
           });
@@ -339,6 +343,7 @@
       if (document.getElementById("nutritionDrawer")?.classList.contains("open")) root.MeloralabNavigation.closeDrawer();
       originalTrigger = trigger;
       editId = recipe?.id ?? null;
+      draftKey = editId ? null : "draft:" + Date.now().toString(36) + "-" + Math.random().toString(36).slice(2, 9);
       const heading = document.getElementById("dishBuilderTitle");
       heading.dataset.dishT = editId ? "editTitle" : "create";
       heading.textContent = t(heading.dataset.dishT);
