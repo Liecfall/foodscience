@@ -62,6 +62,7 @@ test("explorer compares up to three products", async () => {
     assert.equal(await page.locator("#neCompare thead th").count(), 3);
     await toggles.nth(2).check();
     assert.equal(await page.locator("#neCompare thead th").count(), 4);
+    assert.ok(await page.locator("#neCompare tbody tr").count() > 14, "all comparison rows shown");
   });
 });
 
@@ -74,5 +75,19 @@ test("explorer is localized and mobile friendly", async () => {
     assert.match(await page.locator("#nutrientExplorer .ne-field").first().innerText(), /Nährstoff/);
     const overflow = await page.evaluate(() => document.documentElement.scrollWidth > innerWidth);
     assert.equal(overflow, false);
+  });
+});
+
+
+test("search finds a product outside the top-12", async () => {
+  await browse({ viewport: { width: 1280, height: 1000 } }, async page => {
+    await openCatalog(page);
+    await page.locator("#neSearch").fill("Курин");
+    await page.waitForTimeout(300);
+    const rows = await page.locator("#neRanking .ne-row").count();
+    assert.ok(rows >= 1, "search result expected");
+    assert.match(await page.locator("#neRanking .ne-row").first().innerText(), /Курин/);
+    await page.locator(".ne-compare-toggle").first().check();
+    assert.equal(await page.locator(".ne-compare-toggle:checked").count(), 1);
   });
 });

@@ -115,27 +115,22 @@ def values_for(row, columns):
 
 
 def score_match(product_de, food):
+    """Only identical names or an explicit raw variant. No prepared/qualified swaps."""
     query = set(norm(product_de).split())
     candidate = set(food["norm"].split())
     if not query or not candidate:
         return None
     if candidate == query:
         return "exact"
-    extra = candidate - query
-    if not query.issubset(candidate):
-        return None
-    if not extra:
-        return "exact"
-    if len(extra) > 2 or not extra.issubset(ALLOWED_EXTRA):
-        return None
-    if any(word in extra for word in PREPARED):
-        return None
-    return "qualified"
+    if candidate == query | {"roh"} and "roh" not in query:
+        return "raw"
+    return None
 
 
 def main():
     base, products_path, out_prefix = sys.argv[1], sys.argv[2], sys.argv[3]
     products = json.load(open(products_path, encoding="utf-8"))
+    usda_ids = {item["id"] for item in json.load(open("data/usda-mapping.json", encoding="utf-8"))["products"]}
 
     wb = openpyxl.load_workbook(base + r"\BLS_4_0_Daten_2025_DE.xlsx", read_only=True)
     rows = wb.active.iter_rows(values_only=True)
@@ -147,13 +142,16 @@ def main():
             continue
         foods.append({"code": str(row[0]), "de": str(row[1] or ""), "en": str(row[2] or ""), "norm": norm(row[1]), "row": row})
 
-    overrides = {"milk": "M111300"}  # fresh pasteurised whole milk instead of UHT
+    overrides = {}  # products with an FDC ID are served by USDA first
     used_codes = set()
     selected = []
     skipped = []
     for product in products:
         if len(selected) >= 100:
             break
+        if product["id"] in usda_ids:
+            skipped.append(product["id"])
+            continue
         if product["id"] in overrides:
             code = overrides[product["id"]]
             food = next((item for item in foods if item["code"] == code), None)
@@ -224,7 +222,7 @@ def main():
     json.dump(fixtures, open(out_prefix + "unit-fixtures.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(json.dumps({"selected": len(selected), "imported": len(imported), "skipped": len(skipped),
                       "exact": sum(1 for item in imported if item["match"] == "exact"),
-                      "qualified": sum(1 for item in imported if item["match"] == "qualified"),
+                      "raw": sum(1 for item in imported if item["match"] == "raw"),
                       "manual": sum(1 for item in imported if item["match"] == "manual")}))
 
 

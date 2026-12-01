@@ -1,185 +1,38 @@
 {
  "imported": [
   {
-   "id": "egg",
-   "de": "Hühnerei",
-   "blsCode": "E111162",
-   "description": "Hühnerei gebacken",
-   "match": "qualified"
-  },
-  {
-   "id": "salmon",
-   "de": "Lachs",
-   "blsCode": "T410072",
-   "description": "Lachs gegrillt",
-   "match": "qualified"
-  },
-  {
-   "id": "milk",
-   "de": "Vollmilch 3,5 %",
-   "blsCode": "M111300",
-   "description": "Vollmilch frisch, 3,5 % Fett, pasteurisiert",
-   "match": "manual"
-  },
-  {
-   "id": "bread",
-   "de": "Vollkornbrot",
-   "blsCode": "B101000",
-   "description": "Vollkornbrot",
-   "match": "exact"
-  },
-  {
-   "id": "apple",
-   "de": "Apfel",
-   "blsCode": "F110100",
-   "description": "Apfel roh",
-   "match": "qualified"
-  },
-  {
-   "id": "banana",
-   "de": "Banane",
-   "blsCode": "F503100",
-   "description": "Banane roh",
-   "match": "qualified"
-  },
-  {
-   "id": "tomato",
-   "de": "Tomate",
-   "blsCode": "G561162",
-   "description": "Tomate gebacken",
-   "match": "qualified"
-  },
-  {
-   "id": "orange",
+   "id": "orange-reference",
    "de": "Orange",
    "blsCode": "F603100",
    "description": "Orange roh",
-   "match": "qualified"
-  },
-  {
-   "id": "oliveoil",
-   "de": "Olivenöl",
-   "blsCode": "Q120000",
-   "description": "Olivenöl",
-   "match": "exact"
-  },
-  {
-   "id": "butter",
-   "de": "Butter",
-   "blsCode": "Q6A4000",
-   "description": "Butter gesalzen",
-   "match": "qualified"
-  },
-  {
-   "id": "cucumber",
-   "de": "Gurke",
-   "blsCode": "G520062",
-   "description": "Gurke gebacken",
-   "match": "qualified"
-  },
-  {
-   "id": "pear",
-   "de": "Birne",
-   "blsCode": "F130100",
-   "description": "Birne roh",
-   "match": "qualified"
-  },
-  {
-   "id": "strawberry",
-   "de": "Erdbeere",
-   "blsCode": "F301100",
-   "description": "Erdbeere roh",
-   "match": "qualified"
-  },
-  {
-   "id": "blueberry",
-   "de": "Heidelbeeren",
-   "blsCode": "Y847750",
-   "description": "Heidelbeeren gezuckert",
-   "match": "qualified"
-  },
-  {
-   "id": "raspberry",
-   "de": "Himbeeren",
-   "blsCode": "Y847840",
-   "description": "Himbeeren gezuckert",
-   "match": "qualified"
-  },
-  {
-   "id": "kiwi",
-   "de": "Kiwi",
-   "blsCode": "F514100",
-   "description": "Kiwi roh",
-   "match": "qualified"
-  },
-  {
-   "id": "watermelon",
-   "de": "Wassermelone",
-   "blsCode": "F535100",
-   "description": "Wassermelone roh",
-   "match": "qualified"
+   "match": "raw"
   },
   {
    "id": "mango",
    "de": "Mango",
    "blsCode": "F516100",
    "description": "Mango roh",
-   "match": "qualified"
-  },
-  {
-   "id": "lemon",
-   "de": "Zitrone",
-   "blsCode": "F601100",
-   "description": "Zitrone roh",
-   "match": "qualified"
-  },
-  {
-   "id": "avocado",
-   "de": "Avocado",
-   "blsCode": "F502100",
-   "description": "Avocado roh",
-   "match": "qualified"
-  },
-  {
-   "id": "pineapple",
-   "de": "Ananas",
-   "blsCode": "F501100",
-   "description": "Ananas roh",
-   "match": "qualified"
+   "match": "raw"
   },
   {
    "id": "tomato-alias",
    "de": "Tomate",
-   "blsCode": "G561072",
-   "description": "Tomate gegrillt",
-   "match": "qualified"
-  },
-  {
-   "id": "onion",
-   "de": "Speisezwiebel",
-   "blsCode": "G480132",
-   "description": "Speisezwiebel gekocht",
-   "match": "qualified"
-  },
-  {
-   "id": "spinach",
-   "de": "Spinat",
-   "blsCode": "G210132",
-   "description": "Spinat gekocht",
-   "match": "qualified"
-  },
-  {
-   "id": "zucchini",
-   "de": "Zucchini",
-   "blsCode": "G582132",
-   "description": "Zucchini gekocht",
-   "match": "qualified"
+   "blsCode": "G561100",
+   "description": "Tomate roh",
+   "match": "raw"
   },
   {
    "id": "rye_bread",
    "de": "Roggenbrot",
    "blsCode": "B221000",
    "description": "Roggenbrot",
+   "match": "exact"
+  },
+  {
+   "id": "olive_oil",
+   "de": "Olivenöl",
+   "blsCode": "Q120000",
+   "description": "Olivenöl",
    "match": "exact"
   },
   {
@@ -202,13 +55,6 @@
    "blsCode": "S539900",
    "description": "Vollmilchschokolade",
    "match": "exact"
-  },
-  {
-   "id": "potato_chips",
-   "de": "Kartoffelchips",
-   "blsCode": "K290100",
-   "description": "Kartoffelchips energiereduziert",
-   "match": "qualified"
   },
   {
    "id": "french_fries",
@@ -243,56 +89,49 @@
    "de": "Honigmelone",
    "blsCode": "F533100",
    "description": "Honigmelone roh",
-   "match": "qualified"
+   "match": "raw"
   },
   {
    "id": "usda-169977",
    "de": "Rotkohl",
-   "blsCode": "G341132",
-   "description": "Rotkohl gekocht",
-   "match": "qualified"
+   "blsCode": "G341100",
+   "description": "Rotkohl roh",
+   "match": "raw"
   },
   {
    "id": "usda-169986",
    "de": "Blumenkohl",
-   "blsCode": "G311132",
-   "description": "Blumenkohl gekocht",
-   "match": "qualified"
+   "blsCode": "G311100",
+   "description": "Blumenkohl roh",
+   "match": "raw"
   },
   {
    "id": "usda-170383",
    "de": "Rosenkohl",
-   "blsCode": "G332132",
-   "description": "Rosenkohl gekocht",
-   "match": "qualified"
+   "blsCode": "G332100",
+   "description": "Rosenkohl roh",
+   "match": "raw"
   },
   {
    "id": "usda-169276",
    "de": "Radieschen",
    "blsCode": "G691100",
    "description": "Radieschen roh",
-   "match": "qualified"
+   "match": "raw"
   },
   {
    "id": "usda-169228",
    "de": "Aubergine",
-   "blsCode": "G510132",
-   "description": "Aubergine gekocht",
-   "match": "qualified"
+   "blsCode": "G510100",
+   "description": "Aubergine roh",
+   "match": "raw"
   },
   {
    "id": "usda-168389",
    "de": "Spargel",
-   "blsCode": "G450132",
-   "description": "Spargel gekocht",
-   "match": "qualified"
-  },
-  {
-   "id": "usda-169961",
-   "de": "Grüne Bohnen",
-   "blsCode": "X5A8000",
-   "description": "Grüne Bohnen gekocht",
-   "match": "qualified"
+   "blsCode": "G450100",
+   "description": "Spargel roh",
+   "match": "raw"
   },
   {
    "id": "usda-169230",
@@ -304,16 +143,16 @@
   {
    "id": "usda-168421",
    "de": "Grünkohl",
-   "blsCode": "G322132",
-   "description": "Grünkohl gekocht",
-   "match": "qualified"
+   "blsCode": "G322100",
+   "description": "Grünkohl roh",
+   "match": "raw"
   },
   {
    "id": "usda-169387",
    "de": "Rucola",
    "blsCode": "G130100",
    "description": "Rucola roh",
-   "match": "qualified"
+   "match": "raw"
   },
   {
    "id": "usda-169998",
@@ -325,44 +164,58 @@
   {
    "id": "usda-170388",
    "de": "Wirsing",
-   "blsCode": "G343132",
-   "description": "Wirsing gekocht",
-   "match": "qualified"
+   "blsCode": "G343100",
+   "description": "Wirsing roh",
+   "match": "raw"
   },
   {
    "id": "usda-169260",
    "de": "Okra",
-   "blsCode": "G530132",
-   "description": "Okra gekocht",
-   "match": "qualified"
+   "blsCode": "G530100",
+   "description": "Okra roh",
+   "match": "raw"
   },
   {
    "id": "usda-168424",
    "de": "Kohlrabi",
-   "blsCode": "G331162",
-   "description": "Kohlrabi gebacken",
-   "match": "qualified"
+   "blsCode": "G331100",
+   "description": "Kohlrabi roh",
+   "match": "raw"
+  },
+  {
+   "id": "usda-168513",
+   "de": "Rosenkohl, gekocht",
+   "blsCode": "G332132",
+   "description": "Rosenkohl gekocht",
+   "match": "exact"
+  },
+  {
+   "id": "usda-168520",
+   "de": "Blumenkohl, gekocht",
+   "blsCode": "G311132",
+   "description": "Blumenkohl gekocht",
+   "match": "exact"
   },
   {
    "id": "usda-169975",
    "de": "Weißkohl",
-   "blsCode": "G342162",
-   "description": "Weißkohl gebacken",
-   "match": "qualified"
+   "blsCode": "G342100",
+   "description": "Weißkohl roh",
+   "match": "raw"
   },
   {
    "id": "usda-169993",
    "de": "Chicorée",
-   "blsCode": "G101162",
-   "description": "Chicoree gebacken",
-   "match": "qualified"
+   "blsCode": "G101100",
+   "description": "Chicoree roh",
+   "match": "raw"
   },
   {
    "id": "usda-170379",
    "de": "Romanesco",
-   "blsCode": "G350132",
-   "description": "Romanesco gekocht",
-   "match": "qualified"
+   "blsCode": "G350100",
+   "description": "Romanesco roh",
+   "match": "raw"
   },
   {
    "id": "usda-172676",
@@ -451,27 +304,49 @@
  ],
  "skipped": [
   "chicken",
+  "egg",
+  "salmon",
+  "milk",
   "quark",
   "yogurt",
   "oats",
   "rice",
+  "bread",
+  "apple",
+  "banana",
   "broccoli",
   "potato",
+  "tomato",
   "carrot",
+  "orange",
+  "oliveoil",
   "lentils",
   "almond",
   "sugar",
+  "butter",
   "gouda",
+  "cucumber",
   "beans",
   "coffee",
-  "orange-reference",
+  "pear",
+  "strawberry",
+  "blueberry",
+  "raspberry",
   "grapes",
+  "kiwi",
+  "watermelon",
+  "lemon",
+  "avocado",
+  "pineapple",
   "carrot-reference",
   "broccoli-reference",
   "potato-raw",
+  "onion",
   "bellpepper",
+  "spinach",
   "lettuce",
   "mushrooms",
+  "zucchini",
   "beef",
   "pork",
   "turkey",
@@ -503,7 +378,6 @@
   "chia",
   "pumpkin_seeds",
   "sunflower_seeds",
-  "olive_oil",
   "rapeseed_oil",
   "mayonnaise",
   "ketchup",
@@ -512,6 +386,7 @@
   "tea",
   "cola",
   "dark_chocolate",
+  "potato_chips",
   "popcorn",
   "pizza",
   "chicken_nuggets",
@@ -579,17 +454,16 @@
   "usda-169988",
   "usda-169145",
   "usda-170465",
+  "usda-169961",
   "usda-170419",
   "usda-168482",
   "usda-169295",
   "usda-169247",
   "usda-169236",
   "usda-170105",
-  "usda-168513",
   "usda-169352",
   "usda-169146",
   "usda-169339",
-  "usda-168520",
   "usda-169279",
   "usda-170134",
   "usda-168450",

@@ -24,9 +24,9 @@ const datasetArg = process.argv.indexOf("--dataset");
 const datasetPath = datasetArg > -1 ? process.argv[datasetArg + 1] : null;
 
 const NUTRIENTS = {
-  "320": ["vitaminA", "µg"], "323": ["vitaminE", "mg"], "328": ["vitaminD", "µg"], "430": ["vitaminK", "µg"],
+  "320": ["vitaminA", "µg"], "323": ["vitaminE", "mg"], "328": ["vitaminD", "µg"], "430": ["vitaminK1", "µg"],
   "401": ["vitaminC", "mg"], "404": ["thiamin", "mg"], "405": ["riboflavin", "mg"], "406": ["niacin", "mg"],
-  "410": ["pantothenicAcid", "mg"], "415": ["vitaminB6", "mg"], "418": ["vitaminB12", "µg"], "417": ["folate", "µg"],
+  "410": ["pantothenicAcid", "mg"], "415": ["vitaminB6", "mg"], "418": ["vitaminB12", "µg"], "417": ["folateDFE", "µg"],
   "421": ["choline", "mg"],
   "301": ["calcium", "mg"], "303": ["iron", "mg"], "304": ["magnesium", "mg"], "305": ["phosphorus", "mg"],
   "306": ["potassium", "mg"], "307": ["sodium", "mg"], "309": ["zinc", "mg"], "312": ["copper", "mg"],

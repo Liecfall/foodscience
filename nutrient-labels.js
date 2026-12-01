@@ -17,9 +17,9 @@ window.MELORA_NUTRIENT_LABELS = {
     fields: { provider: "Издатель", database: "База и версия", description: "Описание продукта в базе", identifier: "Исходный идентификатор", license: "Лицензия", citation: "Цитирование", retrieved: "Дата получения" },
     openSource: "Открыть запись в USDA FoodData Central",
     names: {
-      vitaminA: "Витамин A (RAE)", vitaminC: "Витамин C", vitaminD: "Витамин D", vitaminE: "Витамин E", vitaminK: "Витамин K",
+      vitaminA: "Витамин A (RAE)", vitaminC: "Витамин C", vitaminD: "Витамин D", vitaminE: "Витамин E", vitaminK: "Витамин K", vitaminK1: "Витамин K1 (филлохинон)", vitaminKTotal: "Витамин K, всего",
       thiamin: "Тиамин (B1)", riboflavin: "Рибофлавин (B2)", niacin: "Ниацин (B3)", pantothenicAcid: "Пантотеновая кислота (B5)",
-      vitaminB6: "Витамин B6", vitaminB12: "Витамин B12", folate: "Фолат", choline: "Холин",
+      vitaminB6: "Витамин B6", vitaminB12: "Витамин B12", folate: "Фолат", folateDFE: "Фолат (DFE)", choline: "Холин",
       calcium: "Кальций", iron: "Железо", magnesium: "Магний", phosphorus: "Фосфор", potassium: "Калий", sodium: "Натрий",
       zinc: "Цинк", copper: "Медь", manganese: "Марганец", selenium: "Селен",
       tryptophan: "Триптофан", threonine: "Треонин", isoleucine: "Изолейцин", leucine: "Лейцин", lysine: "Лизин",
@@ -49,9 +49,9 @@ window.MELORA_NUTRIENT_LABELS = {
     fields: { provider: "Herausgeber", database: "Datenbank und Version", description: "Produktbeschreibung in der Datenbank", identifier: "Quell-ID", license: "Lizenz", citation: "Zitation", retrieved: "Abgerufen am" },
     openSource: "Datensatz in USDA FoodData Central öffnen",
     names: {
-      vitaminA: "Vitamin A (RAE)", vitaminC: "Vitamin C", vitaminD: "Vitamin D", vitaminE: "Vitamin E", vitaminK: "Vitamin K",
+      vitaminA: "Vitamin A (RAE)", vitaminC: "Vitamin C", vitaminD: "Vitamin D", vitaminE: "Vitamin E", vitaminK: "Vitamin K", vitaminK1: "Vitamin K1 (Phyllochinon)", vitaminKTotal: "Vitamin K, gesamt",
       thiamin: "Thiamin (B1)", riboflavin: "Riboflavin (B2)", niacin: "Niacin (B3)", pantothenicAcid: "Pantothensäure (B5)",
-      vitaminB6: "Vitamin B6", vitaminB12: "Vitamin B12", folate: "Folat", choline: "Cholin",
+      vitaminB6: "Vitamin B6", vitaminB12: "Vitamin B12", folate: "Folat", folateDFE: "Folat (DFE)", choline: "Cholin",
       calcium: "Calcium", iron: "Eisen", magnesium: "Magnesium", phosphorus: "Phosphor", potassium: "Kalium", sodium: "Natrium",
       zinc: "Zink", copper: "Kupfer", manganese: "Mangan", selenium: "Selen",
       tryptophan: "Tryptophan", threonine: "Threonin", isoleucine: "Isoleucin", leucine: "Leucin", lysine: "Lysin",

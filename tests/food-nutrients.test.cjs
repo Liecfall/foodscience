@@ -97,3 +97,16 @@ test("explicit zero values keep their source origin", () => {
     }
   }
 });
+
+
+test("non-equivalent BLS and USDA nutrients stay separate", () => {
+  for (const [id, entry] of Object.entries(nutrients)) {
+    const vitamins = entry.groups.vitamins || {};
+    if (entry.source.provider === "Max Rubner-Institut") {
+      assert.equal(vitamins.vitaminK1, undefined, id + " BLS vitamin K1 must not be merged");
+      assert.equal(vitamins.folateDFE, undefined, id + " BLS folate DFE must not be merged");
+    } else {
+      assert.equal(vitamins.vitaminKTotal, undefined, id + " USDA total vitamin K must not be merged");
+    }
+  }
+});

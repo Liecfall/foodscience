@@ -18,6 +18,9 @@
       extended: "Расширенные данные",
       empty: "Нет продуктов с этим нутриентом.",
       per100: "на 100 г",
+      search: "Найти продукт",
+      noData: "Нет данных",
+      allRows: "Все строки сравнения",
       bls: "BLS 4.0",
       usda: "USDA"
     },
@@ -36,6 +39,9 @@
       extended: "Erweiterte Daten",
       empty: "Keine Produkte mit diesem Nährstoff.",
       per100: "pro 100 g",
+      search: "Produkt suchen",
+      noData: "Keine Daten",
+      allRows: "Alle Vergleichszeilen",
       bls: "BLS 4.0",
       usda: "USDA"
     }
@@ -143,7 +149,7 @@
     return text + " " + unit;
   }
 
-  var state = { key: null, direction: "desc", onlyData: true, compare: [], ctx: null };
+  var state = { key: null, direction: "desc", onlyData: true, compare: [], search: "", ctx: null };
 
   function ensureShell() {
     var existing = document.getElementById("nutrientExplorer");
@@ -158,6 +164,7 @@
       '<div class="ne-heading"><h2 id="nutrientExplorerTitle">Nutrient Explorer</h2><p class="ne-hint"></p></div>' +
       '<div class="ne-controls">' +
       '<label class="ne-field"><span class="ne-label"></span><select id="neNutrient"></select></label>' +
+      '<label class="ne-field"><span class="ne-label"></span><input type="search" id="neSearch" autocomplete="off"></label>' +
       '<label class="ne-field ne-check"><input type="checkbox" id="neOnlyData" checked><span class="ne-label"></span></label>' +
       '<label class="ne-field"><span class="ne-label"></span><select id="neSort"><option value="desc"></option><option value="asc"></option></select></label>' +
       '</div>' +
@@ -186,8 +193,12 @@
     select.value = state.key;
     var fields = shell.querySelectorAll(".ne-label");
     fields[0].textContent = text.nutrient;
-    fields[1].textContent = text.onlyData;
-    fields[2].textContent = text.sort;
+    fields[1].textContent = text.search;
+    fields[2].textContent = text.onlyData;
+    fields[3].textContent = text.sort;
+    var searchInput = document.getElementById("neSearch");
+    searchInput.placeholder = text.search;
+    searchInput.value = state.search;
     document.getElementById("neOnlyData").checked = state.onlyData;
     var sort = document.getElementById("neSort");
     sort.options[0].textContent = text.desc;
@@ -199,18 +210,23 @@
   function renderRanking(text) {
     var ctx = state.ctx;
     var rows = ranking(ctx.data, state.key, { lang: ctx.lang, onlyData: state.onlyData, direction: state.direction });
+    if (state.search) {
+      var needle = state.search.toLowerCase();
+      rows = rows.filter(function (row) { return row.name.toLowerCase().indexOf(needle) !== -1; });
+    }
     var list = document.getElementById("neRanking");
     if (!ctx.data.length || !rows.length) {
       list.innerHTML = '<li class="ne-empty">' + text.empty + "</li>";
       renderCompare(text);
       return;
     }
-    list.innerHTML = rows.slice(0, 12).map(function (row) {
+    var visible = state.search ? rows.slice(0, 50) : rows.slice(0, 12);
+    list.innerHTML = visible.map(function (row) {
       var checked = state.compare.indexOf(row.id) !== -1;
       return '<li class="ne-row" data-id="' + row.id + '">' +
         '<label class="ne-pick"><input type="checkbox" class="ne-compare-toggle" data-id="' + row.id + '"' + (checked ? " checked" : "") + ' aria-label="' + row.name + '"></label>' +
         '<a class="ne-name" href="#product/' + encodeURIComponent(row.id) + '">' + row.name + "</a>" +
-        '<span class="ne-value">' + format(row.value, row.unit) + "</span>" +
+        '<span class="ne-value">' + (row.hasData ? format(row.value, row.unit) : text.unknown) + "</span>" +
         '<span class="ne-source">' + row.source + "</span></li>";
     }).join("");
     renderCompare(text);
@@ -224,7 +240,7 @@
       return;
     }
     var head = matrix.products.map(function (product) { return "<th scope=\"col\">" + product.name + "</th>"; }).join("");
-    var body = matrix.rows.slice(0, 14).map(function (row) {
+    var body = matrix.rows.map(function (row) {
       var label = state.ctx.nameOf ? state.ctx.nameOf(row.key) : row.key;
       var cells = row.cells.map(function (cell) {
         return "<td>" + (cell ? format(cell.value, cell.unit) : text.unknown) + "</td>";
@@ -235,12 +251,19 @@
   }
 
   function bind() {
+    document.addEventListener("input", function (event) {
+      if (event.target && event.target.id === "neSearch") {
+        state.search = event.target.value.trim();
+        renderRanking(labels(state.ctx.lang));
+      }
+    });
     document.addEventListener("change", function (event) {
       var target = event.target;
       if (!target || !target.id && !target.classList.contains("ne-compare-toggle")) return;
       if (target.id === "neNutrient") { state.key = target.value; renderRanking(labels(state.ctx.lang)); }
       if (target.id === "neSort") { state.direction = target.value; renderRanking(labels(state.ctx.lang)); }
       if (target.id === "neOnlyData") { state.onlyData = target.checked; renderRanking(labels(state.ctx.lang)); }
+      if (target.id === "neSearch") { state.search = target.value.trim(); renderRanking(labels(state.ctx.lang)); }
       if (target.classList.contains("ne-compare-toggle")) {
         var id = target.getAttribute("data-id");
         var index = state.compare.indexOf(id);

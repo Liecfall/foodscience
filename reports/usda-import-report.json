@@ -237,6 +237,479 @@
         "fattyAcids",
         "other"
       ]
+    },
+    {
+      "id": "yogurt",
+      "fdcId": 171284,
+      "description": "Yogurt, plain, whole milk",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "cucumber",
+      "fdcId": 168409,
+      "description": "Cucumber, with peel, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "pear",
+      "fdcId": 169118,
+      "description": "Pears, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "strawberry",
+      "fdcId": 167762,
+      "description": "Strawberries, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "blueberry",
+      "fdcId": 171711,
+      "description": "Blueberries, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "raspberry",
+      "fdcId": 167755,
+      "description": "Raspberries, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "grapes",
+      "fdcId": 174683,
+      "description": "Grapes, red or green (European type, such as Thompson seedless), raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "kiwi",
+      "fdcId": 168153,
+      "description": "Kiwifruit, green, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "watermelon",
+      "fdcId": 167765,
+      "description": "Watermelon, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "lemon",
+      "fdcId": 167746,
+      "description": "Lemons, raw, without peel",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "avocado",
+      "fdcId": 171705,
+      "description": "Avocados, raw, all commercial varieties",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "pineapple",
+      "fdcId": 169124,
+      "description": "Pineapple, raw, all varieties",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "onion",
+      "fdcId": 170000,
+      "description": "Onions, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "bellpepper",
+      "fdcId": 170108,
+      "description": "Peppers, sweet, red, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "spinach",
+      "fdcId": 168462,
+      "description": "Spinach, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "lettuce",
+      "fdcId": 169248,
+      "description": "Lettuce, iceberg (includes crisphead types), raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "mushrooms",
+      "fdcId": 169251,
+      "description": "Mushrooms, white, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "zucchini",
+      "fdcId": 169291,
+      "description": "Squash, summer, zucchini, includes skin, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "beef",
+      "fdcId": 168726,
+      "description": "Beef, top sirloin, steak, separable lean and fat, trimmed to 1/8\" fat, all grades, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "pork",
+      "fdcId": 168249,
+      "description": "Pork, fresh, loin, tenderloin, separable lean only, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "turkey",
+      "fdcId": 171480,
+      "description": "Turkey, whole, meat only, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "tuna",
+      "fdcId": 171986,
+      "description": "Fish, tuna, light, canned in water, without salt, drained solids",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "shrimp",
+      "fdcId": 175179,
+      "description": "Crustaceans, shrimp, raw",
+      "groups": [
+        "minerals",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "cottage_cheese",
+      "fdcId": 172182,
+      "description": "Cheese, cottage, lowfat, 2% milkfat",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "pasta_dry",
+      "fdcId": 168927,
+      "description": "Pasta, dry, unenriched",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "quinoa",
+      "fdcId": 168874,
+      "description": "Quinoa, uncooked",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "bulgur",
+      "fdcId": 170688,
+      "description": "Bulgur, dry",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "flour",
+      "fdcId": 169761,
+      "description": "Wheat flour, white, all-purpose, unenriched",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "walnuts",
+      "fdcId": 170187,
+      "description": "Nuts, walnuts, english",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "peanuts",
+      "fdcId": 172430,
+      "description": "Peanuts, all types, raw",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "chia",
+      "fdcId": 170554,
+      "description": "Seeds, chia seeds, dried",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "pumpkin_seeds",
+      "fdcId": 170556,
+      "description": "Seeds, pumpkin and squash seed kernels, dried",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "sunflower_seeds",
+      "fdcId": 170562,
+      "description": "Seeds, sunflower seed kernels, dried",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "dark_chocolate",
+      "fdcId": 170273,
+      "description": "Chocolate, dark, 70-85% cacao solids",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "popcorn",
+      "fdcId": 167959,
+      "description": "Snacks, popcorn, air-popped",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "black_coffee",
+      "fdcId": 171890,
+      "description": "Beverages, coffee, brewed, prepared with tap water",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "tea",
+      "fdcId": 173227,
+      "description": "Beverages, tea, black, brewed, prepared with tap water",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "mozzarella",
+      "fdcId": 170847,
+      "description": "Cheese, mozzarella, part skim milk",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "parmesan",
+      "fdcId": 170848,
+      "description": "Cheese, parmesan, hard",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "aminoAcids",
+        "fattyAcids",
+        "other"
+      ]
+    },
+    {
+      "id": "kefir",
+      "fdcId": 170904,
+      "description": "Kefir, lowfat, plain, LIFEWAY",
+      "groups": [
+        "vitamins",
+        "minerals",
+        "fattyAcids",
+        "other"
+      ]
     }
   ],
   "skipped": []
