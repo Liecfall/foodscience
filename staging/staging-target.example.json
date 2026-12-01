@@ -1,0 +1,6 @@
+{
+  "ref": "REPLACE_WITH_APPROVED_STAGING_REF",
+  "host": "REPLACE_WITH_APPROVED_STAGING_HOST",
+  "approvedAt": "YYYY-MM-DD",
+  "approvedBy": "owner"
+}

@@ -1,0 +1,7 @@
+{
+  "ref": "avgvvekorkdgswrchxuf",
+  "host": "avgvvekorkdgswrchxuf.supabase.co",
+  "recordedFrom": "supabase-config.js",
+  "recordedAt": "2026-12-01",
+  "note": "Trusted production target. Do not edit to point at staging."
+}

@@ -96,6 +96,7 @@ powershell -NoProfile -ExecutionPolicy Bypass -File staging/run-rls-checks.ps1 `
   -DatabaseUrl "postgresql://postgres@127.0.0.1:55432/melora_staging" `
   -UserA 11111111-1111-4111-8111-111111111111 `
   -UserB 22222222-2222-4222-8222-222222222222 `
+  -AllowLocal `
   -PsqlPath "C:\...\pgsql\bin\psql.exe"
 ```
 
@@ -111,3 +112,42 @@ powershell -NoProfile -ExecutionPolicy Bypass -File staging/run-rls-checks.ps1 `
 | Пароль в журнале | не выводится, передаётся через `PGPASSWORD` |
 
 Локальный fixture повторяет колонки, ограничения, RLS-политики и роли `authenticated`/`anon`; он предназначен только для проверки инструментов.
+
+## 7. Доверенная цель и согласование staging
+
+Guard больше не берёт production-ref из рабочего `supabase-config.js` (его можно случайно переключить на staging). Источники цели зафиксированы отдельно:
+
+| Файл | Назначение |
+|---|---|
+| `staging/production-target.json` | доверенный production-ref и host; заполнен из production-конфига и не меняется при staging-работах |
+| `staging/staging-target.json` | согласованный staging-проект; создаётся только после разрешения владельца |
+| `staging/staging-target.example.json` | шаблон для staging-target.json |
+
+Правила guard:
+
+- production-ref и host читаются только из `production-target.json`;
+- подключение к production отклоняется до psql (exit 2);
+- неизвестный хост отклоняется (exit 1);
+- без `staging/staging-target.json` любой нелокальный запуск отклоняется (exit 5);
+- если ref не совпадает с согласованным staging-ref — отказ (exit 6);
+- локальный PostgreSQL разрешён только с явным `-AllowLocal` (exit 7 без флага);
+- пароль передаётся через `PGPASSWORD` и не печатается.
+
+### Порядок после согласования
+
+1. Владелец создаёт staging-проект Supabase и сообщает `project ref`.
+2. Записать ref/host в `staging/staging-target.json` (по шаблону), дату и согласовавшего.
+3. Применить `supabase/migrations/20261201_user_dishes.sql` только в staging.
+4. Создать пользователей A и B, у каждого — минимум одну рецептуру.
+5. Запустить RLS-проверки:
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File staging/run-rls-checks.ps1 `
+  -DatabaseUrl "postgresql://postgres.<staging-ref>:<pass>@aws-0-<region>.pooler.supabase.com:6543/postgres" `
+  -UserA <uuid> -UserB <uuid>
+```
+
+6. Проверить два браузерных профиля по сценариям раздела 4.
+7. После проверки удалить тестовые записи и аккаунты.
+
+Без `staging-target.json` скрипт откажется работать — это защита от случайного подключения не к тому проекту.

@@ -8,7 +8,7 @@ Staging-инструменты исправлены и **фактически в
 
 ## 1. Production ref извлекается динамически
 
-`staging/run-rls-checks.ps1` читает `supabase-config.js` через Node (без ручного копирования ref) и передаёт его в SQL как `production_ref`. Фактический ref: `avgvvekorkdgwswrchxuf`.
+`staging/run-rls-checks.ps1` читает `supabase-config.js` через Node (без ручного копирования ref) и передаёт его в SQL как `production_ref`. Фактический ref: `avgvvekorkdgswrchxuf`.
 
 ## 2. Проверка реальной цели подключения
 
@@ -40,7 +40,7 @@ Staging-инструменты исправлены и **фактически в
 | Исправные политики | `RLS checks passed`, exit **0** |
 | Сломанная SELECT-политика (`using (true)`) | `FAIL: A sees 1 foreign rows`, exit **1** |
 | Откат после ошибки | у A и B осталось по 1 строке, изменений нет |
-| Production URL (`db.avgvvekorkdgwswrchxuf.supabase.co`) | `REFUSED: target is the production project`, exit **2**, psql не запускался |
+| Production URL (`db.avgvvekorkdgswrchxuf.supabase.co`) | `REFUSED: target is the production project`, exit **2**, psql не запускался |
 | Неизвестный хост (`db.example.com`) | `REFUSED: unknown database target`, exit **1** |
 | Пароль в выводе | отсутствует |
 
