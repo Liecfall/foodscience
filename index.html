@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="dish.css?v=2">
 <link rel="stylesheet" href="science/science.css?v=1">
 <link rel="stylesheet" href="science/lab/lab.css?v=1">
+<link rel="stylesheet" href="recipe-intelligence.css?v=1">
 </head><body>
 <a class="catalog-skip-link" href="#catalogTitle" data-catalog-jump="heading" data-t="skipToCatalog">Перейти к каталогу</a>
 <aside class="workspace-sidebar" id="workspaceSidebar" aria-label="Разделы MELORA">
@@ -231,6 +232,7 @@
     <small class="calculator-error" id="dishPortionMass-error"></small>
    </div>
    <div id="dishNutrition" class="dish-nutrition"></div>
+<div id="dishIntelligence" class="dish-intelligence" hidden></div>
    <div class="dish-actions">
     <button type="submit" class="btn" data-dish-t="save">Сохранить блюдо</button>
     <button type="submit" id="dishSaveUse" class="btn ghost" data-dish-t="saveUse">Сохранить и добавить в дневник</button>
@@ -383,7 +385,9 @@
 <script src="account-sync-ui.js?v=4" defer></script>
 <script src="modal-focus.js?v=1" defer></script>
 <script src="dish-logic.js?v=1" defer></script>
-<script src="dish-ui.js?v=7" defer></script>
+<script src="recipe-intelligence.js?v=1" defer></script>
+<script src="recipe-intelligence-ui.js?v=1" defer></script>
+<script src="dish-ui.js?v=8" defer></script>
 <script src="melora-images.js?v=1" defer></script>
 <script src="product-key.js?v=2" defer></script>
 <script src="food-nutrients.js?v=1" defer></script>

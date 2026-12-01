@@ -45,7 +45,8 @@
     restored: ["Блюдо восстановлено.", "Das Gericht wurde wiederhergestellt."],
     imported: ["Импортировано блюд", "Importierte Gerichte"],
     importError: ["Проверь файл и повтори импорт. Подходит JSON из раздела «Мои блюда».", "Prüfe die Datei und versuche es erneut. Verwende JSON aus „Meine Gerichte“."],
-    saveError: ["Не удалось сохранить блюдо. Проверь доступность хранилища браузера.", "Das Gericht konnte nicht gespeichert werden. Prüfe den Browserspeicher."],
+    copyCreated: ["Копия создана", "Kopie erstellt"],
+      saveError: ["Не удалось сохранить блюдо. Проверь доступность хранилища браузера.", "Das Gericht konnte nicht gespeichert werden. Prüfe den Browserspeicher."],
     readError: ["Не удалось прочитать сохранённые блюда.", "Die gespeicherten Gerichte konnten nicht gelesen werden."],
     nameError: ["Введи название длиной от 1 до 80 символов.", "Gib einen Namen mit 1 bis 80 Zeichen ein."],
     ingredientError: ["Выбери продукт из списка.", "Wähle ein Lebensmittel aus der Liste."],
@@ -97,6 +98,7 @@
     const form = document.getElementById("dishForm");
     const ingredients = document.getElementById("dishIngredients");
     const preview = document.getElementById("dishNutrition");
+ const intelligence = document.getElementById("dishIntelligence");
     const builderStatus = document.getElementById("dishBuilderStatus");
     const fileInput = document.getElementById("dishImportFile");
     const drawerEntry = document.getElementById("dishCreateInCalculator");
@@ -308,6 +310,27 @@
       }
       for (const button of form.querySelectorAll("[data-dish-add-row]")) button.disabled = rows.size >= logic.maxIngredients;
       renderNutrition(nutrition);
+      if (root.MeloraRecipeIntelligence && root.MeloraRecipeIntelligenceUI && intelligence) {
+        if (recipe && nutrition) {
+          const analysis = root.MeloraRecipeIntelligence.analyze(recipe, nutrition);
+          const saved = store.read().items.map(item => {
+            const built = logic.buildRecipe(item);
+            return built.nutrition ? { recipe: item, nutrition: built.nutrition, analysis: root.MeloraRecipeIntelligence.analyze(item, built.nutrition) } : null;
+          }).filter(Boolean);
+          root.MeloraRecipeIntelligenceUI.render(intelligence, {
+            recipe, nutrition, analysis, lang: getLanguage(), saved,
+            onScaleCopy: scaled => {
+              const savedCopy = store.save({ ...scaled, id: undefined });
+              renderList();
+              report(builderStatus, "copyCreated");
+              return savedCopy;
+            }
+          });
+        } else {
+          intelligence.hidden = true;
+          intelligence.innerHTML = "";
+        }
+      }
       return recipe;
     }
 

@@ -1,0 +1,20 @@
+/* MELORA Recipe Intelligence — scoped styles inside the existing recipe builder. */
+.dish-intelligence { margin: 18px 0; border: 1px solid var(--line, #DDE3DD); border-radius: 16px; background: #FFFFFF; padding: 16px; }
+.ri-tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid #DDE3DD; padding-bottom: 10px; margin-bottom: 14px; }
+.ri-tab { min-height: 38px; padding: 8px 12px; border: 1px solid #DDE3DD; border-radius: 10px; background: #F7F8F5; color: #202723; font: inherit; cursor: pointer; }
+.ri-tab[aria-selected="true"], .ri-tab.active { background: #244B3C; border-color: #244B3C; color: #fff; }
+.ri-panel h3 { margin: 16px 0 8px; color: #244B3C; font-size: 1rem; }
+.ri-table { width: 100%; border-collapse: collapse; font-size: .88rem; margin: 8px 0 14px; }
+.ri-table th, .ri-table td { text-align: start; padding: 8px 10px; border-bottom: 1px solid #DDE3DD; vertical-align: top; }
+.ri-table thead th { background: #eef1ec; color: #244B3C; }
+.ri-table caption { text-align: start; color: #5b645e; font-size: .8rem; padding-bottom: 6px; }
+.ri-note { color: #5b645e; font-size: .82rem; line-height: 1.5; }
+.ri-error { color: #b42318; font-size: .85rem; }
+.dish-intelligence label { display: grid; gap: 6px; margin: 10px 0; font-size: .85rem; color: #5b645e; }
+.dish-intelligence input, .dish-intelligence select { min-height: 40px; padding: 8px 10px; border: 1px solid #DDE3DD; border-radius: 10px; background: #fff; color: #202723; font: inherit; }
+.dish-intelligence .btn { margin-top: 10px; }
+@media (max-width: 700px) {
+  .dish-intelligence { padding: 12px; }
+  .ri-table th, .ri-table td { padding: 6px; font-size: .82rem; }
+  .ri-tab { flex: 1 1 40%; }
+}
