@@ -416,7 +416,8 @@
     const plan = plans(base, local, cloud.values);
     const items = plan.conflicts.slice();
     if (base === null) {
-      for (const name of ["diary", "favorites"]) {
+      for (const name of ["diary", "favorites", "dishes"]) {
+        if (!plan.result[name]) continue;
         for (const op of plan.result[name].operations) {
           if (rowFor(cloud, name, op.id, userId)?.deleted_at) items.push({dataset:name,id:op.id,local:op.value,reason:"unknown-baseline-tombstone"});
         }
