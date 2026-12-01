@@ -1,0 +1,32 @@
+[
+ {
+  "fdcId": 170273,
+  "description": "Chocolate, dark, 70-85% cacao solids",
+  "nutrientNumber": "851",
+  "name": "PUFA 18:3 n-3 c,c,c (ALA)",
+  "rawValue": 0.034,
+  "rawUnit": "g",
+  "targetKey": "omega3ALA",
+  "targetUnit": "g"
+ },
+ {
+  "fdcId": 171287,
+  "description": "Egg, whole, raw, fresh",
+  "nutrientNumber": "851",
+  "name": "PUFA 18:3 n-3 c,c,c (ALA)",
+  "rawValue": 0.036,
+  "rawUnit": "g",
+  "targetKey": "omega3ALA",
+  "targetUnit": "g"
+ },
+ {
+  "fdcId": 175167,
+  "description": "Fish, salmon, Atlantic, farmed, raw",
+  "nutrientNumber": "851",
+  "name": "PUFA 18:3 n-3 c,c,c (ALA)",
+  "rawValue": 0.148,
+  "rawUnit": "g",
+  "targetKey": "omega3ALA",
+  "targetUnit": "g"
+ }
+]

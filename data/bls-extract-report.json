@@ -1,195 +1,477 @@
 {
- "provider": "Max Rubner-Institut",
- "version": "BLS 4.0 (2025)",
- "license": "CC BY 4.0",
- "doi": "10.25826/Data20251217-134202-0",
  "imported": [
   {
+   "id": "egg",
+   "de": "Hühnerei",
+   "blsCode": "E111162",
+   "description": "Hühnerei gebacken",
+   "match": "qualified"
+  },
+  {
+   "id": "salmon",
+   "de": "Lachs",
+   "blsCode": "T410072",
+   "description": "Lachs gegrillt",
+   "match": "qualified"
+  },
+  {
    "id": "milk",
+   "de": "Vollmilch 3,5 %",
    "blsCode": "M111300",
-   "description": "Vollmilch frisch, 3,5 % Fett, pasteurisiert"
+   "description": "Vollmilch frisch, 3,5 % Fett, pasteurisiert",
+   "match": "manual"
   },
   {
    "id": "bread",
+   "de": "Vollkornbrot",
    "blsCode": "B101000",
-   "description": "Vollkornbrot"
+   "description": "Vollkornbrot",
+   "match": "exact"
+  },
+  {
+   "id": "apple",
+   "de": "Apfel",
+   "blsCode": "F110100",
+   "description": "Apfel roh",
+   "match": "qualified"
+  },
+  {
+   "id": "banana",
+   "de": "Banane",
+   "blsCode": "F503100",
+   "description": "Banane roh",
+   "match": "qualified"
+  },
+  {
+   "id": "tomato",
+   "de": "Tomate",
+   "blsCode": "G561162",
+   "description": "Tomate gebacken",
+   "match": "qualified"
+  },
+  {
+   "id": "orange",
+   "de": "Orange",
+   "blsCode": "F603100",
+   "description": "Orange roh",
+   "match": "qualified"
   },
   {
    "id": "oliveoil",
+   "de": "Olivenöl",
    "blsCode": "Q120000",
-   "description": "Olivenöl"
+   "description": "Olivenöl",
+   "match": "exact"
+  },
+  {
+   "id": "butter",
+   "de": "Butter",
+   "blsCode": "Q6A4000",
+   "description": "Butter gesalzen",
+   "match": "qualified"
+  },
+  {
+   "id": "cucumber",
+   "de": "Gurke",
+   "blsCode": "G520062",
+   "description": "Gurke gebacken",
+   "match": "qualified"
+  },
+  {
+   "id": "pear",
+   "de": "Birne",
+   "blsCode": "F130100",
+   "description": "Birne roh",
+   "match": "qualified"
+  },
+  {
+   "id": "strawberry",
+   "de": "Erdbeere",
+   "blsCode": "F301100",
+   "description": "Erdbeere roh",
+   "match": "qualified"
+  },
+  {
+   "id": "blueberry",
+   "de": "Heidelbeeren",
+   "blsCode": "Y847750",
+   "description": "Heidelbeeren gezuckert",
+   "match": "qualified"
+  },
+  {
+   "id": "raspberry",
+   "de": "Himbeeren",
+   "blsCode": "Y847840",
+   "description": "Himbeeren gezuckert",
+   "match": "qualified"
+  },
+  {
+   "id": "kiwi",
+   "de": "Kiwi",
+   "blsCode": "F514100",
+   "description": "Kiwi roh",
+   "match": "qualified"
+  },
+  {
+   "id": "watermelon",
+   "de": "Wassermelone",
+   "blsCode": "F535100",
+   "description": "Wassermelone roh",
+   "match": "qualified"
+  },
+  {
+   "id": "mango",
+   "de": "Mango",
+   "blsCode": "F516100",
+   "description": "Mango roh",
+   "match": "qualified"
+  },
+  {
+   "id": "lemon",
+   "de": "Zitrone",
+   "blsCode": "F601100",
+   "description": "Zitrone roh",
+   "match": "qualified"
+  },
+  {
+   "id": "avocado",
+   "de": "Avocado",
+   "blsCode": "F502100",
+   "description": "Avocado roh",
+   "match": "qualified"
+  },
+  {
+   "id": "pineapple",
+   "de": "Ananas",
+   "blsCode": "F501100",
+   "description": "Ananas roh",
+   "match": "qualified"
+  },
+  {
+   "id": "tomato-alias",
+   "de": "Tomate",
+   "blsCode": "G561072",
+   "description": "Tomate gegrillt",
+   "match": "qualified"
+  },
+  {
+   "id": "onion",
+   "de": "Speisezwiebel",
+   "blsCode": "G480132",
+   "description": "Speisezwiebel gekocht",
+   "match": "qualified"
+  },
+  {
+   "id": "spinach",
+   "de": "Spinat",
+   "blsCode": "G210132",
+   "description": "Spinat gekocht",
+   "match": "qualified"
+  },
+  {
+   "id": "zucchini",
+   "de": "Zucchini",
+   "blsCode": "G582132",
+   "description": "Zucchini gekocht",
+   "match": "qualified"
   },
   {
    "id": "rye_bread",
+   "de": "Roggenbrot",
    "blsCode": "B221000",
-   "description": "Roggenbrot"
-  },
-  {
-   "id": "olive_oil",
-   "blsCode": "Q120000",
-   "description": "Olivenöl"
+   "description": "Roggenbrot",
+   "match": "exact"
   },
   {
    "id": "honey",
+   "de": "Honig",
    "blsCode": "S120000",
-   "description": "Honig"
+   "description": "Honig",
+   "match": "exact"
   },
   {
    "id": "orange_juice",
+   "de": "Orangensaft",
    "blsCode": "F603600",
-   "description": "Orangensaft"
+   "description": "Orangensaft",
+   "match": "exact"
   },
   {
    "id": "milk_chocolate",
+   "de": "Vollmilchschokolade",
    "blsCode": "S539900",
-   "description": "Vollmilchschokolade"
+   "description": "Vollmilchschokolade",
+   "match": "exact"
+  },
+  {
+   "id": "potato_chips",
+   "de": "Kartoffelchips",
+   "blsCode": "K290100",
+   "description": "Kartoffelchips energiereduziert",
+   "match": "qualified"
   },
   {
    "id": "french_fries",
+   "de": "Pommes frites",
    "blsCode": "X654042",
-   "description": "Pommes frites"
+   "description": "Pommes frites",
+   "match": "exact"
   },
   {
    "id": "sausage",
+   "de": "Wiener Würstchen",
    "blsCode": "W211200",
-   "description": "Wiener Würstchen"
+   "description": "Wiener Würstchen",
+   "match": "exact"
   },
   {
    "id": "ice_cream",
+   "de": "Vanilleeis",
    "blsCode": "S241000",
-   "description": "Vanilleeis"
+   "description": "Vanilleeis",
+   "match": "exact"
   },
   {
    "id": "corn-sweet-cooked",
+   "de": "Zuckermais, gekocht",
    "blsCode": "G570132",
-   "description": "Zuckermais gekocht"
+   "description": "Zuckermais gekocht",
+   "match": "exact"
+  },
+  {
+   "id": "usda-169911",
+   "de": "Honigmelone",
+   "blsCode": "F533100",
+   "description": "Honigmelone roh",
+   "match": "qualified"
+  },
+  {
+   "id": "usda-169977",
+   "de": "Rotkohl",
+   "blsCode": "G341132",
+   "description": "Rotkohl gekocht",
+   "match": "qualified"
+  },
+  {
+   "id": "usda-169986",
+   "de": "Blumenkohl",
+   "blsCode": "G311132",
+   "description": "Blumenkohl gekocht",
+   "match": "qualified"
+  },
+  {
+   "id": "usda-170383",
+   "de": "Rosenkohl",
+   "blsCode": "G332132",
+   "description": "Rosenkohl gekocht",
+   "match": "qualified"
+  },
+  {
+   "id": "usda-169276",
+   "de": "Radieschen",
+   "blsCode": "G691100",
+   "description": "Radieschen roh",
+   "match": "qualified"
+  },
+  {
+   "id": "usda-169228",
+   "de": "Aubergine",
+   "blsCode": "G510132",
+   "description": "Aubergine gekocht",
+   "match": "qualified"
+  },
+  {
+   "id": "usda-168389",
+   "de": "Spargel",
+   "blsCode": "G450132",
+   "description": "Spargel gekocht",
+   "match": "qualified"
+  },
+  {
+   "id": "usda-169961",
+   "de": "Grüne Bohnen",
+   "blsCode": "X5A8000",
+   "description": "Grüne Bohnen gekocht",
+   "match": "qualified"
   },
   {
    "id": "usda-169230",
+   "de": "Knoblauch, roh",
    "blsCode": "G490100",
-   "description": "Knoblauch roh"
+   "description": "Knoblauch roh",
+   "match": "exact"
+  },
+  {
+   "id": "usda-168421",
+   "de": "Grünkohl",
+   "blsCode": "G322132",
+   "description": "Grünkohl gekocht",
+   "match": "qualified"
+  },
+  {
+   "id": "usda-169387",
+   "de": "Rucola",
+   "blsCode": "G130100",
+   "description": "Rucola roh",
+   "match": "qualified"
   },
   {
    "id": "usda-169998",
+   "de": "Zuckermais, roh",
    "blsCode": "G570100",
-   "description": "Zuckermais roh"
+   "description": "Zuckermais roh",
+   "match": "exact"
   },
   {
-   "id": "usda-168513",
-   "blsCode": "G332132",
-   "description": "Rosenkohl gekocht"
+   "id": "usda-170388",
+   "de": "Wirsing",
+   "blsCode": "G343132",
+   "description": "Wirsing gekocht",
+   "match": "qualified"
   },
   {
-   "id": "usda-168520",
-   "blsCode": "G311132",
-   "description": "Blumenkohl gekocht"
+   "id": "usda-169260",
+   "de": "Okra",
+   "blsCode": "G530132",
+   "description": "Okra gekocht",
+   "match": "qualified"
+  },
+  {
+   "id": "usda-168424",
+   "de": "Kohlrabi",
+   "blsCode": "G331162",
+   "description": "Kohlrabi gebacken",
+   "match": "qualified"
+  },
+  {
+   "id": "usda-169975",
+   "de": "Weißkohl",
+   "blsCode": "G342162",
+   "description": "Weißkohl gebacken",
+   "match": "qualified"
+  },
+  {
+   "id": "usda-169993",
+   "de": "Chicorée",
+   "blsCode": "G101162",
+   "description": "Chicoree gebacken",
+   "match": "qualified"
+  },
+  {
+   "id": "usda-170379",
+   "de": "Romanesco",
+   "blsCode": "G350132",
+   "description": "Romanesco gekocht",
+   "match": "qualified"
   },
   {
    "id": "usda-172676",
+   "de": "Haferbrot",
    "blsCode": "B231000",
-   "description": "Haferbrot"
+   "description": "Haferbrot",
+   "match": "exact"
   },
   {
    "id": "usda-169414",
+   "de": "Leinsamen",
    "blsCode": "H410100",
-   "description": "Leinsamen"
+   "description": "Leinsamen",
+   "match": "exact"
   },
   {
    "id": "usda-171964",
+   "de": "Schellfisch, roh",
    "blsCode": "T206100",
-   "description": "Schellfisch roh"
+   "description": "Schellfisch roh",
+   "match": "exact"
   },
   {
    "id": "usda-174209",
+   "de": "Hummer, gekocht",
    "blsCode": "T730132",
-   "description": "Hummer gekocht"
+   "description": "Hummer gekocht",
+   "match": "exact"
   },
   {
    "id": "usda-171025",
+   "de": "Sonnenblumenöl",
    "blsCode": "Q320000",
-   "description": "Sonnenblumenöl"
+   "description": "Sonnenblumenöl",
+   "match": "exact"
   },
   {
    "id": "usda-171412",
+   "de": "Kokosöl",
    "blsCode": "Q550000",
-   "description": "Kokosöl"
+   "description": "Kokosöl",
+   "match": "exact"
   },
   {
    "id": "usda-171016",
+   "de": "Sesamöl",
    "blsCode": "Q230000",
-   "description": "Sesamöl"
+   "description": "Sesamöl",
+   "match": "exact"
   },
   {
    "id": "usda-171410",
+   "de": "Erdnussöl",
    "blsCode": "Q210000",
-   "description": "Erdnussöl"
+   "description": "Erdnussöl",
+   "match": "exact"
   },
   {
    "id": "usda-169867",
+   "de": "Maiskeimöl",
    "blsCode": "Q260000",
-   "description": "Maiskeimöl"
+   "description": "Maiskeimöl",
+   "match": "exact"
   },
   {
    "id": "usda-169661",
+   "de": "Ahornsirup",
    "blsCode": "S151100",
-   "description": "Ahornsirup"
+   "description": "Ahornsirup",
+   "match": "exact"
   },
   {
    "id": "usda-168820",
+   "de": "Melasse",
    "blsCode": "S152000",
-   "description": "Melasse"
+   "description": "Melasse",
+   "match": "exact"
   },
   {
    "id": "usda-168854",
+   "de": "Kartoffelsticks",
    "blsCode": "K280200",
-   "description": "Kartoffelsticks"
+   "description": "Kartoffelsticks",
+   "match": "exact"
   }
  ],
  "skipped": [
   "chicken",
-  "egg",
-  "salmon",
   "quark",
   "yogurt",
   "oats",
   "rice",
-  "apple",
-  "banana",
   "broccoli",
   "potato",
-  "tomato",
   "carrot",
-  "orange",
   "lentils",
   "almond",
   "sugar",
-  "butter",
   "gouda",
-  "cucumber",
   "beans",
   "coffee",
   "orange-reference",
-  "pear",
-  "strawberry",
-  "blueberry",
-  "raspberry",
   "grapes",
-  "kiwi",
-  "watermelon",
-  "mango",
-  "lemon",
-  "avocado",
-  "pineapple",
-  "tomato-alias",
   "carrot-reference",
   "broccoli-reference",
   "potato-raw",
-  "onion",
   "bellpepper",
-  "spinach",
   "lettuce",
   "mushrooms",
-  "zucchini",
   "beef",
   "pork",
   "turkey",
@@ -221,6 +503,7 @@
   "chia",
   "pumpkin_seeds",
   "sunflower_seeds",
+  "olive_oil",
   "rapeseed_oil",
   "mayonnaise",
   "ketchup",
@@ -229,7 +512,6 @@
   "tea",
   "cola",
   "dark_chocolate",
-  "potato_chips",
   "popcorn",
   "pizza",
   "chicken_nuggets",
@@ -255,7 +537,6 @@
   "usda-171726",
   "usda-174675",
   "usda-169092",
-  "usda-169911",
   "usda-169926",
   "usda-169134",
   "usda-169941",
@@ -295,31 +576,20 @@
   "usda-169098",
   "usda-168209",
   "usda-167749",
-  "usda-169977",
-  "usda-169986",
-  "usda-170383",
   "usda-169988",
   "usda-169145",
-  "usda-169276",
   "usda-170465",
-  "usda-169228",
-  "usda-168389",
-  "usda-169961",
   "usda-170419",
   "usda-168482",
   "usda-169295",
-  "usda-168421",
   "usda-169247",
-  "usda-169387",
-  "usda-170388",
-  "usda-169260",
-  "usda-168424",
   "usda-169236",
   "usda-170105",
+  "usda-168513",
   "usda-169352",
   "usda-169146",
   "usda-169339",
-  "usda-169975",
+  "usda-168520",
   "usda-169279",
   "usda-170134",
   "usda-168450",
@@ -328,8 +598,6 @@
   "usda-170497",
   "usda-169226",
   "usda-168412",
-  "usda-169993",
-  "usda-170379",
   "usda-169298",
   "usda-169703",
   "usda-170284",

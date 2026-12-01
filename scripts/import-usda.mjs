@@ -37,7 +37,7 @@ const NUTRIENTS = {
   "513": ["alanine", "g"], "514": ["asparticAcid", "g"], "515": ["glutamicAcid", "g"], "516": ["glycine", "g"],
   "517": ["proline", "g"], "518": ["serine", "g"],
   "606": ["saturatedFat", "g"], "645": ["monounsaturatedFat", "g"], "646": ["polyunsaturatedFat", "g"],
-  "601": ["cholesterol", "mg"], "605": ["transFat", "g"], "619": ["omega3ALA", "g"], "629": ["omega3EPA", "g"],
+  "601": ["cholesterol", "mg"], "605": ["transFat", "g"], "851": ["omega3ALA", "g"], "629": ["omega3EPA", "g"],
   "621": ["omega3DHA", "g"],
   "291": ["fiber", "g"], "269": ["sugars", "g"], "255": ["water", "g"]
 };
