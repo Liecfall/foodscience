@@ -21,7 +21,7 @@
     });
   }
   function lang() {
-    return (document.documentElement.lang || localStorage.getItem("meloralab-lang") || "ru").slice(0, 2) === "de" ? "de" : "ru";
+    return (document.documentElement.lang || localStorage.getItem("foodlab-lang") || "ru").slice(0, 2) === "de" ? "de" : "ru";
   }
   function tr(ru, de) { return lang() === "de" ? de : ru; }
   function catName(key) {
@@ -140,6 +140,7 @@
   }
 
   document.addEventListener("click", function (event) {
+    if (event.target.closest && event.target.closest('[data-workspace="language"]')) { setTimeout(render, 250); return; }
     var scienceLink = event.target.closest && event.target.closest('[data-workspace="science"]');
     if (scienceLink) { event.preventDefault(); location.hash = "#science"; return; }
     var back = event.target.closest && event.target.closest("[data-science-back]");

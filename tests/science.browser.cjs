@@ -85,3 +85,14 @@ test("science stays usable on mobile", async () => {
     assert.equal(await page.locator(".science-card").count(), 20);
   });
 });
+
+
+test("German switch without reload localizes Science", async () => {
+  await browse({ viewport: { width: 1280, height: 1000 } }, async page => {
+    assert.match(await page.locator("#scienceTitle").innerText(), /Наука о пище/);
+    await page.evaluate(() => document.querySelector('#workspaceSidebar [data-workspace="language"]')?.click());
+    await page.waitForTimeout(700);
+    assert.match(await page.locator("#scienceTitle").innerText(), /Lebensmittelwissenschaft/);
+    assert.ok((await page.locator(".science-wrap").innerText()).includes("Lebensmittelzusatzstoffe"));
+  });
+});
