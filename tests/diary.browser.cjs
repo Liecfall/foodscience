@@ -36,6 +36,12 @@ async function browse(options, callback) {
   }
 }
 
+async function openWorkspace(page, name, fallback) {
+  const entry = page.locator(`#workspaceSidebar [data-workspace="${name}"]`);
+  if (await entry.isVisible()) return entry.click();
+  return page.locator(fallback).first().click();
+}
+
 test("mobile manual entry retains missing macros and undo survives a reload", async () => {
   await browse({ viewport: { width: 360, height: 720 }, isMobile: true, hasTouch: true }, async page => {
     await page.locator(".mobile-journal-nav [data-open-nutrition]").click();
@@ -86,8 +92,8 @@ test("mobile manual entry retains missing macros and undo survives a reload", as
 
 test("German weekly summary keeps keyboard focus and opens the calculator on the displayed week", async () => {
   await browse({ viewport: { width: 1280, height: 800 }, colorScheme: "dark" }, async page => {
-    await page.locator("#langBtn").click();
-    await page.locator("header [data-open-diary]").click();
+    await openWorkspace(page, "language", "#langBtn");
+    await openWorkspace(page, "diary", "header [data-open-diary]");
     await page.locator("#diaryDate").fill("2026-11-29");
     await page.evaluate(() => {
       const entry = { id: "test-week-entry", source: "manual", name: "Mittagessen",

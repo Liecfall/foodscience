@@ -13,6 +13,11 @@ function createComparison({products, nameOf, art, escape, language, calculate}) 
     const active = ids.includes(food.id);
     return '<button type="button" class="portion-action" data-compare-id="'+escape(food.id)+'" aria-label="'+escape(label()+" · "+nameOf(food))+'" aria-pressed="'+active+'">'+(active?"✓ ":"")+label()+'</button>';
   }
+  function compactButton(food) {
+    const active = ids.includes(food.id);
+    const name = escape(label()+" · "+nameOf(food));
+    return '<button type="button" class="compare-mini" data-compare-id="'+escape(food.id)+'" data-compare-compact aria-label="'+name+'" title="'+escape(label())+'" aria-pressed="'+active+'"><i class="bi bi-columns-gap" aria-hidden="true"></i></button>';
+  }
   function refresh() {
     panel.hidden = !ids.length;
     openButton.disabled = ids.length < 2;
@@ -25,7 +30,14 @@ function createComparison({products, nameOf, art, escape, language, calculate}) 
     for (const button of document.querySelectorAll("[data-compare-id]")) {
       const active = ids.includes(button.dataset.compareId);
       button.setAttribute("aria-pressed", String(active));
-      button.textContent = (active?"✓ ":"")+label();
+      if (button.hasAttribute("data-compare-compact")) {
+        const food = known.get(button.dataset.compareId);
+        const state = active ? text("Убрать из сравнения","Aus Vergleich entfernen") : label();
+        button.setAttribute("aria-label", food ? state+" · "+nameOf(food) : state);
+        button.title = state;
+      } else {
+        button.textContent = (active?"✓ ":"")+label();
+      }
     }
     refresh();
   }
@@ -89,5 +101,5 @@ function createComparison({products, nameOf, art, escape, language, calculate}) 
     if(button.dataset.portion){const id=button.dataset.portion;close();calculate(id,openButton)}
   });
   dialog.addEventListener("cancel",e=>{e.preventDefault();close()});
-  return {refresh,cardButton,change};
+  return {refresh,cardButton,compactButton,change};
 }

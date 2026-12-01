@@ -5,7 +5,13 @@
     create: ["Создать блюдо", "Gericht erstellen"],
     dishes: ["Мои блюда", "Meine Gerichte"],
     own: ["Моё блюдо", "Eigenes Gericht"],
-    back: ["Назад к калькулятору", "Zurück zum Rechner"],
+    back: ["Назад к списку", "Zurück zur Liste"],
+    intro: ["Сохранённые рецептуры: состав, масса и пищевая ценность. Хранятся в этом браузере и входят в экспорт данных аккаунта.", "Gespeicherte Rezepte: Zutaten, Gewicht und Nährwerte. Sie liegen in diesem Browser und sind im Datenexport des Kontos enthalten."],
+    search: ["Поиск по блюдам", "Gerichte suchen"],
+    searchEmpty: ["Ничего не найдено. Измени запрос.", "Nichts gefunden. Ändere die Suche."],
+    ingredientsCount: ["ингредиентов", "Zutaten"],
+    perPortionShort: ["на порцию", "pro Portion"],
+    noEnergy: ["нет данных", "keine Angaben"],
     ru: ["Название (RU)", "Name (RU)"],
     de: ["Название (DE, необязательно)", "Name (DE, optional)"],
     ingredients: ["Ингредиенты", "Zutaten"],
@@ -82,6 +88,9 @@
     const logic = root.MeloralabDishLogic;
     const store = logic.createDishStore(storage);
     const builder = document.getElementById("dishBuilder");
+    const listView = document.getElementById("dishListView");
+    const search = document.getElementById("dishSearch");
+    const emptyState = document.getElementById("dishEmpty");
     const calculator = document.getElementById("calculatorView");
     const list = document.getElementById("dishList");
     const listStatus = document.getElementById("dishListStatus");
@@ -303,7 +312,8 @@
     }
 
     function show(recipe, trigger) {
-      if (!drawer.classList.contains("open")) openCalculator({ returnTo: "diary", trigger });
+      root.MeloralabNavigation.showRecipes();
+      if (document.getElementById("nutritionDrawer")?.classList.contains("open")) root.MeloralabNavigation.closeDrawer();
       originalTrigger = trigger;
       editId = recipe?.id ?? null;
       const heading = document.getElementById("dishBuilderTitle");
@@ -320,9 +330,8 @@
         if (recipe?.[key] != null) form.elements[key].value = recipe[key];
       }
       for (const ingredient of recipe?.ingredients || [{}]) makeRow(ingredient, ingredient.productId === null);
-      calculator.hidden = true;
+      listView.hidden = true;
       builder.hidden = false;
-      drawer.setAttribute("aria-labelledby", "dishBuilderTitle");
       updatePreview();
       requestAnimationFrame(() => { if (!builder.hidden) form.elements.ru.focus(); });
     }
@@ -330,9 +339,12 @@
     function close(restoreFocus = false) {
       if (builder.hidden) return;
       builder.hidden = true;
-      calculator.hidden = false;
-      drawer.setAttribute("aria-labelledby", "drawerTitle");
-      if (restoreFocus) (calculator.contains(originalTrigger) ? originalTrigger : drawerEntry).focus();
+      listView.hidden = false;
+      if (restoreFocus) {
+        const target = originalTrigger && document.contains(originalTrigger) && !originalTrigger.hidden
+          ? originalTrigger : document.getElementById("dishCreateInDiary");
+        target?.focus();
+      }
       ingredients.replaceChildren();
       rows.clear();
       preview.replaceChildren();
@@ -342,46 +354,60 @@
     function use(dish, trigger) {
       const product = logic.asCalculatorProduct(dish);
       close();
-      const fromDiary = !document.getElementById("diaryPage").hidden;
       openCalculator({ productId: product.id, grams: product.portionGrams, focusMass: true, trigger,
-        ...(fromDiary && !drawer.classList.contains("open") ? { returnTo: "diary" } : {}) });
+        ...(document.getElementById("diaryPage").hidden ? {} : { returnTo: "diary" }) });
     }
 
     const listActions = ["use", "edit", "duplicate", "remove"];
+
+    function dishMeta(dish) {
+      const parts = [];
+      const { nutrition } = logic.buildRecipe(dish);
+      if (nutrition) {
+        parts.push(mass(nutrition.totalGrams));
+        const kcal = nutrition.perPortion.kcal;
+        parts.push((kcal === null ? t("noEnergy") : number(kcal) + " " + t("energyUnit")) + " " + t("perPortionShort"));
+      }
+      parts.push(t("ingredientsCount") + ": " + (dish.ingredients?.length || 0));
+      return parts.join(" · ");
+    }
+
     function renderList() {
       try {
         const { items, undo } = store.read();
         document.getElementById("dishUndo").hidden = !undo;
         document.getElementById("dishExport").disabled = !items.length;
-        if (!items.length) {
-          const empty = document.createElement("li");
-          empty.textContent = t("empty");
-          list.replaceChildren(empty);
-          return;
-        }
-        const previous = new Map([...list.children].map(row => [row.dataset.dishId, row]));
-        items.forEach((dish, index) => {
-          let row = previous.get(dish.id);
-          if (!row) {
-            row = document.createElement("li");
-            row.dataset.dishId = dish.id;
-            row.innerHTML = "<strong></strong><div class=\"dish-actions\">" + listActions.map(action =>
-              '<button class="btn ghost" type="button" data-dish-action="' + action + '" data-dish-t="' + action + '"></button>'
-            ).join("") + "</div>";
-          }
-          row.querySelector("strong").textContent = recipeName(dish);
+        const language = getLanguage();
+        const query = (search?.value || "").trim().toLocaleLowerCase(language);
+        const visible = query
+          ? items.filter(dish => [dish.ru, dish.de].filter(Boolean)
+              .some(name => name.toLocaleLowerCase(language).includes(query)))
+          : items;
+        list.replaceChildren();
+        for (const dish of visible) {
+          const row = document.createElement("li");
+          row.dataset.dishId = dish.id;
+          row.innerHTML = "<div class=\"dish-row-main\"><strong class=\"dish-name\"></strong><p class=\"dish-meta\"></p></div><div class=\"dish-actions\">"
+            + listActions.map(action => '<button class="btn ghost" type="button" data-dish-action="' + action + '" data-dish-t="' + action + '"></button>').join("")
+            + "</div>";
+          row.querySelector(".dish-name").textContent = recipeName(dish);
+          row.querySelector(".dish-meta").textContent = dishMeta(dish);
           for (const button of row.querySelectorAll("button")) {
             button.textContent = t(button.dataset.dishT);
             button.setAttribute("aria-label", button.textContent + " · " + recipeName(dish));
           }
-          if (list.children[index] !== row) list.insertBefore(row, list.children[index] ?? null);
-          previous.delete(dish.id);
-        });
-        for (const row of previous.values()) row.remove();
+          list.append(row);
+        }
+        if (emptyState) {
+          emptyState.hidden = visible.length > 0;
+          emptyState.textContent = query ? t("searchEmpty") : t("empty");
+        }
+        listStatus.textContent = "";
       } catch {
         document.getElementById("dishUndo").hidden = true;
         document.getElementById("dishExport").disabled = true;
         list.replaceChildren();
+        if (emptyState) emptyState.hidden = false;
         report(listStatus, "readError");
       }
     }
@@ -412,16 +438,18 @@
       try {
         const saved = store.save({ ...recipe, id: editId });
         editId = saved.id;
-        const heading = document.getElementById("dishBuilderTitle");
-        heading.dataset.dishT = "editTitle";
-        heading.textContent = t("editTitle");
         renderList();
         if (event.submitter?.id === "dishSaveUse") use(saved, originalTrigger);
-        else report(builderStatus, "stored");
+        else {
+          close();
+          list.querySelector('[data-dish-id="' + saved.id + '"] [data-dish-action="edit"]')?.focus();
+          report(listStatus, "stored");
+        }
       } catch {
         report(builderStatus, "saveError");
       }
     });
+    if (search) search.addEventListener("input", renderList);
     document.getElementById("dishBack").addEventListener("click", () => close(true));
     for (const entry of [drawerEntry, document.getElementById("dishCreateInDiary")]) {
       entry.addEventListener("click", () => show(null, entry));
@@ -505,13 +533,18 @@
 
     function localize() {
       refreshLabels(document);
+      if (search) {
+        search.placeholder = t("search");
+        search.setAttribute("aria-label", t("search"));
+      }
       report(listStatus);
       report(builderStatus);
       renderList();
       if (!builder.hidden) updatePreview();
     }
     localize();
-    return { calculatorProducts, close, localize, onScopeChange };
+    function listRecipes() { try { return store.read().items; } catch { return []; } }
+    return { calculatorProducts, close, localize, onScopeChange, listRecipes };
   }
 
   root.MeloralabDishUI = { mount, label };
