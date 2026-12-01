@@ -60,7 +60,7 @@
       showCatalog();
       const open = document.querySelector("#comparePanel [data-compare-open]");
       if (!open.disabled) open.click();
-      else document.querySelector("#products [data-compare-id]")?.focus({ preventScroll: true });
+      else document.querySelector("#productsTableWrap [data-compare-id], #products [data-compare-id]")?.focus({ preventScroll: true });
     } else if (action === "calculator") window.MeloralabNavigation.openCalculator({ trigger: trigger?.closest?.("button") || document.activeElement });
     else if (action === "diary") window.MeloralabNavigation.openDiary();
     else if (action === "recipes") window.MeloralabNavigation.showRecipes();

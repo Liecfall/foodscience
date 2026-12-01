@@ -10,8 +10,8 @@ Object.assign(T.ru,{recentProducts:"Недавно добавленные",repea
 Object.assign(T.ru,{more:"Ещё",moreTea:"Чайный уголок",moreNotebook:"Блокнот",moreAccount:"Аккаунт",moreHelp:"Как читать этикетку",moreAbout:"О проекте",portionCalculate:"Рассчитать порцию",portionHint:"Выбери массу — значения пересчитаются автоматически.",openDiary:"Открыть дневник",diaryIntro:"Записи за день, итоги и планирование питания в одном месте.",diaryFoot:"Расчёт ориентировочный. Для точных значений сверяйся с упаковкой продукта.",syncTitle:"Синхронизация",syncLocal:"Личные данные хранятся на этом устройстве.",syncAccount:"Войди в аккаунт, чтобы проверить статус синхронизации.",syncAccountConnected:"Аккаунт подключён.",syncWorking:"Синхронизация…",syncComplete:"Новые записи синхронизированы.",syncError:"Облачное сохранение не подтверждено.",noteSaved:"Сохранено на этом устройстве"});
 Object.assign(T.ru,{overviewTitle:"Твой мир продуктов.",overviewIntro:"Изучай, анализируй и создавай — в одном пространстве.",overviewSearch:"Найти продукт…",quickAccess:"Быстрый доступ",recentTitle:"Недавно просмотренные",clearHistory:"Очистить историю",allLink:"Все",allRecipes:"Все рецептуры",recentEmpty:"Открой продукт, чтобы увидеть его здесь.",favoritesEmpty:"Добавь продукт в избранное — он появится здесь.",dishesEmpty:"Сохранённых блюд пока нет.",quickProducts:"Каталог продуктов",dishes:"Мои блюда",quickRecipesTitle:"Мои блюда",quickCalculatorTitle:"Пищевая ценность",quickDiary:"Открыть дневник",quickRecipes:"Создать или открыть",quickCalculator:"Рассчитать порцию",productsSuffix:"продуктов"});
 Object.assign(T.de,{overviewTitle:"Deine Welt der Lebensmittel.",overviewIntro:"Entdecken, analysieren und gestalten — an einem Ort.",overviewSearch:"Lebensmittel suchen…",quickAccess:"Schnellzugriff",recentTitle:"Zuletzt angesehen",clearHistory:"Verlauf löschen",allLink:"Alle",allRecipes:"Alle Rezepte",recentEmpty:"Öffne ein Produkt, um es hier zu sehen.",favoritesEmpty:"Füge ein Produkt zu den Favoriten hinzu.",dishesEmpty:"Noch keine gespeicherten Gerichte.",quickProducts:"Lebensmittelkatalog",dishes:"Meine Gerichte",quickRecipesTitle:"Meine Gerichte",quickCalculatorTitle:"Nährwerte",quickDiary:"Tagebuch öffnen",quickRecipes:"Erstellen oder öffnen",quickCalculator:"Portion berechnen",productsSuffix:"Produkte"});
-Object.assign(T.ru,{backToCatalog:"Назад к каталогу",tabOverview:"Обзор",tabComposition:"Состав",tabTechnology:"Технология",tabStorage:"Хранение",tabSources:"Источники",aboutProduct:"О продукте",nutrition:"Пищевая ценность",kcalShort:"ккал",noExtraNutrients:"Дополнительных нутриентов в данных пока нет.",noData:"Нет данных",noExtraSources:"Подробные источники пока не указаны.",productNotFound:"Продукт не найден",productNotFoundHint:"Проверьте ссылку или вернитесь в каталог.",details:"Подробнее",tabsLabel:"Разделы продукта"});
-Object.assign(T.de,{backToCatalog:"Zurück zum Katalog",tabOverview:"Übersicht",tabComposition:"Zusammensetzung",tabTechnology:"Technologie",tabStorage:"Lagerung",tabSources:"Quellen",aboutProduct:"Über das Produkt",nutrition:"Nährwerte",kcalShort:"kcal",noExtraNutrients:"Weitere Nährstoffe liegen derzeit nicht vor.",noData:"Keine Angaben",noExtraSources:"Detaillierte Quellen sind noch nicht angegeben.",productNotFound:"Produkt nicht gefunden",productNotFoundHint:"Prüfe den Link oder kehre zum Katalog zurück.",details:"Details",tabsLabel:"Produktbereiche"});
+Object.assign(T.ru,{createDish:"Создать блюдо",backToCatalog:"Назад к каталогу",tabOverview:"Обзор",tabComposition:"Состав",tabTechnology:"Технология",tabStorage:"Хранение",tabSources:"Источники",aboutProduct:"О продукте",nutrition:"Пищевая ценность",kcalShort:"ккал",noExtraNutrients:"Дополнительных нутриентов в данных пока нет.",noData:"Нет данных",noExtraSources:"Подробные источники пока не указаны.",productNotFound:"Продукт не найден",productNotFoundHint:"Проверьте ссылку или вернитесь в каталог.",details:"Подробнее",tabsLabel:"Разделы продукта"});
+Object.assign(T.de,{createDish:"Gericht erstellen",backToCatalog:"Zurück zum Katalog",tabOverview:"Übersicht",tabComposition:"Zusammensetzung",tabTechnology:"Technologie",tabStorage:"Lagerung",tabSources:"Quellen",aboutProduct:"Über das Produkt",nutrition:"Nährwerte",kcalShort:"kcal",noExtraNutrients:"Weitere Nährstoffe liegen derzeit nicht vor.",noData:"Keine Angaben",noExtraSources:"Detaillierte Quellen sind noch nicht angegeben.",productNotFound:"Produkt nicht gefunden",productNotFoundHint:"Prüfe den Link oder kehre zum Katalog zurück.",details:"Details",tabsLabel:"Produktbereiche"});
 Object.assign(T.ru,{viewGrid:"Сетка",viewTable:"Таблица",catalogTableCaption:"Каталог продуктов MELORA — значения на 100 г",tableProduct:"Продукт",tableCategory:"Категория",tableEnergy:"Энергия, ккал",tableActions:"Действия",per100g:"на 100 г"});
 Object.assign(T.de,{viewGrid:"Raster",viewTable:"Tabelle",catalogTableCaption:"MELORA-Lebensmittelkatalog — Werte pro 100 g",tableProduct:"Lebensmittel",tableCategory:"Kategorie",tableEnergy:"Energie, kcal",tableActions:"Aktionen",per100g:"pro 100 g"});
 Object.assign(T.ru,{navOverview:"Обзор",moreFavorites:"Избранное",moreCompare:"Сравнение",moreRecipes:"Мои блюда",moreLanguage:"Язык"});
@@ -93,13 +93,13 @@ function favoriteProducts(){
   const ids = new Set(favoriteItems.map(item => item.id));
   return data.filter(product => ids.has(product.id)).map(product => ({ ...product, _favoriteKey: favoriteKey(product) }));
 }
-function findProductByKey(key){if(!key)return null;return data.find(f=>"catalog:"+f.id===key)||favoriteProducts().find(f=>f._favoriteKey===key)||null}
+function findProductByKey(key){const resolved=window.MeloraKeys?.resolve(key);if(resolved){const product=data.find(f=>f.id===resolved.id);if(product)return product}return (openProductRecord&&openProductKey===key)?openProductRecord:null}
 function heartSvg(filled){return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 4.9a5.1 5.1 0 0 0-7.2 0L12 5.9l-1-1a5.1 5.1 0 0 0-7.2 7.2l1 1L12 21l7.2-7.9 1-1a5.1 5.1 0 0 0 0-7.2Z"'+(filled?' fill="currentColor"':' fill="none"')+'></path></svg>'}
 function favoriteButton(f,extra=""){const key=f._favoriteKey||favoriteKey(f),saved=favoriteItems.some(x=>favoriteKey(x)===(key)),name=lang==="ru"?(f.ru||f.de):(f.de||f.ru),label=t(saved?"removeFavorite":"addFavorite").replace("{product}",name);return '<button type="button" class="favorite-btn '+extra+'" data-favorite-key="'+esc(key)+'" aria-pressed="'+saved+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+heartSvg(saved)+'</button>'}
 function updateFavoritesToggle(){const button=$("#favoritesToggle");if(!button)return;const total=favoriteItems.length;button.classList.toggle("active",favoritesOnly);button.setAttribute("aria-pressed",String(favoritesOnly));button.innerHTML=heartSvg(favoritesOnly)+'<span>'+esc(t("favorites"))+'</span><span class="favorites-count" id="favoritesCount">'+total+'</span>'}
 function commitFavorites(next){try{storage.setItem(FAVORITES_KEY,JSON.stringify({version:1,items:next}));favoriteItems=next;setFavoritesStatus();return true}catch{setFavoritesStatus("favoriteStorageError");return false}}
 function normalizeFavoriteEntry(entry){return typeof entry?.id==="string"&&data.some(f=>f.id===entry.id)?{source:"catalog",id:entry.id}:null}
-function toggleFavoriteEntry(entry,focusIndex=0){const record=normalizeFavoriteEntry(entry);if(!record){setFavoritesStatus("favoriteIdError");return false}const key=favoriteKey(record),present=favoriteItems.some(x=>favoriteKey(x)===key),modalWasOpen=$("#modal").classList.contains("show");const next=present?favoriteItems.filter(x=>favoriteKey(x)!==key):[...favoriteItems,record];if(!commitFavorites(next))return false;render();if(modalWasOpen&&openProductKey){openProduct(openProductKey);$("#modalContent").querySelector(".modal-favorite")?.focus();return true}const buttons=[...$("#products").querySelectorAll(".favorite-btn")];if(present&&favoritesOnly){(buttons[Math.min(focusIndex,buttons.length-1)]||$("#favoritesToggle")).focus()}else{const target=buttons.find(b=>b.dataset.favoriteKey===key);(target||$("#favoritesToggle")).focus()}return true}
+function toggleFavoriteEntry(entry,focusIndex=0){const record=normalizeFavoriteEntry(entry);if(!record){setFavoritesStatus("favoriteIdError");return false}const key=favoriteKey(record),present=favoriteItems.some(x=>favoriteKey(x)===key),modalWasOpen=$("#modal").classList.contains("show");const next=present?favoriteItems.filter(x=>favoriteKey(x)!==key):[...favoriteItems,record];if(!commitFavorites(next))return false;render();if(modalWasOpen&&openProductKey){openProduct(openProductKey);$("#modalContent").querySelector(".modal-favorite")?.focus();return true}const buttons=[...document.querySelectorAll(".favorite-btn")].filter(b=>b.offsetParent!==null);const target=buttons.find(b=>b.dataset.favoriteKey===key);if(target){target.focus();return true}($("#favoritesToggle")||$("#catalogTitle"))?.focus();return true}
 
 function displayMetric(value,digits=1){return Number.isFinite(value)?value.toFixed(digits):"—"}function scaledMetric(value,m,digits=1){return Number.isFinite(value)?(value*m).toFixed(digits):"—"}
 const productIllustrations={chicken:"../chicken.png",egg:"../egg.png",salmon:"../salmon.png"};
@@ -182,11 +182,11 @@ function render(){
    query, category: activeCat, sortMode: catalogSortMode, language: lang, categoryLabels: searchCategoryLabels
  });
  renderCatalogControls(query, products.length);
- const cards=products.map(f=>{
+  const cards=catalogView==="grid" ? products.map(f=>{
   const key=f._favoriteKey||favoriteKey(f),name=lang==="ru"?(f.ru||f.de):(f.de||f.ru);
    return `<article class="product" data-id="${esc(f.id)}" data-product-key="${esc(key)}"><div class="prod-top"><span class="emoji">${productArt(f)}</span><span class="prod-tools">${favoriteButton(f)}${comparison.compactButton(f)}</span></div><span class="tag">${esc(t(catKey[f.cat]||"catOther"))}</span><h3><button type="button" class="product-open" data-open-product><span class="product-open-text">${esc(name)}</span></button></h3>${f.brand?`<div class="sub">${esc(f.brand)}</div>`:""}<div class="macros"><div class="macro"><strong>${displayMetric(f.p,1)} g</strong><span>${t("proteinShort")}</span></div><div class="macro"><strong>${displayMetric(f.fat,1)} g</strong><span>${t("fatShort")}</span></div><div class="macro"><strong>${displayMetric(f.carb,1)} g</strong><span>${t("carbsShort")}</span></div><div class="macro"><strong>${displayMetric(f.cal,0)}</strong><span>kcal</span></div></div></article>`;
- }).join("");
-  $("#products").innerHTML=catalogView==="grid"?cards:"";
+ }).join("") : "";
+  $("#products").innerHTML=cards;
   $("#products").hidden=catalogView!=="grid";
   $("#productsTableWrap").innerHTML=catalogView==="table"?catalogTable(products):"";
   $("#productsTableWrap").hidden=catalogView!=="table";
@@ -1289,7 +1289,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       if (main.hidden || nutrition.classList.contains('open')) return;
       const card = [...document.querySelectorAll('[data-product-key]')].find(item => item.dataset.productKey === state.cardKey);
       window.scrollTo({ top: state.scrollY, behavior: 'instant' });
-      if (card) requestAnimationFrame(() => card.querySelector('[data-calculate-product]')?.focus({ preventScroll: true }));
+      if (card) requestAnimationFrame(() => (card.querySelector('[data-open-product]') || card.querySelector('.product-open'))?.focus({ preventScroll: true }));
     });
     return true;
   }
@@ -1297,6 +1297,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     catalogReturnMemory = null;
     try { window.MeloralabCatalogReturnState?.clear(window.sessionStorage); } catch { /* Ignore blocked session storage. */ }
   }
+  function setRoute(hash){ if (location.hash === hash) return; try { history.pushState(null, "", hash); } catch { location.hash = hash; } }
   function showCatalog(restore = true) {
     if (overviewPage) overviewPage.hidden = true;
     if (productPage) productPage.hidden = true;
@@ -1339,11 +1340,13 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     toggleMore(false);
     window.scrollTo({ top: 0, behavior: 'instant' });
     $('recipesPageTitle').focus({ preventScroll: true });
+    setRoute('#recipes');
   }
   function showDiary(options = {}) {
     if (diaryPage.hidden && !main.hidden) saveCatalogState();
     setDrawer(false);
     if (overviewPage) overviewPage.hidden = true;
+    if (productPage) productPage.hidden = true;
     if (teaPage) teaPage.hidden = true;
     if (recipesPage) recipesPage.hidden = true;
     main.hidden = true;
@@ -1358,6 +1361,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (options.notebook) requestAnimationFrame(() => $('diaryNotebook').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
     else $('diaryPageTitle').focus({ preventScroll: true });
+    setRoute('#diary');
   }
   function closeDrawer() {
     setDrawer(false);
@@ -1385,6 +1389,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     else { saveCatalogState(); teaReturn = 'catalog'; }
     setDrawer(false);
     if (overviewPage) overviewPage.hidden = true;
+    if (productPage) productPage.hidden = true;
     diaryPage.hidden = true;
     if (recipesPage) recipesPage.hidden = true;
     main.hidden = true;
@@ -1392,6 +1397,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     teaPage.hidden = false;
     toggleMore(false);
     window.scrollTo({ top: 0, behavior: 'instant' });
+    setRoute('#tea');
     document.dispatchEvent(new CustomEvent('meloralab:tea-open'));
   }
   function closeTea() {
@@ -1406,7 +1412,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   function readRecent() {
     try {
       const list = JSON.parse(sessionStorage.getItem(RECENT_KEY) || '[]');
-      return Array.isArray(list) ? list.filter(id => typeof id === 'string' && findProductByKey(id)).slice(0, 6) : [];
+      return Array.isArray(list) ? list.filter(id => typeof id === 'string' && findProductByKey(id)).slice(0, 12) : [];
     } catch { return []; }
   }
   function rememberRecent(key) {
@@ -1420,8 +1426,20 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     return '<button type="button" class="overview-card" data-nav="' + kind + '"><span class="overview-card-icon" aria-hidden="true">' + '<i class="bi ' + (kind === 'products' ? 'bi-apple' : kind === 'diary' ? 'bi-journal-text' : kind === 'recipes' ? 'bi-list-ul' : 'bi-calculator') + '"></i>' + '</span>'
       + '<span class="overview-card-body"><strong>' + esc(title) + '</strong><small>' + esc(count || desc) + '</small></span><span class="overview-card-arrow" aria-hidden="true">›</span></button>';
   }
+  let overviewScope = null;
+  function currentScope() {
+    try { return window.MeloralabAccountSync?.getState?.().scope || 'guest'; } catch { return 'guest'; }
+  }
+  function syncOverviewScope() {
+    const scope = currentScope();
+    if (overviewScope !== null && scope !== overviewScope) {
+      try { sessionStorage.removeItem(RECENT_KEY); } catch { /* optional */ }
+    }
+    overviewScope = scope;
+  }
   function renderOverview() {
     if (!overviewPage) return;
+    syncOverviewScope();
     const favorites = favoriteProducts();
     let dishes = [];
     try { dishes = dishUI?.listRecipes?.() || []; } catch { dishes = []; }
@@ -1429,7 +1447,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       + overviewQuickCard('diary', t('diaryTitle'), t('quickDiary'), '')
       + overviewQuickCard('recipes', t('quickRecipesTitle'), t('quickRecipes'), '')
       + overviewQuickCard('calculator', t('quickCalculatorTitle'), t('quickCalculator'), '');
-    const recent = readRecent();
+    const recent = readRecent().slice(0, 6);
     $('overviewRecent').innerHTML = recent.length
       ? recent.map(key => { const f = findProductByKey(key); if (!f) return ''; const name = lang === 'ru' ? (f.ru || f.de) : (f.de || f.ru);
           return '<button type="button" class="overview-tile" data-recent-key="' + esc(key) + '"><span class="overview-tile-art">' + productArt(f) + '</span><span class="overview-tile-name">' + esc(name) + '</span></button>'; }).join('')
@@ -1441,7 +1459,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       : '<p class="overview-empty">' + esc(t('favoritesEmpty')) + '</p>';
     $('overviewDishes').innerHTML = dishes.length
       ? dishes.slice(0, 3).map(dish => '<p class="overview-dish">' + esc(lang === 'ru' ? (dish.ru || dish.de) : (dish.de || dish.ru)) + '</p>').join('')
-      : '<p class="overview-empty">' + esc(t('dishesEmpty')) + '</p>';
+      : '<p class="overview-empty">' + esc(t('dishesEmpty')) + '</p><button type="button" class="btn" data-nav="recipes">' + esc(t('createDish')) + '</button>';
     const search = $('overviewSearch');
     if (search) { search.placeholder = t('overviewSearch'); search.setAttribute('aria-label', t('overviewSearch')); }
   }
@@ -1485,7 +1503,14 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
         $('overviewSearch').focus();
       }
     });
-    window.addEventListener('meloralab:account-language', () => { if (!overviewPage.hidden) renderOverview(); });
+    window.addEventListener('meloralab:account-language', () => {
+      if (!overviewPage.hidden) renderOverview();
+      if (productPage && !productPage.hidden && productPageKey) renderProductPage(productPageKey, { focusTitle: false });
+    });
+    window.addEventListener('meloralab:account-data-loaded', () => {
+      if (productPage && !productPage.hidden && productPageKey) renderProductPage(productPageKey, { focusTitle: false });
+      if (!overviewPage.hidden) renderOverview();
+    });
   }
 
   const productPage = $('productDetailPage');
@@ -1532,22 +1557,28 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     }
     for (const panel of productPage.querySelectorAll('[data-panel]')) panel.hidden = panel.dataset.panel !== id;
   }
-  function renderProductPage(key) {
+  function renderProductPage(key, options = {}) {
     if (!productPage) return false;
-    const f = findProductByKey(key) || findProductByKey("catalog:" + key) || data.find(item => String(item.id) === String(key).replace(/^catalog:/, ""));
+    const resolved = window.MeloraKeys?.resolve(key);
+    const f = resolved ? data.find(item => item.id === resolved.id) : null;
     const body = $('productPageBody');
     if (!f) {
       body.innerHTML = '<div class="product-missing"><h1 tabindex="-1" id="productPageTitle">' + esc(t('productNotFound') || 'Продукт не найден') + '</h1><p>' + esc(t('productNotFoundHint') || 'Проверьте ссылку или вернитесь в каталог.') + '</p><button type="button" class="btn" data-page-catalog>' + esc(t('backToCatalog')) + '</button></div>';
       return false;
     }
-    productPageKey = key;
+    const previousTab = options.tab || productPage.querySelector('.product-tab[aria-selected="true"]')?.dataset.tab || 'overview';
+    productPageKey = resolved.key;
     body.innerHTML = productPageMarkup(f);
-    productPage.querySelector('#productPageTitle')?.focus({ preventScroll: true });
+    if (previousTab !== 'overview') selectProductTab(previousTab);
+    if (options.focus) productPage.querySelector(options.focus)?.focus({ preventScroll: true });
+    else if (options.focusTitle !== false) productPage.querySelector('#productPageTitle')?.focus({ preventScroll: true });
     return true;
   }
   function openProductPage(key, options = {}) {
     if (!productPage) return;
-    if (!main.hidden) { try { saveCatalogState(key.includes(":") ? key : "catalog:" + key); } catch {} }
+    const resolvedKey = window.MeloraKeys?.resolve(key);
+    const canonicalKey = resolvedKey ? resolvedKey.key : key;
+    if (!main.hidden) { try { saveCatalogState(canonicalKey); } catch {} }
     setDrawer(false);
     if (teaPage) teaPage.hidden = true;
     if (recipesPage) recipesPage.hidden = true;
@@ -1557,9 +1588,9 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     footer.hidden = true;
     productPage.hidden = false;
     document.body.dataset.workspaceView = 'product';
-    renderProductPage(key);
+    if (renderProductPage(canonicalKey) && resolvedKey) window.MeloraOverview?.remember(canonicalKey);
     window.scrollTo({ top: 0, behavior: 'instant' });
-    if (!options.keepHash) history.pushState(null, '', '#product/' + encodeURIComponent(key));
+    if (!options.keepHash) history.pushState(null, '', '#product/' + encodeURIComponent(canonicalKey));
     window.dispatchEvent(new CustomEvent('meloralab:route', { detail: 'products' }));
   }
   function closeProductPage() {
@@ -1574,9 +1605,9 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       const tab = event.target.closest('[data-tab]');
       if (tab) { selectProductTab(tab.dataset.tab); tab.focus(); return; }
       const fav = event.target.closest('[data-favorite-key]');
-      if (fav) { event.preventDefault(); const f = findProductByKey("catalog:" + productPageKey) || findProductByKey(productPageKey); if (f) { toggleFavoriteEntry(f); } renderProductPage(productPageKey); return; }
+      if (fav) { event.preventDefault(); const f = findProductByKey(productPageKey); if (f) toggleFavoriteEntry(f); renderProductPage(productPageKey, { focus: '.product-actions [data-favorite-key]' }); return; }
       const cmp = event.target.closest('[data-compare-id]');
-      if (cmp) { comparison.change(cmp.dataset.compareId); const f = findProductByKey(productPageKey); if (f) renderProductPage(productPageKey); return; }
+      if (cmp) { comparison.change(cmp.dataset.compareId); renderProductPage(productPageKey, { focus: '.product-actions [data-compare-id]' }); return; }
       if (event.target.closest('[data-product-portion]')) { const f = findProductByKey(productPageKey); if (f) openCalculator({ productId: f.id, grams: 100, trigger: event.target }); }
     });
     productPage.addEventListener('keydown', event => {
@@ -1596,19 +1627,22 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     if (hash.startsWith('#product/')) {
       let key = '';
       try { key = decodeURIComponent(hash.slice('#product/'.length)); } catch { key = ''; }
-      if (productPage) {
-        productPage.hidden = false;
-        renderProductPage(key);
-        window.scrollTo({ top: 0, behavior: 'instant' });
-      }
+      if (!productPage) return;
+      const resolved = window.MeloraKeys?.resolve(key);
+      const exists = resolved && data.some(item => item.id === resolved.id);
+      if (exists && !productPage.hidden && productPageKey === resolved.key) return;
+      if (productPage.hidden) openProductPage(key, { keepHash: true });
+      else renderProductPage(key, { focusTitle: false });
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (exists) history.replaceState(null, '', '#product/' + encodeURIComponent(resolved.key));
       return;
     }
     if (productPage) productPage.hidden = true;
-    if (hash === '#catalog' || hash === '#label' || hash === '#about') {
-      if (main.hidden) showProducts();
-      return;
-    }
-    if (!hash || hash === '#home') { if (typeof showOverview === 'function') showOverview(); }
+    if (hash === '#catalog' || hash === '#label' || hash === '#about') { if (main.hidden) showProducts(); return; }
+    if (hash === '#diary') { if (diaryPage.hidden) openDiary(); return; }
+    if (hash === '#recipes') { if (recipesPage.hidden) showRecipes(); return; }
+    if (hash === '#tea') { if (teaPage.hidden) openTea(); return; }
+    if (!hash || hash === '#home') { if (overviewPage && overviewPage.hidden) showOverview(); }
   }
   window.addEventListener('hashchange', routeFromHash);
   window.MeloraProductPage = { open: openProductPage, close: closeProductPage, route: routeFromHash };
@@ -1623,7 +1657,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     if (target.closest('#mobileMoreBtn')) { event.preventDefault(); toggleMore(); return; }
     if (target.closest('#mobileAccountBtn')) { event.preventDefault(); toggleMore(false); $('accountBtn').click(); return; }
     if (target.closest('#navFavorites')) { event.preventDefault(); showCatalog(); if (!favoritesOnly) setCatalogFilters(activeCat, true); $('catalog').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); history.replaceState(null, '', '#catalog'); return; }
-    if (target.closest('.brand[href="#home"]')) { event.preventDefault(); clearCatalogReturnState(); showCatalog(false); history.replaceState(null, '', '#home'); window.scrollTo({ top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); return; }
+    if (target.closest('.brand[href="#home"]')) { event.preventDefault(); clearCatalogReturnState(); showOverview(); return; }
     if (target.closest('[data-open-notebook]')) { event.preventDefault(); openDiary({ notebook: true }); return; }
     if (target.closest('#calculatorOpenDiary')) { event.preventDefault(); openDiary({ day: savedPortion?.day }); return; }
     if (target.closest('[data-open-diary]')) { event.preventDefault(); openDiary(); return; }
