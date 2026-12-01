@@ -54,3 +54,7 @@ GitHub Pages публикует ветку `main` из корня репозит
 Подробности процесса — в `docs/development/` и `docs/workspace-ux-v2-report.md`.
 
 Стабилизация Workspace описана в [итоговом аудите](docs/final-stability-audit.md).
+
+## Синхронизация рецептур
+
+По умолчанию выключена. Включается явно в консоли браузера: `localStorage.setItem("melora-dishes-sync-v1", "1")`. Требует применённой миграции `supabase/migrations/20261201_user_dishes.sql`. Подробности и порядок безопасного включения — [docs/recipe-sync-report.md](docs/recipe-sync-report.md).

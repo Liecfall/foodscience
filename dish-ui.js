@@ -413,6 +413,7 @@
     }
 
     function notifyChanged() { root.dispatchEvent(new Event("meloralab:dishes-changed")); }
+    root.addEventListener("meloralab:account-data-loaded", () => { if (builder.hidden) renderList(); });
 
     form.addEventListener("input", event => {
       if (event.target.hasAttribute("data-dish-field") || event.target === form.elements.portionMode) updatePreview();
@@ -490,6 +491,7 @@
     document.getElementById("dishUndo").addEventListener("click", () => {
       try {
         const restored = store.restore();
+        if (restored && root.MeloraDishSync) (() => { const scope = root.MeloralabAccountSync?.getState?.().scope || "guest"; const revision = root.MeloraDishSync.revisionFor(storage, scope, restored.id); if (revision) root.MeloraDishSync.markRestore(storage, scope, restored.id, revision); })();
         renderList();
         if (restored) notifyChanged();
         if (restored) {

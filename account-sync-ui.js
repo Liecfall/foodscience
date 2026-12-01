@@ -3,16 +3,16 @@
 
   const copy = {
     ru: {
-      labels: { local: "На устройстве", pending: "Ожидает отправки", synced: "В аккаунте", error: "Ошибка", conflict: "Конфликт версий" },
+      labels: { local: "На устройстве", pending: "Ожидает отправки", synced: "В аккаунте", unavailable: "Облачное хранилище недоступно", error: "Ошибка", conflict: "Конфликт версий" },
       details: {
         local: "Без входа записи сохраняются только в этом браузере. Войди, чтобы переносить их между устройствами.",
         pending: "Данные остаются в этом браузере до подтверждения синхронизации.",
         synced: "Данные сохранены в аккаунте.",
         error: "Синхронизация не завершилась. Сохранённые данные остались в этом браузере.",
-        conflict: "Обе версии доступны ниже. Выбери, какую оставить."
+        conflict: "Обе версии доступны ниже. Выбери, какую оставить.", unavailable: "Рецептуры останутся на этом устройстве, пока таблица недоступна."
       },
       localNoteError: "Не удалось сохранить изменения в браузере. Текст пока остаётся в поле.",
-      types: { diary: "Запись дневника", notes: "Блокнот", settings: "Цель калорий", favorites: "Избранное" },
+      types: { diary: "Запись дневника", notes: "Блокнот", settings: "Цель калорий", favorites: "Избранное", dishes: "Блюдо" },
       meals: { breakfast: "Завтрак", lunch: "Обед", dinner: "Ужин", snack: "Перекус" },
       device: "На устройстве", account: "В аккаунте", fromDevice: "Оставить с устройства", fromAccount: "Оставить из аккаунта",
       different: "Версии на устройстве и в аккаунте различаются.", review: "Посмотреть версии",
@@ -26,16 +26,16 @@
       error: "Выбор не удалось подтвердить. Сохранённые версии можно сравнить снова."
     },
     de: {
-      labels: { local: "Auf diesem Gerät", pending: "Übertragung ausstehend", synced: "Im Konto", error: "Fehler", conflict: "Versionskonflikt" },
+      labels: { local: "Auf diesem Gerät", pending: "Übertragung ausstehend", synced: "Im Konto", unavailable: "Cloud-Speicher nicht verfügbar", error: "Fehler", conflict: "Versionskonflikt" },
       details: {
         local: "Ohne Anmeldung werden Einträge nur in diesem Browser gespeichert. Melde dich an, um sie zwischen Geräten zu übertragen.",
         pending: "Die Daten bleiben in diesem Browser, bis die Synchronisierung bestätigt ist.",
         synced: "Die Daten wurden im Konto gespeichert.",
         error: "Die Synchronisierung ist fehlgeschlagen. Gespeicherte Daten bleiben in diesem Browser.",
-        conflict: "Beide Versionen stehen unten. Wähle, welche du behalten möchtest."
+        conflict: "Beide Versionen stehen unten. Wähle, welche du behalten möchtest.", unavailable: "Gerichte bleiben auf diesem Gerät, bis die Tabelle verfügbar ist."
       },
       localNoteError: "Die Änderungen konnten nicht im Browser gespeichert werden. Der Text steht noch im Eingabefeld.",
-      types: { diary: "Tagebucheintrag", notes: "Notizbuch", settings: "Kalorienziel", favorites: "Favoriten" },
+      types: { diary: "Tagebucheintrag", notes: "Notizbuch", settings: "Kalorienziel", favorites: "Favoriten", dishes: "Gericht" },
       meals: { breakfast: "Frühstück", lunch: "Mittagessen", dinner: "Abendessen", snack: "Snack" },
       device: "Auf diesem Gerät", account: "Im Konto", fromDevice: "Version vom Gerät behalten", fromAccount: "Version aus dem Konto behalten",
       different: "Die Versionen auf dem Gerät und im Konto unterscheiden sich.", review: "Versionen ansehen",
@@ -63,7 +63,7 @@
     const date = typeof value.day === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value.day) ? value.day : text.noDate;
     const nutrients = [value.p, value.fat, value.carb].map((metric, index) => text.macros[index] + ": " + number(metric, text.grams, language));
     const meal = Object.hasOwn(text.meals, value.meal) ? text.meals[value.meal] : text.noMeal;
-    return [value.name || text.types.diary,
+    return [value.name || text.types[dataset] || text.types.diary,
       number(value.grams, text.grams, language) + " · " + number(value.kcal, text.kcal, language),
       date + " · " + meal, nutrients.join(" · ")].join("\n");
   }

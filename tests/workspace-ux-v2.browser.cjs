@@ -332,3 +332,94 @@ test("dashboard favorites update after removal and create dish opens the editor"
     assert.equal(await page.locator("#dishBuilder").evaluate(node => node.hidden), false);
   });
 });
+
+test("history keeps 12 entries and shows 6 tiles", async () => {
+  await browse({ viewport: { width: 1280, height: 900 } }, async page => {
+    await page.evaluate(() => sessionStorage.removeItem("melora-recent-views-v1"));
+    const keys = await page.evaluate(() => [...document.querySelectorAll("#products [data-product-key]")].slice(0, 13).map(node => node.dataset.productKey));
+    assert.equal(keys.length, 13);
+    for (const key of keys) {
+      await page.evaluate(value => window.MeloraProductPage.open(value), key);
+      await page.waitForTimeout(120);
+    }
+    await page.evaluate(() => window.MeloralabNavigation.showOverview());
+    await page.waitForTimeout(400);
+    const stored = await page.evaluate(() => JSON.parse(sessionStorage.getItem("melora-recent-views-v1") || "[]"));
+    assert.equal(stored.length, 12);
+    assert.equal(await page.locator("#overviewRecent .overview-tile").count(), 6);
+  });
+});
+
+test("history survives reload and resets when the account scope changes", async () => {
+  await browse({ viewport: { width: 1280, height: 900 } }, async page => {
+    await page.evaluate(() => sessionStorage.removeItem("melora-recent-views-v1"));
+    for (const id of ["chicken", "egg", "salmon"]) {
+      await page.evaluate(key => window.MeloraProductPage.open(key), id);
+      await page.waitForTimeout(120);
+    }
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await page.waitForTimeout(600);
+    await page.evaluate(() => window.MeloralabNavigation.showOverview());
+    await page.waitForTimeout(300);
+    assert.equal(await page.locator("#overviewRecent .overview-tile").count(), 3);
+
+    await page.evaluate(() => { window.MeloralabAccountSync = { getState: () => ({ scope: "profile-a" }) }; });
+    await page.evaluate(() => window.MeloralabNavigation.showOverview());
+    await page.waitForTimeout(300);
+    await page.evaluate(() => {
+      window.MeloralabAccountSync = { getState: () => ({ scope: "profile-b" }) };
+      window.dispatchEvent(new Event("meloralab:account-data-loaded"));
+    });
+    await page.waitForTimeout(400);
+    const stored = await page.evaluate(() => sessionStorage.getItem("melora-recent-views-v1"));
+    assert.ok(!stored || JSON.parse(stored).length === 0);
+    assert.equal(await page.locator("#overviewRecent .overview-tile").count(), 0);
+  });
+});
+
+test("auth callback hash is ignored by the router", async () => {
+  await browse({ viewport: { width: 1280, height: 900 } }, async page => {
+    await go(page, "/#product/chicken");
+    assert.equal(await page.locator("#productDetailPage").evaluate(node => node.hidden), false);
+    await page.evaluate(() => { location.hash = "#access_token=test-token&type=recovery"; });
+    await page.waitForTimeout(400);
+    assert.equal(await page.evaluate(() => location.hash), "#access_token=test-token&type=recovery");
+    assert.equal(await page.locator("#productDetailPage").evaluate(node => node.hidden), false);
+  });
+});
+
+test("closing tea returns to the catalogue with the matching url and navigation", async () => {
+  await browse({ viewport: { width: 1280, height: 900 } }, async page => {
+    await go(page, "/#tea");
+    await page.waitForTimeout(400);
+    await page.locator("#teaBack").click();
+    await page.waitForTimeout(500);
+    assert.equal(await page.evaluate(() => location.hash), "#catalog");
+    assert.equal(await page.locator("#home").evaluate(node => node.hidden), false);
+    const active = await page.locator('#workspaceSidebar [data-workspace="products"]').evaluate(node => node.getAttribute("aria-current") === "page" || node.classList.contains("active"));
+    assert.equal(active, true);
+  });
+});
+
+test("recipe sync status is hidden by default and follows sync events", async () => {
+  await browse({ viewport: { width: 1280, height: 900 } }, async page => {
+    await page.locator('#workspaceSidebar .workspace-link[data-workspace="recipes"]').click();
+    await page.waitForTimeout(300);
+    const before = await page.locator("#dishSyncStatus").evaluate(node => ({ hidden: node.hidden, text: node.textContent }));
+    assert.equal(before.hidden, true);
+    await page.evaluate(() => {
+      localStorage.setItem("melora-dishes-sync-v1", "1");
+      window.dispatchEvent(new CustomEvent("meloralab:sync-state", { detail: { datasets: { dishes: "synced" }, conflicts: [] } }));
+    });
+    await page.waitForTimeout(200);
+    assert.equal(await page.locator("#dishSyncStatus").evaluate(node => node.hidden), false);
+    assert.match(await page.locator("#dishSyncStatus").innerText(), /Сохранено в аккаунте/);
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("meloralab:sync-state", { detail: { datasets: { dishes: "conflict" }, conflicts: [] } })));
+    await page.waitForTimeout(200);
+    assert.match(await page.locator("#dishSyncStatus").innerText(), /Требуется разрешить конфликт/);
+    await page.locator('#workspaceSidebar .workspace-link[data-workspace="language"]').click();
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("meloralab:sync-state", { detail: { datasets: { dishes: "conflict" }, conflicts: [] } })));
+    await page.waitForTimeout(300);
+    assert.match(await page.locator("#dishSyncStatus").innerText(), /Konflikt/);
+  });
+});

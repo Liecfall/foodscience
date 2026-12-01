@@ -1405,7 +1405,8 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   function closeTea() {
     if (!teaPage) return;
     teaPage.hidden = true;
-    if (teaReturn === 'diary') showDiary(); else showCatalog();
+    if (teaReturn === 'diary') showDiary();
+    else { showCatalog(); setRoute('#catalog'); }
   }
 
 
@@ -1519,6 +1520,18 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       syncOverviewScope();
       if (productPage && !productPage.hidden) renderProductPage(location.hash.slice('#product/'.length), { focusTitle: false });
       if (!overviewPage.hidden) renderOverview();
+    });
+    window.addEventListener('meloralab:sync-state', event => {
+      const node = $('dishSyncStatus');
+      if (!node) return;
+      const mode = event.detail?.datasets?.dishes;
+      if (!mode) { node.hidden = true; node.textContent = ''; return; }
+      const labels = lang === 'de'
+        ? { local: 'Auf diesem Gerät gespeichert', pending: 'Wird synchronisiert', synced: 'Im Konto gespeichert', unavailable: 'Cloud-Speicher nicht verfügbar', error: 'Synchronisierung fehlgeschlagen', conflict: 'Konflikt auflösen' }
+        : { local: 'Сохранено на устройстве', pending: 'Синхронизация', synced: 'Сохранено в аккаунте', unavailable: 'Облачное хранилище недоступно', error: 'Не удалось синхронизировать', conflict: 'Требуется разрешить конфликт' };
+      node.hidden = false;
+      node.dataset.status = mode;
+      node.textContent = labels[mode] || labels.local;
     });
     for (const event of ['meloralab:favorites-changed', 'meloralab:dishes-changed']) {
       window.addEventListener(event, () => { if (!overviewPage.hidden) renderOverview(); });
@@ -1655,6 +1668,8 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       if (exists) history.replaceState(null, '', '#product/' + encodeURIComponent(resolved.key));
       return;
     }
+    const knownRoute = hash === '#catalog' || hash === '#label' || hash === '#about' || hash === '#diary' || hash === '#recipes' || hash === '#tea' || hash === '#home' || hash === '';
+    if (!knownRoute) return;
     if (productPage) productPage.hidden = true;
     if (hash === '#catalog' || hash === '#label' || hash === '#about') {
       if (main.hidden) showCatalog();
