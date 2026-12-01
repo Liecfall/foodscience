@@ -49,15 +49,15 @@
 
 ## 5. Draft Pull Request
 
-**Draft PR не создан автоматически:** в среде отсутствует `gh` и авторизованный GitHub API-токен. Ветка `release/melora-v2` опубликована; PR создаётся по ссылке:
+**Draft Pull Request создан:** https://github.com/Liecfall/foodscience/pull/3
 
-https://github.com/Liecfall/foodscience/compare/main...release/melora-v2
-
-Готовое описание PR: `docs/pull-request-c4.3.md`.
+- base: `main`
+- compare: `release/melora-v2`
+- draft: true
+- описание PR: `docs/pull-request-c4.3.md`.
 
 ## 6. Ограничения
 
-- Draft PR требует ручного создания (нет auth).
 - Потери нутриентов при термообработке не моделируются.
 - Аллергенные статусы — пользовательские отметки, не юридическая маркировка.
 - Сравнение доступно только с сохранёнными рецептурами.
