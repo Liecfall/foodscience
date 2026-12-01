@@ -323,11 +323,17 @@
             draftKey,
             scope,
             onScaleCopy: scaled => {
-              const savedCopy = store.save({ ...scaled, id: undefined });
-              renderList();
-              report(builderStatus, "copyCreated");
-              updatePreview();
-              return savedCopy;
+              const built = logic.buildRecipe({ ...scaled, id: undefined });
+              if (!built.recipe) return { error: "limits" };
+              try {
+                const savedCopy = store.save({ ...scaled, id: undefined });
+                renderList();
+                report(builderStatus, "copyCreated");
+                updatePreview();
+                return { saved: savedCopy };
+              } catch (error) {
+                return { error: "save" };
+              }
             }
           });
         } else {
@@ -366,6 +372,8 @@
 
     function close(restoreFocus = false) {
       if (builder.hidden) return;
+      if (root.MeloraRecipeIntelligenceUI && draftKey) root.MeloraRecipeIntelligenceUI.onCancel(scope, draftKey);
+      draftKey = null;
       builder.hidden = true;
       listView.hidden = false;
       if (restoreFocus) {
@@ -468,6 +476,8 @@
       }
       try {
         const saved = store.save({ ...recipe, id: editId });
+        if (root.MeloraRecipeIntelligenceUI && draftKey) root.MeloraRecipeIntelligenceUI.onSaved(scope, draftKey, saved.id);
+        draftKey = null;
         editId = saved.id;
         renderList();
         notifyChanged();

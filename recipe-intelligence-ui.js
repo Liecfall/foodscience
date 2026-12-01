@@ -3,7 +3,7 @@
   "use strict";
   var RI = root.MeloraRecipeIntelligence;
   var ALLERGEN_KEY = "melora-recipe-allergens-v2";
-  var state = { tab: "composition", compareId: "", scaleMode: "mass", scaleBasis: "output", scaleValue: "", lastRecipeKey: "" };
+  var state = { tab: "composition", compareId: "", scaleMode: "mass", scaleBasis: "output", scaleValue: "", scaleError: "", lastRecipeKey: "" };
   var I18N = {
     ru: {
       tabs: { composition: "Состав", nutrients: "Нутриенты", allergens: "Аллергены", scaling: "Масштабирование", compare: "Сравнение" },
@@ -112,8 +112,8 @@
   function scaling(ctx) {
     var a = ctx.analysis;
     if (state.lastRecipeKey !== storageKey(ctx)) { state.lastRecipeKey = storageKey(ctx); state.scaleValue = defaultScaleValue(ctx); }
-    var value = state.scaleValue === "" ? defaultScaleValue(ctx) : state.scaleValue;
-    var preview = "", error = "";
+    var value = state.scaleValue;
+    var preview = "", error = state.scaleError || ctx.scaleError || "";
     try {
       var numeric = Number(String(value).replace(",", "."));
       if (!Number.isFinite(numeric) || numeric <= 0) error = text("invalid");
@@ -136,11 +136,12 @@
 
   function compare(ctx) {
     var a = ctx.analysis;
+    if (state.compareId && state.compareId === ctx.recipeId) state.compareId = "";
     var options = (ctx.saved || []).filter(function (entry) { return entry.recipe.id !== ctx.recipeId; }).map(function (entry) {
       return '<option value="' + esc(entry.recipe.id) + '"' + (state.compareId === entry.recipe.id ? " selected" : "") + ">" + esc(entry.recipe.ru) + "</option>";
     }).join("");
     if (!options) return '<p class="ri-note">' + esc(text("none")) + "</p>";
-    var other = (ctx.saved || []).find(function (entry) { return entry.recipe.id === state.compareId; });
+    var other = (ctx.saved || []).find(function (entry) { return entry.recipe.id === state.compareId && entry.recipe.id !== ctx.recipeId; });
     var body = "";
     if (other) {
       var rows = RI.compare(a, other.analysis);
@@ -174,11 +175,13 @@
     if (event.target.matches && event.target.matches("[data-allergen]")) { setAllergen(ctx, event.target.getAttribute("data-allergen"), event.target.value); return; }
     if (event.target.matches && event.target.matches("[data-scale-mode]")) {
       state.scaleMode = event.target.value;
+      state.scaleError = "";
       state.scaleValue = defaultScaleValue(ctx);
       render(container, ctx); return;
     }
     if (event.target.matches && event.target.matches("[data-scale-basis]")) {
       state.scaleBasis = event.target.value;
+      state.scaleError = "";
       if (state.scaleMode === "mass") state.scaleValue = defaultScaleValue(ctx);
       render(container, ctx); return;
     }
@@ -187,8 +190,11 @@
     if (copy && !copy.disabled) {
       var scaled = ctx.previewScaled;
       if (!scaled) return;
+      var result = ctx.onScaleCopy(scaled);
+      if (result && result.error) { var message = result.error === "limits" ? text("limitsError") : text("saveError"); state.scaleError = message; ctx.scaleError = message; render(container, ctx); return; }
+      state.scaleError = "";
+      ctx.scaleError = "";
       state.tab = "composition";
-      ctx.onScaleCopy(scaled);
     }
   }
   document.addEventListener("click", handle);
@@ -198,7 +204,11 @@
     state.scaleValue = event.target.value;
     var container = document.getElementById("dishIntelligence");
     var ctx = root.MeloraRecipeIntelligenceUI.context;
-    if (container && ctx) render(container, ctx);
+    if (container && ctx) {
+      render(container, ctx);
+      var field = container.querySelector("[data-scale-value]");
+      if (field) { field.focus(); field.setSelectionRange(field.value.length, field.value.length); }
+    }
   });
   document.addEventListener("click", function (event) {
     if (event.target.closest && event.target.closest('[data-workspace="language"]')) {
