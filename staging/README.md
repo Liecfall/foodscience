@@ -154,20 +154,26 @@ powershell -NoProfile -ExecutionPolicy Bypass -File staging/run-rls-checks.ps1 `
 
 ## 8. Автоматическая проверка двух браузерных профилей
 
-Скрипт `staging/two-profile-sync.cjs` открывает один и тот же аккаунт A в двух независимых контекстах Playwright и проверяет: создание, редактирование, удаление, восстановление и изоляцию от аккаунта B.
+Скрипт `staging/two-profile-sync.cjs` проверяет один аккаунт в двух независимых контекстах Playwright: создание, редактирование, offline-изменение, конфликт, удаление и восстановление.
 
-Требования: Playwright и Chrome, staging-проект, тестовые аккаунты.
+Перед отправкой токенов скрипт:
+
+1. читает доверенные `staging/production-target.json` и `staging/staging-target.json`;
+2. отказывается работать без согласованного staging-target;
+3. проверяет `supabase-config.js` тестового сайта — проект должен совпадать с согласованным staging и не быть production;
+4. только после этого логинится и передаёт сессию в профили.
+
+Требования: Playwright и Chrome, staging-проект, аккаунты A (и B для изоляции).
 
 ```powershell
 $env:STAGING_URL="https://<staging-site>"
-$env:SUPABASE_URL="https://<staging-ref>.supabase.co"
-$env:SUPABASE_ANON_KEY="<publishable-key>"
+$env:SUPABASE_ANON_KEY="<staging-publishable-key>"
 $env:EMAIL_A="<email-a>"; $env:PASSWORD_A="<password-a>"
 $env:EMAIL_B="<email-b>"; $env:PASSWORD_B="<password-b>"
 $env:NODE_PATH="C:\Users\chill zone\Desktop\codex.work\.tools\pw\node_modules"
 node staging/two-profile-sync.cjs
 ```
 
-Скрипт отказывается работать, если `SUPABASE_URL` указывает на production (`avgvvekorkdgwswrchxuf`). Пароли читаются из переменных окружения и не печатаются.
+Повторная синхронизация выполняется через существующий интерфейс: кнопка аккаунта `#accountBtn` → «Синхронизировать» `#accountSync`. Конфликт разрешается кнопкой в панели `#syncConflicts`. Offline моделируется `context.setOffline(true/false)`.
 
-Сценарии: пустое состояние → создание → редактирование → удаление → восстановление; при заданном B — проверка, что B не видит рецептуру A.
+Пароли читаются из env и не печатаются. Production и неутверждённые проекты отклоняются до логина.

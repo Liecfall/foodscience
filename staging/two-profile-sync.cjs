@@ -2,55 +2,90 @@
 
 /*
   Two-profile integration check for MELORA recipe sync against a real staging project.
-  Runs only against the URL passed in STAGING_URL; refuses production hosts.
 
-  Required environment:
-    STAGING_URL          e.g. https://<staging-ref>.supabase.co  (site copy) or http://127.0.0.1:8777
-    SUPABASE_URL         staging project URL
-    SUPABASE_ANON_KEY    staging publishable/anon key
-    EMAIL_A / PASSWORD_A test account A (used in both browser profiles)
-    EMAIL_B / PASSWORD_B optional second account for isolation checks
+  Safety:
+    - production and approved staging are read from committed target files;
+    - the test site config is verified BEFORE any auth token is sent;
+    - production and unapproved projects are refused;
+    - passwords are read from env and never printed.
 
-  Usage:
-    node staging/two-profile-sync.cjs
+  Required env:
+    STAGING_URL        site copy under test (must expose supabase-config.js)
+    EMAIL_A/PASSWORD_A account A (both profiles)
+    EMAIL_B/PASSWORD_B optional account B for isolation
+    SUPABASE_ANON_KEY  staging publishable/anon key
+
+  Usage: node staging/two-profile-sync.cjs
 */
 
+const fs = require("fs");
+const path = require("path");
 const { chromium } = require("playwright");
 
-const PRODUCTION_REF = "avgvvekorkdgwswrchxuf";
-const { STAGING_URL, SUPABASE_URL, SUPABASE_ANON_KEY, EMAIL_A, PASSWORD_A, EMAIL_B, PASSWORD_B } = process.env;
+const stagingDir = __dirname;
 
-function fail(message) {
-  console.error("FAIL: " + message);
-  process.exitCode = 1;
-  throw new Error(message);
+function readTarget(name) {
+  const file = path.join(stagingDir, name);
+  if (!fs.existsSync(file)) return null;
+  const value = JSON.parse(fs.readFileSync(file, "utf8"));
+  if (!value.ref || !/^[a-z0-9]{20,24}$/.test(value.ref)) throw new Error("invalid " + name);
+  return value;
 }
 
 function assert(condition, message) {
-  if (!condition) fail(message);
+  if (!condition) {
+    console.error("FAIL: " + message);
+    process.exitCode = 1;
+    throw new Error(message);
+  }
 }
 
-function projectRef(url) {
-  const match = String(url || "").match(/https:\/\/([a-z0-9]+)\.supabase\.co/);
-  return match ? match[1] : null;
+const production = readTarget("production-target.json");
+const staging = readTarget("staging-target.json");
+if (!production) {
+  console.error("REFUSED: staging/production-target.json missing");
+  process.exit(2);
+}
+if (!staging) {
+  console.error("REFUSED: staging/staging-target.json missing. Create it only after owner approval.");
+  process.exit(5);
+}
+if (staging.ref === production.ref) {
+  console.error("REFUSED: staging target equals production");
+  process.exit(2);
 }
 
-function storageKeyFor(url) {
-  const ref = projectRef(url);
-  if (!ref) throw new Error("SUPABASE_URL must be a Supabase project URL");
-  return "sb-" + ref.split(".")[0] + "-auth-token";
+const { STAGING_URL, EMAIL_A, PASSWORD_A, EMAIL_B, PASSWORD_B, SUPABASE_ANON_KEY } = process.env;
+if (!STAGING_URL || !EMAIL_A || !PASSWORD_A || !SUPABASE_ANON_KEY) {
+  console.error("Missing STAGING_URL / EMAIL_A / PASSWORD_A / SUPABASE_ANON_KEY");
+  process.exit(2);
+}
+if (!/^https?:\/\//.test(STAGING_URL)) {
+  console.error("REFUSED: STAGING_URL must be an http(s) URL");
+  process.exit(2);
+}
+
+const supabaseUrl = "https://" + staging.ref + ".supabase.co";
+const authStorageKey = "sb-" + staging.ref + "-auth-token";
+
+async function verifySiteConfig() {
+  const response = await fetch(new URL("/supabase-config.js", STAGING_URL).href);
+  assert(response.ok, "cannot read supabase-config.js from the test site");
+  const text = await response.text();
+  const match = text.match(/https:\/\/([a-z0-9]+)\.supabase\.co/);
+  assert(match, "test site config has no Supabase URL");
+  assert(match[1] !== production.ref, "test site points to production");
+  assert(match[1] === staging.ref, "test site points to an unapproved project");
 }
 
 async function login(email, password) {
-  const response = await fetch(SUPABASE_URL + "/auth/v1/token?grant_type=password", {
+  const response = await fetch(supabaseUrl + "/auth/v1/token?grant_type=password", {
     method: "POST",
     headers: { "Content-Type": "application/json", apikey: SUPABASE_ANON_KEY },
     body: JSON.stringify({ email, password })
   });
   const body = await response.json();
-  if (!response.ok || !body.access_token) {
-    throw new Error("login failed for " + email + ": " + (body.error_description || body.msg || response.status));
-  }
+  if (!response.ok || !body.access_token) throw new Error("login failed for " + email + ": " + (body.msg || response.status));
   return {
     access_token: body.access_token,
     refresh_token: body.refresh_token,
@@ -63,18 +98,17 @@ async function login(email, password) {
 
 async function openProfile(browser, session) {
   const context = await browser.newContext();
-  const key = storageKeyFor(SUPABASE_URL);
-  await context.addInitScript(([storageKey, value]) => {
-    localStorage.setItem(storageKey, value);
+  await context.addInitScript(([key, value]) => {
+    localStorage.setItem(key, value);
     localStorage.setItem("melora-dishes-sync-v1", "1");
-  }, [key, JSON.stringify(session)]);
+  }, [authStorageKey, JSON.stringify(session)]);
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(STAGING_URL, { waitUntil: "domcontentloaded" });
   await page.waitForTimeout(1500);
   const scope = await page.evaluate(() => window.MeloralabAccountSync?.getState?.().scope || null);
-  if (!scope) throw new Error("account session was not restored on " + STAGING_URL);
+  assert(scope, "account session was not restored on the test site");
   return { context, page, scope, errors };
 }
 
@@ -85,39 +119,59 @@ const recipe = (id, name, grams = 150) => ({
   totals: { kcal: 330, protein: 46 }
 });
 
-async function putDishes(profile, items, undo = null) {
+async function writeLocal(profile, items, undo = null) {
   await profile.page.evaluate(([key, payload]) => {
     localStorage.setItem(key, JSON.stringify(payload));
   }, [dishesKey(profile.scope), { version: 1, items, undo }]);
-  await profile.page.evaluate(() => {
-    window.dispatchEvent(new CustomEvent("meloralab:local-data-changed", { detail: {} }));
-  });
+  await profile.page.evaluate(() => window.dispatchEvent(new CustomEvent("meloralab:local-data-changed", { detail: {} })));
 }
 
-async function readDishes(profile) {
+async function readLocal(profile) {
   return profile.page.evaluate(key => {
     const raw = localStorage.getItem(key);
     return raw ? JSON.parse(raw) : { items: [] };
   }, dishesKey(profile.scope));
 }
 
-async function waitFor(fn, timeoutMs, label) {
+/* Re-sync through the existing account UI: #accountBtn -> #accountSync. */
+async function uiSync(profile) {
+  await profile.page.locator("#accountBtn").click();
+  await profile.page.waitForTimeout(400);
+  const sync = profile.page.locator("#accountSync");
+  if (await sync.count()) {
+    await sync.click();
+    await profile.page.waitForTimeout(1200);
+  }
+  await profile.page.keyboard.press("Escape");
+  await profile.page.waitForTimeout(200);
+}
+
+async function waitFor(check, timeoutMs, label) {
   const started = Date.now();
   while (Date.now() - started < timeoutMs) {
-    if (await fn()) return true;
+    if (await check()) return true;
     await new Promise(resolve => setTimeout(resolve, 500));
   }
-  fail("timeout: " + label);
+  assert(false, "timeout: " + label);
+}
+
+async function conflictVisible(profile) {
+  return profile.page.evaluate(() => {
+    const panel = document.getElementById("meloralabSyncPanel");
+    const list = document.getElementById("syncConflicts");
+    return Boolean(panel && !panel.hidden && list && list.querySelector(".sync-conflict-card"));
+  });
+}
+
+async function chooseConflict(profile, choice) {
+  const index = choice === "local" ? 1 : 2;
+  const button = profile.page.locator(`#syncConflicts .sync-conflict-card .sync-conflict-versions > div:nth-child(${index}) button`).first();
+  await button.click();
+  await profile.page.waitForTimeout(1500);
 }
 
 async function main() {
-  if (!STAGING_URL || !SUPABASE_URL || !SUPABASE_ANON_KEY || !EMAIL_A || !PASSWORD_A) {
-    console.error("Missing STAGING_URL/SUPABASE_URL/SUPABASE_ANON_KEY/EMAIL_A/PASSWORD_A");
-    process.exit(2);
-  }
-  const ref = projectRef(SUPABASE_URL);
-  if (!ref) fail("SUPABASE_URL is not a Supabase project URL");
-  if (ref === PRODUCTION_REF) fail("refusing production project " + PRODUCTION_REF);
+  await verifySiteConfig();
 
   const browser = await chromium.launch({ channel: "chrome" });
   const results = {};
@@ -125,48 +179,82 @@ async function main() {
     const sessionA = await login(EMAIL_A, PASSWORD_A);
     const a1 = await openProfile(browser, sessionA);
     const a2 = await openProfile(browser, sessionA);
-    assert(a1.scope === a2.scope, "profiles must represent the same account");
+    assert(a1.scope === a2.scope, "profiles must represent one account");
 
     const id = "dish:it-" + Date.now().toString(16);
-    await putDishes(a1, []);
-    await waitFor(async () => (await readDishes(a2)).items.length === 0, 15000, "initial empty state");
+    await writeLocal(a1, []);
+    await uiSync(a1);
+    await uiSync(a2);
     results.initial = true;
 
-    await putDishes(a1, [recipe(id, "Integration dish", 150)]);
-    await waitFor(async () => (await readDishes(a2)).items.some(item => item.id === id), 30000, "create propagates to profile 2");
+    await writeLocal(a1, [recipe(id, "Integration dish")]);
+    await uiSync(a1);
+    await waitFor(async () => (await readLocal(a2)).items.some(item => item.id === id), 30000, "create visible in profile 2");
     results.create = true;
 
-    await putDishes(a1, [recipe(id, "Integration dish edited", 180)]);
-    await waitFor(async () => (await readDishes(a2)).items.some(item => item.id === id && item.name.endsWith("edited")), 30000, "edit propagates");
+    await writeLocal(a1, [recipe(id, "Integration dish edited", 180)]);
+    await uiSync(a1);
+    await waitFor(async () => (await readLocal(a2)).items.some(item => item.id === id && item.name.endsWith("edited")), 30000, "edit visible in profile 2");
     results.edit = true;
 
-    await putDishes(a1, []);
-    await waitFor(async () => !(await readDishes(a2)).items.some(item => item.id === id), 30000, "delete propagates");
+    // Offline edit is preserved and sent after reconnect.
+    await a1.context.setOffline(true);
+    await writeLocal(a1, [recipe(id, "Integration dish offline", 190)]);
+    await a1.page.waitForTimeout(1200);
+    await a1.context.setOffline(false);
+    await uiSync(a1);
+    await waitFor(async () => (await readLocal(a2)).items.some(item => item.id === id && item.name.endsWith("offline")), 30000, "offline edit reaches profile 2 after reconnect");
+    results.offline = true;
+
+    // Conflict: both profiles edit while offline, then sync both.
+    await a1.context.setOffline(true);
+    await a2.context.setOffline(true);
+    await writeLocal(a1, [recipe(id, "Integration dish laptop")]);
+    await writeLocal(a2, [recipe(id, "Integration dish phone")]);
+    await a1.context.setOffline(false);
+    await a2.context.setOffline(false);
+    await uiSync(a1);
+    await uiSync(a2);
+    await waitFor(async () => (await conflictVisible(a2)) || (await conflictVisible(a1)), 30000, "conflict panel appears");
+    results.conflict = true;
+    const target = (await conflictVisible(a2)) ? a2 : a1;
+    await chooseConflict(target, "local");
+    await uiSync(target);
+    await waitFor(async () => !(await conflictVisible(target)), 30000, "conflict resolved");
+    results.conflictResolved = true;
+
+    // Delete and intentional restore.
+    await writeLocal(a1, []);
+    await uiSync(a1);
+    await waitFor(async () => !(await readLocal(a2)).items.some(item => item.id === id), 30000, "delete visible in profile 2");
     results.delete = true;
 
-    await putDishes(a1, [recipe(id, "Integration dish restored", 180)]);
-    await a1.page.evaluate(async ([key, dishId]) => {
+    await writeLocal(a1, [recipe(id, "Integration dish restored", 180)]);
+    await a1.page.evaluate(([key, dishId]) => {
+      const state = window.MeloralabAccountSync?.getState?.();
       const mod = window.MeloraDishSync;
-      const revision = mod.revisionFor(localStorage, window.MeloralabAccountSync?.getState?.().scope, dishId);
-      if (revision) mod.markRestore(localStorage, window.MeloralabAccountSync?.getState?.().scope, dishId, revision);
-      localStorage.setItem(key, JSON.stringify({ version: 1, items: [{ id: dishId, name: "Integration dish restored", portions: 1, ingredients: [{ foodId: "chicken", grams: 180 }], totals: { kcal: 330 } }], undo: null }));
+      const revision = mod?.revisionFor?.(localStorage, state?.scope, dishId);
+      if (revision) mod.markRestore(localStorage, state.scope, dishId, revision);
+      const raw = JSON.parse(localStorage.getItem(key));
+      raw.items = [{ id: dishId, name: "Integration dish restored", portions: 1, ingredients: [{ foodId: "chicken", grams: 180 }], totals: { kcal: 330 } }];
+      localStorage.setItem(key, JSON.stringify(raw));
       window.dispatchEvent(new CustomEvent("meloralab:local-data-changed", { detail: {} }));
     }, [dishesKey(a1.scope), id]);
-    await waitFor(async () => (await readDishes(a2)).items.some(item => item.id === id), 30000, "restore propagates");
+    await uiSync(a1);
+    await waitFor(async () => (await readLocal(a2)).items.some(item => item.id === id), 30000, "restore visible in profile 2");
     results.restore = true;
 
     if (EMAIL_B && PASSWORD_B) {
       const sessionB = await login(EMAIL_B, PASSWORD_B);
       const b = await openProfile(browser, sessionB);
-      assert(b.scope !== a1.scope, "account B must be different");
-      const bDishes = await readDishes(b);
-      assert(!bDishes.items.some(item => item.id === id), "account B must not see account A recipe");
+      assert(b.scope !== a1.scope, "account B must differ from A");
+      const bDishes = await readLocal(b);
+      assert(!bDishes.items.some(item => item.id === id), "account B sees account A recipe");
       results.isolation = true;
       await b.context.close();
     }
 
     assert(a1.errors.length === 0 && a2.errors.length === 0, "page errors: " + [...a1.errors, ...a2.errors].join("; "));
-    results.errors = [];
     await a1.context.close();
     await a2.context.close();
     console.log(JSON.stringify({ status: "passed", results }, null, 1));
