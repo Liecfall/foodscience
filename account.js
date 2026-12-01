@@ -453,9 +453,17 @@
         }
       }
     }
+    const unique = [];
+    const seen = new Set();
+    for (const item of items) {
+      const key = item.dataset + ":" + (item.id ?? "");
+      if (seen.has(key)) continue;
+      seen.add(key);
+      unique.push(item);
+    }
     return {
       plan,
-      items: items.map(({dataset,id,local,remote,reason}) => ({
+      items: unique.map(({dataset,id,local,remote,reason}) => ({
         dataset,
         ...(id === undefined ? {} : {id}),
         ...(local === undefined ? {} : {local}),
@@ -538,6 +546,9 @@
     if (result && Object.prototype.hasOwnProperty.call(result, "dishes") && result.dishes) return result.dishes.merged || [];
     try { return window.MeloraDishSync.parse(localStorage.getItem(prefix(id)+dishesKey)).items; } catch { return []; }
   }
+  function confirmedDishes(cloud) {
+    return dishesEnabled() && dishesChecked && dishesAvailable && Array.isArray(cloud?.rows?.dishes) ? cloud.rows.dishes : null;
+  }
   async function synchronize(id,token) {
     const base = readBase(id), remote = await fetchCloud(id,token);
     const sent = readValues(id), before = preview(base,sent,remote,id), first = before.plan;
@@ -558,8 +569,11 @@
     const {plan:final,items} = preview(intended,rebasedValues,confirmed,id);
     if (items.length) conflict(id,items);
     if (dishesEnabled() && window.MeloraDishSync) {
-      window.MeloraDishSync.recordRevisions(localStorage, id, confirmed.rows.dishes || []);
-      window.MeloraDishSync.pruneRestores(localStorage, id, localDishesAfter(id, final.result), confirmed.rows.dishes || []);
+      const confirmedDishRows = confirmedDishes(confirmed);
+      if (confirmedDishRows) {
+        window.MeloraDishSync.recordRevisions(localStorage, id, confirmedDishRows);
+        window.MeloraDishSync.pruneRestores(localStorage, id, localDishesAfter(id, final.result), confirmedDishRows);
+      }
     }
     writeValues(id,final.result);
     writeBase(id,confirmed);
@@ -657,7 +671,7 @@
       } else {
         if (current.dataset === "dishes" && current.remote === undefined) setConflictValue(id,local,current,undefined);
         else setConflictValue(id,local,current,current.remote);
-        if (current.dataset === "dishes") window.MeloraDishSync?.pruneRestores(localStorage, id, readValues(id).dishes || [], (await fetchCloud(id,token)).rows.dishes || []);
+        if (current.dataset === "dishes") { const freshCloud = await fetchCloud(id,token); const rows = confirmedDishes(freshCloud); if (rows) window.MeloraDishSync?.pruneRestores(localStorage, id, readValues(id).dishes || [], rows); }
         changed();
       }
       rememberConflicts(id,items.filter(item=>item!==current));

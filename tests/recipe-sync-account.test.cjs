@@ -318,3 +318,34 @@ test("manual sync and account switch cancel pending retry timers", async () => {
   await run("api.onAuthChange({ id: 'b', email: 'b@example.test' })");
   assert.equal(run("timers.filter(item => !item.cancelled).length"), 0);
 });
+
+test("deduplicates repeated dish conflicts and continues after a choice", async () => {
+  const { run } = setup();
+  putDishes(run, [recipe("dish:aa", "Салат")]);
+  await run("api.syncNow()");
+  putDishes(run, [recipe("dish:aa", "Салат с авокадо")], null);
+  run('db.user_dishes[0].deleted_at = "2026-12-02T10:00:00.000000+00:00"; db.user_dishes[0].updated_at = "2026-12-02T10:00:00.000000+00:00"');
+  assert.equal(await run("api.syncNow()"), false);
+  const conflicts = run("api.getState().conflicts.filter(item => item.dataset === 'dishes' && item.id === 'dish:aa').length");
+  assert.equal(conflicts, 1);
+  const resolved = await run("api.resolveConflict(api.getState().conflicts.find(item => item.dataset === 'dishes'), 'remote')");
+  assert.equal(resolved.status, "resolved");
+  assert.equal(await run("api.syncNow()"), true);
+  assert.equal(run("api.getState().conflicts.length"), 0);
+});
+
+test("unavailable table keeps restore intents, revisions and local recipes", async () => {
+  const { run } = setup();
+  putDishes(run, [recipe("dish:aa", "Салат")]);
+  await run("api.syncNow()");
+  putDishes(run, [], { item: recipe("dish:aa", "Салат"), index: 0 });
+  await run("api.syncNow()");
+  putDishes(run, [recipe("dish:aa", "Салат")], null);
+  run('window.MeloraDishSync.markRestore(localStorage, "a", "dish:aa", window.MeloraDishSync.revisionFor(localStorage, "a", "dish:aa"))');
+  const revision = run('window.MeloraDishSync.revisionFor(localStorage, "a", "dish:aa")');
+  run("tableMissing = true");
+  await run("api.syncNow()");
+  assert.equal(getDishes(run).items.length, 1);
+  assert.ok(run('window.MeloraDishSync.restoreEntry(localStorage, "a", "dish:aa")'));
+  assert.equal(run('window.MeloraDishSync.revisionFor(localStorage, "a", "dish:aa")'), revision);
+});
