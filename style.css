@@ -1971,3 +1971,12 @@ body .product-page #productPageTitle:focus-visible { outline: 2px solid var(--gr
   body .overview-link { display: inline-flex; align-items: center; }
   body .footer a, body .footlinks a { display: inline-flex; align-items: center; min-height: 44px; }
 }
+
+
+/* Compact recipe sync status in "Мои блюда" */
+body .dish-sync-status { margin: 8px 0 0; font-size: .8125rem; color: var(--muted); }
+body .dish-sync-status::before { content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 6px; border-radius: 50%; background: var(--muted); vertical-align: 1px; }
+body .dish-sync-status[data-status="synced"]::before { background: #2f7d5b; }
+body .dish-sync-status[data-status="pending"]::before { background: #b8862f; }
+body .dish-sync-status[data-status="error"]::before { background: var(--rust); }
+body .dish-sync-status[data-status="conflict"]::before { background: #7a4b9d; }

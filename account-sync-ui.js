@@ -12,7 +12,7 @@
         conflict: "Обе версии доступны ниже. Выбери, какую оставить."
       },
       localNoteError: "Не удалось сохранить изменения в браузере. Текст пока остаётся в поле.",
-      types: { diary: "Запись дневника", notes: "Блокнот", settings: "Цель калорий", favorites: "Избранное" },
+      types: { diary: "Запись дневника", notes: "Блокнот", settings: "Цель калорий", favorites: "Избранное", dishes: "Блюдо" },
       meals: { breakfast: "Завтрак", lunch: "Обед", dinner: "Ужин", snack: "Перекус" },
       device: "На устройстве", account: "В аккаунте", fromDevice: "Оставить с устройства", fromAccount: "Оставить из аккаунта",
       different: "Версии на устройстве и в аккаунте различаются.", review: "Посмотреть версии",
@@ -35,7 +35,7 @@
         conflict: "Beide Versionen stehen unten. Wähle, welche du behalten möchtest."
       },
       localNoteError: "Die Änderungen konnten nicht im Browser gespeichert werden. Der Text steht noch im Eingabefeld.",
-      types: { diary: "Tagebucheintrag", notes: "Notizbuch", settings: "Kalorienziel", favorites: "Favoriten" },
+      types: { diary: "Tagebucheintrag", notes: "Notizbuch", settings: "Kalorienziel", favorites: "Favoriten", dishes: "Gericht" },
       meals: { breakfast: "Frühstück", lunch: "Mittagessen", dinner: "Abendessen", snack: "Snack" },
       device: "Auf diesem Gerät", account: "Im Konto", fromDevice: "Version vom Gerät behalten", fromAccount: "Version aus dem Konto behalten",
       different: "Die Versionen auf dem Gerät und im Konto unterscheiden sich.", review: "Versionen ansehen",

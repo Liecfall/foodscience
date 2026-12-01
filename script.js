@@ -1521,6 +1521,18 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       if (productPage && !productPage.hidden) renderProductPage(location.hash.slice('#product/'.length), { focusTitle: false });
       if (!overviewPage.hidden) renderOverview();
     });
+    window.addEventListener('meloralab:sync-state', event => {
+      const node = $('dishSyncStatus');
+      if (!node) return;
+      const mode = event.detail?.datasets?.dishes;
+      if (!mode) { node.hidden = true; node.textContent = ''; return; }
+      const labels = lang === 'de'
+        ? { local: 'Auf diesem Gerät gespeichert', pending: 'Wird synchronisiert', synced: 'Im Konto gespeichert', error: 'Synchronisierung fehlgeschlagen', conflict: 'Konflikt auflösen' }
+        : { local: 'Сохранено на устройстве', pending: 'Синхронизация', synced: 'Сохранено в аккаунте', error: 'Не удалось синхронизировать', conflict: 'Требуется разрешить конфликт' };
+      node.hidden = false;
+      node.dataset.status = mode;
+      node.textContent = labels[mode] || labels.local;
+    });
     for (const event of ['meloralab:favorites-changed', 'meloralab:dishes-changed']) {
       window.addEventListener(event, () => { if (!overviewPage.hidden) renderOverview(); });
     }

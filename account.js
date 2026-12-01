@@ -12,7 +12,11 @@
   const keys = { diary: "foodlab-nutrition-diary-v1", favorites: "foodlab-favorites-v1", notes: "foodlab-free-notes-v1", settings: "foodlab-diary-settings-v1" };
   const undoKey = "foodlab-diary-undo-v1";
   const dishesKey = "foodlab-dishes-v1";
-  let deletingAccount = false;
+  const dishesEnabled = () => { try { return window.MeloraDishSync?.enabled(localStorage) === true; } catch { return false; } };
+  let dishesAvailable = false, dishesChecked = false, deletingAccount = false;
+  const activeNames = () => [...Object.keys(keys), ...(dishesEnabled() ? ["dishes"] : [])];
+  const missingTable = error => ["42P01", "PGRST205"].includes(error?.code) ||
+    error?.status === 404 || /does not exist|Could not find the table/i.test(error?.message || "");
   const diaryBackupKey = "foodlab-nutrition-diary-v1-backup-v2";
   const datasetOf = key => Object.keys(keys).find(name => keys[name] === key);
   const prefix = id => "foodlab-user:" + id + ":";
@@ -314,6 +318,14 @@
       if (name === "favorites" && rows.some(x => x?.source !== "catalog")) throw new Error("Invalid favorite source");
       window.MeloralabSync.planCollection({base:[],local:rows,remote:[]}); out[name] = rows;
     }
+    if (dishesEnabled()) {
+      const raw = localStorage.getItem(prefix(id) + dishesKey);
+      if (raw !== null) {
+        const parsed = window.MeloraDishSync.parse(raw);
+        window.MeloralabSync.planCollection({ base: [], local: parsed.items, remote: [] });
+        out.dishes = parsed.items;
+      }
+    }
     return out;
   }
   const baseKey = id => prefix(id)+"foodlab-sync-base-v1";
@@ -339,16 +351,21 @@
   const definitions = {
     diary:{table:"diary_entries",pk:"entry_id",collection:true},
     favorites:{table:"favorites",pk:"favorite_key",collection:true},
-    notes:{table:"user_notes",pk:"user_id"}, settings:{table:"user_settings",pk:"user_id"}
+    notes:{table:"user_notes",pk:"user_id"}, settings:{table:"user_settings",pk:"user_id"},
+    dishes:{table:"user_dishes",pk:"dish_id",collection:true,optional:true}
   };
   async function fetchCloud(id, token) {
     const cloud = {}, rows = {};
     for (const [name,def] of Object.entries(definitions)) {
+      if (def.optional && !dishesEnabled()) continue;
       let all = [], start = 0;
       while (true) {
         guard(id,token);
         const result = await client.from(def.table).select("*").eq("user_id",id).order(def.pk).range(start,start+199);
-        if (result.error) throw result.error;
+        if (result.error) {
+          if (def.optional && missingTable(result.error)) { dishesChecked = true; dishesAvailable = false; break; }
+          throw result.error;
+        }
         guard(id,token);
         if (!Array.isArray(result.data)) throw new Error("Incomplete cloud response");
         all.push(...result.data);
@@ -356,9 +373,14 @@
         start += 200;
       }
       rows[name] = all;
+      if (def.optional) { dishesChecked = true; dishesAvailable = true; }
       const active = all.filter(x => !x.deleted_at);
       if (name === "diary") { if (active.some(x=>!x.data || x.data.id!==x.entry_id)) throw new Error("Invalid remote diary"); cloud.diary = active.map(x=>x.data); }
       else if (name === "favorites") { if (active.some(x=>x.source!=="catalog" || x.favorite_key!=="catalog:"+x.catalog_product_id)) throw new Error("Invalid remote favorite"); cloud.favorites = active.map(x=>({source:"catalog",id:x.catalog_product_id})); }
+      else if (name === "dishes") {
+        if (active.some(x => !x.data || x.data.id !== x.dish_id)) throw new Error("Invalid remote dish");
+        cloud.dishes = active.map(x => x.data);
+      }
       else if (active.length) {
         if (active.length !== 1) throw new Error("Invalid singleton");
         if (name === "notes") { if (typeof active[0].content !== "string") throw new Error("Invalid note"); cloud.notes = active[0].content; }
@@ -370,10 +392,12 @@
   function plans(base, local, remote) {
     const result = {}, conflicts = [];
     for (const [name,def] of Object.entries(definitions)) {
+      if (def.optional && (!dishesEnabled() || (dishesChecked && !dishesAvailable))) continue;
       const present = Object.prototype.hasOwnProperty.call(local,name);
       const value = present ? local[name] : base !== null ? base[name] : remote[name];
       if (def.collection) {
-        result[name] = window.MeloralabSync.planCollection({base:base===null?null:base[name]||[],local:value||[],remote:remote[name]||[]});
+        const knownBase = name === "dishes" && base !== null && !Object.prototype.hasOwnProperty.call(base, "dishes") ? null : base;
+        result[name] = window.MeloralabSync.planCollection({base:knownBase===null?null:knownBase[name]||[],local:value||[],remote:remote[name]||[]});
         conflicts.push(...result[name].conflicts.map(x=>({dataset:name,...x})));
       } else {
         const p = window.MeloralabSync.planValue({known:base!==null,base:base?.[name],local:value,remote:remote[name]});
@@ -441,7 +465,8 @@
       const pk = name === "favorites" ? "catalog:"+op.id : def.collection ? op.id : id;
       const existing = rowFor(remote, name, op.id, id);
       let payload;
-      if (name === "diary") payload = {data:op.value,deleted_at:null};
+      if (name === "dishes") payload = {data:op.value,deleted_at:null};
+      else if (name === "diary") payload = {data:op.value,deleted_at:null};
       else if (name === "favorites") payload = {source:"catalog",catalog_product_id:op.id,deleted_at:null};
       else if (name === "notes") payload = {content:op.value};
       else payload = {goal:op.value?.goal??null};
@@ -464,15 +489,20 @@
   }
   function writeValue(id, name, value) {
       const keyName = prefix(id)+keys[name];
-      if (name === "diary") value = JSON.stringify({version:2,entries:value});
+      if (name === "dishes") {
+        if (value === undefined) return;
+        const current = window.MeloraDishSync.parse(localStorage.getItem(keyName));
+        value = window.MeloraDishSync.serialize(value, current.undo);
+      }
+      else if (name === "diary") value = JSON.stringify({version:2,entries:value});
       else if (name === "favorites") value = JSON.stringify({version:1,items:value});
       else if (value === undefined) { localStorage.removeItem(keyName); return; }
       else if (name === "settings") value = JSON.stringify(value);
       if (localStorage.getItem(keyName) !== value) localStorage.setItem(keyName, value);
   }
   function writeValues(id, plan) {
-    for (const name of Object.keys(keys)) {
-      writeValue(id, name, plan[name].merged);
+    for (const name of activeNames()) {
+      if (plan[name]) writeValue(id, name, plan[name].merged);
     }
   }
   async function synchronize(id,token) {
@@ -525,7 +555,7 @@
         } catch { /* Preserve the latest known conflict until it can be refreshed. */ }
       }
       if (user?.id===id && epoch===token) {
-        if (error?.code !== "SYNC_CONFLICT") for (const name of Object.keys(keys)) statuses[name] = "error";
+        if (error?.code !== "SYNC_CONFLICT") for (const name of activeNames()) statuses[name] = "error";
         status(friendlyError(error),error?.code === "SYNC_CONFLICT" ? "conflict" : "error");
         publishState();
       }

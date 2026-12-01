@@ -400,3 +400,26 @@ test("closing tea returns to the catalogue with the matching url and navigation"
     assert.equal(active, true);
   });
 });
+
+test("recipe sync status is hidden by default and follows sync events", async () => {
+  await browse({ viewport: { width: 1280, height: 900 } }, async page => {
+    await page.locator('#workspaceSidebar .workspace-link[data-workspace="recipes"]').click();
+    await page.waitForTimeout(300);
+    const before = await page.locator("#dishSyncStatus").evaluate(node => ({ hidden: node.hidden, text: node.textContent }));
+    assert.equal(before.hidden, true);
+    await page.evaluate(() => {
+      localStorage.setItem("melora-dishes-sync-v1", "1");
+      window.dispatchEvent(new CustomEvent("meloralab:sync-state", { detail: { datasets: { dishes: "synced" }, conflicts: [] } }));
+    });
+    await page.waitForTimeout(200);
+    assert.equal(await page.locator("#dishSyncStatus").evaluate(node => node.hidden), false);
+    assert.match(await page.locator("#dishSyncStatus").innerText(), /Сохранено в аккаунте/);
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("meloralab:sync-state", { detail: { datasets: { dishes: "conflict" }, conflicts: [] } })));
+    await page.waitForTimeout(200);
+    assert.match(await page.locator("#dishSyncStatus").innerText(), /Требуется разрешить конфликт/);
+    await page.locator('#workspaceSidebar .workspace-link[data-workspace="language"]').click();
+    await page.evaluate(() => window.dispatchEvent(new CustomEvent("meloralab:sync-state", { detail: { datasets: { dishes: "conflict" }, conflicts: [] } })));
+    await page.waitForTimeout(300);
+    assert.match(await page.locator("#dishSyncStatus").innerText(), /Konflikt/);
+  });
+});
