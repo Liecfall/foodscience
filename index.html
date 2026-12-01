@@ -112,7 +112,8 @@
    <div class="category-grid" id="categoryGrid" role="group" tabindex="0" aria-label="Категории продуктов"></div>
   </aside>
   <div class="catalog-main">
-  <div class="catalog-status-row">
+  <div class="catalog-view-toggle" role="group" aria-label="Вид каталога" data-aria-label-ru="Вид каталога" data-aria-label-de="Ansicht"><button type="button" id="catalogViewGrid" aria-pressed="true" data-t="viewGrid">Сетка</button><button type="button" id="catalogViewTable" aria-pressed="false" data-t="viewTable">Таблица</button></div>
+<div class="catalog-status-row">
    <div class="filters" id="filters">
     <button type="button" class="chip active" id="catalogAllCategories" data-catalog-action="category" aria-pressed="true"><span class="catalog-check" aria-hidden="true">✓</span><span data-t="catalogAllCategories">Все категории</span></button>
     <button type="button" class="chip favorite-filter" id="favoritesToggle" aria-pressed="false"></button>
@@ -136,6 +137,7 @@
   </div>
   <section id="comparePanel" hidden><span role="status"></span><button type="button" data-compare-open></button><button type="button" data-compare-clear></button></section>
   <div class="products" id="products"></div>
+<div class="catalog-table-wrap" id="productsTableWrap" role="region" aria-label="Таблица продуктов" tabindex="0" hidden></div>
  </div>
 </div></section>
 <section id="label"><div class="callout"><div><div class="kicker" data-t="labelKicker">ПОЛЕЗНЫЙ НАВЫК</div><h2 data-t="labelTitle">Читай этикетку увереннее.</h2><p data-t="labelDesc">Три пункта, которые помогут понять упаковку и сравнить похожие продукты.</p></div><div class="label-steps"><div class="label-step"><b>01</b><strong data-t="label1">Список ингредиентов</strong><span data-t="label1d">Ингредиенты обычно перечислены по убыванию массы на момент использования при производстве.</span></div><div class="label-step"><b>02</b><strong data-t="label2">Аллергены</strong><span data-t="label2d">Проверь выделенные аллергены и предупреждения. Не полагайся только на один фрагмент упаковки.</span></div><div class="label-step"><b>03</b><strong data-t="label3">Пищевая ценность</strong><span data-t="label3d">Для сравнения смотри значения на 100 г или 100 мл, а не только на порцию.</span></div></div></div></section>
