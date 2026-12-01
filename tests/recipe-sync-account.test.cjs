@@ -168,9 +168,10 @@ test("a stale local copy cannot resurrect a deleted recipe without intent", asyn
   run(`db.user_dishes[0].deleted_at = "2026-12-01T12:00:00.000Z"; db.user_dishes[0].updated_at = "r99"`);
   // same device still holds the old local copy, no restore intent
   const result = await run("api.syncNow()");
-  assert.equal(result, false);
+  assert.equal(result, true);
   assert.ok(run("db.user_dishes[0].deleted_at"), "deleted row must stay deleted");
-  assert.ok(run("api.getState().conflicts.some(item => item.dataset === 'dishes')"), "stale copy becomes a resolvable conflict");
+  assert.equal(getDishes(run).items.some(item => item.id === "dish:aa"), false, "unchanged stale copy is dropped, not resurrected");
+  assert.equal(run("api.getState().conflicts.some(item => item.dataset === 'dishes')"), false, "no conflict when the local copy equals its base");
 });
 
 test("account switch keeps recipe scopes separate", async () => {

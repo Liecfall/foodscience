@@ -448,7 +448,9 @@
         const row = rowFor(cloud, "dishes", dish.id, userId);
         if (!row?.deleted_at) continue;
         const entry = window.MeloraDishSync?.restoreEntry(localStorage, userId, dish.id);
-        if (!entry || entry.revision !== row.updated_at) {
+        const baseDish = (base?.dishes || []).find(item => item.id === dish.id);
+        const localChanged = base === null || !baseDish || !window.MeloralabSync.equal(dish, baseDish);
+        if ((!entry || entry.revision !== row.updated_at) && localChanged) {
           items.push({ dataset: "dishes", id: dish.id, local: dish, reason: "tombstone-conflict" });
         }
       }

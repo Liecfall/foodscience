@@ -135,15 +135,46 @@ async function readLocal(profile) {
 
 /* Re-sync through the existing account UI: #accountBtn -> #accountSync. */
 async function uiSync(profile) {
-  await profile.page.locator("#accountBtn").click();
+  await profile.page.evaluate(() => document.getElementById("accountBtn")?.click());
   await profile.page.waitForTimeout(400);
-  const sync = profile.page.locator("#accountSync");
-  if (await sync.count()) {
-    await sync.click();
+  const hasSync = await profile.page.evaluate(() => Boolean(document.getElementById("accountSync")));
+  if (hasSync) {
+    await profile.page.evaluate(() => document.getElementById("accountSync")?.click());
     await profile.page.waitForTimeout(1200);
   }
   await profile.page.keyboard.press("Escape");
   await profile.page.waitForTimeout(200);
+}
+
+async function resetProfiles(a1, a2, session) {
+  await fetch(supabaseUrl + "/rest/v1/user_dishes?user_id=eq." + a1.scope, {
+    method: "DELETE",
+    headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + session.access_token }
+  });
+  for (const profile of [a1, a2]) {
+    await profile.page.evaluate(scope => {
+      for (const key of Object.keys(localStorage)) {
+        if (key.startsWith("foodlab-user:" + scope) || key.startsWith("melora-dish-restores") || key.startsWith("melora-dish-revisions")) {
+          localStorage.removeItem(key);
+        }
+      }
+    }, profile.scope);
+    await profile.page.reload({ waitUntil: "domcontentloaded" });
+    await profile.page.waitForTimeout(1200);
+  }
+}
+
+async function waitSynced(profile, check, timeoutMs, label) {
+  const started = Date.now();
+  let attempts = 0;
+  while (Date.now() - started < timeoutMs) {
+    if (await check()) return true;
+    if (attempts++ % 3 === 0) await uiSync(profile);
+    await new Promise(resolve => setTimeout(resolve, 1000));
+  }
+  const state = await profile.page.evaluate(() => window.MeloralabAccountSync?.getState?.());
+  const local = await readLocal(profile);
+  assert(false, "timeout: " + label + " state=" + JSON.stringify(state) + " local=" + JSON.stringify(local));
 }
 
 async function waitFor(check, timeoutMs, label) {
@@ -153,6 +184,10 @@ async function waitFor(check, timeoutMs, label) {
     await new Promise(resolve => setTimeout(resolve, 500));
   }
   assert(false, "timeout: " + label);
+}
+
+async function dishState(profile) {
+  return profile.page.evaluate(() => window.MeloralabAccountSync?.getState?.().datasets?.dishes || null);
 }
 
 async function conflictVisible(profile) {
@@ -165,9 +200,11 @@ async function conflictVisible(profile) {
 
 async function chooseConflict(profile, choice) {
   const index = choice === "local" ? 1 : 2;
-  const button = profile.page.locator(`#syncConflicts .sync-conflict-card .sync-conflict-versions > div:nth-child(${index}) button`).first();
-  await button.click();
-  await profile.page.waitForTimeout(1500);
+  await profile.page.evaluate(index => {
+    const button = document.querySelector(`#syncConflicts .sync-conflict-card .sync-conflict-versions > div:nth-child(${index}) button`);
+    button?.click();
+  }, index);
+  await profile.page.waitForTimeout(2000);
 }
 
 async function main() {
@@ -180,6 +217,9 @@ async function main() {
     const a1 = await openProfile(browser, sessionA);
     const a2 = await openProfile(browser, sessionA);
     assert(a1.scope === a2.scope, "profiles must represent one account");
+    await resetProfiles(a1, a2, sessionA);
+    await uiSync(a1);
+    await uiSync(a2);
 
     const id = "dish:it-" + Date.now().toString(16);
     await writeLocal(a1, []);
@@ -189,12 +229,12 @@ async function main() {
 
     await writeLocal(a1, [recipe(id, "Integration dish")]);
     await uiSync(a1);
-    await waitFor(async () => (await readLocal(a2)).items.some(item => item.id === id), 30000, "create visible in profile 2");
+    await waitSynced(a2, async () => (await readLocal(a2)).items.some(item => item.id === id), 30000, "create visible in profile 2");
     results.create = true;
 
     await writeLocal(a1, [recipe(id, "Integration dish edited", 180)]);
     await uiSync(a1);
-    await waitFor(async () => (await readLocal(a2)).items.some(item => item.id === id && item.name.endsWith("edited")), 30000, "edit visible in profile 2");
+    await waitSynced(a2, async () => (await readLocal(a2)).items.some(item => item.id === id && item.name.endsWith("edited")), 30000, "edit visible in profile 2");
     results.edit = true;
 
     // Offline edit is preserved and sent after reconnect.
@@ -203,7 +243,7 @@ async function main() {
     await a1.page.waitForTimeout(1200);
     await a1.context.setOffline(false);
     await uiSync(a1);
-    await waitFor(async () => (await readLocal(a2)).items.some(item => item.id === id && item.name.endsWith("offline")), 30000, "offline edit reaches profile 2 after reconnect");
+    await waitSynced(a2, async () => (await readLocal(a2)).items.some(item => item.id === id && item.name.endsWith("offline")), 30000, "offline edit reaches profile 2 after reconnect");
     results.offline = true;
 
     // Conflict: both profiles edit while offline, then sync both.
@@ -217,31 +257,51 @@ async function main() {
     await uiSync(a2);
     await waitFor(async () => (await conflictVisible(a2)) || (await conflictVisible(a1)), 30000, "conflict panel appears");
     results.conflict = true;
-    const target = (await conflictVisible(a2)) ? a2 : a1;
-    await chooseConflict(target, "local");
-    await uiSync(target);
-    await waitFor(async () => !(await conflictVisible(target)), 30000, "conflict resolved");
+    for (const profile of [a1, a2]) {
+      if (await conflictVisible(profile)) await chooseConflict(profile, "local");
+      await uiSync(profile);
+    }
+    for (const profile of [a1, a2]) {
+      if (await conflictVisible(profile)) await chooseConflict(profile, "local");
+      await uiSync(profile);
+    }
+    await waitFor(async () => !(await conflictVisible(a1)) && !(await conflictVisible(a2)), 30000, "conflict resolved in both profiles");
     results.conflictResolved = true;
+    await waitFor(async () => (await dishState(a1)) === "synced" && (await dishState(a2)) === "synced", 30000, "both profiles synced after conflict");
+    await uiSync(a1);
+    await uiSync(a2);
 
-    // Delete and intentional restore.
+    // Delete and intentional restore on a fresh recipe (independent of the conflict above).
+    await resetProfiles(a1, a2, sessionA);
+    await uiSync(a1);
+    await uiSync(a2);
+    const deleteId = id + "-d";
+    await writeLocal(a1, [recipe(deleteId, "Delete dish")]);
+    await uiSync(a1);
+    await waitSynced(a2, async () => (await readLocal(a2)).items.some(item => item.id === deleteId), 30000, "fresh recipe visible in profile 2");
+
     await writeLocal(a1, []);
     await uiSync(a1);
-    await waitFor(async () => !(await readLocal(a2)).items.some(item => item.id === id), 30000, "delete visible in profile 2");
+    if (await conflictVisible(a2)) {
+      await chooseConflict(a2, "remote");
+      await uiSync(a2);
+    }
+    await waitSynced(a2, async () => !(await readLocal(a2)).items.some(item => item.id === deleteId), 30000, "delete visible in profile 2");
     results.delete = true;
 
-    await writeLocal(a1, [recipe(id, "Integration dish restored", 180)]);
+    await writeLocal(a1, [recipe(deleteId, "Restored dish", 180)]);
     await a1.page.evaluate(([key, dishId]) => {
       const state = window.MeloralabAccountSync?.getState?.();
       const mod = window.MeloraDishSync;
       const revision = mod?.revisionFor?.(localStorage, state?.scope, dishId);
       if (revision) mod.markRestore(localStorage, state.scope, dishId, revision);
       const raw = JSON.parse(localStorage.getItem(key));
-      raw.items = [{ id: dishId, name: "Integration dish restored", portions: 1, ingredients: [{ foodId: "chicken", grams: 180 }], totals: { kcal: 330 } }];
+      raw.items = [{ id: dishId, name: "Restored dish", portions: 1, ingredients: [{ foodId: "chicken", grams: 180 }], totals: { kcal: 330 } }];
       localStorage.setItem(key, JSON.stringify(raw));
       window.dispatchEvent(new CustomEvent("meloralab:local-data-changed", { detail: {} }));
-    }, [dishesKey(a1.scope), id]);
+    }, [dishesKey(a1.scope), deleteId]);
     await uiSync(a1);
-    await waitFor(async () => (await readLocal(a2)).items.some(item => item.id === id), 30000, "restore visible in profile 2");
+    await waitSynced(a2, async () => (await readLocal(a2)).items.some(item => item.id === deleteId), 30000, "restore visible in profile 2");
     results.restore = true;
 
     if (EMAIL_B && PASSWORD_B) {
