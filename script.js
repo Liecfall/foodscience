@@ -1578,7 +1578,18 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     const extra = [['fiber', other.fiber], ['sugars', other.sugars], ['water', other.water], ['sodium', sodium]].filter(([, value]) => value);
     const nutrition = '<div class="product-panel product-nutrition"><h2>' + esc(t('nutrition')) + '</h2><p>' + esc(t('per100g')) + '</p><span class="big">' + esc(displayMetric(f.cal, 0)) + ' ' + esc(t('kcalShort') || 'kcal') + '</span><dl class="nutrient-list"><dt>' + esc(t('proteinShort')) + '</dt><dd>' + esc(displayMetric(f.p, 1)) + ' g</dd><dt>' + esc(t('fatShort')) + '</dt><dd>' + esc(displayMetric(f.fat, 1)) + ' g</dd><dt>' + esc(t('carbsShort')) + '</dt><dd>' + esc(displayMetric(f.carb, 1)) + ' g</dd>' + extra.map(([key, item]) => '<dt>' + esc(nutrientName(key)) + '</dt><dd>' + formatNutrient(item) + '</dd>').join('') + '</dl><p class="product-note">' + esc(t('sourceNote')) + '</p></div>';
     const source = nutrients?.source;
-    const sourcePanel = '<div class="product-panel"><h2>' + esc(labels.sourceTitle || t('tabSources')) + '</h2>' + (source ? '<dl class="nutrient-list"><dt>' + esc('USDA FoodData Central') + '</dt><dd>' + esc(source.fdcId) + '</dd><dt>' + esc('Description') + '</dt><dd>' + esc(source.description) + '</dd><dt>' + esc('Data type') + '</dt><dd>' + esc(source.dataType) + '</dd><dt>' + esc('License') + '</dt><dd>' + esc(source.license) + '</dd><dt>' + esc('Retrieved') + '</dt><dd>' + esc(source.retrievedAt) + '</dd></dl><p><a href="https://fdc.nal.usda.gov/fdc-app.html#/food-details/' + encodeURIComponent(source.fdcId) + '/nutrients" target="_blank" rel="noopener noreferrer">' + esc(labels.openSource) + '</a></p>' : '<p class="product-note">' + esc(labels.missing || t('noData')) + '</p>') + '<p class="product-note">' + esc(labels.sourceNote || t('sourceNote')) + '</p></div>';
+    const sourceField = key => (labels.fields && labels.fields[key]) || key;
+    const sourceValue = (key, value) => '<dt>' + esc(sourceField(key)) + '</dt><dd>' + esc(value) + '</dd>';
+    const sourceRows = source ? [
+      ['provider', source.provider],
+      ['database', [source.database, source.version].filter(Boolean).join(' ')],
+      ['description', source.description],
+      ['identifier', source.fdcId ? ('FDC ' + source.fdcId) : (source.blsCode || '')],
+      ['license', source.license],
+      ['citation', source.citation],
+      ['retrieved', source.retrievedAt]
+    ].filter(([, value]) => value) : [];
+    const sourcePanel = '<div class="product-panel"><h2>' + esc(labels.sourceTitle || t('tabSources')) + '</h2>' + (source ? '<dl class="nutrient-list">' + sourceRows.map(([key, value]) => sourceValue(key, value)).join('') + '</dl>' + (source.fdcId ? '<p><a href="https://fdc.nal.usda.gov/fdc-app.html#/food-details/' + encodeURIComponent(source.fdcId) + '/nutrients" target="_blank" rel="noopener noreferrer">' + esc(labels.openSource) + '</a></p>' : '') : '<p class="product-note">' + esc(labels.missing || t('noData')) + '</p>') + '<p class="product-note">' + esc(labels.sourceNote || t('sourceNote')) + '</p></div>';
     const panels = {
       overview: '<div class="product-panel"><h2>' + esc(t('aboutProduct')) + '</h2><p>' + esc(desc) + '</p>' + (allergens ? '<h2>' + esc(t('allergens')) + '</h2><p>' + esc(allergens) + '</p>' : '') + '<h2>' + esc(t('storage')) + '</h2><p>' + esc(store) + '</p><h2>' + esc(t('production')) + '</h2><p>' + esc(proc) + '</p></div>',
       nutrition: nutrition,

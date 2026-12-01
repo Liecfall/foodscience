@@ -1,0 +1,1826 @@
+[
+  {
+    "id": "chicken",
+    "cat": "meat",
+    "ru": "Куриная грудка",
+    "de": "Hähnchenbrust"
+  },
+  {
+    "id": "egg",
+    "cat": "meat",
+    "ru": "Яйцо куриное",
+    "de": "Hühnerei"
+  },
+  {
+    "id": "salmon",
+    "cat": "fish",
+    "ru": "Лосось",
+    "de": "Lachs"
+  },
+  {
+    "id": "milk",
+    "cat": "dairy",
+    "ru": "Молоко 3,5 %",
+    "de": "Vollmilch 3,5 %"
+  },
+  {
+    "id": "quark",
+    "cat": "dairy",
+    "ru": "Творог",
+    "de": "Quark"
+  },
+  {
+    "id": "yogurt",
+    "cat": "dairy",
+    "ru": "Йогурт натуральный",
+    "de": "Naturjoghurt"
+  },
+  {
+    "id": "oats",
+    "cat": "grain",
+    "ru": "Овсяные хлопья",
+    "de": "Haferflocken"
+  },
+  {
+    "id": "rice",
+    "cat": "grain",
+    "ru": "Рис белый, сухой",
+    "de": "Weißer Reis, trocken"
+  },
+  {
+    "id": "bread",
+    "cat": "grain",
+    "ru": "Хлеб цельнозерновой",
+    "de": "Vollkornbrot"
+  },
+  {
+    "id": "apple",
+    "cat": "fruit",
+    "ru": "Яблоко",
+    "de": "Apfel"
+  },
+  {
+    "id": "banana",
+    "cat": "fruit",
+    "ru": "Банан",
+    "de": "Banane"
+  },
+  {
+    "id": "broccoli",
+    "cat": "fruit",
+    "ru": "Брокколи",
+    "de": "Brokkoli"
+  },
+  {
+    "id": "potato",
+    "cat": "fruit",
+    "ru": "Картофель",
+    "de": "Kartoffel"
+  },
+  {
+    "id": "tomato",
+    "cat": "fruit",
+    "ru": "Томат",
+    "de": "Tomate"
+  },
+  {
+    "id": "carrot",
+    "cat": "fruit",
+    "ru": "Морковь",
+    "de": "Karotte"
+  },
+  {
+    "id": "orange",
+    "cat": "fruit",
+    "ru": "Апельсин",
+    "de": "Orange"
+  },
+  {
+    "id": "oliveoil",
+    "cat": "other",
+    "ru": "Оливковое масло",
+    "de": "Olivenöl"
+  },
+  {
+    "id": "lentils",
+    "cat": "legumes",
+    "ru": "Чечевица, сухая",
+    "de": "Linsen, trocken"
+  },
+  {
+    "id": "almond",
+    "cat": "other",
+    "ru": "Миндаль",
+    "de": "Mandeln"
+  },
+  {
+    "id": "sugar",
+    "cat": "other",
+    "ru": "Сахар белый",
+    "de": "Haushaltszucker"
+  },
+  {
+    "id": "butter",
+    "cat": "dairy",
+    "ru": "Масло сливочное",
+    "de": "Butter"
+  },
+  {
+    "id": "gouda",
+    "cat": "dairy",
+    "ru": "Сыр Гауда",
+    "de": "Gouda"
+  },
+  {
+    "id": "cucumber",
+    "cat": "fruit",
+    "ru": "Огурец",
+    "de": "Gurke"
+  },
+  {
+    "id": "beans",
+    "cat": "other",
+    "ru": "Фасоль, сухая",
+    "de": "Bohnen, trocken"
+  },
+  {
+    "id": "coffee",
+    "cat": "other",
+    "ru": "Кофе чёрный без сахара",
+    "de": "Kaffee schwarz, ungesüßt"
+  },
+  {
+    "id": "orange-reference",
+    "cat": "fruit",
+    "ru": "Апельсин",
+    "de": "Orange"
+  },
+  {
+    "id": "pear",
+    "cat": "fruit",
+    "ru": "Груша",
+    "de": "Birne"
+  },
+  {
+    "id": "strawberry",
+    "cat": "fruit",
+    "ru": "Клубника",
+    "de": "Erdbeere"
+  },
+  {
+    "id": "blueberry",
+    "cat": "fruit",
+    "ru": "Черника / голубика",
+    "de": "Heidelbeeren"
+  },
+  {
+    "id": "raspberry",
+    "cat": "fruit",
+    "ru": "Малина",
+    "de": "Himbeeren"
+  },
+  {
+    "id": "grapes",
+    "cat": "fruit",
+    "ru": "Виноград",
+    "de": "Weintrauben"
+  },
+  {
+    "id": "kiwi",
+    "cat": "fruit",
+    "ru": "Киви",
+    "de": "Kiwi"
+  },
+  {
+    "id": "watermelon",
+    "cat": "fruit",
+    "ru": "Арбуз",
+    "de": "Wassermelone"
+  },
+  {
+    "id": "mango",
+    "cat": "fruit",
+    "ru": "Манго",
+    "de": "Mango"
+  },
+  {
+    "id": "lemon",
+    "cat": "fruit",
+    "ru": "Лимон",
+    "de": "Zitrone"
+  },
+  {
+    "id": "avocado",
+    "cat": "fruit",
+    "ru": "Авокадо",
+    "de": "Avocado"
+  },
+  {
+    "id": "pineapple",
+    "cat": "fruit",
+    "ru": "Ананас",
+    "de": "Ananas"
+  },
+  {
+    "id": "tomato-alias",
+    "cat": "fruit",
+    "ru": "Помидор",
+    "de": "Tomate"
+  },
+  {
+    "id": "carrot-reference",
+    "cat": "fruit",
+    "ru": "Морковь",
+    "de": "Karotte"
+  },
+  {
+    "id": "broccoli-reference",
+    "cat": "fruit",
+    "ru": "Брокколи",
+    "de": "Brokkoli"
+  },
+  {
+    "id": "potato-raw",
+    "cat": "fruit",
+    "ru": "Картофель сырой",
+    "de": "Kartoffel, roh"
+  },
+  {
+    "id": "onion",
+    "cat": "fruit",
+    "ru": "Лук репчатый",
+    "de": "Speisezwiebel"
+  },
+  {
+    "id": "bellpepper",
+    "cat": "fruit",
+    "ru": "Перец сладкий",
+    "de": "Paprika"
+  },
+  {
+    "id": "spinach",
+    "cat": "fruit",
+    "ru": "Шпинат",
+    "de": "Spinat"
+  },
+  {
+    "id": "lettuce",
+    "cat": "fruit",
+    "ru": "Салат листовой",
+    "de": "Blattsalat"
+  },
+  {
+    "id": "mushrooms",
+    "cat": "fruit",
+    "ru": "Шампиньоны",
+    "de": "Champignons"
+  },
+  {
+    "id": "zucchini",
+    "cat": "fruit",
+    "ru": "Кабачок",
+    "de": "Zucchini"
+  },
+  {
+    "id": "beef",
+    "cat": "meat",
+    "ru": "Говядина постная, сырая",
+    "de": "Rindfleisch, mager, roh"
+  },
+  {
+    "id": "pork",
+    "cat": "meat",
+    "ru": "Свинина, постная, сырая",
+    "de": "Schweinefleisch, mager, roh"
+  },
+  {
+    "id": "turkey",
+    "cat": "meat",
+    "ru": "Филе индейки, сырое",
+    "de": "Putenbrust, roh"
+  },
+  {
+    "id": "minced_beef",
+    "cat": "meat",
+    "ru": "Фарш говяжий, около 15 % жира",
+    "de": "Rinderhackfleisch, ca. 15 % Fett"
+  },
+  {
+    "id": "tuna",
+    "cat": "fish",
+    "ru": "Тунец натуральный",
+    "de": "Thunfisch, natur"
+  },
+  {
+    "id": "cod",
+    "cat": "fish",
+    "ru": "Треска",
+    "de": "Kabeljau"
+  },
+  {
+    "id": "shrimp",
+    "cat": "fish",
+    "ru": "Креветки",
+    "de": "Garnelen"
+  },
+  {
+    "id": "mussels",
+    "cat": "fish",
+    "ru": "Мидии",
+    "de": "Miesmuscheln"
+  },
+  {
+    "id": "sardines",
+    "cat": "fish",
+    "ru": "Сардины в собственном соку",
+    "de": "Sardinen im eigenen Saft"
+  },
+  {
+    "id": "cheese_gouda",
+    "cat": "dairy",
+    "ru": "Сыр Гауда",
+    "de": "Gouda"
+  },
+  {
+    "id": "cottage_cheese",
+    "cat": "dairy",
+    "ru": "Сыр зернёный",
+    "de": "Körniger Frischkäse"
+  },
+  {
+    "id": "kefir",
+    "cat": "dairy",
+    "ru": "Кефир 2,5 %",
+    "de": "Kefir 2,5 %"
+  },
+  {
+    "id": "cream",
+    "cat": "dairy",
+    "ru": "Сливки 30 %",
+    "de": "Sahne 30 %"
+  },
+  {
+    "id": "mozzarella",
+    "cat": "dairy",
+    "ru": "Моцарелла",
+    "de": "Mozzarella"
+  },
+  {
+    "id": "parmesan",
+    "cat": "dairy",
+    "ru": "Пармезан",
+    "de": "Parmesan"
+  },
+  {
+    "id": "egg_white",
+    "cat": "meat",
+    "ru": "Яичный белок",
+    "de": "Eiklar"
+  },
+  {
+    "id": "egg_yolk",
+    "cat": "meat",
+    "ru": "Яичный желток",
+    "de": "Eigelb"
+  },
+  {
+    "id": "buckwheat",
+    "cat": "grain",
+    "ru": "Гречка сухая",
+    "de": "Buchweizen, trocken"
+  },
+  {
+    "id": "pasta_dry",
+    "cat": "grain",
+    "ru": "Макароны из твёрдых сортов, сухие",
+    "de": "Hartweizennudeln, trocken"
+  },
+  {
+    "id": "quinoa",
+    "cat": "grain",
+    "ru": "Киноа сухая",
+    "de": "Quinoa, trocken"
+  },
+  {
+    "id": "bulgur",
+    "cat": "grain",
+    "ru": "Булгур сухой",
+    "de": "Bulgur, trocken"
+  },
+  {
+    "id": "rye_bread",
+    "cat": "grain",
+    "ru": "Хлеб ржаной",
+    "de": "Roggenbrot"
+  },
+  {
+    "id": "bagel",
+    "cat": "grain",
+    "ru": "Бублик / бейгл",
+    "de": "Bagel"
+  },
+  {
+    "id": "flour",
+    "cat": "grain",
+    "ru": "Мука пшеничная",
+    "de": "Weizenmehl"
+  },
+  {
+    "id": "lentils-legumes",
+    "cat": "legumes",
+    "ru": "Чечевица сухая",
+    "de": "Linsen, trocken"
+  },
+  {
+    "id": "chickpeas",
+    "cat": "legumes",
+    "ru": "Нут сухой",
+    "de": "Kichererbsen, trocken"
+  },
+  {
+    "id": "almonds",
+    "cat": "legumes",
+    "ru": "Миндаль",
+    "de": "Mandeln"
+  },
+  {
+    "id": "walnuts",
+    "cat": "legumes",
+    "ru": "Грецкий орех",
+    "de": "Walnüsse"
+  },
+  {
+    "id": "peanuts",
+    "cat": "legumes",
+    "ru": "Арахис",
+    "de": "Erdnüsse"
+  },
+  {
+    "id": "chia",
+    "cat": "legumes",
+    "ru": "Семена чиа",
+    "de": "Chiasamen"
+  },
+  {
+    "id": "pumpkin_seeds",
+    "cat": "legumes",
+    "ru": "Семена тыквы",
+    "de": "Kürbiskerne"
+  },
+  {
+    "id": "sunflower_seeds",
+    "cat": "legumes",
+    "ru": "Семечки подсолнечника",
+    "de": "Sonnenblumenkerne"
+  },
+  {
+    "id": "olive_oil",
+    "cat": "oils",
+    "ru": "Оливковое масло",
+    "de": "Olivenöl"
+  },
+  {
+    "id": "rapeseed_oil",
+    "cat": "oils",
+    "ru": "Рапсовое масло",
+    "de": "Rapsöl"
+  },
+  {
+    "id": "mayonnaise",
+    "cat": "oils",
+    "ru": "Майонез классический",
+    "de": "Mayonnaise"
+  },
+  {
+    "id": "ketchup",
+    "cat": "oils",
+    "ru": "Кетчуп",
+    "de": "Ketchup"
+  },
+  {
+    "id": "mustard",
+    "cat": "oils",
+    "ru": "Горчица столовая",
+    "de": "Senf"
+  },
+  {
+    "id": "honey",
+    "cat": "other",
+    "ru": "Мёд",
+    "de": "Honig"
+  },
+  {
+    "id": "black_coffee",
+    "cat": "drinks",
+    "ru": "Кофе чёрный без сахара",
+    "de": "Kaffee schwarz, ungesüßt"
+  },
+  {
+    "id": "tea",
+    "cat": "drinks",
+    "ru": "Чай чёрный без сахара",
+    "de": "Schwarzer Tee, ungesüßt"
+  },
+  {
+    "id": "orange_juice",
+    "cat": "drinks",
+    "ru": "Апельсиновый сок",
+    "de": "Orangensaft"
+  },
+  {
+    "id": "cola",
+    "cat": "drinks",
+    "ru": "Кола обычная",
+    "de": "Cola"
+  },
+  {
+    "id": "dark_chocolate",
+    "cat": "snacks",
+    "ru": "Шоколад тёмный 70 %",
+    "de": "Zartbitterschokolade 70 %"
+  },
+  {
+    "id": "milk_chocolate",
+    "cat": "snacks",
+    "ru": "Шоколад молочный",
+    "de": "Vollmilchschokolade"
+  },
+  {
+    "id": "potato_chips",
+    "cat": "snacks",
+    "ru": "Картофельные чипсы",
+    "de": "Kartoffelchips"
+  },
+  {
+    "id": "popcorn",
+    "cat": "snacks",
+    "ru": "Попкорн воздушный без масла",
+    "de": "Popcorn, luftgepoppt"
+  },
+  {
+    "id": "pizza",
+    "cat": "prepared",
+    "ru": "Пицца Маргарита, готовая",
+    "de": "Pizza Margherita, zubereitet"
+  },
+  {
+    "id": "french_fries",
+    "cat": "prepared",
+    "ru": "Картофель фри",
+    "de": "Pommes frites"
+  },
+  {
+    "id": "chicken_nuggets",
+    "cat": "prepared",
+    "ru": "Наггетсы куриные",
+    "de": "Chicken Nuggets"
+  },
+  {
+    "id": "lasagna",
+    "cat": "prepared",
+    "ru": "Лазанья с мясом, готовая",
+    "de": "Fleischlasagne, zubereitet"
+  },
+  {
+    "id": "dumplings",
+    "cat": "prepared",
+    "ru": "Пельмени мясные, варёные",
+    "de": "Pelmeni mit Fleisch, gekocht"
+  },
+  {
+    "id": "sausage",
+    "cat": "meat",
+    "ru": "Сосиски варёные",
+    "de": "Wiener Würstchen"
+  },
+  {
+    "id": "tofu",
+    "cat": "legumes",
+    "ru": "Тофу натуральный",
+    "de": "Tofu natur"
+  },
+  {
+    "id": "hummus",
+    "cat": "legumes",
+    "ru": "Хумус классический",
+    "de": "Hummus klassisch"
+  },
+  {
+    "id": "pancake",
+    "cat": "grain",
+    "ru": "Блины домашние",
+    "de": "Pfannkuchen, hausgemacht"
+  },
+  {
+    "id": "croissant",
+    "cat": "grain",
+    "ru": "Круассан",
+    "de": "Croissant"
+  },
+  {
+    "id": "muesli",
+    "cat": "grain",
+    "ru": "Мюсли без добавленного сахара",
+    "de": "Müsli ohne Zuckerzusatz"
+  },
+  {
+    "id": "protein_bar",
+    "cat": "snacks",
+    "ru": "Протеиновый батончик",
+    "de": "Proteinriegel"
+  },
+  {
+    "id": "ice_cream",
+    "cat": "snacks",
+    "ru": "Мороженое ванильное",
+    "de": "Vanilleeis"
+  },
+  {
+    "id": "soup_tomato",
+    "cat": "prepared",
+    "ru": "Томатный суп готовый",
+    "de": "Tomatensuppe, zubereitet"
+  },
+  {
+    "id": "sushi",
+    "cat": "prepared",
+    "ru": "Суши с лососем",
+    "de": "Lachs-Sushi"
+  },
+  {
+    "id": "corn-sweet-cooked",
+    "cat": "fruit",
+    "ru": "Кукуруза сладкая, варёная",
+    "de": "Zuckermais, gekocht"
+  },
+  {
+    "id": "usda-171719",
+    "cat": "fruit",
+    "ru": "Черешня свежая",
+    "de": "Süßkirschen, frisch"
+  },
+  {
+    "id": "usda-169928",
+    "cat": "fruit",
+    "ru": "Персик жёлтый",
+    "de": "Gelber Pfirsich"
+  },
+  {
+    "id": "usda-169930",
+    "cat": "fruit",
+    "ru": "Персики консервированные в соке",
+    "de": "Pfirsiche, in Saft konserviert"
+  },
+  {
+    "id": "usda-169914",
+    "cat": "fruit",
+    "ru": "Нектарин свежий",
+    "de": "Nektarine, frisch"
+  },
+  {
+    "id": "usda-169949",
+    "cat": "fruit",
+    "ru": "Слива свежая",
+    "de": "Pflaumen, frisch"
+  },
+  {
+    "id": "usda-171697",
+    "cat": "fruit",
+    "ru": "Абрикос свежий",
+    "de": "Aprikose, frisch"
+  },
+  {
+    "id": "usda-173946",
+    "cat": "fruit",
+    "ru": "Ежевика свежая",
+    "de": "Brombeeren, frisch"
+  },
+  {
+    "id": "usda-171722",
+    "cat": "fruit",
+    "ru": "Клюква свежая",
+    "de": "Preiselbeeren, frisch"
+  },
+  {
+    "id": "usda-173021",
+    "cat": "fruit",
+    "ru": "Инжир свежий",
+    "de": "Feigen, frisch"
+  },
+  {
+    "id": "usda-171726",
+    "cat": "fruit",
+    "ru": "Финики сушёные",
+    "de": "Datteln, getrocknet"
+  },
+  {
+    "id": "usda-174675",
+    "cat": "fruit",
+    "ru": "Грейпфрут розовый",
+    "de": "Rosa Grapefruit"
+  },
+  {
+    "id": "usda-169092",
+    "cat": "fruit",
+    "ru": "Дыня канталупа",
+    "de": "Cantaloupe-Melone"
+  },
+  {
+    "id": "usda-169911",
+    "cat": "fruit",
+    "ru": "Дыня медовая",
+    "de": "Honigmelone"
+  },
+  {
+    "id": "usda-169926",
+    "cat": "fruit",
+    "ru": "Папайя свежая",
+    "de": "Papaya, frisch"
+  },
+  {
+    "id": "usda-169134",
+    "cat": "fruit",
+    "ru": "Гранат свежий",
+    "de": "Granatapfel, frisch"
+  },
+  {
+    "id": "usda-169941",
+    "cat": "fruit",
+    "ru": "Хурма японская",
+    "de": "Kaki, japanische"
+  },
+  {
+    "id": "usda-173044",
+    "cat": "fruit",
+    "ru": "Гуава свежая",
+    "de": "Guave, frisch"
+  },
+  {
+    "id": "usda-170169",
+    "cat": "fruit",
+    "ru": "Кокосовая мякоть свежая",
+    "de": "Kokosnussfleisch, frisch"
+  },
+  {
+    "id": "usda-173030",
+    "cat": "fruit",
+    "ru": "Крыжовник свежий",
+    "de": "Stachelbeeren, frisch"
+  },
+  {
+    "id": "usda-168203",
+    "cat": "fruit",
+    "ru": "Яблоко Гренни Смит",
+    "de": "Granny-Smith-Apfel"
+  },
+  {
+    "id": "usda-167776",
+    "cat": "fruit",
+    "ru": "Груша Бартлетт",
+    "de": "Bartlett-Birne"
+  },
+  {
+    "id": "usda-173954",
+    "cat": "fruit",
+    "ru": "Вишня кислая",
+    "de": "Sauerkirschen"
+  },
+  {
+    "id": "usda-169091",
+    "cat": "fruit",
+    "ru": "Манго сушёное подслащённое",
+    "de": "Getrocknete Mango, gesüßt"
+  },
+  {
+    "id": "usda-170174",
+    "cat": "fruit",
+    "ru": "Кокосовая вода",
+    "de": "Kokoswasser"
+  },
+  {
+    "id": "usda-173945",
+    "cat": "fruit",
+    "ru": "Банан сушёный",
+    "de": "Bananen, getrocknet"
+  },
+  {
+    "id": "usda-168162",
+    "cat": "fruit",
+    "ru": "Сливы сушёные (чернослив)",
+    "de": "Backpflaumen"
+  },
+  {
+    "id": "usda-168155",
+    "cat": "fruit",
+    "ru": "Лайм свежий",
+    "de": "Limette, frisch"
+  },
+  {
+    "id": "usda-171691",
+    "cat": "fruit",
+    "ru": "Яблоко сушёное сульфитированное",
+    "de": "Getrocknete Äpfel, geschwefelt"
+  },
+  {
+    "id": "usda-173963",
+    "cat": "fruit",
+    "ru": "Смородина чёрная",
+    "de": "Schwarze Johannisbeeren"
+  },
+  {
+    "id": "usda-169108",
+    "cat": "fruit",
+    "ru": "Маракуйя",
+    "de": "Passionsfrucht"
+  },
+  {
+    "id": "usda-168173",
+    "cat": "fruit",
+    "ru": "Клубника замороженная без сахара",
+    "de": "Erdbeeren, ungesüßt, tiefgekühlt"
+  },
+  {
+    "id": "usda-171701",
+    "cat": "fruit",
+    "ru": "Абрикосы в очень густом сиропе",
+    "de": "Aprikosen in sehr dickem Sirup"
+  },
+  {
+    "id": "usda-171723",
+    "cat": "fruit",
+    "ru": "Клюква сушёная подслащённая",
+    "de": "Getrocknete Cranberrys, gesüßt"
+  },
+  {
+    "id": "usda-168191",
+    "cat": "fruit",
+    "ru": "Финики Меджул",
+    "de": "Medjool-Datteln"
+  },
+  {
+    "id": "usda-167772",
+    "cat": "fruit",
+    "ru": "Яблочное пюре без сахара",
+    "de": "Apfelmus ohne Zucker"
+  },
+  {
+    "id": "usda-167747",
+    "cat": "fruit",
+    "ru": "Лимонный сок свежий",
+    "de": "Zitronensaft, frisch"
+  },
+  {
+    "id": "usda-169097",
+    "cat": "fruit",
+    "ru": "Апельсиновая мякоть",
+    "de": "Orangenfruchtfleisch"
+  },
+  {
+    "id": "usda-167767",
+    "cat": "fruit",
+    "ru": "Ананас консервированный в соке",
+    "de": "Ananas aus der Dose, im Saft"
+  },
+  {
+    "id": "usda-173957",
+    "cat": "fruit",
+    "ru": "Черешня консервированная",
+    "de": "Süßkirschen aus der Dose"
+  },
+  {
+    "id": "usda-173950",
+    "cat": "fruit",
+    "ru": "Голубика замороженная",
+    "de": "Heidelbeeren, tiefgekühlt"
+  },
+  {
+    "id": "usda-169934",
+    "cat": "fruit",
+    "ru": "Персик сушёный сульфитированный",
+    "de": "Getrocknete Pfirsiche, geschwefelt"
+  },
+  {
+    "id": "usda-174665",
+    "cat": "fruit",
+    "ru": "Инжир сушёный",
+    "de": "Feigen, getrocknet"
+  },
+  {
+    "id": "usda-169936",
+    "cat": "fruit",
+    "ru": "Груша консервированная",
+    "de": "Birnen aus der Dose"
+  },
+  {
+    "id": "usda-173034",
+    "cat": "fruit",
+    "ru": "Грейпфрут белый",
+    "de": "Weißer Grapefruit"
+  },
+  {
+    "id": "usda-168154",
+    "cat": "fruit",
+    "ru": "Кумкват свежий",
+    "de": "Kumquat, frisch"
+  },
+  {
+    "id": "usda-168164",
+    "cat": "fruit",
+    "ru": "Изюм золотистый",
+    "de": "Goldene Rosinen"
+  },
+  {
+    "id": "usda-170170",
+    "cat": "fruit",
+    "ru": "Кокосовая мякоть сушёная без сахара",
+    "de": "Kokosnussfleisch, getrocknet, ungesüßt"
+  },
+  {
+    "id": "usda-168177",
+    "cat": "fruit",
+    "ru": "Груша азиатская",
+    "de": "Asiatische Birne"
+  },
+  {
+    "id": "usda-171710",
+    "cat": "fruit",
+    "ru": "Ежевика замороженная",
+    "de": "Brombeeren, tiefgekühlt"
+  },
+  {
+    "id": "usda-169098",
+    "cat": "fruit",
+    "ru": "Апельсиновый сок свежий",
+    "de": "Orangensaft, frisch"
+  },
+  {
+    "id": "usda-168209",
+    "cat": "fruit",
+    "ru": "Малина замороженная без сахара",
+    "de": "Himbeeren, ungesüßt, tiefgekühlt"
+  },
+  {
+    "id": "usda-167749",
+    "cat": "fruit",
+    "ru": "Лимонная цедра",
+    "de": "Zitronenschale"
+  },
+  {
+    "id": "usda-169977",
+    "cat": "fruit",
+    "ru": "Капуста краснокочанная",
+    "de": "Rotkohl"
+  },
+  {
+    "id": "usda-169986",
+    "cat": "fruit",
+    "ru": "Цветная капуста",
+    "de": "Blumenkohl"
+  },
+  {
+    "id": "usda-170383",
+    "cat": "fruit",
+    "ru": "Брюссельская капуста",
+    "de": "Rosenkohl"
+  },
+  {
+    "id": "usda-169988",
+    "cat": "fruit",
+    "ru": "Сельдерей стеблевой",
+    "de": "Stangensellerie"
+  },
+  {
+    "id": "usda-169145",
+    "cat": "fruit",
+    "ru": "Свёкла сырая",
+    "de": "Rote Bete, roh"
+  },
+  {
+    "id": "usda-169276",
+    "cat": "fruit",
+    "ru": "Редис",
+    "de": "Radieschen"
+  },
+  {
+    "id": "usda-170465",
+    "cat": "fruit",
+    "ru": "Репа",
+    "de": "Speiserübe"
+  },
+  {
+    "id": "usda-169228",
+    "cat": "fruit",
+    "ru": "Баклажан",
+    "de": "Aubergine"
+  },
+  {
+    "id": "usda-168389",
+    "cat": "fruit",
+    "ru": "Спаржа",
+    "de": "Spargel"
+  },
+  {
+    "id": "usda-169961",
+    "cat": "fruit",
+    "ru": "Стручковая фасоль",
+    "de": "Grüne Bohnen"
+  },
+  {
+    "id": "usda-170419",
+    "cat": "fruit",
+    "ru": "Горошек зелёный свежий",
+    "de": "Grüne Erbsen, frisch"
+  },
+  {
+    "id": "usda-168482",
+    "cat": "fruit",
+    "ru": "Батат сырой",
+    "de": "Süßkartoffel, roh"
+  },
+  {
+    "id": "usda-169295",
+    "cat": "fruit",
+    "ru": "Тыква мускатная",
+    "de": "Butternusskürbis"
+  },
+  {
+    "id": "usda-169230",
+    "cat": "fruit",
+    "ru": "Чеснок сырой",
+    "de": "Knoblauch, roh"
+  },
+  {
+    "id": "usda-168421",
+    "cat": "fruit",
+    "ru": "Кале",
+    "de": "Grünkohl"
+  },
+  {
+    "id": "usda-169247",
+    "cat": "fruit",
+    "ru": "Салат ромэн",
+    "de": "Römersalat"
+  },
+  {
+    "id": "usda-169387",
+    "cat": "fruit",
+    "ru": "Руккола",
+    "de": "Rucola"
+  },
+  {
+    "id": "usda-169998",
+    "cat": "fruit",
+    "ru": "Кукуруза сладкая сырая",
+    "de": "Zuckermais, roh"
+  },
+  {
+    "id": "usda-170388",
+    "cat": "fruit",
+    "ru": "Капуста савойская",
+    "de": "Wirsing"
+  },
+  {
+    "id": "usda-169260",
+    "cat": "fruit",
+    "ru": "Окра",
+    "de": "Okra"
+  },
+  {
+    "id": "usda-168424",
+    "cat": "fruit",
+    "ru": "Кольраби",
+    "de": "Kohlrabi"
+  },
+  {
+    "id": "usda-169236",
+    "cat": "fruit",
+    "ru": "Топинамбур",
+    "de": "Topinambur"
+  },
+  {
+    "id": "usda-170105",
+    "cat": "fruit",
+    "ru": "Зелёный горошек замороженный",
+    "de": "Grüne Erbsen, tiefgekühlt"
+  },
+  {
+    "id": "usda-168513",
+    "cat": "fruit",
+    "ru": "Капуста брюссельская варёная",
+    "de": "Rosenkohl, gekocht"
+  },
+  {
+    "id": "usda-169352",
+    "cat": "fruit",
+    "ru": "Баклажан приготовленный",
+    "de": "Aubergine, gegart"
+  },
+  {
+    "id": "usda-169146",
+    "cat": "fruit",
+    "ru": "Свёкла варёная",
+    "de": "Rote Bete, gekocht"
+  },
+  {
+    "id": "usda-169339",
+    "cat": "fruit",
+    "ru": "Морковь варёная",
+    "de": "Karotten, gekocht"
+  },
+  {
+    "id": "usda-168520",
+    "cat": "fruit",
+    "ru": "Цветная капуста варёная",
+    "de": "Blumenkohl, gekocht"
+  },
+  {
+    "id": "usda-169975",
+    "cat": "fruit",
+    "ru": "Капуста белокочанная",
+    "de": "Weißkohl"
+  },
+  {
+    "id": "usda-169279",
+    "cat": "fruit",
+    "ru": "Капуста квашеная",
+    "de": "Sauerkraut"
+  },
+  {
+    "id": "usda-170134",
+    "cat": "fruit",
+    "ru": "Батат запечённый с солью",
+    "de": "Süßkartoffel, mit Salz gebacken"
+  },
+  {
+    "id": "usda-168450",
+    "cat": "fruit",
+    "ru": "Тыква консервированная",
+    "de": "Kürbis aus der Dose"
+  },
+  {
+    "id": "usda-168567",
+    "cat": "fruit",
+    "ru": "Томат вяленый",
+    "de": "Getrocknete Tomaten"
+  },
+  {
+    "id": "usda-170106",
+    "cat": "fruit",
+    "ru": "Перец чили красный",
+    "de": "Rote Chilischote"
+  },
+  {
+    "id": "usda-170497",
+    "cat": "fruit",
+    "ru": "Перец халапеньо",
+    "de": "Jalapeño"
+  },
+  {
+    "id": "usda-169226",
+    "cat": "fruit",
+    "ru": "Листья одуванчика",
+    "de": "Löwenzahnblätter"
+  },
+  {
+    "id": "usda-168412",
+    "cat": "fruit",
+    "ru": "Эндивий",
+    "de": "Endivie"
+  },
+  {
+    "id": "usda-169993",
+    "cat": "fruit",
+    "ru": "Цикорий корневой",
+    "de": "Chicorée"
+  },
+  {
+    "id": "usda-170379",
+    "cat": "fruit",
+    "ru": "Романеско",
+    "de": "Romanesco"
+  },
+  {
+    "id": "usda-169298",
+    "cat": "fruit",
+    "ru": "Тыква спагетти",
+    "de": "Spaghettikürbis"
+  },
+  {
+    "id": "usda-169703",
+    "cat": "grain",
+    "ru": "Рис бурый длиннозёрный, сухой",
+    "de": "Vollkornreis, langkörnig, trocken"
+  },
+  {
+    "id": "usda-170284",
+    "cat": "grain",
+    "ru": "Ячмень перловый, сухой",
+    "de": "Rollgerste, trocken"
+  },
+  {
+    "id": "usda-169702",
+    "cat": "grain",
+    "ru": "Пшено сухое",
+    "de": "Hirse, trocken"
+  },
+  {
+    "id": "usda-169697",
+    "cat": "grain",
+    "ru": "Кукурузная мука цельнозерновая",
+    "de": "Vollkorn-Maismehl"
+  },
+  {
+    "id": "usda-168933",
+    "cat": "grain",
+    "ru": "Манная крупа сухая",
+    "de": "Grieß, trocken"
+  },
+  {
+    "id": "usda-168885",
+    "cat": "grain",
+    "ru": "Мука ржаная",
+    "de": "Roggenmehl"
+  },
+  {
+    "id": "usda-169751",
+    "cat": "grain",
+    "ru": "Макароны варёные с солью",
+    "de": "Nudeln, gekocht, mit Salz"
+  },
+  {
+    "id": "usda-174915",
+    "cat": "grain",
+    "ru": "Пита белая",
+    "de": "Weißes Pitabrot"
+  },
+  {
+    "id": "usda-174910",
+    "cat": "grain",
+    "ru": "Кукурузный хлеб на молоке",
+    "de": "Maisbrot mit Milch"
+  },
+  {
+    "id": "usda-175036",
+    "cat": "grain",
+    "ru": "Тортилья кукурузная",
+    "de": "Maistortilla"
+  },
+  {
+    "id": "usda-167555",
+    "cat": "grain",
+    "ru": "Крендель солёный",
+    "de": "Salzbrezel"
+  },
+  {
+    "id": "usda-170250",
+    "cat": "grain",
+    "ru": "Рисовые хлебцы из коричневого риса без соли",
+    "de": "Reiswaffeln aus Vollkornreis, ungesalzen"
+  },
+  {
+    "id": "usda-169700",
+    "cat": "grain",
+    "ru": "Кускус приготовленный",
+    "de": "Couscous, gekocht"
+  },
+  {
+    "id": "usda-172828",
+    "cat": "grain",
+    "ru": "Английский маффин",
+    "de": "Englischer Muffin"
+  },
+  {
+    "id": "usda-172744",
+    "cat": "grain",
+    "ru": "Крекеры ржаные",
+    "de": "Roggencracker"
+  },
+  {
+    "id": "usda-174925",
+    "cat": "grain",
+    "ru": "Хлеб пшеничный белый",
+    "de": "Weißbrot"
+  },
+  {
+    "id": "usda-168890",
+    "cat": "grain",
+    "ru": "Пшеница цельная сухая",
+    "de": "Weizenkörner, trocken"
+  },
+  {
+    "id": "usda-169726",
+    "cat": "grain",
+    "ru": "Рис дикий, сухой",
+    "de": "Wildreis, trocken"
+  },
+  {
+    "id": "usda-174911",
+    "cat": "grain",
+    "ru": "Багет белый",
+    "de": "Baguette, weiß"
+  },
+  {
+    "id": "usda-171646",
+    "cat": "grain",
+    "ru": "Гранола классическая",
+    "de": "Granola"
+  },
+  {
+    "id": "usda-169731",
+    "cat": "grain",
+    "ru": "Лапша яичная сухая",
+    "de": "Eiernudeln, trocken"
+  },
+  {
+    "id": "usda-172676",
+    "cat": "grain",
+    "ru": "Хлеб овсяный",
+    "de": "Haferbrot"
+  },
+  {
+    "id": "usda-175257",
+    "cat": "legumes",
+    "ru": "Горох колотый варёный",
+    "de": "Schälerbsen, gekocht"
+  },
+  {
+    "id": "usda-175237",
+    "cat": "legumes",
+    "ru": "Чёрная фасоль варёная",
+    "de": "Schwarze Bohnen, gekocht"
+  },
+  {
+    "id": "usda-175242",
+    "cat": "legumes",
+    "ru": "Фасоль красная варёная",
+    "de": "Rote Kidneybohnen, gekocht"
+  },
+  {
+    "id": "usda-173794",
+    "cat": "legumes",
+    "ru": "Фасоль белая варёная",
+    "de": "Weiße Bohnen, gekocht"
+  },
+  {
+    "id": "usda-174299",
+    "cat": "legumes",
+    "ru": "Соя варёная",
+    "de": "Sojabohnen, gekocht"
+  },
+  {
+    "id": "usda-168411",
+    "cat": "legumes",
+    "ru": "Эдамаме варёные",
+    "de": "Edamame, gekocht"
+  },
+  {
+    "id": "usda-170162",
+    "cat": "legumes",
+    "ru": "Кешью сырой",
+    "de": "Cashewkerne, roh"
+  },
+  {
+    "id": "usda-170184",
+    "cat": "legumes",
+    "ru": "Фисташки сырые",
+    "de": "Pistazien, roh"
+  },
+  {
+    "id": "usda-170178",
+    "cat": "legumes",
+    "ru": "Макадамия сырая",
+    "de": "Macadamianüsse, roh"
+  },
+  {
+    "id": "usda-169414",
+    "cat": "legumes",
+    "ru": "Семена льна",
+    "de": "Leinsamen"
+  },
+  {
+    "id": "usda-170150",
+    "cat": "legumes",
+    "ru": "Кунжут цельный",
+    "de": "Sesam, ganz"
+  },
+  {
+    "id": "usda-170562",
+    "cat": "legumes",
+    "ru": "Семена подсолнечника очищенные",
+    "de": "Sonnenblumenkerne, geschält"
+  },
+  {
+    "id": "usda-170556",
+    "cat": "legumes",
+    "ru": "Тыквенные семечки очищенные",
+    "de": "Kürbiskerne, geschält"
+  },
+  {
+    "id": "usda-173806",
+    "cat": "legumes",
+    "ru": "Арахис жареный несолёный",
+    "de": "Erdnüsse, geröstet, ungesalzen"
+  },
+  {
+    "id": "usda-175199",
+    "cat": "legumes",
+    "ru": "Фасоль пинто сухая",
+    "de": "Pintobohnen, trocken"
+  },
+  {
+    "id": "usda-174256",
+    "cat": "legumes",
+    "ru": "Фасоль маш сухая",
+    "de": "Mungbohnen, trocken"
+  },
+  {
+    "id": "usda-174273",
+    "cat": "legumes",
+    "ru": "Соевая мука полножирная сырая",
+    "de": "Sojamehl, vollfett, roh"
+  },
+  {
+    "id": "usda-171269",
+    "cat": "dairy",
+    "ru": "Молоко обезжиренное",
+    "de": "Magermilch"
+  },
+  {
+    "id": "usda-171278",
+    "cat": "dairy",
+    "ru": "Молоко козье",
+    "de": "Ziegenmilch"
+  },
+  {
+    "id": "usda-170899",
+    "cat": "dairy",
+    "ru": "Сыр чеддер",
+    "de": "Cheddar"
+  },
+  {
+    "id": "usda-171251",
+    "cat": "dairy",
+    "ru": "Сыр швейцарский",
+    "de": "Schweizer Käse"
+  },
+  {
+    "id": "usda-173420",
+    "cat": "dairy",
+    "ru": "Сыр фета",
+    "de": "Feta"
+  },
+  {
+    "id": "usda-170851",
+    "cat": "dairy",
+    "ru": "Рикотта из цельного молока",
+    "de": "Ricotta aus Vollmilch"
+  },
+  {
+    "id": "usda-173418",
+    "cat": "dairy",
+    "ru": "Сыр сливочный",
+    "de": "Frischkäse"
+  },
+  {
+    "id": "usda-171304",
+    "cat": "dairy",
+    "ru": "Йогурт греческий натуральный",
+    "de": "Griechischer Naturjoghurt"
+  },
+  {
+    "id": "usda-170878",
+    "cat": "dairy",
+    "ru": "Молоко сгущённое без сахара",
+    "de": "Kondensmilch, ungesüßt"
+  },
+  {
+    "id": "usda-171314",
+    "cat": "dairy",
+    "ru": "Топлёное масло",
+    "de": "Ghee"
+  },
+  {
+    "id": "usda-171282",
+    "cat": "dairy",
+    "ru": "Сыворотка молочная",
+    "de": "Molke"
+  },
+  {
+    "id": "usda-174030",
+    "cat": "meat",
+    "ru": "Говяжий фарш 90/10, сырой",
+    "de": "Rinderhackfleisch 90/10, roh"
+  },
+  {
+    "id": "usda-168249",
+    "cat": "meat",
+    "ru": "Свиная вырезка, сырая",
+    "de": "Schweinefilet, roh"
+  },
+  {
+    "id": "usda-173717",
+    "cat": "meat",
+    "ru": "Форель радужная сырая",
+    "de": "Regenbogenforelle, roh"
+  },
+  {
+    "id": "usda-175116",
+    "cat": "meat",
+    "ru": "Сельдь атлантическая сырая",
+    "de": "Atlantischer Hering, roh"
+  },
+  {
+    "id": "usda-175119",
+    "cat": "meat",
+    "ru": "Скумбрия атлантическая сырая",
+    "de": "Atlantische Makrele, roh"
+  },
+  {
+    "id": "usda-175176",
+    "cat": "meat",
+    "ru": "Тилапия сырая",
+    "de": "Tilapia, roh"
+  },
+  {
+    "id": "usda-167638",
+    "cat": "meat",
+    "ru": "Палтус сырой",
+    "de": "Heilbutt, roh"
+  },
+  {
+    "id": "usda-171964",
+    "cat": "meat",
+    "ru": "Пикша сырая",
+    "de": "Schellfisch, roh"
+  },
+  {
+    "id": "usda-174202",
+    "cat": "meat",
+    "ru": "Крабовое мясо варёное",
+    "de": "Krabbenfleisch, gekocht"
+  },
+  {
+    "id": "usda-174209",
+    "cat": "meat",
+    "ru": "Лобстер варёный",
+    "de": "Hummer, gekocht"
+  },
+  {
+    "id": "usda-174183",
+    "cat": "meat",
+    "ru": "Анчоусы в масле",
+    "de": "Sardellen in Öl"
+  },
+  {
+    "id": "usda-175167",
+    "cat": "meat",
+    "ru": "Лосось атлантический выращенный, сырой",
+    "de": "Zuchtlachs aus dem Atlantik, roh"
+  },
+  {
+    "id": "usda-171956",
+    "cat": "meat",
+    "ru": "Треска атлантическая приготовленная",
+    "de": "Atlantischer Kabeljau, gegart"
+  },
+  {
+    "id": "usda-173630",
+    "cat": "meat",
+    "ru": "Куриные крылышки с кожей, запечённые",
+    "de": "Hähnchenflügel mit Haut, gebacken"
+  },
+  {
+    "id": "usda-172408",
+    "cat": "meat",
+    "ru": "Утка, мясо с кожей, сырая",
+    "de": "Ente mit Haut, roh"
+  },
+  {
+    "id": "usda-173687",
+    "cat": "meat",
+    "ru": "Чавыча копчёная",
+    "de": "Geräucherter Königslachs (Chinook)"
+  },
+  {
+    "id": "usda-175180",
+    "cat": "meat",
+    "ru": "Креветки варёные",
+    "de": "Garnelen, gekocht"
+  },
+  {
+    "id": "usda-172336",
+    "cat": "oils",
+    "ru": "Масло рапсовое",
+    "de": "Rapsöl"
+  },
+  {
+    "id": "usda-171025",
+    "cat": "oils",
+    "ru": "Масло подсолнечное",
+    "de": "Sonnenblumenöl"
+  },
+  {
+    "id": "usda-171412",
+    "cat": "oils",
+    "ru": "Масло кокосовое",
+    "de": "Kokosöl"
+  },
+  {
+    "id": "usda-171016",
+    "cat": "oils",
+    "ru": "Масло кунжутное",
+    "de": "Sesamöl"
+  },
+  {
+    "id": "usda-171410",
+    "cat": "oils",
+    "ru": "Масло арахисовое",
+    "de": "Erdnussöl"
+  },
+  {
+    "id": "usda-169867",
+    "cat": "oils",
+    "ru": "Масло кукурузное",
+    "de": "Maiskeimöl"
+  },
+  {
+    "id": "usda-171015",
+    "cat": "oils",
+    "ru": "Масло пальмовое",
+    "de": "Palmöl"
+  },
+  {
+    "id": "usda-171018",
+    "cat": "oils",
+    "ru": "Маргарин столовый",
+    "de": "Margarine"
+  },
+  {
+    "id": "usda-169661",
+    "cat": "other",
+    "ru": "Кленовый сироп",
+    "de": "Ahornsirup"
+  },
+  {
+    "id": "usda-168820",
+    "cat": "other",
+    "ru": "Патока",
+    "de": "Melasse"
+  },
+  {
+    "id": "usda-169593",
+    "cat": "other",
+    "ru": "Какао-порошок без сахара",
+    "de": "Ungesüßtes Kakaopulver"
+  },
+  {
+    "id": "usda-171329",
+    "cat": "other",
+    "ru": "Паприка молотая",
+    "de": "Paprikapulver"
+  },
+  {
+    "id": "usda-170931",
+    "cat": "other",
+    "ru": "Перец чёрный молотый",
+    "de": "Schwarzer Pfeffer, gemahlen"
+  },
+  {
+    "id": "usda-171320",
+    "cat": "other",
+    "ru": "Корица молотая",
+    "de": "Zimt, gemahlen"
+  },
+  {
+    "id": "usda-170923",
+    "cat": "other",
+    "ru": "Кумин молотый",
+    "de": "Kreuzkümmel, gemahlen"
+  },
+  {
+    "id": "usda-169658",
+    "cat": "other",
+    "ru": "Кленовый сахар",
+    "de": "Ahornzucker"
+  },
+  {
+    "id": "usda-169064",
+    "cat": "snacks",
+    "ru": "Крендель мягкий",
+    "de": "Laugenbrezel, weich"
+  },
+  {
+    "id": "usda-172725",
+    "cat": "snacks",
+    "ru": "Печенье овсяное",
+    "de": "Haferkekse"
+  },
+  {
+    "id": "usda-172717",
+    "cat": "snacks",
+    "ru": "Печенье шоколадное",
+    "de": "Schokoladenkekse"
+  },
+  {
+    "id": "usda-173141",
+    "cat": "snacks",
+    "ru": "Попкорн для микроволновки со вкусом масла",
+    "de": "Mikrowellenpopcorn mit Buttergeschmack"
+  },
+  {
+    "id": "usda-167974",
+    "cat": "snacks",
+    "ru": "Конфета ирис",
+    "de": "Toffee"
+  },
+  {
+    "id": "usda-167995",
+    "cat": "snacks",
+    "ru": "Зефир",
+    "de": "Marshmallow"
+  },
+  {
+    "id": "usda-168854",
+    "cat": "snacks",
+    "ru": "Картофельные палочки",
+    "de": "Kartoffelsticks"
+  },
+  {
+    "id": "usda-167970",
+    "cat": "snacks",
+    "ru": "Чипсы тортилья со вкусом тако",
+    "de": "Tortilla-Chips mit Taco-Geschmack"
+  },
+  {
+    "id": "usda-170093",
+    "cat": "prepared",
+    "ru": "Картофель печёный с кожурой",
+    "de": "Ofenkartoffel mit Schale"
+  },
+  {
+    "id": "usda-170440",
+    "cat": "prepared",
+    "ru": "Картофель варёный без соли",
+    "de": "Salzkartoffeln ohne Salz"
+  },
+  {
+    "id": "usda-169753",
+    "cat": "prepared",
+    "ru": "Рис белый длиннозёрный, варёный",
+    "de": "Weißer Langkornreis, gekocht"
+  },
+  {
+    "id": "usda-175254",
+    "cat": "prepared",
+    "ru": "Чечевица варёная",
+    "de": "Linsen, gekocht"
+  },
+  {
+    "id": "usda-170102",
+    "cat": "prepared",
+    "ru": "Горошек зелёный варёный",
+    "de": "Grüne Erbsen, gekocht"
+  },
+  {
+    "id": "usda-168510",
+    "cat": "prepared",
+    "ru": "Брокколи варёная с солью",
+    "de": "Brokkoli, gekocht, mit Salz"
+  },
+  {
+    "id": "usda-170531",
+    "cat": "prepared",
+    "ru": "Шпинат варёный с солью",
+    "de": "Spinat, gekocht, mit Salz"
+  },
+  {
+    "id": "usda-172909",
+    "cat": "prepared",
+    "ru": "Суп куриный с лапшой",
+    "de": "Hühnersuppe mit Nudeln"
+  },
+  {
+    "id": "usda-170459",
+    "cat": "prepared",
+    "ru": "Томатная паста без соли",
+    "de": "Tomatenmark ohne Salz"
+  },
+  {
+    "id": "usda-169143",
+    "cat": "prepared",
+    "ru": "Фасоль зелёная консервированная",
+    "de": "Grüne Bohnen aus der Dose"
+  },
+  {
+    "id": "usda-169345",
+    "cat": "prepared",
+    "ru": "Кукуруза консервированная без соли",
+    "de": "Mais aus der Dose ohne Salz"
+  },
+  {
+    "id": "usda-170104",
+    "cat": "prepared",
+    "ru": "Горошек консервированный",
+    "de": "Erbsen aus der Dose"
+  }
+]

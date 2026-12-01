@@ -12,7 +12,8 @@ window.MELORA_NUTRIENT_LABELS = {
     groups: { vitamins: "Витамины", minerals: "Минералы", aminoAcids: "Аминокислоты", fattyAcids: "Жирные кислоты", other: "Дополнительно" },
     missing: "Данные пока не добавлены.",
     sourceTitle: "Источник данных",
-    sourceNote: "Значения взяты из официальной базы USDA FoodData Central (SR Legacy), пересчитаны на 100 г съедобной части. Отсутствующие нутриенты не отображаются и не заменяются нулями.",
+    sourceNote: "Значения взяты из официальных баз: Bundeslebensmittelschlüssel BLS 4.0 (Max Rubner-Institut, CC BY 4.0) и USDA FoodData Central (SR Legacy, CC0). Пересчёт на 100 г. Отсутствующие нутриенты не отображаются и не заменяются нулями.",
+    fields: { provider: "Издатель", database: "База и версия", description: "Описание продукта в базе", identifier: "Исходный идентификатор", license: "Лицензия", citation: "Цитирование", retrieved: "Дата получения" },
     openSource: "Открыть запись в USDA FoodData Central",
     names: {
       vitaminA: "Витамин A (RAE)", vitaminC: "Витамин C", vitaminD: "Витамин D", vitaminE: "Витамин E", vitaminK: "Витамин K",
@@ -26,7 +27,7 @@ window.MELORA_NUTRIENT_LABELS = {
       glutamicAcid: "Глутаминовая кислота", glycine: "Глицин", proline: "Пролин", serine: "Серин",
       saturatedFat: "Насыщенные жирные кислоты", monounsaturatedFat: "Мононенасыщенные жирные кислоты",
       polyunsaturatedFat: "Полиненасыщенные жирные кислоты", transFat: "Трансжиры",
-      omega3ALA: "Омега-3 ALA (18:3)", omega3EPA: "Омега-3 EPA (20:5)", omega3DHA: "Омега-3 DHA (22:6)",
+      omega3ALA: "Омега-3 ALA (18:3 n-3)", omega3EPA: "Омега-3 EPA (20:5)", omega3DHA: "Омега-3 DHA (22:6)",
       cholesterol: "Холестерин", fiber: "Клетчатка", sugars: "Сахара", water: "Вода"
     }
   },
@@ -42,7 +43,8 @@ window.MELORA_NUTRIENT_LABELS = {
     groups: { vitamins: "Vitamine", minerals: "Mineralstoffe", aminoAcids: "Aminosäuren", fattyAcids: "Fettsäuren", other: "Weitere Werte" },
     missing: "Noch keine Daten hinterlegt.",
     sourceTitle: "Datenquelle",
-    sourceNote: "Werte aus der offiziellen USDA FoodData Central (SR Legacy), bezogen auf 100 g essbaren Anteil. Fehlende Nährstoffe werden weder angezeigt noch durch Null ersetzt.",
+    sourceNote: "Werte aus den offiziellen Datenbanken: Bundeslebensmittelschlüssel BLS 4.0 (Max Rubner-Institut, CC BY 4.0) und USDA FoodData Central (SR Legacy, CC0). Bezogen auf 100 g. Fehlende Nährstoffe werden weder angezeigt noch durch Null ersetzt.",
+    fields: { provider: "Herausgeber", database: "Datenbank und Version", description: "Produktbeschreibung in der Datenbank", identifier: "Quell-ID", license: "Lizenz", citation: "Zitation", retrieved: "Abgerufen am" },
     openSource: "Datensatz in USDA FoodData Central öffnen",
     names: {
       vitaminA: "Vitamin A (RAE)", vitaminC: "Vitamin C", vitaminD: "Vitamin D", vitaminE: "Vitamin E", vitaminK: "Vitamin K",
@@ -56,7 +58,7 @@ window.MELORA_NUTRIENT_LABELS = {
       glutamicAcid: "Glutaminsäure", glycine: "Glycin", proline: "Prolin", serine: "Serin",
       saturatedFat: "Gesättigte Fettsäuren", monounsaturatedFat: "Einfach ungesättigte Fettsäuren",
       polyunsaturatedFat: "Mehrfach ungesättigte Fettsäuren", transFat: "Transfettsäuren",
-      omega3ALA: "Omega-3 ALA (18:3)", omega3EPA: "Omega-3 EPA (20:5)", omega3DHA: "Omega-3 DHA (22:6)",
+      omega3ALA: "Omega-3 ALA (18:3 n-3)", omega3EPA: "Omega-3 EPA (20:5)", omega3DHA: "Omega-3 DHA (22:6)",
       cholesterol: "Cholesterin", fiber: "Ballaststoffe", sugars: "Zucker", water: "Wasser"
     }
   }

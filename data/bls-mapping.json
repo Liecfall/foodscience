@@ -1,0 +1,148 @@
+{
+  "provider": "Max Rubner-Institut",
+  "version": "BLS 4.0 (2025)",
+  "license": "CC BY 4.0",
+  "doi": "10.25826/Data20251217-134202-0",
+  "products": [
+    {
+      "id": "milk",
+      "blsCode": "M111300",
+      "description": "Vollmilch frisch, 3,5 % Fett, pasteurisiert"
+    },
+    {
+      "id": "bread",
+      "blsCode": "B101000",
+      "description": "Vollkornbrot"
+    },
+    {
+      "id": "oliveoil",
+      "blsCode": "Q120000",
+      "description": "Olivenöl"
+    },
+    {
+      "id": "rye_bread",
+      "blsCode": "B221000",
+      "description": "Roggenbrot"
+    },
+    {
+      "id": "olive_oil",
+      "blsCode": "Q120000",
+      "description": "Olivenöl"
+    },
+    {
+      "id": "honey",
+      "blsCode": "S120000",
+      "description": "Honig"
+    },
+    {
+      "id": "orange_juice",
+      "blsCode": "F603600",
+      "description": "Orangensaft"
+    },
+    {
+      "id": "milk_chocolate",
+      "blsCode": "S539900",
+      "description": "Vollmilchschokolade"
+    },
+    {
+      "id": "french_fries",
+      "blsCode": "X654042",
+      "description": "Pommes frites"
+    },
+    {
+      "id": "sausage",
+      "blsCode": "W211200",
+      "description": "Wiener Würstchen"
+    },
+    {
+      "id": "ice_cream",
+      "blsCode": "S241000",
+      "description": "Vanilleeis"
+    },
+    {
+      "id": "corn-sweet-cooked",
+      "blsCode": "G570132",
+      "description": "Zuckermais gekocht"
+    },
+    {
+      "id": "usda-169230",
+      "blsCode": "G490100",
+      "description": "Knoblauch roh"
+    },
+    {
+      "id": "usda-169998",
+      "blsCode": "G570100",
+      "description": "Zuckermais roh"
+    },
+    {
+      "id": "usda-168513",
+      "blsCode": "G332132",
+      "description": "Rosenkohl gekocht"
+    },
+    {
+      "id": "usda-168520",
+      "blsCode": "G311132",
+      "description": "Blumenkohl gekocht"
+    },
+    {
+      "id": "usda-172676",
+      "blsCode": "B231000",
+      "description": "Haferbrot"
+    },
+    {
+      "id": "usda-169414",
+      "blsCode": "H410100",
+      "description": "Leinsamen"
+    },
+    {
+      "id": "usda-171964",
+      "blsCode": "T206100",
+      "description": "Schellfisch roh"
+    },
+    {
+      "id": "usda-174209",
+      "blsCode": "T730132",
+      "description": "Hummer gekocht"
+    },
+    {
+      "id": "usda-171025",
+      "blsCode": "Q320000",
+      "description": "Sonnenblumenöl"
+    },
+    {
+      "id": "usda-171412",
+      "blsCode": "Q550000",
+      "description": "Kokosöl"
+    },
+    {
+      "id": "usda-171016",
+      "blsCode": "Q230000",
+      "description": "Sesamöl"
+    },
+    {
+      "id": "usda-171410",
+      "blsCode": "Q210000",
+      "description": "Erdnussöl"
+    },
+    {
+      "id": "usda-169867",
+      "blsCode": "Q260000",
+      "description": "Maiskeimöl"
+    },
+    {
+      "id": "usda-169661",
+      "blsCode": "S151100",
+      "description": "Ahornsirup"
+    },
+    {
+      "id": "usda-168820",
+      "blsCode": "S152000",
+      "description": "Melasse"
+    },
+    {
+      "id": "usda-168854",
+      "blsCode": "K280200",
+      "description": "Kartoffelsticks"
+    }
+  ]
+}
