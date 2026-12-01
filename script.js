@@ -10,6 +10,8 @@ Object.assign(T.ru,{recentProducts:"Недавно добавленные",repea
 Object.assign(T.ru,{more:"Ещё",moreTea:"Чайный уголок",moreNotebook:"Блокнот",moreAccount:"Аккаунт",moreHelp:"Как читать этикетку",moreAbout:"О проекте",portionCalculate:"Рассчитать порцию",portionHint:"Выбери массу — значения пересчитаются автоматически.",openDiary:"Открыть дневник",diaryIntro:"Записи за день, итоги и планирование питания в одном месте.",diaryFoot:"Расчёт ориентировочный. Для точных значений сверяйся с упаковкой продукта.",syncTitle:"Синхронизация",syncLocal:"Личные данные хранятся на этом устройстве.",syncAccount:"Войди в аккаунт, чтобы проверить статус синхронизации.",syncAccountConnected:"Аккаунт подключён.",syncWorking:"Синхронизация…",syncComplete:"Новые записи синхронизированы.",syncError:"Облачное сохранение не подтверждено.",noteSaved:"Сохранено на этом устройстве"});
 Object.assign(T.ru,{overviewTitle:"Твой мир продуктов.",overviewIntro:"Изучай, анализируй и создавай — в одном пространстве.",overviewSearch:"Найти продукт…",quickAccess:"Быстрый доступ",recentTitle:"Недавно просмотренные",clearHistory:"Очистить историю",allLink:"Все",allRecipes:"Все рецептуры",recentEmpty:"Открой продукт, чтобы увидеть его здесь.",favoritesEmpty:"Добавь продукт в избранное — он появится здесь.",dishesEmpty:"Сохранённых блюд пока нет.",quickProducts:"Каталог продуктов",dishes:"Мои блюда",quickRecipesTitle:"Мои блюда",quickCalculatorTitle:"Пищевая ценность",quickDiary:"Открыть дневник",quickRecipes:"Создать или открыть",quickCalculator:"Рассчитать порцию",productsSuffix:"продуктов"});
 Object.assign(T.de,{overviewTitle:"Deine Welt der Lebensmittel.",overviewIntro:"Entdecken, analysieren und gestalten — an einem Ort.",overviewSearch:"Lebensmittel suchen…",quickAccess:"Schnellzugriff",recentTitle:"Zuletzt angesehen",clearHistory:"Verlauf löschen",allLink:"Alle",allRecipes:"Alle Rezepte",recentEmpty:"Öffne ein Produkt, um es hier zu sehen.",favoritesEmpty:"Füge ein Produkt zu den Favoriten hinzu.",dishesEmpty:"Noch keine gespeicherten Gerichte.",quickProducts:"Lebensmittelkatalog",dishes:"Meine Gerichte",quickRecipesTitle:"Meine Gerichte",quickCalculatorTitle:"Nährwerte",quickDiary:"Tagebuch öffnen",quickRecipes:"Erstellen oder öffnen",quickCalculator:"Portion berechnen",productsSuffix:"Produkte"});
+Object.assign(T.ru,{backToCatalog:"Назад к каталогу",tabOverview:"Обзор",tabComposition:"Состав",tabTechnology:"Технология",tabStorage:"Хранение",tabSources:"Источники",aboutProduct:"О продукте",nutrition:"Пищевая ценность",kcalShort:"ккал",noExtraNutrients:"Дополнительных нутриентов в данных пока нет.",noData:"Нет данных",noExtraSources:"Подробные источники пока не указаны.",productNotFound:"Продукт не найден",productNotFoundHint:"Проверьте ссылку или вернитесь в каталог.",details:"Подробнее",tabsLabel:"Разделы продукта"});
+Object.assign(T.de,{backToCatalog:"Zurück zum Katalog",tabOverview:"Übersicht",tabComposition:"Zusammensetzung",tabTechnology:"Technologie",tabStorage:"Lagerung",tabSources:"Quellen",aboutProduct:"Über das Produkt",nutrition:"Nährwerte",kcalShort:"kcal",noExtraNutrients:"Weitere Nährstoffe liegen derzeit nicht vor.",noData:"Keine Angaben",noExtraSources:"Detaillierte Quellen sind noch nicht angegeben.",productNotFound:"Produkt nicht gefunden",productNotFoundHint:"Prüfe den Link oder kehre zum Katalog zurück.",details:"Details",tabsLabel:"Produktbereiche"});
 Object.assign(T.ru,{viewGrid:"Сетка",viewTable:"Таблица",catalogTableCaption:"Каталог продуктов MELORA — значения на 100 г",tableProduct:"Продукт",tableCategory:"Категория",tableEnergy:"Энергия, ккал",tableActions:"Действия",per100g:"на 100 г"});
 Object.assign(T.de,{viewGrid:"Raster",viewTable:"Tabelle",catalogTableCaption:"MELORA-Lebensmittelkatalog — Werte pro 100 g",tableProduct:"Lebensmittel",tableCategory:"Kategorie",tableEnergy:"Energie, kcal",tableActions:"Aktionen",per100g:"pro 100 g"});
 Object.assign(T.ru,{navOverview:"Обзор",moreFavorites:"Избранное",moreCompare:"Сравнение",moreRecipes:"Мои блюда",moreLanguage:"Язык"});
@@ -194,7 +196,7 @@ function renderSelect(){let s=$("#foodSelect"),old=s.value;s.innerHTML=data.map(
 function calc(){let f=data.find(x=>x.id===$("#foodSelect").value)||data[0],g=Math.max(0,Math.min(5000,Number($("#grams").value)||0)),m=g/100;$("#result").innerHTML=`<small>${t("portionResult")} · ${g} g</small><strong>${scaledMetric(f.cal,m,0)} kcal</strong><small>${scaledMetric(f.cal,m*4.184,0)} ${t("kJ")}</small><div class="macros"><div class="macro"><strong>${scaledMetric(f.p,m)} g</strong><span>${t("protein")}</span></div><div class="macro"><strong>${scaledMetric(f.fat,m)} g</strong><span>${t("fat")}</span></div><div class="macro"><strong>${scaledMetric(f.carb,m)} g</strong><span>${t("carbs")}</span></div></div>`}
 let openProductKey="",openProductRecord=null;
 const modalFocus = window.MeloralabModalFocus;
-function openProduct(key, trigger = document.activeElement){let f=findProductByKey(key)||(openProductRecord&&openProductKey===key?openProductRecord:null),ru=lang==="ru";if(!f)return;openProductKey=key;openProductRecord=f;$("#modalContent").innerHTML=`<div class="kicker">${t(catKey[f.cat]||"catOther")}</div><div class="workspace-modal-art">${productArt(f)}</div><div class="modal-title-row"><h2 class="modal-title" id="modalTitle">${esc(ru?(f.ru||f.de):(f.de||f.ru))}</h2>${favoriteButton(f,"modal-favorite")}</div><div class="modal-sub">${esc(ru?(f.de||f.ru):(f.ru||f.de))}</div><div class="modal-cols"><div><h4>${t("description")}</h4><p>${esc(ru?(f.descRu||""):(f.descDe||""))}</p><h4>${t("allergens")}</h4><p>${esc(ru?(f.allRu||""):(f.allDe||""))}</p><h4>${t("storage")}</h4><p>${esc(ru?(f.storeRu||""):(f.storeDe||""))}</p></div><div><h4>${t("energy")} · 100 g</h4><table class="nutri-table"><tr><td>${t("energy")}</td><td>${displayMetric(f.cal,0)} kcal</td></tr><tr><td>${t("protein")}</td><td>${displayMetric(f.p,1)} g</td></tr><tr><td>${t("fat")}</td><td>${displayMetric(f.fat,1)} g</td></tr><tr><td>${t("carbs")}</td><td>${displayMetric(f.carb,1)} g</td></tr></table><h4 style="margin-top:18px">${t("production")}</h4><p>${esc(ru?(f.procRu||""):(f.procDe||""))}</p></div></div><div class="disclaimer">${esc(t("sourceNote"))}</div><div class="modal-actions">${comparison.cardButton(f)}<button type="button" class="btn" data-modal-portion>${t("portionCalculate")}</button></div>`;
+function openProduct(key, trigger = document.activeElement){let f=findProductByKey(key)||(openProductRecord&&openProductKey===key?openProductRecord:null),ru=lang==="ru";if(!f)return;openProductKey=key;openProductRecord=f;$("#modalContent").innerHTML=`<div class="kicker">${t(catKey[f.cat]||"catOther")}</div><div class="workspace-modal-art">${productArt(f)}</div><div class="modal-title-row"><h2 class="modal-title" id="modalTitle">${esc(ru?(f.ru||f.de):(f.de||f.ru))}</h2>${favoriteButton(f,"modal-favorite")}</div><div class="modal-sub">${esc(ru?(f.de||f.ru):(f.ru||f.de))}</div><div class="modal-cols"><div><h4>${t("description")}</h4><p>${esc(ru?(f.descRu||""):(f.descDe||""))}</p><h4>${t("allergens")}</h4><p>${esc(ru?(f.allRu||""):(f.allDe||""))}</p><h4>${t("storage")}</h4><p>${esc(ru?(f.storeRu||""):(f.storeDe||""))}</p></div><div><h4>${t("energy")} · 100 g</h4><table class="nutri-table"><tr><td>${t("energy")}</td><td>${displayMetric(f.cal,0)} kcal</td></tr><tr><td>${t("protein")}</td><td>${displayMetric(f.p,1)} g</td></tr><tr><td>${t("fat")}</td><td>${displayMetric(f.fat,1)} g</td></tr><tr><td>${t("carbs")}</td><td>${displayMetric(f.carb,1)} g</td></tr></table><h4 style="margin-top:18px">${t("production")}</h4><p>${esc(ru?(f.procRu||""):(f.procDe||""))}</p></div></div><div class="disclaimer">${esc(t("sourceNote"))}</div><div class="modal-actions">${comparison.cardButton(f)}<button type="button" class="btn" data-modal-portion>${t("portionCalculate")}</button><button type="button" class="btn ghost" data-modal-details>${t("details") || "Подробнее"}</button></div>`;
   const modal = $("#modal");
   if (modal.classList.contains("show")) return;
   modal.removeAttribute("aria-hidden");
@@ -208,6 +210,8 @@ function openProduct(key, trigger = document.activeElement){let f=findProductByK
 $("#modalContent").addEventListener("click", event => {
   const compare = event.target.closest("[data-compare-id]");
   if (compare) { comparison.change(compare.dataset.compareId); return; }
+  const details = event.target.closest("[data-modal-details]");
+  if (details) { const id = openProductRecord?.id || openProductKey; closeProduct(); if (id) window.MeloraProductPage?.open(id); return; }
   const portion = event.target.closest("[data-modal-portion]");
   if (!portion) return;
   const id = openProductRecord?.id || openProductKey;
@@ -1295,6 +1299,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   }
   function showCatalog(restore = true) {
     if (overviewPage) overviewPage.hidden = true;
+    if (productPage) productPage.hidden = true;
     setDrawer(false);
     if (teaPage) teaPage.hidden = true;
     if (recipesPage) recipesPage.hidden = true;
@@ -1323,6 +1328,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   }
   function showRecipes() {
     if (overviewPage) overviewPage.hidden = true;
+    if (productPage) productPage.hidden = true;
     if (recipesPage.hidden && !main.hidden) saveCatalogState();
     setDrawer(false);
     if (teaPage) teaPage.hidden = true;
@@ -1481,8 +1487,133 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     });
     window.addEventListener('meloralab:account-language', () => { if (!overviewPage.hidden) renderOverview(); });
   }
+
+  const productPage = $('productDetailPage');
+  let productPageKey = '';
+
+  function scrollToSection(id) {
+    const f = findProductByKey(productPageKey);
+    if (!f) return;
+    $('productPageBody').innerHTML = '';
+  }
+  function productPageMarkup(f) {
+    const isRu = lang === 'ru';
+    const name = isRu ? (f.ru || f.de) : (f.de || f.ru);
+    const alt = isRu ? (f.de || '') : (f.ru || '');
+    const category = t(catKey[f.cat] || 'catOther');
+    const desc = isRu ? (f.descRu || '') : (f.descDe || '');
+    const proc = isRu ? (f.procRu || '') : (f.procDe || '');
+    const store = isRu ? (f.storeRu || '') : (f.storeDe || '');
+    const allergens = isRu ? (f.allRu || '') : (f.allDe || '');
+    const tabs = [
+      ['overview', t('tabOverview') || 'Обзор'],
+      ['composition', t('tabComposition') || 'Состав'],
+      ['technology', t('tabTechnology') || 'Технология'],
+      ['storage', t('tabStorage') || 'Хранение'],
+      ['sources', t('tabSources') || 'Источники']
+    ];
+    const nutrition = '<div class="product-panel product-nutrition"><h2>' + esc(t('nutrition')) + '</h2><p>' + esc(t('per100g')) + '</p><span class="big">' + esc(displayMetric(f.cal, 0)) + ' ' + esc(t('kcalShort') || 'kcal') + '</span><dl><dt>' + esc(t('proteinShort')) + '</dt><dd>' + esc(displayMetric(f.p, 1)) + ' g</dd><dt>' + esc(t('fatShort')) + '</dt><dd>' + esc(displayMetric(f.fat, 1)) + ' g</dd><dt>' + esc(t('carbsShort')) + '</dt><dd>' + esc(displayMetric(f.carb, 1)) + ' g</dd></dl><p class="product-note">' + esc(t('sourceNote')) + '</p></div>';
+    const panels = {
+      overview: '<div class="product-panel"><h2>' + esc(t('aboutProduct') || 'О продукте') + '</h2><p>' + esc(desc) + '</p>' + (allergens ? '<h2>' + esc(t('allergens')) + '</h2><p>' + esc(allergens) + '</p>' : '') + '</div>' + nutrition,
+      composition: nutrition + '<div class="product-panel"><h2>' + esc(t('tabComposition') || 'Состав') + '</h2><p>' + esc(desc) + '</p><p>' + esc(t('noExtraNutrients') || 'Подробные источники пока не указаны.') + '</p></div>',
+      technology: '<div class="product-panel"><h2>' + esc(t('production') || 'Как производят') + '</h2><p>' + (proc || esc(t('noData') || 'Нет данных')) + '</p></div>' + nutrition,
+      storage: '<div class="product-panel"><h2>' + esc(t('storage')) + '</h2><p>' + (store || esc(t('noData') || 'Нет данных')) + '</p>' + (allergens ? '<h2>' + esc(t('allergens')) + '</h2><p>' + esc(allergens) + '</p>' : '') + '</div>' + nutrition,
+      sources: '<div class="product-panel"><h2>' + esc(t('tabSources') || 'Источники') + '</h2><p>' + esc(t('sourceNote')) + '</p><p>' + esc(t('noExtraSources') || 'Подробные источники пока не указаны.') + '</p></div>'
+    };
+    return '<div class="product-hero"><div class="product-hero-art">' + productArt(f) + '</div><div class="product-hero-copy"><div class="kicker">' + esc(category) + '</div><h1 tabindex="-1" id="productPageTitle">' + esc(name) + '</h1>' + (alt ? '<div class="product-alt" lang="' + (isRu ? 'de' : 'ru') + '">' + esc(alt) + '</div>' : '') + '<p>' + esc(desc) + '</p><div class="product-actions">' + favoriteButton(f) + comparison.cardButton(f) + '<button type="button" class="btn" data-product-portion>' + esc(t('portionCalculate')) + '</button></div></div></div>'
+      + '<div class="product-tabs" role="tablist" aria-label="' + esc(t('tabsLabel') || 'Разделы') + '">' + tabs.map(([id, label], index) => '<button type="button" class="product-tab" role="tab" id="ptab-' + id + '" aria-controls="ppanel-' + id + '" aria-selected="' + (index === 0) + '" tabindex="' + (index === 0 ? 0 : -1) + '" data-tab="' + id + '">' + esc(label) + '</button>').join('') + '</div>'
+      + '<div class="product-panels">' + tabs.map(([id], index) => '<div class="product-panels-inner" role="tabpanel" id="ppanel-' + id + '" aria-labelledby="ptab-' + id + '" data-panel="' + id + '"' + (index === 0 ? '' : ' hidden') + '>' + panels[id] + '</div>').join('') + '</div>';
+  }
+  function selectProductTab(id) {
+    for (const tab of productPage.querySelectorAll('.product-tab')) {
+      const active = tab.dataset.tab === id;
+      tab.setAttribute('aria-selected', String(active));
+      tab.tabIndex = active ? 0 : -1;
+    }
+    for (const panel of productPage.querySelectorAll('[data-panel]')) panel.hidden = panel.dataset.panel !== id;
+  }
+  function renderProductPage(key) {
+    if (!productPage) return false;
+    const f = findProductByKey(key) || findProductByKey("catalog:" + key) || data.find(item => String(item.id) === String(key).replace(/^catalog:/, ""));
+    const body = $('productPageBody');
+    if (!f) {
+      body.innerHTML = '<div class="product-missing"><h1 tabindex="-1" id="productPageTitle">' + esc(t('productNotFound') || 'Продукт не найден') + '</h1><p>' + esc(t('productNotFoundHint') || 'Проверьте ссылку или вернитесь в каталог.') + '</p><button type="button" class="btn" data-page-catalog>' + esc(t('backToCatalog')) + '</button></div>';
+      return false;
+    }
+    productPageKey = key;
+    body.innerHTML = productPageMarkup(f);
+    productPage.querySelector('#productPageTitle')?.focus({ preventScroll: true });
+    return true;
+  }
+  function openProductPage(key, options = {}) {
+    if (!productPage) return;
+    if (!main.hidden) { try { saveCatalogState(key.includes(":") ? key : "catalog:" + key); } catch {} }
+    setDrawer(false);
+    if (teaPage) teaPage.hidden = true;
+    if (recipesPage) recipesPage.hidden = true;
+    if (overviewPage) overviewPage.hidden = true;
+    diaryPage.hidden = true;
+    main.hidden = true;
+    footer.hidden = true;
+    productPage.hidden = false;
+    document.body.dataset.workspaceView = 'product';
+    renderProductPage(key);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    if (!options.keepHash) history.pushState(null, '', '#product/' + encodeURIComponent(key));
+    window.dispatchEvent(new CustomEvent('meloralab:route', { detail: 'products' }));
+  }
+  function closeProductPage() {
+    productPage.hidden = true;
+    history.replaceState(null, '', '#catalog');
+    if (typeof openCatalog === 'function') openCatalog();
+    else showProducts();
+  }
+  if (productPage) {
+    productPage.addEventListener('click', event => {
+      if (event.target.closest('[data-page-catalog]')) { closeProductPage(); return; }
+      const tab = event.target.closest('[data-tab]');
+      if (tab) { selectProductTab(tab.dataset.tab); tab.focus(); return; }
+      const fav = event.target.closest('[data-favorite-key]');
+      if (fav) { event.preventDefault(); const f = findProductByKey("catalog:" + productPageKey) || findProductByKey(productPageKey); if (f) { toggleFavoriteEntry(f); } renderProductPage(productPageKey); return; }
+      const cmp = event.target.closest('[data-compare-id]');
+      if (cmp) { comparison.change(cmp.dataset.compareId); const f = findProductByKey(productPageKey); if (f) renderProductPage(productPageKey); return; }
+      if (event.target.closest('[data-product-portion]')) { const f = findProductByKey(productPageKey); if (f) openCalculator({ productId: f.id, grams: 100, trigger: event.target }); }
+    });
+    productPage.addEventListener('keydown', event => {
+      const tab = event.target.closest('[data-tab]');
+      if (!tab || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+      event.preventDefault();
+      const tabs = [...productPage.querySelectorAll('.product-tab')];
+      const index = tabs.indexOf(tab);
+      const next = event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+      selectProductTab(tabs[next].dataset.tab);
+      tabs[next].focus();
+    });
+    $('productBack').addEventListener('click', closeProductPage);
+  }
+  function routeFromHash() {
+    const hash = location.hash || '';
+    if (hash.startsWith('#product/')) {
+      let key = '';
+      try { key = decodeURIComponent(hash.slice('#product/'.length)); } catch { key = ''; }
+      if (productPage) {
+        productPage.hidden = false;
+        renderProductPage(key);
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
+      return;
+    }
+    if (productPage) productPage.hidden = true;
+    if (hash === '#catalog' || hash === '#label' || hash === '#about') {
+      if (main.hidden) showProducts();
+      return;
+    }
+    if (!hash || hash === '#home') { if (typeof showOverview === 'function') showOverview(); }
+  }
+  window.addEventListener('hashchange', routeFromHash);
+  window.MeloraProductPage = { open: openProductPage, close: closeProductPage, route: routeFromHash };
   window.MeloraOverview = { show: showOverview, render: renderOverview, remember: rememberRecent };
-  window.MeloralabNavigation = { openCalculator, openDiary, showCatalog, showProducts, showRecipes, showOverview, closeDrawer };
+  window.MeloralabNavigation = { openCalculator, openDiary, showCatalog, showProducts, showRecipes, showOverview, closeDrawer, openCatalog, openProductPage };
   document.addEventListener('meloralab:open-calculator', event => openCalculator(event.detail || {}));
   document.addEventListener('meloralab:open-diary', event => openDiary(event.detail || {}));
   document.addEventListener('click', event => {
@@ -1528,7 +1659,8 @@ dishUI = window.MeloralabDishUI.mount({
   drawer: $("#nutritionDrawer")
 });
 window.addEventListener("meloralab:account-language", dishUI.localize);
-if (!location.hash || location.hash === "#home") window.MeloraOverview?.show();
+if (location.hash.startsWith("#product/")) window.MeloraProductPage?.route();
+else if (!location.hash || location.hash === "#home") window.MeloraOverview?.show();
 window.addEventListener("meloralab:account-data-loaded", () => {
   if (!dishUI.onScopeChange() || !calculatorProduct?.dishPer100) return;
   calculatorProduct = null;
