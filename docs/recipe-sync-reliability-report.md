@@ -80,4 +80,6 @@
 
 ## SHA и CI
 
-Финальный SHA и ссылка на успешный GitHub Actions — в сообщении о сдаче.
+- Коммит с исправлениями: `cecb65b25c1dbea864a3d97ce28f07dcedddcb8e`.
+- Успешный GitHub Actions: https://github.com/Liecfall/foodscience/actions/runs/46668235653
+- Отчётный коммит идёт следом и не меняет код.
