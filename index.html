@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
 <link rel="stylesheet" href="tokens.css?v=1">
-<link rel="stylesheet" href="style.css?v=melora-workspace-12">
+<link rel="stylesheet" href="style.css?v=melora-workspace-13">
 <link rel="stylesheet" href="account.css?v=3">
 <link rel="stylesheet" href="dish.css?v=2">
 </head><body>
@@ -43,7 +43,30 @@
  </div>
 </aside>
 <header><div class="wrap nav"><a class="brand" href="#home"><span class="mark" aria-hidden="true">m.</span> MELORA</a><button type="button" class="calculator-nav" data-open-nutrition><i class="bi bi-calculator" aria-hidden="true"></i><span data-t="mobileCalc">КБЖУ</span></button><nav class="navlinks primary-links" aria-label="Быстрая навигация"><a href="#catalog" id="catalogNav"><i class="bi bi-grid" aria-hidden="true"></i><span data-t="navProducts">Продукты</span></a><button type="button" id="navFavorites"><i class="bi bi-heart" aria-hidden="true"></i><span data-t="favorites">Избранное</span></button><button type="button" data-open-diary><i class="bi bi-journal-text" aria-hidden="true"></i><span data-t="diaryTitle">Дневник питания</span></button><button type="button" data-open-tea><i class="bi bi-cup-hot" aria-hidden="true"></i><span data-t="menuTea">Чайный уголок</span></button></nav><button type="button" class="account-btn" id="accountBtn" data-t="accountLogin" aria-label="Войти или создать аккаунт" title="Войти или создать аккаунт">Аккаунт</button><button type="button" class="lang" id="langBtn">DE / RU</button></div></header>
-<main id="home"><div class="wrap">
+<section id="overviewPage" class="overview-page" hidden aria-labelledby="overviewTitle">
+ <div class="wrap overview-wrap">
+  <h1 id="overviewTitle" tabindex="-1" data-t="overviewTitle">Твой мир продуктов.</h1>
+  <p class="overview-intro" data-t="overviewIntro">Изучай, анализируй и создавай — в одном пространстве.</p>
+  <form class="overview-search" id="overviewSearchForm" role="search">
+   <i class="bi bi-search" aria-hidden="true"></i>
+   <input id="overviewSearch" type="search" autocomplete="off" aria-label="Найти продукт">
+  </form>
+  <h2 class="overview-heading" data-t="quickAccess">Быстрый доступ</h2>
+  <div class="overview-quick" id="overviewQuick"></div>
+  <div class="overview-section-head"><h2 class="overview-heading" data-t="recentTitle">Недавно просмотренные</h2><button type="button" class="overview-link" id="overviewClearRecent" data-t="clearHistory">Очистить историю</button></div>
+  <div class="overview-recent" id="overviewRecent"></div>
+  <div class="overview-columns">
+   <section class="overview-panel" aria-labelledby="overviewFavoritesTitle">
+    <div class="overview-section-head"><h2 class="overview-heading" id="overviewFavoritesTitle" data-t="favorites">Избранное</h2><button type="button" class="overview-link" id="overviewAllFavorites" data-t="allLink">Все</button></div>
+    <div class="overview-mini" id="overviewFavorites"></div>
+   </section>
+   <section class="overview-panel" aria-labelledby="overviewDishesTitle">
+    <div class="overview-section-head"><h2 class="overview-heading" id="overviewDishesTitle" data-t="dishes">Мои блюда</h2><button type="button" class="overview-link" id="overviewAllDishes" data-t="allRecipes">Все рецептуры</button></div>
+    <div class="overview-mini" id="overviewDishes"></div>
+   </section>
+  </div>
+ </div>
+</section><main id="home"><div class="wrap">
 <section class="hero" aria-labelledby="homeTitle">
  <div class="hero-copy">
   <div class="eyebrow" data-t="eyebrow">Еда — понятнее, чем кажется</div>
@@ -344,10 +367,10 @@
 <script src="account-sync-ui.js?v=3" defer></script>
 <script src="modal-focus.js?v=1" defer></script>
 <script src="dish-logic.js?v=1" defer></script>
-<script src="dish-ui.js?v=2" defer></script>
+<script src="dish-ui.js?v=3" defer></script>
 <script src="melora-images.js?v=1" defer></script>
-<script src="script.js?v=334" defer></script>
-<script src="workspace-shell.js?v=4" defer></script>
+<script src="script.js?v=336" defer></script>
+<script src="workspace-shell.js?v=5" defer></script>
 <nav class="mobile-journal-nav" aria-label="Быстрая навигация" data-aria-label-ru="Быстрая навигация" data-aria-label-de="Schnellnavigation"><button type="button" data-nav="overview"><span aria-hidden="true">⌂</span><small data-t="navOverview">Обзор</small></button><a href="#catalog" id="mobileCatalogNav"><span aria-hidden="true">⌕</span><small data-t="mobileCatalog">Каталог</small></a><button type="button" data-open-diary><span aria-hidden="true">▤</span><small data-t="diaryShort">Дневник</small></button><button type="button" data-open-nutrition><span aria-hidden="true">⚖</span><small data-t="mobileCalc">КБЖУ</small></button><button type="button" id="mobileMoreBtn" aria-expanded="false" aria-controls="mobileMoreMenu"><span aria-hidden="true">•••</span><small data-t="more">Ещё</small></button></nav>
 <div class="mobile-more-menu" id="mobileMoreMenu" role="group" aria-label="Дополнительные разделы" data-aria-label-ru="Дополнительные разделы" data-aria-label-de="Weitere Bereiche" hidden><button type="button" data-nav="favorites"><i class="bi bi-heart" aria-hidden="true"></i><span data-t="moreFavorites">Избранное</span></button><button type="button" data-nav="compare"><i class="bi bi-columns-gap" aria-hidden="true"></i><span data-t="moreCompare">Сравнение</span></button><button type="button" data-nav="recipes"><i class="bi bi-list-ul" aria-hidden="true"></i><span data-t="moreRecipes">Мои блюда</span></button><button type="button" data-open-tea><span aria-hidden="true">♨</span><span data-t="moreTea">Чайный уголок</span></button><button type="button" data-open-diary data-open-notebook><span aria-hidden="true">▤</span><span data-t="moreNotebook">Блокнот</span></button><button type="button" data-nav="language"><i class="bi bi-translate" aria-hidden="true"></i><span data-t="moreLanguage">Язык</span></button><button type="button" id="mobileAccountBtn"><span aria-hidden="true">◉</span><span data-t="moreAccount">Аккаунт</span></button><a href="#label" data-show-catalog><span aria-hidden="true">ⓘ</span><span data-t="moreHelp">Как читать этикетку</span></a><a href="#about" data-show-catalog><span aria-hidden="true">⌂</span><span data-t="moreAbout">О проекте</span></a></div>
 </body></html>

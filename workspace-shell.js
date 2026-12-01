@@ -83,6 +83,7 @@
     handleAction(entry.dataset.nav, entry);
   });
 
+  window.addEventListener("meloralab:route", event => { if (event.detail) activate(event.detail); });
   collapse.addEventListener("click", () => {
     const collapsed = document.body.classList.toggle("workspace-collapsed");
     collapse.setAttribute("aria-expanded", String(!collapsed));

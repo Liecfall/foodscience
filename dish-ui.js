@@ -543,7 +543,8 @@
       if (!builder.hidden) updatePreview();
     }
     localize();
-    return { calculatorProducts, close, localize, onScopeChange };
+    function listRecipes() { try { return store.read().items; } catch { return []; } }
+    return { calculatorProducts, close, localize, onScopeChange, listRecipes };
   }
 
   root.MeloralabDishUI = { mount, label };
