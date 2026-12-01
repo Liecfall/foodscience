@@ -53,4 +53,4 @@ GitHub Pages публикует ветку `main` из корня репозит
 
 Подробности процесса — в `docs/development/` и `docs/workspace-ux-v2-report.md`.
 
-Текущая стабилизация ветки `fix/workspace-stability` описана в [итоговом аудите](docs/final-stability-audit.md). Изменения ветки не опубликованы на сайте.
+Стабилизация Workspace описана в [итоговом аудите](docs/final-stability-audit.md).
