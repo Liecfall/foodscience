@@ -1516,7 +1516,7 @@ body .calculator-context { background: var(--bg); border: 1px solid var(--line);
 @media (max-width: 360px) {
   body > header .nav { gap: var(--space-1); width: calc(100% - 12px); }
   body > header .nav :is(.account-btn, .lang, .calculator-nav) {
-    font-size: .6875rem; padding-inline: 5px; min-height: 34px;
+    font-size: .6875rem; padding-inline: 5px; min-height: 44px;
   }
   body > header .nav .brand { font-size: 1rem; gap: 5px; }
   body > header .mark { width: 28px; height: 28px; border-radius: 9px; font-size: 15px; }
@@ -1840,7 +1840,7 @@ body .table-art { display: grid; place-items: center; width: 44px; height: 44px;
 body .table-art .product-art { width: 100%; height: 100%; object-fit: contain; }
 body .table-name { font-weight: 600; }
 body .table-actions { display: flex; gap: 6px; justify-content: flex-end; }
-body .table-actions .favorite-btn, body .table-actions .compare-mini { position: static; width: 34px; height: 34px; min-height: 34px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--green); }
+body .table-actions .favorite-btn, body .table-actions .compare-mini { position: static; width: 44px; height: 44px; min-height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--paper); color: var(--green); }
 @media (max-width: 640px) {
   body .catalog-table thead th:nth-child(2), body .catalog-table tbody td:nth-child(2) { display: none; }
 }
@@ -1892,6 +1892,7 @@ body .product-missing { padding: var(--space-6); background: var(--paper); borde
 }
 
 /* ===== Mobile UI fixes (2026-12-01) ===== */
+html { overflow-x: clip; }
 @media (max-width: 899px) {
   body .mobile-journal-nav {
     grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
@@ -1955,7 +1956,7 @@ body .product-page h1:focus-visible { outline: 2px solid var(--green); outline-o
 }
 
 body .product-page #productPageTitle:focus,
-body .product-page #productPageTitle:focus-visible { outline: none !important; }
+body .product-page #productPageTitle:focus-visible { outline: 2px solid var(--green) !important; outline-offset: 4px; }
 @media (max-width: 700px) {
   body #catalog .prod-tools :is(.favorite-btn, .compare-mini) { width: 44px; height: 44px; min-height: 44px; flex-basis: 44px; }
 }

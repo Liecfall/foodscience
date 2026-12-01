@@ -138,3 +138,19 @@ test("recipes import, search and adding a dish to the diary keep stored data", a
     assert.equal(await page.locator("#recipesPage").isVisible(), true);
   });
 });
+
+test("imported recipe names render as text in the list and dashboard", async () => {
+  await browse({ viewport: { width: 1280, height: 900 } }, async page => {
+    await openRecipes(page);
+    const unsafe = JSON.parse(importedDishes);
+    unsafe.items[0].ru = '<img data-untrusted src=x>';
+    await page.locator('#dishImportFile').setInputFiles({
+      name: 'dishes.json', mimeType: 'application/json', buffer: Buffer.from(JSON.stringify(unsafe))
+    });
+    await page.locator('#dishList li').first().waitFor();
+    assert.equal(await page.locator('#dishList [data-untrusted]').count(), 0);
+    assert.match(await page.locator('#dishList .dish-name').innerText(), /<img data-untrusted/);
+    await page.locator('#workspaceSidebar .workspace-link[data-workspace="overview"]').click();
+    assert.equal(await page.locator('#overviewDishes [data-untrusted]').count(), 0);
+  });
+});

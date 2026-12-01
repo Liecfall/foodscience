@@ -61,6 +61,126 @@ test("product routes accept plain, canonical and broken ids", async () => {
   });
 });
 
+test("all 304 catalog products open in quick and full detail views", async () => {
+  await browse({ viewport: { width: 1280, height: 900 } }, async page => {
+    const failures = await page.evaluate(() => {
+      const failures = [];
+      for (const [id, , , ru] of window.MELORALAB_FOODS) {
+        window.openProduct('catalog:' + id);
+        if (document.querySelector('#modalTitle')?.textContent !== ru) failures.push('quick:' + id);
+        window.closeProduct();
+        window.MeloraProductPage.open(id, { keepHash: true });
+        if (document.querySelector('#productPageTitle')?.textContent !== ru || !document.querySelector('.product-actions')) failures.push('full:' + id);
+      }
+      return failures;
+    });
+    assert.deepEqual(failures, []);
+  });
+});
+
+test("routes show one screen on direct load, reload and browser history", async () => {
+  await browse({ viewport: { width: 390, height: 844 } }, async page => {
+    for (const [hash, selector] of [["#diary", "#diaryPage"], ["#recipes", "#recipesPage"], ["#tea", "#teaPage"], ["#label", "#home"], ["#about", "#home"], ["#home", "#overviewPage"], ["#product/minced_beef", "#productDetailPage"]]) {
+      await go(page, "/" + hash);
+      await page.reload({ waitUntil: "domcontentloaded" });
+      assert.equal(await page.locator(selector).evaluate(node => node.hidden), false, hash);
+      assert.equal(await page.locator("#home, #overviewPage, #productDetailPage, #diaryPage, #recipesPage, #teaPage").evaluateAll(nodes => nodes.filter(node => !node.hidden).length), 1, hash);
+    }
+    await page.locator("header .brand").click();
+    assert.equal(await page.locator("#productDetailPage").evaluate(node => node.hidden), true);
+    assert.equal(await page.locator("#overviewPage").evaluate(node => node.hidden), false);
+    await page.goBack();
+    assert.match(await page.locator("#productPageTitle").innerText(), /Фарш говяжий/);
+    await page.goForward();
+    assert.equal(await page.locator('#overviewPage').evaluate(node => node.hidden), false);
+    await go(page, "/?auth=recovery#diary");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    assert.equal(await page.evaluate(() => location.search), '?auth=recovery');
+    assert.equal(await page.locator('#diaryPage').evaluate(node => node.hidden), false);
+  });
+});
+
+test("unknown product clears stale actions and opening a known product recovers", async () => {
+  await browse({ viewport: { width: 1280, height: 900 } }, async page => {
+    await go(page, "/#product/chicken");
+    await page.evaluate(() => { location.hash = "#product/unknown-thing"; });
+    await page.waitForTimeout(100);
+    assert.equal(await page.locator(".product-actions button").count(), 0);
+    await page.evaluate(() => { location.hash = "#product/cheese_gouda"; });
+    await page.waitForTimeout(100);
+    assert.match(await page.locator("#productPageTitle").innerText(), /Гауда/);
+  });
+});
+
+test("product processing and storage remain text when data contains markup", async () => {
+  await browse({ viewport: { width: 1280, height: 900 } }, async page => {
+    await page.route("**/food-data.js*", async route => {
+      const source = await fs.readFile(path.join(root, "food-data.js"), "utf8");
+      await route.fulfill({ contentType: "text/javascript", body: source.replace("window.MELORALAB_FOODS=foods;", 'foods[0][13]="<strong data-untrusted>storage</strong>";foods[0][15]="<strong data-untrusted>processing</strong>";window.MELORALAB_FOODS=foods;') });
+    });
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await go(page, "/#product/chicken");
+    await page.locator('.product-tab[data-tab="storage"]').click();
+    assert.equal(await page.locator('#ppanel-storage [data-untrusted]').count(), 0);
+    await page.locator('.product-tab[data-tab="technology"]').click();
+    assert.equal(await page.locator('#ppanel-technology [data-untrusted]').count(), 0);
+    assert.match(await page.locator('#ppanel-technology').innerText(), /<strong data-untrusted>/);
+  });
+});
+
+test("unknown product stays missing after language switch and is never pushed by the API", async () => {
+  await browse({ viewport: { width: 1280, height: 900 } }, async page => {
+    await go(page, "/#product/unknown-thing");
+    await page.locator('#workspaceSidebar [data-workspace="language"]').click();
+    assert.match(await page.locator('#productPageTitle').innerText(), /nicht gefunden/i);
+    assert.equal(await page.locator('.product-actions').count(), 0);
+    const before = await page.evaluate(() => history.length);
+    await page.evaluate(() => window.MeloraProductPage.open('missing-product'));
+    assert.equal(await page.evaluate(() => history.length), before);
+    assert.equal(await page.evaluate(() => location.hash), '#product/unknown-thing');
+  });
+});
+
+test("small-screen table and header controls have 44px targets without page overflow", async () => {
+  await browse({ viewport: { width: 320, height: 700 } }, async page => {
+    await go(page, "/#catalog");
+    await page.locator('#catalogViewTable').click();
+    const sizes = await page.locator('header .calculator-nav, header .account-btn, #productsTableWrap .favorite-btn, #productsTableWrap .compare-mini').evaluateAll(nodes => nodes.slice(0, 4).map(node => ({ width: node.getBoundingClientRect().width, height: node.getBoundingClientRect().height })));
+    assert.equal(sizes.length, 4);
+    for (const size of sizes) { assert.ok(size.width >= 44, JSON.stringify(size)); assert.ok(size.height >= 44, JSON.stringify(size)); }
+    const scrollX = await page.evaluate(() => { scrollTo(9999, scrollY); return window.scrollX; });
+    assert.equal(scrollX, 0);
+  });
+});
+
+test("workspace routes and overlays remain usable at 320, 390, 768 and 1440px", async () => {
+  for (const width of [320, 390, 768, 1440]) {
+    await browse({ viewport: { width, height: 800 } }, async page => {
+      await go(page, "/#product/cheese_gouda");
+      assert.equal(await page.locator('#productDetailPage').evaluate(node => node.hidden), false);
+      await page.locator('#productPageTitle').evaluate(node => node.focus());
+      assert.notEqual(await page.locator('#productPageTitle').evaluate(node => getComputedStyle(node).outlineStyle), 'none');
+      await go(page, "/#diary");
+      assert.equal(await page.locator('#diaryPage').evaluate(node => node.hidden), false);
+      await go(page, "/#recipes");
+      assert.equal(await page.locator('#recipesPage').evaluate(node => node.hidden), false);
+      await go(page, "/#tea");
+      assert.equal(await page.locator('#teaPage').evaluate(node => node.hidden), false);
+      await page.locator(width < 900 ? 'header .calculator-nav' : '#workspaceSidebar [data-workspace="calculator"]').click();
+      assert.equal(await page.locator('#nutritionDrawer').evaluate(node => node.classList.contains('open')), true);
+      await page.keyboard.press('Escape');
+      assert.equal(await page.locator('#nutritionDrawer').evaluate(node => node.classList.contains('open')), false);
+      if (width < 900) {
+        await page.locator('#mobileMoreBtn').click();
+        assert.equal(await page.locator('#mobileMoreBtn').getAttribute('aria-expanded'), 'true');
+        await page.keyboard.press('Escape');
+        assert.equal(await page.locator('#mobileMoreBtn').getAttribute('aria-expanded'), 'false');
+      }
+      assert.equal(await page.evaluate(() => { scrollTo(9999, scrollY); return scrollX; }), 0);
+    });
+  }
+});
+
 test("quick panel to full page and back keeps the catalogue context", async () => {
   await browse({ viewport: { width: 1280, height: 900 } }, async page => {
     await page.locator('#workspaceSidebar .workspace-link[data-workspace="products"]').click();
@@ -76,6 +196,29 @@ test("quick panel to full page and back keeps the catalogue context", async () =
     await page.waitForTimeout(600);
     assert.equal(await page.locator("#search").inputValue(), "Lachs");
     assert.equal(await page.locator("#products .product").count(), cards);
+  });
+});
+
+test("browser Back restores catalog query, category, favorites, sort, view and focus", async () => {
+  await browse({ viewport: { width: 1280, height: 900 } }, async page => {
+    await go(page, "/#catalog");
+    await page.locator('#products .product[data-id="chicken"] .favorite-btn').click();
+    await page.locator('#categoryGrid [data-jump="meat"]').click();
+    await page.locator('#favoritesToggle').click();
+    await page.locator('#catalogSort').selectOption('protein');
+    await page.locator('#search').fill('куриная');
+    await page.locator('#catalogViewTable').click();
+    await page.locator('#productsTableWrap tr[data-product-key="catalog:chicken"] .table-open').click();
+    await page.locator('[data-modal-details]').click();
+    await page.goBack();
+    await page.waitForTimeout(300);
+    assert.equal(await page.locator('#search').inputValue(), 'куриная');
+    assert.equal(await page.locator('#catalogSort').inputValue(), 'protein');
+    assert.equal(await page.locator('#favoritesToggle').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#categoryGrid [data-jump="meat"]').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#catalogViewTable').getAttribute('aria-pressed'), 'true');
+    assert.equal(await page.locator('#productsTableWrap tr[data-product-key="catalog:chicken"]').count(), 1);
+    assert.equal(await page.evaluate(() => document.activeElement?.closest('[data-product-key]')?.dataset.productKey), 'catalog:chicken');
   });
 });
 
@@ -122,7 +265,8 @@ test("table view favourite, sidebar compare and history work", async () => {
 
     await page.locator('#workspaceSidebar .workspace-link[data-workspace="compare"]').click();
     await page.waitForTimeout(400);
-    assert.equal(await page.evaluate(() => document.body.dataset.workspaceView), "compare");
+    assert.equal(await page.evaluate(() => location.hash), "#catalog");
+    assert.equal(await page.locator('#workspaceSidebar [data-workspace="products"]').getAttribute('aria-current'), 'page');
 
     await page.evaluate(() => window.MeloraProductPage.open("chicken"));
     await page.waitForTimeout(400);
@@ -148,5 +292,43 @@ test("dashboard history is deduplicated and capped", async () => {
     const names = await page.locator("#overviewRecent .overview-tile-name").allInnerTexts();
     assert.equal(names.length, 3);
     assert.equal(new Set(names).size, 3);
+  });
+});
+
+test("recent products remain isolated when mock account scope changes away from dashboard", async () => {
+  await browse({ viewport: { width: 1280, height: 900 } }, async page => {
+    await page.evaluate(() => {
+      window.MeloralabAccountSync.getState = () => ({ scope: "account-A" });
+      window.dispatchEvent(new Event("meloralab:account-data-loaded"));
+      window.MeloraProductPage.open("chicken");
+      window.MeloralabAccountSync.getState = () => ({ scope: "account-B" });
+      window.dispatchEvent(new Event("meloralab:account-data-loaded"));
+      window.MeloraProductPage.open("salmon");
+      window.MeloraOverview.show();
+    });
+    assert.deepEqual(await page.locator("#overviewRecent .overview-tile-name").allInnerTexts(), ["Лосось"]);
+    await page.evaluate(() => {
+      window.MeloralabAccountSync.getState = () => ({ scope: null });
+      window.dispatchEvent(new Event("meloralab:account-data-loaded"));
+      window.MeloraProductPage.open("egg");
+      window.MeloraOverview.show();
+    });
+    assert.deepEqual(await page.locator("#overviewRecent .overview-tile-name").allInnerTexts(), ["Яйцо куриное"]);
+  });
+});
+
+test("dashboard favorites update after removal and create dish opens the editor", async () => {
+  await browse({ viewport: { width: 1280, height: 900 } }, async page => {
+    await page.evaluate(() => window.MeloraProductPage.open("chicken"));
+    await page.locator(".product-actions [data-favorite-key]").click();
+    await page.locator('#workspaceSidebar .workspace-link[data-workspace="overview"]').click();
+    assert.equal(await page.locator("#overviewFavorites [data-recent-key]").count(), 1);
+    await page.locator("#overviewFavorites [data-recent-key]").click();
+    await page.locator("#modalContent [data-favorite-key]").click();
+    await page.locator("#closeModal").click();
+    assert.equal(await page.locator("#overviewFavorites [data-recent-key]").count(), 0);
+    await page.locator("#overviewDishes [data-create-dish]").click();
+    assert.equal(await page.locator("#recipesPage").evaluate(node => node.hidden), false);
+    assert.equal(await page.locator("#dishBuilder").evaluate(node => node.hidden), false);
   });
 });

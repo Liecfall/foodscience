@@ -97,7 +97,7 @@ function findProductByKey(key){const resolved=window.MeloraKeys?.resolve(key);if
 function heartSvg(filled){return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 4.9a5.1 5.1 0 0 0-7.2 0L12 5.9l-1-1a5.1 5.1 0 0 0-7.2 7.2l1 1L12 21l7.2-7.9 1-1a5.1 5.1 0 0 0 0-7.2Z"'+(filled?' fill="currentColor"':' fill="none"')+'></path></svg>'}
 function favoriteButton(f,extra=""){const key=f._favoriteKey||favoriteKey(f),saved=favoriteItems.some(x=>favoriteKey(x)===(key)),name=lang==="ru"?(f.ru||f.de):(f.de||f.ru),label=t(saved?"removeFavorite":"addFavorite").replace("{product}",name);return '<button type="button" class="favorite-btn '+extra+'" data-favorite-key="'+esc(key)+'" aria-pressed="'+saved+'" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+heartSvg(saved)+'</button>'}
 function updateFavoritesToggle(){const button=$("#favoritesToggle");if(!button)return;const total=favoriteItems.length;button.classList.toggle("active",favoritesOnly);button.setAttribute("aria-pressed",String(favoritesOnly));button.innerHTML=heartSvg(favoritesOnly)+'<span>'+esc(t("favorites"))+'</span><span class="favorites-count" id="favoritesCount">'+total+'</span>'}
-function commitFavorites(next){try{storage.setItem(FAVORITES_KEY,JSON.stringify({version:1,items:next}));favoriteItems=next;setFavoritesStatus();return true}catch{setFavoritesStatus("favoriteStorageError");return false}}
+function commitFavorites(next){try{storage.setItem(FAVORITES_KEY,JSON.stringify({version:1,items:next}));favoriteItems=next;setFavoritesStatus();window.dispatchEvent(new Event('meloralab:favorites-changed'));return true}catch{setFavoritesStatus("favoriteStorageError");return false}}
 function normalizeFavoriteEntry(entry){return typeof entry?.id==="string"&&data.some(f=>f.id===entry.id)?{source:"catalog",id:entry.id}:null}
 function toggleFavoriteEntry(entry,focusIndex=0){const record=normalizeFavoriteEntry(entry);if(!record){setFavoritesStatus("favoriteIdError");return false}const key=favoriteKey(record),present=favoriteItems.some(x=>favoriteKey(x)===key),modalWasOpen=$("#modal").classList.contains("show");const next=present?favoriteItems.filter(x=>favoriteKey(x)!==key):[...favoriteItems,record];if(!commitFavorites(next))return false;render();if(modalWasOpen&&openProductKey){openProduct(openProductKey);$("#modalContent").querySelector(".modal-favorite")?.focus();return true}const buttons=[...document.querySelectorAll(".favorite-btn")].filter(b=>b.offsetParent!==null);const target=buttons.find(b=>b.dataset.favoriteKey===key);if(target){target.focus();return true}($("#favoritesToggle")||$("#catalogTitle"))?.focus();return true}
 
@@ -1297,7 +1297,9 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     catalogReturnMemory = null;
     try { window.MeloralabCatalogReturnState?.clear(window.sessionStorage); } catch { /* Ignore blocked session storage. */ }
   }
-  function setRoute(hash){ if (location.hash === hash) return; try { history.pushState(null, "", hash); } catch { location.hash = hash; } }
+  function routeSection(hash) { return hash === '#diary' ? 'diary' : hash === '#recipes' ? 'recipes' : hash === '#tea' ? 'tea' : hash === '#home' || !hash ? 'overview' : 'products'; }
+  function announceRoute(hash) { window.dispatchEvent(new CustomEvent('meloralab:route', { detail: routeSection(hash) })); }
+  function setRoute(hash){ if (location.hash !== hash) { try { history.pushState(null, "", hash); } catch { location.hash = hash; } } announceRoute(hash); }
   function showCatalog(restore = true) {
     if (overviewPage) overviewPage.hidden = true;
     if (productPage) productPage.hidden = true;
@@ -1307,6 +1309,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     diaryPage.hidden = true;
     main.hidden = false;
     footer.hidden = false;
+    document.body.dataset.workspaceView = 'products';
     toggleMore(false);
     return restore && restoreCatalogState();
   }
@@ -1314,8 +1317,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     clearCatalogReturnState();
     setCatalogFilters('all', false);
     showCatalog(false);
-    history.replaceState(null, '', '#catalog');
-    window.dispatchEvent(new CustomEvent('meloralab:route', { detail: 'products' }));
+    setRoute('#catalog');
     $('catalog').scrollIntoView({ block: 'start', behavior: 'instant' });
   }
   function openCatalog(focusId) {
@@ -1325,7 +1327,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       $('catalog').scrollIntoView({ block: 'start', behavior: 'instant' });
       $(focusId || 'catalogTitle').focus({ preventScroll: true });
     }
-    history.replaceState(null, '', '#catalog');
+    setRoute('#catalog');
   }
   function showRecipes() {
     if (overviewPage) overviewPage.hidden = true;
@@ -1412,13 +1414,16 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   function readRecent() {
     try {
       const list = JSON.parse(sessionStorage.getItem(RECENT_KEY) || '[]');
-      return Array.isArray(list) ? list.filter(id => typeof id === 'string' && findProductByKey(id)).slice(0, 12) : [];
+      return Array.isArray(list) ? [...new Set(list.map(id => window.MeloraKeys?.resolve(id)?.key).filter(key => key && findProductByKey(key)))].slice(0, 12) : [];
     } catch { return []; }
   }
   function rememberRecent(key) {
     try {
-      const list = readRecent().filter(id => id !== key);
-      list.unshift(key);
+      syncOverviewScope();
+      const canonical = window.MeloraKeys?.resolve(key)?.key;
+      if (!canonical || !findProductByKey(canonical)) return;
+      const list = readRecent().filter(id => id !== canonical);
+      list.unshift(canonical);
       sessionStorage.setItem(RECENT_KEY, JSON.stringify(list.slice(0, 12)));
     } catch { /* history is optional */ }
   }
@@ -1426,13 +1431,13 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     return '<button type="button" class="overview-card" data-nav="' + kind + '"><span class="overview-card-icon" aria-hidden="true">' + '<i class="bi ' + (kind === 'products' ? 'bi-apple' : kind === 'diary' ? 'bi-journal-text' : kind === 'recipes' ? 'bi-list-ul' : 'bi-calculator') + '"></i>' + '</span>'
       + '<span class="overview-card-body"><strong>' + esc(title) + '</strong><small>' + esc(count || desc) + '</small></span><span class="overview-card-arrow" aria-hidden="true">›</span></button>';
   }
-  let overviewScope = null;
   function currentScope() {
     try { return window.MeloralabAccountSync?.getState?.().scope || 'guest'; } catch { return 'guest'; }
   }
+  let overviewScope = currentScope();
   function syncOverviewScope() {
     const scope = currentScope();
-    if (overviewScope !== null && scope !== overviewScope) {
+    if (scope !== overviewScope) {
       try { sessionStorage.removeItem(RECENT_KEY); } catch { /* optional */ }
     }
     overviewScope = scope;
@@ -1459,15 +1464,16 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       : '<p class="overview-empty">' + esc(t('favoritesEmpty')) + '</p>';
     $('overviewDishes').innerHTML = dishes.length
       ? dishes.slice(0, 3).map(dish => '<p class="overview-dish">' + esc(lang === 'ru' ? (dish.ru || dish.de) : (dish.de || dish.ru)) + '</p>').join('')
-      : '<p class="overview-empty">' + esc(t('dishesEmpty')) + '</p><button type="button" class="btn" data-nav="recipes">' + esc(t('createDish')) + '</button>';
+      : '<p class="overview-empty">' + esc(t('dishesEmpty')) + '</p><button type="button" class="btn" data-create-dish>' + esc(t('createDish')) + '</button>';
     const search = $('overviewSearch');
     if (search) { search.placeholder = t('overviewSearch'); search.setAttribute('aria-label', t('overviewSearch')); }
   }
-  function showOverview() {
+  function showOverview(options = {}) {
     if (!overviewPage) return showProducts();
     setDrawer(false);
     if (teaPage) teaPage.hidden = true;
     if (recipesPage) recipesPage.hidden = true;
+    if (productPage) productPage.hidden = true;
     diaryPage.hidden = true;
     main.hidden = true;
     footer.hidden = true;
@@ -1476,7 +1482,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     document.body.dataset.workspaceView = 'overview';
     renderOverview();
     window.scrollTo({ top: 0, behavior: 'instant' });
-    history.replaceState(null, '', '#home');
+    if (!options.keepHash) setRoute('#home');
     $('overviewTitle').focus({ preventScroll: true });
   }
   function overviewSearchSubmit(event) {
@@ -1494,6 +1500,8 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     $('overviewAllFavorites').dataset.nav = 'favorites';
     $('overviewAllDishes').dataset.nav = 'recipes';
     overviewPage.addEventListener('click', event => {
+      const create = event.target.closest('[data-create-dish]');
+      if (create) { dishUI?.create(create); return; }
       const tile = event.target.closest('[data-recent-key]');
       if (tile) openProduct(tile.dataset.recentKey, tile);
     });
@@ -1505,12 +1513,16 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     });
     window.addEventListener('meloralab:account-language', () => {
       if (!overviewPage.hidden) renderOverview();
-      if (productPage && !productPage.hidden && productPageKey) renderProductPage(productPageKey, { focusTitle: false });
+      if (productPage && !productPage.hidden) renderProductPage(location.hash.slice('#product/'.length), { focusTitle: false });
     });
     window.addEventListener('meloralab:account-data-loaded', () => {
-      if (productPage && !productPage.hidden && productPageKey) renderProductPage(productPageKey, { focusTitle: false });
+      syncOverviewScope();
+      if (productPage && !productPage.hidden) renderProductPage(location.hash.slice('#product/'.length), { focusTitle: false });
       if (!overviewPage.hidden) renderOverview();
     });
+    for (const event of ['meloralab:favorites-changed', 'meloralab:dishes-changed']) {
+      window.addEventListener(event, () => { if (!overviewPage.hidden) renderOverview(); });
+    }
   }
 
   const productPage = $('productDetailPage');
@@ -1541,8 +1553,8 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     const panels = {
       overview: '<div class="product-panel"><h2>' + esc(t('aboutProduct') || 'О продукте') + '</h2><p>' + esc(desc) + '</p>' + (allergens ? '<h2>' + esc(t('allergens')) + '</h2><p>' + esc(allergens) + '</p>' : '') + '</div>' + nutrition,
       composition: nutrition + '<div class="product-panel"><h2>' + esc(t('tabComposition') || 'Состав') + '</h2><p>' + esc(desc) + '</p><p>' + esc(t('noExtraNutrients') || 'Подробные источники пока не указаны.') + '</p></div>',
-      technology: '<div class="product-panel"><h2>' + esc(t('production') || 'Как производят') + '</h2><p>' + (proc || esc(t('noData') || 'Нет данных')) + '</p></div>' + nutrition,
-      storage: '<div class="product-panel"><h2>' + esc(t('storage')) + '</h2><p>' + (store || esc(t('noData') || 'Нет данных')) + '</p>' + (allergens ? '<h2>' + esc(t('allergens')) + '</h2><p>' + esc(allergens) + '</p>' : '') + '</div>' + nutrition,
+      technology: '<div class="product-panel"><h2>' + esc(t('production') || 'Как производят') + '</h2><p>' + esc(proc || t('noData') || 'Нет данных') + '</p></div>' + nutrition,
+      storage: '<div class="product-panel"><h2>' + esc(t('storage')) + '</h2><p>' + esc(store || t('noData') || 'Нет данных') + '</p>' + (allergens ? '<h2>' + esc(t('allergens')) + '</h2><p>' + esc(allergens) + '</p>' : '') + '</div>' + nutrition,
       sources: '<div class="product-panel"><h2>' + esc(t('tabSources') || 'Источники') + '</h2><p>' + esc(t('sourceNote')) + '</p><p>' + esc(t('noExtraSources') || 'Подробные источники пока не указаны.') + '</p></div>'
     };
     return '<div class="product-hero"><div class="product-hero-art">' + productArt(f) + '</div><div class="product-hero-copy"><div class="kicker">' + esc(category) + '</div><h1 tabindex="-1" id="productPageTitle">' + esc(name) + '</h1>' + (alt ? '<div class="product-alt" lang="' + (isRu ? 'de' : 'ru') + '">' + esc(alt) + '</div>' : '') + '<p>' + esc(desc) + '</p><div class="product-actions">' + favoriteButton(f) + comparison.cardButton(f) + '<button type="button" class="btn" data-product-portion>' + esc(t('portionCalculate')) + '</button></div></div></div>'
@@ -1563,7 +1575,9 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     const f = resolved ? data.find(item => item.id === resolved.id) : null;
     const body = $('productPageBody');
     if (!f) {
+      productPageKey = '';
       body.innerHTML = '<div class="product-missing"><h1 tabindex="-1" id="productPageTitle">' + esc(t('productNotFound') || 'Продукт не найден') + '</h1><p>' + esc(t('productNotFoundHint') || 'Проверьте ссылку или вернитесь в каталог.') + '</p><button type="button" class="btn" data-page-catalog>' + esc(t('backToCatalog')) + '</button></div>';
+      if (options.focusTitle !== false) body.querySelector('#productPageTitle')?.focus({ preventScroll: true });
       return false;
     }
     const previousTab = options.tab || productPage.querySelector('.product-tab[aria-selected="true"]')?.dataset.tab || 'overview';
@@ -1577,6 +1591,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   function openProductPage(key, options = {}) {
     if (!productPage) return;
     const resolvedKey = window.MeloraKeys?.resolve(key);
+    if (!options.keepHash && (!resolvedKey || !data.some(item => item.id === resolvedKey.id))) return;
     const canonicalKey = resolvedKey ? resolvedKey.key : key;
     if (!main.hidden) { try { saveCatalogState(canonicalKey); } catch {} }
     setDrawer(false);
@@ -1595,7 +1610,6 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   }
   function closeProductPage() {
     productPage.hidden = true;
-    history.replaceState(null, '', '#catalog');
     if (typeof openCatalog === 'function') openCatalog();
     else showProducts();
   }
@@ -1624,25 +1638,33 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   }
   function routeFromHash() {
     const hash = location.hash || '';
+    announceRoute(hash);
     if (hash.startsWith('#product/')) {
       let key = '';
       try { key = decodeURIComponent(hash.slice('#product/'.length)); } catch { key = ''; }
       if (!productPage) return;
       const resolved = window.MeloraKeys?.resolve(key);
       const exists = resolved && data.some(item => item.id === resolved.id);
-      if (exists && !productPage.hidden && productPageKey === resolved.key) return;
+      if (exists && !productPage.hidden && productPageKey === resolved.key) {
+        history.replaceState(null, '', '#product/' + encodeURIComponent(resolved.key));
+        return;
+      }
       if (productPage.hidden) openProductPage(key, { keepHash: true });
-      else renderProductPage(key, { focusTitle: false });
+      else renderProductPage(key);
       window.scrollTo({ top: 0, behavior: 'instant' });
       if (exists) history.replaceState(null, '', '#product/' + encodeURIComponent(resolved.key));
       return;
     }
     if (productPage) productPage.hidden = true;
-    if (hash === '#catalog' || hash === '#label' || hash === '#about') { if (main.hidden) showProducts(); return; }
+    if (hash === '#catalog' || hash === '#label' || hash === '#about') {
+      if (main.hidden) showCatalog();
+      if (hash !== '#catalog') requestAnimationFrame(() => $(hash.slice(1))?.scrollIntoView({ block: 'start', behavior: 'instant' }));
+      return;
+    }
     if (hash === '#diary') { if (diaryPage.hidden) openDiary(); return; }
     if (hash === '#recipes') { if (recipesPage.hidden) showRecipes(); return; }
     if (hash === '#tea') { if (teaPage.hidden) openTea(); return; }
-    if (!hash || hash === '#home') { if (overviewPage && overviewPage.hidden) showOverview(); }
+    if (!hash || hash === '#home') { if (overviewPage && overviewPage.hidden) showOverview({ keepHash: true }); }
   }
   window.addEventListener('hashchange', routeFromHash);
   window.MeloraProductPage = { open: openProductPage, close: closeProductPage, route: routeFromHash };
@@ -1656,7 +1678,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     if (moreMenu && !target.closest('#mobileMoreMenu') && !target.closest('#mobileMoreBtn')) toggleMore(false);
     if (target.closest('#mobileMoreBtn')) { event.preventDefault(); toggleMore(); return; }
     if (target.closest('#mobileAccountBtn')) { event.preventDefault(); toggleMore(false); $('accountBtn').click(); return; }
-    if (target.closest('#navFavorites')) { event.preventDefault(); showCatalog(); if (!favoritesOnly) setCatalogFilters(activeCat, true); $('catalog').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); history.replaceState(null, '', '#catalog'); return; }
+    if (target.closest('#navFavorites')) { event.preventDefault(); showCatalog(); if (!favoritesOnly) setCatalogFilters(activeCat, true); $('catalog').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); setRoute('#catalog'); return; }
     if (target.closest('.brand[href="#home"]')) { event.preventDefault(); clearCatalogReturnState(); showOverview(); return; }
     if (target.closest('[data-open-notebook]')) { event.preventDefault(); openDiary({ notebook: true }); return; }
     if (target.closest('#calculatorOpenDiary')) { event.preventDefault(); openDiary({ day: savedPortion?.day }); return; }
@@ -1693,8 +1715,7 @@ dishUI = window.MeloralabDishUI.mount({
   drawer: $("#nutritionDrawer")
 });
 window.addEventListener("meloralab:account-language", dishUI.localize);
-if (location.hash.startsWith("#product/")) window.MeloraProductPage?.route();
-else if (!location.hash || location.hash === "#home") window.MeloraOverview?.show();
+window.MeloraProductPage?.route();
 window.addEventListener("meloralab:account-data-loaded", () => {
   if (!dishUI.onScopeChange() || !calculatorProduct?.dishPer100) return;
   calculatorProduct = null;

@@ -5,7 +5,10 @@
   const collapse = document.querySelector("#workspaceCollapse");
   const languageButton = document.querySelector("#langBtn");
   const links = [...sidebar.querySelectorAll("[data-workspace]")];
-  let section = "products";
+  function routeSection() {
+    const hash = location.hash;
+    return hash === "#diary" ? "diary" : hash === "#recipes" ? "recipes" : hash === "#tea" ? "tea" : hash === "#home" || !hash ? "overview" : "products";
+  }
 
   try {
     document.body.classList.toggle("workspace-collapsed", localStorage.getItem("melora-workspace-collapsed") === "true");
@@ -31,7 +34,6 @@
   }
 
   function activate(name) {
-    section = name;
     document.body.dataset.workspaceView = name;
     for (const link of links) {
       if (link.classList.contains("workspace-link")) {
@@ -66,7 +68,7 @@
     else if (action === "recipes") window.MeloralabNavigation.showRecipes();
     else if (action === "tea") document.querySelector("header [data-open-tea]").click();
     else if (action === "notes") document.querySelector("#mobileMoreMenu [data-open-notebook]").click();
-    activate(action);
+    activate(routeSection());
   }
 
   sidebar.addEventListener("click", event => {
@@ -92,12 +94,7 @@
   });
 
   languageButton.addEventListener("click", () => requestAnimationFrame(localize));
-  new MutationObserver(() => {
-    if (!document.querySelector("#teaPage").hidden) activate("tea");
-    else if (!document.querySelector("#diaryPage").hidden && section !== "recipes" && section !== "notes") activate("diary");
-    else if (document.querySelector("#home").hidden === false && ["diary", "tea", "recipes", "notes"].includes(section)) activate("products");
-  }).observe(document.body, { attributes: true, subtree: true, attributeFilter: ["hidden"] });
   collapse.setAttribute("aria-expanded", String(!document.body.classList.contains("workspace-collapsed")));
-  activate("products");
+  activate(routeSection());
   localize();
 })();

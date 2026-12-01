@@ -412,6 +412,8 @@
       }
     }
 
+    function notifyChanged() { root.dispatchEvent(new Event("meloralab:dishes-changed")); }
+
     form.addEventListener("input", event => {
       if (event.target.hasAttribute("data-dish-field") || event.target === form.elements.portionMode) updatePreview();
     });
@@ -439,6 +441,7 @@
         const saved = store.save({ ...recipe, id: editId });
         editId = saved.id;
         renderList();
+        notifyChanged();
         if (event.submitter?.id === "dishSaveUse") use(saved, originalTrigger);
         else {
           close();
@@ -467,6 +470,7 @@
           case "duplicate": {
             const duplicate = store.duplicate(dish.id);
             renderList();
+            notifyChanged();
             list.querySelector('[data-dish-id="' + duplicate.id + '"] [data-dish-action="edit"]').focus();
             report(listStatus, "stored");
             break;
@@ -474,6 +478,7 @@
           case "remove":
             store.remove(dish.id);
             renderList();
+            notifyChanged();
             document.getElementById("dishUndo").focus();
             report(listStatus, "deleted");
             break;
@@ -486,6 +491,7 @@
       try {
         const restored = store.restore();
         renderList();
+        if (restored) notifyChanged();
         if (restored) {
           list.querySelector('[data-dish-id="' + restored.id + '"] button').focus();
           report(listStatus, "restored");
@@ -516,6 +522,7 @@
         if (initialScope !== getScope()) return;
         const count = store.importRecipes(raw);
         renderList();
+        notifyChanged();
         listStatus.textContent = t("imported") + " · " + count.toLocaleString(getLanguage());
       } catch { report(listStatus, "importError"); }
     });
@@ -544,7 +551,7 @@
     }
     localize();
     function listRecipes() { try { return store.read().items; } catch { return []; } }
-    return { calculatorProducts, close, localize, onScopeChange, listRecipes };
+    return { calculatorProducts, close, localize, onScopeChange, listRecipes, create: trigger => show(null, trigger) };
   }
 
   root.MeloralabDishUI = { mount, label };

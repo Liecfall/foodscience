@@ -5,7 +5,7 @@
      Accepts "chicken", "catalog:chicken" and percent-encoded variants.
      Returns null for malformed or unknown shapes — never throws. */
 
-  var ID_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+  var ID_PATTERN = /^[a-z0-9]+(?:[-_][a-z0-9]+)*$/;
 
   function decode(value) {
     try {
