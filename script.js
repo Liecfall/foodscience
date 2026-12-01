@@ -1405,7 +1405,8 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   function closeTea() {
     if (!teaPage) return;
     teaPage.hidden = true;
-    if (teaReturn === 'diary') showDiary(); else showCatalog();
+    if (teaReturn === 'diary') showDiary();
+    else { showCatalog(); setRoute('#catalog'); }
   }
 
 
@@ -1655,6 +1656,8 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       if (exists) history.replaceState(null, '', '#product/' + encodeURIComponent(resolved.key));
       return;
     }
+    const knownRoute = hash === '#catalog' || hash === '#label' || hash === '#about' || hash === '#diary' || hash === '#recipes' || hash === '#tea' || hash === '#home' || hash === '';
+    if (!knownRoute) return;
     if (productPage) productPage.hidden = true;
     if (hash === '#catalog' || hash === '#label' || hash === '#about') {
       if (main.hidden) showCatalog();
