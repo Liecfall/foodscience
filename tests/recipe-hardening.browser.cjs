@@ -141,6 +141,17 @@ test("scaling modes, focus retention, limits and copy preview", async () => {
     const after = await page.evaluate(() => JSON.parse(localStorage.getItem("foodlab-dishes-v1") || "{}").items?.length);
     assert.equal(after, before, "invalid oversized copy is not saved");
     assert.equal(await page.evaluate(() => window.__scaleResult?.error), "limits", "scaled recipe rejected by buildRecipe");
+
+    assert.match(await page.locator("#dishIntelligence .ri-error").innerText(), /ограничения|Grenzen/);
+    assert.equal(await page.locator("[data-scale-copy]").isDisabled(), true);
+    await page.locator("[data-scale-value]").fill("200");
+    await page.waitForTimeout(500);
+    assert.equal(await page.locator("#dishIntelligence .ri-error").count(), 0, "error is cleared after correction");
+    assert.equal(await page.locator("[data-scale-copy]").isDisabled(), false);
+    await page.locator("[data-scale-copy]").click();
+    await page.waitForTimeout(500);
+    const corrected = await page.evaluate(() => JSON.parse(localStorage.getItem("foodlab-dishes-v1") || "{}").items?.length);
+    assert.equal(corrected, before + 1, "corrected value saves the copy");
   });
 });
 
