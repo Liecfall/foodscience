@@ -4,7 +4,7 @@
 
 ## 1. Жёсткие правила безопасности
 
-1. Production-проект: `avgvvekorkdgwswrchxuf.supabase.co` (см. `supabase-config.js`). staging обязан быть **другим** проектом.
+1. Production-проект: `avgvvekorkdgswrchxuf.supabase.co` (см. `supabase-config.js`). staging обязан быть **другим** проектом.
 2. Перед любой миграцией и записью данных:
    - открыть staging-проект в Supabase Dashboard и сверить `Project ref` с ожидаемым значением из `STAGING_REF`;
    - выполнить `select current_setting('request.headers', true);` — в staging он не должен содержать production-ref;
@@ -16,7 +16,7 @@
 ## 2. Порядок создания (после согласования)
 
 1. Создать проект `melora-staging`, скопировать **Project ref** в `STAGING_REF`.
-2. Проверить, что `STAGING_REF != avgvvekorkdgwswrchxuf`. При совпадении — остановиться.
+2. Проверить, что `STAGING_REF != avgvvekorkdgswrchxuf`. При совпадении — остановиться.
 3. Применить миграцию `supabase/migrations/20261201_user_dishes.sql` **только в staging**.
 4. Создать пользователей A и B (Authentication → Users → Add user, email подтверждён).
 5. Войти A через staging-копию сайта, создать минимум одну рецептуру и синхронизировать (флаг включён только в этом браузере): `localStorage.setItem("melora-dishes-sync-v1","1")`.
@@ -77,3 +77,37 @@ psql "$STAGING_DB_URL" \
 - `staging/rls-checks.sql` — воспроизводимые проверки RLS.
 - `supabase/migrations/20261201_user_dishes.sql` — миграция staging.
 - `docs/recipe-sync-staging-report.md` — итог подготовки.
+
+## 6. Проверка staging-инструментов на локальном PostgreSQL
+
+Инструменты проверены на локальном PostgreSQL 16.4 (portable, отдельный кластер), без Supabase и без production.
+
+Подготовка:
+
+```bash
+createdb melora_staging
+psql -d melora_staging -f staging/local-fixture.sql
+```
+
+Запуск (Windows PowerShell, обход ExecutionPolicy только для локального скрипта):
+
+```powershell
+powershell -NoProfile -ExecutionPolicy Bypass -File staging/run-rls-checks.ps1 `
+  -DatabaseUrl "postgresql://postgres@127.0.0.1:55432/melora_staging" `
+  -UserA 11111111-1111-4111-8111-111111111111 `
+  -UserB 22222222-2222-4222-8222-222222222222 `
+  -PsqlPath "C:\...\pgsql\bin\psql.exe"
+```
+
+Фактические результаты:
+
+| Проверка | Результат |
+|---|---|
+| Исправные политики | `RLS checks passed`, exit 0 |
+| Намеренно сломанная SELECT-политика (`using (true)`) | `FAIL: A sees 1 foreign rows`, exit 1 |
+| Откат после ошибки | строки A и B остались по 1, изменений нет |
+| Production URL (`db.avgvvekorkdgswrchxuf.supabase.co`) | `REFUSED: target is the production project`, exit 2, подключение не выполнялось |
+| Неизвестный хост (`db.example.com`) | `REFUSED: unknown database target`, exit 1 |
+| Пароль в журнале | не выводится, передаётся через `PGPASSWORD` |
+
+Локальный fixture повторяет колонки, ограничения, RLS-политики и роли `authenticated`/`anon`; он предназначен только для проверки инструментов.
