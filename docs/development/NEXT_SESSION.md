@@ -1,17 +1,15 @@
-﻿# NEXT_SESSION — C4.2 hardening завершён
+﻿# NEXT_SESSION — C4.3 release gate
 
 ## Состояние
-- Ветка: feature/recipe-intelligence
-- Composition: input/output/cooked разделены; per100 от outputMass.
-- Scaling: factor/mass(input|output)/portions; копия = предпросмотр.
-- Nutrients: complete/partial/no data; без моделирования потерь.
-- Allergens: изоляция по scope|recipeId/draftKey, пользовательские отметки.
-- Лаборатория: 8 калькуляторов, 5.9 не возвращён.
+- Ветка: release/melora-v2 (main влит, backup/migration docs сохранены).
+- C4.3 fixes: allergens lifecycle, scaling validation/focus, comparison isolation.
+- Draft PR: не создан (нет gh/токена); описание docs/pull-request-c4.3.md.
 
 ## Проверки
 - unit: 243
-- browser: 71
+- browser: 74
 - CI: см. финальный SHA.
 
-## PR
-docs/pull-request-c4.2.md; compare link main...feature/recipe-intelligence.
+## Дальше
+- Создать Draft PR из release/melora-v2 в main вручную.
+- Дождаться ревью; production не менять.
