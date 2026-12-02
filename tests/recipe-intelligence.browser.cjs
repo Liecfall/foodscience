@@ -34,7 +34,7 @@ async function browse(options, callback) {
 async function openRecipes(page) {
   const entry = page.locator('#workspaceSidebar .workspace-link[data-workspace="recipes"]');
   if (await entry.isVisible()) await entry.click();
-  else { await page.locator("#mobileMoreBtn").click(); await page.locator('#mobileMoreMenu [data-nav="recipes"]').click(); }
+  else { await page.locator('.mobile-journal-nav [data-nav="overview"]').click(); await page.locator('#overviewQuick [data-nav="recipes"]').click(); }
   await page.locator("#recipesPage").waitFor();
 }
 async function openBuilder(page) {
@@ -77,7 +77,14 @@ test("composition separates input and output mass; nutrients show completeness",
     assert.match(composition, /Масса готового блюда/);
     assert.match(composition, /200/);
     assert.match(composition, /150/);
-    await page.locator('[data-ri-tab="nutrients"]').click();
+    await page.locator('[data-ri-tab="composition"]').focus();
+    await page.keyboard.press("ArrowRight");
+    assert.equal(await page.locator('[data-ri-tab="nutrients"]').evaluate(tab => tab === document.activeElement && tab.getAttribute("aria-selected") === "true"), true);
+    await page.keyboard.press("Home");
+    assert.equal(await page.locator('[data-ri-tab="composition"]').evaluate(tab => tab === document.activeElement), true);
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Enter");
+    assert.equal(await page.locator('[data-ri-tab="nutrients"]').evaluate(tab => tab === document.activeElement), true);
     await page.waitForTimeout(300);
     const nutrients = await page.locator("#dishIntelligence .ri-panel").innerText();
     assert.match(nutrients, /Витамин/);

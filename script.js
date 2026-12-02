@@ -7,18 +7,18 @@ navProducts:"Продукты",mobileHome:"Главная",mobileCatalog:"Кат
 de:{menuTitle:"Menü",menuProducts:"Lebensmittel",menuProductsDesc:"Katalog und Suche",menuCalculator:"Nährwertrechner",menuCalculatorDesc:"Portionsberechnung und Ernährungstagebuch",menuLabels:"Etiketten verstehen",menuLabelsDesc:"Zutaten und Allergene",menuCategories:"Kategorien",menuCategoriesDesc:"Lebensmittelgruppen",menuNotes:"Mein Notizbuch",menuNotesDesc:"Persönliche Notizen auf diesem Gerät",menuAbout:"Über das Projekt",menuAboutDesc:"Was ist MELORA?",menuFoot:"MELORA · Wissen über Lebensmittel",menuTea:"Special für Nastjuscha",menuTeaDesc:"Teesammlung und Empfehlungen",navProducts:"Produkte",mobileHome:"Start",mobileCatalog:"Katalog",mobileCalc:"Nährwerte",mobileTea:"Tee",diaryShort:"Tagebuch",navLabels:"Etiketten",navNutrition:"Nährwerte",navAbout:"Über MELORA",eyebrow:"Lebensmittel besser verstehen",heroTitle:"Du isst.<br><em>Wir analysieren.</em>",heroLead:"Lebensmittel ohne Geheimnisse und Zahlen ohne offene Fragen.",homeSearch:"Suche auf RU / DE",homeNutrition:"Nährwerte berechnen",homeTea:"100 Teesorten",heroCalculator:"Nährwertrechner",diaryTotal:"Tagebuch gesamt",dayToday:"Heute",dayYesterday:"Gestern",portionCount:"Portionen",explore:"Enzyklopädie öffnen ↘",labelButton:"Etiketten verstehen",promise:"Verständlich. Praktisch. Quellenorientiert.",intro:"Richtwerte ersetzen nicht die Kennzeichnung eines konkreten Produkts.",catalogTitle:"Lebensmittel-Enzyklopädie",catalogDesc:"Suche nach Produktname, Kategorie oder russischer Bezeichnung. Öffne eine Karte für weitere Informationen.",reset:"Zurücksetzen",all:"Alle Produkte",dairy:"Milchprodukte",meat:"Fleisch & Geflügel",fish:"Fisch",grain:"Getreide",fruit:"Obst & Gemüse",other:"Weitere",labelKicker:"Alltagswissen",labelTitle:"Etiketten sicherer lesen.",labelDesc:"Drei Punkte helfen dir, Verpackungsangaben zu verstehen und ähnliche Produkte zu vergleichen.",label1:"Zutatenverzeichnis",label1d:"Zutaten werden üblicherweise nach abnehmendem Gewicht zum Zeitpunkt ihrer Verwendung aufgeführt.",label2:"Allergene",label2d:"Achte auf hervorgehobene Allergene und Warnhinweise. Verlasse dich nicht nur auf einen Ausschnitt der Verpackung.",label3:"Nährwertangaben",label3d:"Vergleiche Werte pro 100 g oder 100 ml und nicht nur pro Portion.",nutritionTitle:"Nährwerte",nutritionDesc:"Wähle ein Produkt und eine Portionsmenge. Der Rechner skaliert die Richtwerte aus dem Produktdatensatz.",calcTitle:"Portionsrechner",calcDesc:"Berechnung anhand von Richtwerten pro 100 g.",food:"Produkt",grams:"Portionsgewicht, g",compareTitle:"Lebensmittel vergleichen",compareDesc:"Ein Vergleich ist sinnvoll, wenn die Angaben auf derselben Grundlage beruhen.",compare1:"Vergleiche ähnliche Produktgruppen.",compare2:"Nutze Werte pro 100 g oder 100 ml.",compare3:"Berücksichtige die Zubereitung: rohe und gegarte Lebensmittel können sich unterscheiden.",compare4:"Prüfe die Angaben auf der konkreten Verpackung.",categoriesTitle:"Kategorien",categoriesDesc:"Wähle eine Gruppe, um den Katalog zu filtern.",aboutTitle:"Lebensmittelwissen ohne unnötige Komplexität.",aboutDesc:"MELORA ist ein unabhängiges Bildungsprojekt über Lebensmittel. Wir erklären Begriffe und helfen, Kennzeichnungen zu verstehen.",trustTitle:"Unser Umgang mit Daten",trust1:"Referenzwerte sind als Richtwerte gekennzeichnet.",trust2:"Markenspezifische Angaben müssen mit der Verpackung abgeglichen werden.",trust3:"Sicherheitsinformationen ersetzen keine offiziellen Empfehlungen oder Anforderungen.",scopeTitle:"Wie es weitergeht",scopeDesc:"Künftige Updates erweitern den Produktbestand und ergänzen einen Zusatzstoffführer, Allergen-Erklärungen und weitere Lagerungshinweise.",footer:"Wissen, was du isst. Lebensmittel-Enzyklopädie auf Russisch und Deutsch.",aboutLink:"Über MELORA",labelLink:"Etiketten",protein:"Eiweiß",fat:"Fett",carbs:"Kohlenhydrate",energy:"Energie",description:"Beschreibung",allergens:"Allergene und Hinweise",storage:"Lagerung",production:"Herstellung",sourceNote:"Nährwerte sind Richtwerte pro 100 g essbarem Anteil. Werte können je nach Sorte, Marke, Rezeptur und Verarbeitung variieren. Für genaue Angaben Verpackung oder Herstellerspezifikation prüfen.",open:"Details ↗",noResults:"Keine Treffer. Bitte ändere Suchbegriff oder Kategorie.",products:"Produkte",countLabel:"Im Katalog",catDairy:"Milchprodukte",catMeat:"Fleisch, Geflügel & Eier",catFish:"Fisch & Meeresfrüchte",catGrain:"Getreide & Brot",catFruit:"Obst & Gemüse",catOther:"Weitere Lebensmittel",searchPlaceholder:"Zum Beispiel: Haferflocken, Milch, Apfel…",portionResult:"Nährwerte der Portion",kJ:"kJ",notebookTitle:"Mein Notizbuch",notebookDesc:"Schreibe Ideen, Notizen und alles auf, was du festhalten möchtest.",openNotebook:"Notizbuch öffnen ↗",notebookHint:"Schreibe hier, was du möchtest. Der Text wird automatisch auf diesem Gerät gespeichert.",clearFreeNotes:"Text löschen",nutritionPanel:"Ernährung & Nährwerte",calcTab:"Nährwertrechner",accountLogin:"Konto",accountAccess:"Anmelden oder Konto erstellen",panelHint:"Wähle ein Lebensmittel und gib die Portionsmenge ein — die Werte werden automatisch berechnet.",addDiary:"Zum Tagebuch hinzufügen",diaryTitle:"Ernährungstagebuch",diaryEntries:"Einträge nach Tagen",diaryEmpty:"Noch keine gespeicherten Portionen.",diarySaved:"Zum Tagebuch hinzugefügt",panelOpen:"Nährwertrechner öffnen",panelClose:"Panel schließen",diaryClear:"Tagebuch leeren",diaryConfirm:"Ernährungstagebuch leeren?",legumes:"Hülsenfrüchte, Nüsse & Samen",oils:"Öle, Soßen & Gewürze",drinks:"Getränke",snacks:"Süßes & Snacks",prepared:"Fertiggerichte",favorites:"Favoriten",addFavorite:"{product} zu den Favoriten hinzufügen",removeFavorite:"{product} aus den Favoriten entfernen",favoritesEmpty:"Hier findest du deine Lieblingsprodukte. Tippe auf das Herz auf einer Produktkarte, um ein Produkt zu speichern",favoriteStorageError:"Favoriten konnten nicht im Browser gespeichert werden. Die Änderung wurde nicht übernommen.",favoriteIdError:"Dieses Produkt kann nicht gespeichert werden."}
 };
 Object.assign(T.ru,{recentProducts:"Недавно добавленные",repeatPanel:"Повторить приём пищи",repeatSource:"День-источник",repeatTarget:"День назначения",diaryPrev:"Предыдущий день",diaryNext:"Следующий день",diaryToday:"Сегодня",diaryDate:"Дата",meal:"Приём пищи",mealChoose:"Выбери приём пищи",mealBreakfast:"Завтрак",mealLunch:"Обед",mealDinner:"Ужин",mealSnack:"Перекус",mealUnassigned:"Без категории",diaryWeek:"Неделя",weekPrev:"Предыдущая неделя",weekNext:"Следующая неделя",weekDaysWithEntries:"Дней с записями",weekNoEntries:"Нет записей",dayEmpty:"За этот день пока нет записей.",emptyAdd:"Добавить продукт",addProduct:"Добавить продукт",partial:"частично",unknown:"неизвестно",undated:"Записи без даты",edit:"Изменить",repeat:"Повторить",delete:"Удалить",save:"Сохранить",cancel:"Отмена",grams:"Масса порции, г",date:"Дата",massError:"Укажи массу больше 0 г. Подходит точка или запятая.",dateError:"Выбери корректную дату.",mealRequired:"Выбери приём пищи перед добавлением.",editNoBase:"У этой старой записи нет исходных показателей. Массу нельзя пересчитать; выбери продукт заново.",deleteConfirm:"Удалить эту запись?",saveError:"Не удалось сохранить. Изменения не сохранены.",storageError:"Дневник повреждён или недоступен. Исходные данные защищены от перезаписи.",unknownProduct:"Неизвестный продукт",recentEmpty:"Здесь появятся недавние продукты.",recentReselect:"Для старой записи не сохранились данные продукта. Выбери его в каталоге снова.",repeatConfirm:"Скопировать приём пищи",repeatDone:"Записи скопированы.",repeatNoEntries:"В выбранном приёме пищи нет записей.",repeatFields:"Укажи дату и приём пищи для источника и назначения.",repeatQuick:"Повторить вчерашний завтрак",goalNote:"Цель — общая настройка и не применяется задним числом.",goalTitle:"Цель калорий (необязательно)",goalLabel:"ккал в день",goalSave:"Сохранить цель",goalClear:"Убрать цель",goalValue:"Цель",goalUnset:"Цель не задана.",goalNoEntries:"Нет данных за этот день.",goalPartial:"Дневные данные неполные.",goalError:"Укажи цель от 1 до 100000 ккал."});Object.assign(T.de,{recentProducts:"Zuletzt hinzugefügt",repeatPanel:"Mahlzeit wiederholen",repeatSource:"Quelltag",repeatTarget:"Zieltag",diaryPrev:"Vorheriger Tag",diaryNext:"Nächster Tag",diaryToday:"Heute",diaryDate:"Datum",meal:"Mahlzeit",mealChoose:"Mahlzeit auswählen",mealBreakfast:"Frühstück",mealLunch:"Mittagessen",mealDinner:"Abendessen",mealSnack:"Snack",mealUnassigned:"Nicht zugeordnet",diaryWeek:"Woche",weekPrev:"Vorherige Woche",weekNext:"Nächste Woche",weekDaysWithEntries:"Tage mit Einträgen",weekNoEntries:"Keine Einträge",dayEmpty:"Für diesen Tag gibt es noch keine Einträge.",emptyAdd:"Lebensmittel hinzufügen",addProduct:"Lebensmittel hinzufügen",partial:"teilweise",unknown:"unbekannt",undated:"Einträge ohne Datum",edit:"Bearbeiten",repeat:"Wiederholen",delete:"Löschen",save:"Speichern",cancel:"Abbrechen",grams:"Portionsmenge, g",date:"Datum",massError:"Gib mehr als 0 g ein. Punkt oder Komma möglich.",dateError:"Wähle ein gültiges Datum.",mealRequired:"Wähle vor dem Hinzufügen eine Mahlzeit aus.",editNoBase:"Für diesen alten Eintrag fehlen Ausgangswerte. Die Menge kann nicht neu berechnet werden; wähle das Produkt erneut.",deleteConfirm:"Diesen Eintrag löschen?",saveError:"Speichern fehlgeschlagen; Änderung nicht übernommen.",storageError:"Tagebuch beschädigt oder nicht verfügbar. Quelldaten sind vor Überschreiben geschützt.",unknownProduct:"Unbekanntes Lebensmittel",recentEmpty:"Hier erscheinen zuletzt verwendete Produkte.",recentReselect:"Produktdaten des alten Eintrags fehlen. Bitte im Katalog erneut auswählen.",repeatConfirm:"Mahlzeit kopieren",repeatDone:"Einträge wurden kopiert.",repeatNoEntries:"Für diese Mahlzeit gibt es keine Einträge.",repeatFields:"Datum und Mahlzeit für Quelle und Ziel auswählen.",repeatQuick:"Frühstück von gestern wiederholen",goalNote:"Das Ziel ist eine allgemeine Einstellung und gilt nicht rückwirkend.",goalTitle:"Kalorienziel (optional)",goalLabel:"kcal pro Tag",goalSave:"Ziel speichern",goalClear:"Ziel entfernen",goalValue:"Ziel",goalUnset:"Kein Ziel festgelegt.",goalNoEntries:"Keine Tagesdaten.",goalPartial:"Tagesdaten sind unvollständig.",goalError:"Ziel zwischen 1 und 100000 kcal eingeben."});
-Object.assign(T.ru,{more:"Ещё",moreTea:"Чайный уголок",moreNotebook:"Блокнот",moreAccount:"Аккаунт",moreHelp:"Как читать этикетку",moreAbout:"О проекте",portionCalculate:"Рассчитать порцию",portionHint:"Выбери массу — значения пересчитаются автоматически.",openDiary:"Открыть дневник",diaryIntro:"Записи за день, итоги и планирование питания в одном месте.",diaryFoot:"Расчёт ориентировочный. Для точных значений сверяйся с упаковкой продукта.",syncTitle:"Синхронизация",syncLocal:"Личные данные хранятся на этом устройстве.",syncAccount:"Войди в аккаунт, чтобы проверить статус синхронизации.",syncAccountConnected:"Аккаунт подключён.",syncWorking:"Синхронизация…",syncComplete:"Новые записи синхронизированы.",syncError:"Облачное сохранение не подтверждено.",noteSaved:"Сохранено на этом устройстве"});
-Object.assign(T.ru,{overviewTitle:"Твой мир продуктов.",overviewIntro:"Изучай, анализируй и создавай — в одном пространстве.",overviewSearch:"Найти продукт…",quickAccess:"Быстрый доступ",recentTitle:"Недавно просмотренные",clearHistory:"Очистить историю",allLink:"Все",allRecipes:"Все рецептуры",recentEmpty:"Открой продукт, чтобы увидеть его здесь.",favoritesEmpty:"Добавь продукт в избранное — он появится здесь.",dishesEmpty:"Сохранённых блюд пока нет.",quickProducts:"Каталог продуктов",dishes:"Мои блюда",quickRecipesTitle:"Мои блюда",quickCalculatorTitle:"Пищевая ценность",quickDiary:"Открыть дневник",quickRecipes:"Создать или открыть",quickCalculator:"Рассчитать порцию",productsSuffix:"продуктов"});
-Object.assign(T.de,{overviewTitle:"Deine Welt der Lebensmittel.",overviewIntro:"Entdecken, analysieren und gestalten — an einem Ort.",overviewSearch:"Lebensmittel suchen…",quickAccess:"Schnellzugriff",recentTitle:"Zuletzt angesehen",clearHistory:"Verlauf löschen",allLink:"Alle",allRecipes:"Alle Rezepte",recentEmpty:"Öffne ein Produkt, um es hier zu sehen.",favoritesEmpty:"Füge ein Produkt zu den Favoriten hinzu.",dishesEmpty:"Noch keine gespeicherten Gerichte.",quickProducts:"Lebensmittelkatalog",dishes:"Meine Gerichte",quickRecipesTitle:"Meine Gerichte",quickCalculatorTitle:"Nährwerte",quickDiary:"Tagebuch öffnen",quickRecipes:"Erstellen oder öffnen",quickCalculator:"Portion berechnen",productsSuffix:"Produkte"});
+Object.assign(T.ru,{more:"Ещё",moreTitle:"Ещё разделы",moreScience:"Наука о пище",moreTools:"Знания и инструменты",moreOther:"Дополнительно",moreTea:"Чайный уголок",moreNotebook:"Блокнот",moreAccount:"Аккаунт",moreHelp:"Как читать этикетку",moreAbout:"О проекте",portionCalculate:"Рассчитать порцию",portionHint:"Выбери массу — значения пересчитаются автоматически.",openDiary:"Открыть дневник",diaryIntro:"Записи за день, итоги и планирование питания в одном месте.",diaryFoot:"Расчёт ориентировочный. Для точных значений сверяйся с упаковкой продукта.",syncTitle:"Синхронизация",syncLocal:"Личные данные хранятся на этом устройстве.",syncAccount:"Войди в аккаунт, чтобы проверить статус синхронизации.",syncAccountConnected:"Аккаунт подключён.",syncWorking:"Синхронизация…",syncComplete:"Новые записи синхронизированы.",syncError:"Облачное сохранение не подтверждено.",noteSaved:"Сохранено на этом устройстве"});
+Object.assign(T.ru,{overviewTitle:"Твой мир продуктов.",overviewIntro:"Изучай, анализируй и создавай — в одном пространстве.",overviewSearch:"Найти продукт…",quickAccess:"Быстрый доступ",recentTitle:"Недавно просмотренные",clearHistory:"Очистить историю",allLink:"Все",allRecipes:"Все рецептуры",recentEmpty:"Открой продукт, чтобы увидеть его здесь.",favoritesEmpty:"Добавь продукт в избранное — он появится здесь.",dishesEmpty:"Сохранённых блюд пока нет.",quickProducts:"Каталог продуктов",dishes:"Мои блюда",quickRecipesTitle:"Мои блюда",quickCalculatorTitle:"Калькулятор",quickDiary:"Открыть дневник",quickRecipes:"Создать или открыть",quickCalculator:"Рассчитать порцию",productsSuffix:"продуктов"});
+Object.assign(T.de,{overviewTitle:"Deine Welt der Lebensmittel.",overviewIntro:"Entdecken, analysieren und gestalten — an einem Ort.",overviewSearch:"Lebensmittel suchen…",quickAccess:"Schnellzugriff",recentTitle:"Zuletzt angesehen",clearHistory:"Verlauf löschen",allLink:"Alle",allRecipes:"Alle Rezepte",recentEmpty:"Öffne ein Produkt, um es hier zu sehen.",favoritesEmpty:"Füge ein Produkt zu den Favoriten hinzu.",dishesEmpty:"Noch keine gespeicherten Gerichte.",quickProducts:"Lebensmittelkatalog",dishes:"Meine Gerichte",quickRecipesTitle:"Meine Gerichte",quickCalculatorTitle:"Rechner",quickDiary:"Tagebuch öffnen",quickRecipes:"Erstellen oder öffnen",quickCalculator:"Portion berechnen",productsSuffix:"Produkte"});
 Object.assign(T.ru,{createDish:"Создать блюдо",backToCatalog:"Назад к каталогу",tabOverview:"Обзор",tabComposition:"Состав",tabTechnology:"Технология",tabStorage:"Хранение",tabSources:"Источники",aboutProduct:"О продукте",nutrition:"Пищевая ценность",kcalShort:"ккал",noExtraNutrients:"Дополнительных нутриентов в данных пока нет.",noData:"Нет данных",noExtraSources:"Подробные источники пока не указаны.",productNotFound:"Продукт не найден",productNotFoundHint:"Проверьте ссылку или вернитесь в каталог.",details:"Подробнее",tabsLabel:"Разделы продукта"});
 Object.assign(T.de,{createDish:"Gericht erstellen",backToCatalog:"Zurück zum Katalog",tabOverview:"Übersicht",tabComposition:"Zusammensetzung",tabTechnology:"Technologie",tabStorage:"Lagerung",tabSources:"Quellen",aboutProduct:"Über das Produkt",nutrition:"Nährwerte",kcalShort:"kcal",noExtraNutrients:"Weitere Nährstoffe liegen derzeit nicht vor.",noData:"Keine Angaben",noExtraSources:"Detaillierte Quellen sind noch nicht angegeben.",productNotFound:"Produkt nicht gefunden",productNotFoundHint:"Prüfe den Link oder kehre zum Katalog zurück.",details:"Details",tabsLabel:"Produktbereiche"});
 Object.assign(T.ru,{viewGrid:"Сетка",viewTable:"Таблица",catalogTableCaption:"Каталог продуктов MELORA — значения на 100 г",tableProduct:"Продукт",tableCategory:"Категория",tableEnergy:"Энергия, ккал",tableActions:"Действия",per100g:"на 100 г"});
 Object.assign(T.de,{viewGrid:"Raster",viewTable:"Tabelle",catalogTableCaption:"MELORA-Lebensmittelkatalog — Werte pro 100 g",tableProduct:"Lebensmittel",tableCategory:"Kategorie",tableEnergy:"Energie, kcal",tableActions:"Aktionen",per100g:"pro 100 g"});
-Object.assign(T.ru,{navOverview:"Обзор",moreFavorites:"Избранное",moreCompare:"Сравнение",moreRecipes:"Мои блюда",moreLanguage:"Язык"});
-Object.assign(T.de,{navOverview:"Übersicht",moreFavorites:"Favoriten",moreCompare:"Vergleich",moreRecipes:"Meine Gerichte",moreLanguage:"Sprache"});
+Object.assign(T.ru,{navScience:"Наука о пище",navLab:"Lab · расчёты",navOverview:"Обзор",moreFavorites:"Избранное",moreCompare:"Сравнение",moreRecipes:"Мои блюда",moreLanguage:"Язык"});
+Object.assign(T.de,{navScience:"Lebensmittelkunde",navLab:"Lab · Rechner",navOverview:"Übersicht",moreFavorites:"Favoriten",moreCompare:"Vergleich",moreRecipes:"Meine Gerichte",moreLanguage:"Sprache"});
 Object.assign(T.ru,{proteinShort:"Белки",fatShort:"Жиры",carbsShort:"Углеводы"});
 Object.assign(T.de,{proteinShort:"Eiweiß",fatShort:"Fett",carbsShort:"KH"});
-Object.assign(T.de,{more:"Mehr",moreTea:"Tee-Ecke",moreNotebook:"Notizbuch",moreAccount:"Konto",moreHelp:"Etiketten verstehen",moreAbout:"Über das Projekt",portionCalculate:"Portion berechnen",portionHint:"Wähle die Menge — die Werte werden automatisch berechnet.",openDiary:"Tagebuch öffnen",diaryIntro:"Tagebucheinträge, Tagesbilanz und Planung an einem Ort.",diaryFoot:"Die Berechnung ist ein Richtwert. Für genaue Werte bitte die Verpackung prüfen.",syncTitle:"Synchronisierung",syncLocal:"Persönliche Daten werden auf diesem Gerät gespeichert.",syncAccount:"Melde dich an, um den Synchronisierungsstatus zu prüfen.",syncAccountConnected:"Konto verbunden.",syncWorking:"Synchronisierung…",syncComplete:"Neue Einträge wurden synchronisiert.",syncError:"Cloud-Speicherung wurde nicht bestätigt.",noteSaved:"Auf diesem Gerät gespeichert"});
+Object.assign(T.de,{more:"Mehr",moreTitle:"Weitere Bereiche",moreScience:"Lebensmittel\u00adkunde",moreTools:"Wissen & Werkzeuge",moreOther:"Weitere Angebote",moreTea:"Tee-Ecke",moreNotebook:"Notizbuch",moreAccount:"Konto",moreHelp:"Etiketten verstehen",moreAbout:"Über das Projekt",portionCalculate:"Portion berechnen",portionHint:"Wähle die Menge — die Werte werden automatisch berechnet.",openDiary:"Tagebuch öffnen",diaryIntro:"Tagebucheinträge, Tagesbilanz und Planung an einem Ort.",diaryFoot:"Die Berechnung ist ein Richtwert. Für genaue Werte bitte die Verpackung prüfen.",syncTitle:"Synchronisierung",syncLocal:"Persönliche Daten werden auf diesem Gerät gespeichert.",syncAccount:"Melde dich an, um den Synchronisierungsstatus zu prüfen.",syncAccountConnected:"Konto verbunden.",syncWorking:"Synchronisierung…",syncComplete:"Neue Einträge wurden synchronisiert.",syncError:"Cloud-Speicherung wurde nicht bestätigt.",noteSaved:"Auf diesem Gerät gespeichert"});
 Object.assign(T.ru, {
   calculatorSearch: "Найти продукт…", calculatorEmpty: "Ничего не найдено. Попробуй другое название.",
   calculatorPer100: "На 100 г: {kcal}", calculatorSelected: "Выбрано: {product}",
@@ -38,8 +38,9 @@ Object.assign(T.de, {
   calculatorSaved: "Zum Tagebuch hinzugefügt: {portion}.", massUnit: "g"
 });
 Object.assign(T.ru, {
-  heroFindFood: "Найти продукт", skipToCatalog: "Перейти к каталогу", catalogSearchIntro: "Ищи по названию, категории или описанию.",
+  heroFindFood: "Найти продукт", skipToCatalog: "Перейти к содержимому", compareStartHint: "Выбери 2–3 продукта кнопкой сравнения на карточках или в таблице.", catalogSearchIntro: "Ищи по названию, категории или описанию.",
   catalogSearchLabel: "Поиск продуктов", catalogClearSearch: "Очистить поиск",
+  catalogOptionsTitle: "Фильтры и вид", catalogViewLabel: "Вид каталога", recipeFiles: "Импорт / экспорт", overviewSearchSubmit: "Найти",
   catalogAllCategories: "Все категории", catalogSort: "Сортировка", catalogSortName: "По названию",
   catalogSortAll: "Все", catalogSortPopular: "Популярные", catalogSortPopularHint: "Сначала — подборка базовых продуктов MELORA.",
   catalogSortCalories: "По калориям ↓ (на 100 г)", catalogSortProtein: "По белку ↓ (на 100 г)",
@@ -50,8 +51,9 @@ Object.assign(T.ru, {
   catalogFoundFew: "Найдено: {count} продукта", catalogFoundMany: "Найдено: {count} продуктов"
 });
 Object.assign(T.de, {
-  heroFindFood: "Produkt finden", skipToCatalog: "Zum Katalog springen", catalogSearchIntro: "Suche nach Name, Kategorie oder Beschreibung.",
+  heroFindFood: "Produkt finden", skipToCatalog: "Zum Inhalt springen", compareStartHint: "Wähle 2–3 Lebensmittel über die Vergleichsschaltfläche auf den Karten oder in der Tabelle.", catalogSearchIntro: "Suche nach Name, Kategorie oder Beschreibung.",
   catalogSearchLabel: "Produkte suchen", catalogClearSearch: "Suche leeren",
+  catalogOptionsTitle: "Filter & Ansicht", catalogViewLabel: "Katalogansicht", recipeFiles: "Import / Export", overviewSearchSubmit: "Suchen",
   catalogAllCategories: "Alle Kategorien", catalogSort: "Sortierung", catalogSortName: "Nach Name",
   catalogSortAll: "Alle", catalogSortPopular: "Beliebte Produkte", catalogSortPopularHint: "Zuerst eine MELORA-Auswahl aus Grundnahrungsmitteln.",
   catalogSortCalories: "Nach Kalorien ↓ (pro 100 g)", catalogSortProtein: "Nach Eiweiß ↓ (pro 100 g)",
@@ -134,6 +136,7 @@ function renderCatalogControls(query, count) {
   updateFavoritesToggle();
   const sort = $("#catalogSort");
   sort.value = catalogSortMode;
+  $("#catalogOptionsStatus").textContent = [catalogSortMode !== "all" ? sort.options[sort.selectedIndex]?.textContent : "", catalogView === "table" ? t("viewTable") : ""].filter(Boolean).join(" · ");
   const popular = catalogSortMode === "popular";
   $("#catalogSortHint").hidden = !popular;
   if (popular) sort.setAttribute("aria-describedby", "catalogSortHint");
@@ -175,8 +178,12 @@ const CATALOG_VIEW_KEY="melora-catalog-view-v1";
  }
  function syncCatalogView(){const grid=$("#catalogViewGrid"),table=$("#catalogViewTable");if(grid)grid.setAttribute("aria-pressed",String(catalogView!=="table"));if(table)table.setAttribute("aria-pressed",String(catalogView==="table"));}
  function setCatalogView(mode){catalogView=mode==="table"?"table":"grid";try{localStorage.setItem(CATALOG_VIEW_KEY,catalogView)}catch{}syncCatalogView();render();}
+let catalogDirty = true;
 function render(){
  comparison.refresh();
+ // The dashboard and other routes do not need hundreds of hidden product cards.
+ if ($("#home").hidden) { catalogDirty = true; return; }
+ catalogDirty = false;
  const query = $("#search").value.trim();
  const products = listProducts(favoritesOnly ? favoriteProducts() : data, {
    query, category: activeCat, sortMode: catalogSortMode, language: lang, categoryLabels: searchCategoryLabels
@@ -233,7 +240,7 @@ function closeProduct() {
   modal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("product-modal-open");
 }
-function categoryCards(){let cats=[["dairy","dairy.png","catDairy"],["meat","poultry.png","catMeat"],["fish","fish-seafood.png","catFish"],["grain","grains.png","catGrain"],["fruit","vegetables.png","catFruit"],["legumes","legumes.png","legumes"],["oils","olive-oil.png","oils"],["drinks","juice.png","drinks"],["snacks","ice-cream.png","snacks"],["prepared","prepared.png","prepared"],["other","honey.png","catOther"]];$("#categoryGrid").setAttribute("aria-label",lang==="ru"?"Категории продуктов — прокрутите по горизонтали":"Produktkategorien – horizontal scrollen");$("#categoryGrid").innerHTML=cats.map(([c,icon,k])=>`<button type="button" class="category${activeCat===c?" active":""}" data-jump="${c}" aria-pressed="${activeCat===c}"><span class="category-art" aria-hidden="true"><img src="assets/meloralab-watercolor/icons/${icon}" alt="" loading="lazy"></span><strong><span class="catalog-check" aria-hidden="true">✓</span>${t(k)}</strong><span>${data.filter(f=>f.cat===c).length} ${t("products")}</span></button>`).join("")}
+function categoryCards(){let cats=[["dairy","dairy.png","catDairy"],["meat","poultry.png","catMeat"],["fish","fish-seafood.png","catFish"],["grain","grains.png","catGrain"],["fruit","vegetables.png","catFruit"],["legumes","legumes.png","legumes"],["oils","olive-oil.png","oils"],["drinks","juice.png","drinks"],["snacks","ice-cream.png","snacks"],["prepared","prepared.png","prepared"],["other","honey.png","catOther"]];$("#categoryGrid").setAttribute("aria-label",lang==="ru"?"Категории продуктов":"Produktkategorien");$("#categoryGrid").innerHTML=cats.map(([c,icon,k])=>`<button type="button" class="category${activeCat===c?" active":""}" data-jump="${c}" aria-pressed="${activeCat===c}"><span class="category-art" aria-hidden="true"><img src="assets/meloralab-watercolor/icons/${icon}" alt="" loading="lazy"></span><strong><span class="catalog-check" aria-hidden="true">✓</span>${t(k)}</strong><span>${data.filter(f=>f.cat===c).length} ${t("products")}</span></button>`).join("")}
 function setLang(n){lang=n;try{storage.setItem("foodlab-lang",n)}catch{}document.documentElement.lang=n;$("#accountBtn").setAttribute("aria-label",t("accountAccess"));$("#accountBtn").setAttribute("title",t("accountAccess"));document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll("[data-html]").forEach(e=>e.innerHTML=t(e.dataset.html));document.querySelectorAll("[data-aria-label-"+n+"]").forEach(e=>e.setAttribute("aria-label",e.dataset["ariaLabel"+n[0].toUpperCase()+n.slice(1)]));$("#search").placeholder=t("searchPlaceholder");$("#freeNotes").placeholder=lang==="ru"?$("#freeNotes").dataset.placeholderRu:$("#freeNotes").dataset.placeholderDe;$("#langBtn").textContent=n==="ru"?"DE / RU":"RU / DE";document.title=n==="ru"?"MELORA — энциклопедия продуктов":"MELORA — Lebensmittel-Enzyklopädie";categoryCards();render();renderSelect();localizeDiarySelects();drawDiary();window.dispatchEvent(new Event("meloralab:account-language"));if($("#modal").classList.contains("show")&&openProductKey)openProduct(openProductKey)}
 function setCatalogFilters(category, favoriteFilter) {
   activeCat = category;
@@ -258,7 +265,6 @@ $("#categoryGrid").addEventListener("click", event => {
   if (!button) return;
   setCatalogFilters(button.dataset.jump, favoritesOnly);
   window.MeloralabMotion?.selectCategory(button);
-  $("#catalog").scrollIntoView({ behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
 });
 $("#catalog").addEventListener("click", event => {
   const action = event.target.closest("[data-catalog-action]")?.dataset.catalogAction;
@@ -272,7 +278,7 @@ $("#catalog").addEventListener("click", event => {
     $("#favoritesToggle").focus({ preventScroll: true });
   } else if (action === "category" || action === "filters") {
     setCatalogFilters("all", action === "category" && favoritesOnly);
-    $("#catalogAllCategories").focus({ preventScroll: true });
+    ($("#catalogOptions").open ? $("#catalogAllCategories") : $("#catalogOptions summary")).focus({ preventScroll: true });
   }
 });
 function catalogClick(e){const compare=e.target.closest("[data-compare-id]");if(compare){comparison.change(compare.dataset.compareId);return}let fav=e.target.closest("[data-favorite-key]");if(fav){e.preventDefault();e.stopPropagation();const list=[...$("#products").querySelectorAll(".favorite-btn")],index=list.indexOf(fav),entry=findProductByKey(fav.dataset.favoriteKey);if(entry)toggleFavoriteEntry(entry,index);return}if(e.target.closest("[data-calculate-product]"))return;let card=e.target.closest("[data-product-key]");if(card)openProduct(card.dataset.productKey,card.querySelector("[data-open-product]"))};$("#products").onclick=catalogClick;$("#productsTableWrap").onclick=catalogClick;$("#catalogViewGrid").onclick=()=>setCatalogView("grid");$("#catalogViewTable").onclick=()=>setCatalogView("table");$("#modalContent").onclick=e=>{let fav=e.target.closest("[data-favorite-key]");if(fav){e.preventDefault();e.stopPropagation();const entry=findProductByKey(fav.dataset.favoriteKey);if(entry)toggleFavoriteEntry(entry,0)}};$("#foodSelect").onchange=calc;$("#grams").oninput=calc;$("#closeModal").onclick=closeProduct;$("#modal").onclick=e=>{if(e.target===$("#modal"))closeProduct()};$("#year").textContent=new Date().getFullYear();
@@ -1220,7 +1226,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   const $ = (id) => document.getElementById(id);
   const nutrition = $('nutritionDrawer'), nutritionBackdrop = $('drawerBackdrop');
   const productModal = $('modal'), teaPage = $('teaPage'), diaryPage = $('diaryPage'), recipesPage = $('recipesPage'), overviewPage = $('overviewPage');
-  const main = document.querySelector('main'), footer = document.querySelector('footer.footer');
+  const main = document.querySelector('main'), footer = document.querySelector('footer.footer'), sciencePage = $('sciencePage');
   const moreButton = $('mobileMoreBtn'), moreMenu = $('mobileMoreMenu');
   let teaReturn = 'catalog', catalogReturnMemory = null;
   if (!nutrition || !nutritionBackdrop || !diaryPage) return;
@@ -1241,22 +1247,26 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     nutrition.classList.remove('open');
     nutritionBackdrop.classList.remove('show');
     nutrition.setAttribute('aria-hidden', 'true');
-    dishUI?.close();
     document.body.classList.remove('drawer-open');
     closeCalculatorOptions();
   }
   function toggleMore(open = moreMenu.hidden) {
     if (moreMenu.hidden === !open) return;
+    const hadFocus = moreMenu.contains(document.activeElement);
     if (!open) modalFocus.release(moreMenu);
     moreMenu.hidden = !open;
-    if (open) {
-      modalFocus.open(moreMenu, moreButton, [moreButton.closest("nav")]);
-      modalFocus.focus(moreMenu.querySelector("button"));
-    } else if (moreMenu.contains(document.activeElement)) {
-      modalFocus.focus(moreButton);
-    }
     moreButton.setAttribute('aria-expanded', String(open));
+    if (open) {
+      moreMenu.scrollTop = 0;
+      modalFocus.open(moreMenu, moreButton, [moreButton.closest("nav")]);
+      modalFocus.focus(moreMenu.querySelector(".mobile-more-entry"));
+    } else if (hadFocus) {
+      modalFocus.focus(moreButton, document.querySelector('#workspaceSidebar [aria-current="page"]'));
+    }
   }
+  window.matchMedia("(min-width: 900px)").addEventListener("change", event => {
+    if (event.matches && !moreMenu.hidden) toggleMore(false);
+  });
   function saveCatalogState(cardKey = '') {
     if (main.hidden || diaryPage.hidden === false || !window.MeloralabCatalogReturnState) return;
     const card = cardKey ? [...document.querySelectorAll('[data-product-key]')].find(item => item.dataset.productKey === cardKey) : null;
@@ -1301,23 +1311,38 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     catalogReturnMemory = null;
     try { window.MeloralabCatalogReturnState?.clear(window.sessionStorage); } catch { /* Ignore blocked session storage. */ }
   }
-  function routeSection(hash) { return hash === '#diary' ? 'diary' : hash === '#recipes' ? 'recipes' : hash === '#tea' ? 'tea' : hash === '#home' || !hash ? 'overview' : 'products'; }
+  function routeSection(hash) { return /^#lab(?:\/|$)/.test(hash) ? 'lab' : /^#science(?:\/|$)/.test(hash) ? 'science' : hash === '#diary' ? 'diary' : hash === '#recipes' ? 'recipes' : hash === '#tea' ? 'tea' : hash === '#home' || !hash ? 'overview' : 'products'; }
   function announceRoute(hash) { window.dispatchEvent(new CustomEvent('meloralab:route', { detail: routeSection(hash) })); }
   function setRoute(hash){ if (location.hash !== hash) { try { history.pushState(null, "", hash); } catch { location.hash = hash; } } announceRoute(hash); }
-  function showCatalog(restore = true) {
-    if (overviewPage) overviewPage.hidden = true;
-    if (productPage) productPage.hidden = true;
-    setDrawer(false);
-    if (teaPage) teaPage.hidden = true;
-    if (recipesPage) recipesPage.hidden = true;
-    diaryPage.hidden = true;
-    main.hidden = false;
-    footer.hidden = false;
-    document.body.dataset.workspaceView = 'products';
+  // One owner for route visibility: every screen (including Science/Lab) is exclusive.
+  function activateScreen(screen, hasFooter = false) {
+    for (const page of [main, overviewPage, productPage, recipesPage, diaryPage, teaPage, sciencePage]) {
+      if (page) page.hidden = page !== screen;
+    }
+    footer.hidden = !hasFooter;
+    document.body.classList.toggle('science-mode', screen === sciencePage);
+    if (screen !== sciencePage) document.title = lang === 'ru' ? 'MELORA — энциклопедия продуктов' : 'MELORA — Lebensmittel-Enzyklopädie';
     toggleMore(false);
-    return restore && restoreCatalogState();
+  }
+  function showKnowledge(hash) {
+    if (!sciencePage) return;
+    if (!main.hidden) saveCatalogState();
+    setDrawer(false);
+    activateScreen(sciencePage, true);
+    setRoute(hash);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.MeloraScience?.render();
+  }
+  function showCatalog(restore = true) {
+    setDrawer(false);
+    activateScreen(main, true);
+    document.body.dataset.workspaceView = 'products';
+    const restored = restore && restoreCatalogState();
+    if (!restored && catalogDirty) render();
+    return restored;
   }
   function showProducts() {
+    $("compareStartHint").hidden = true;
     clearCatalogReturnState();
     setCatalogFilters('all', false);
     showCatalog(false);
@@ -1334,16 +1359,9 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     setRoute('#catalog');
   }
   function showRecipes() {
-    if (overviewPage) overviewPage.hidden = true;
-    if (productPage) productPage.hidden = true;
     if (recipesPage.hidden && !main.hidden) saveCatalogState();
     setDrawer(false);
-    if (teaPage) teaPage.hidden = true;
-    diaryPage.hidden = true;
-    main.hidden = true;
-    footer.hidden = true;
-    recipesPage.hidden = false;
-    toggleMore(false);
+    activateScreen(recipesPage);
     window.scrollTo({ top: 0, behavior: 'instant' });
     $('recipesPageTitle').focus({ preventScroll: true });
     setRoute('#recipes');
@@ -1351,21 +1369,19 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   function showDiary(options = {}) {
     if (diaryPage.hidden && !main.hidden) saveCatalogState();
     setDrawer(false);
-    if (overviewPage) overviewPage.hidden = true;
-    if (productPage) productPage.hidden = true;
-    if (teaPage) teaPage.hidden = true;
-    if (recipesPage) recipesPage.hidden = true;
-    main.hidden = true;
-    footer.hidden = true;
-    diaryPage.hidden = false;
-    toggleMore(false);
+    activateScreen(diaryPage);
     if (validDiaryDate(options.day) && options.day !== diaryDay) {
       diaryDay = options.day;
       weekShift = 0;
     }
     drawDiary();
     window.scrollTo({ top: 0, behavior: 'instant' });
-    if (options.notebook) requestAnimationFrame(() => $('diaryNotebook').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' }));
+    if (options.notebook) requestAnimationFrame(() => {
+      const title = $('diaryNotebookTitle');
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+      $('diaryNotebook').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    });
     else $('diaryPageTitle').focus({ preventScroll: true });
     setRoute('#diary');
   }
@@ -1394,14 +1410,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     if (!diaryPage.hidden) teaReturn = 'diary';
     else { saveCatalogState(); teaReturn = 'catalog'; }
     setDrawer(false);
-    if (overviewPage) overviewPage.hidden = true;
-    if (productPage) productPage.hidden = true;
-    diaryPage.hidden = true;
-    if (recipesPage) recipesPage.hidden = true;
-    main.hidden = true;
-    footer.hidden = true;
-    teaPage.hidden = false;
-    toggleMore(false);
+    activateScreen(teaPage);
     window.scrollTo({ top: 0, behavior: 'instant' });
     setRoute('#tea');
     document.dispatchEvent(new CustomEvent('meloralab:tea-open'));
@@ -1454,7 +1463,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     let dishes = [];
     try { dishes = dishUI?.listRecipes?.() || []; } catch { dishes = []; }
     $('overviewQuick').innerHTML = overviewQuickCard('products', t('navProducts'), '', data.length + ' ' + t('productsSuffix'))
-      + overviewQuickCard('diary', t('diaryTitle'), t('quickDiary'), '')
+      + overviewQuickCard('diary', t('diaryShort'), t('quickDiary'), '')
       + overviewQuickCard('recipes', t('quickRecipesTitle'), t('quickRecipes'), '')
       + overviewQuickCard('calculator', t('quickCalculatorTitle'), t('quickCalculator'), '');
     const recent = readRecent().slice(0, 6);
@@ -1462,6 +1471,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       ? recent.map(key => { const f = findProductByKey(key); if (!f) return ''; const name = lang === 'ru' ? (f.ru || f.de) : (f.de || f.ru);
           return '<button type="button" class="overview-tile" data-recent-key="' + esc(key) + '"><span class="overview-tile-art">' + productArt(f) + '</span><span class="overview-tile-name">' + esc(name) + '</span></button>'; }).join('')
       : '<p class="overview-empty">' + esc(t('recentEmpty')) + '</p>';
+    $('overviewHistory').hidden = !recent.length;
     $('overviewClearRecent').hidden = !recent.length;
     $('overviewFavorites').innerHTML = favorites.length
       ? favorites.slice(0, 4).map(f => { const name = lang === 'ru' ? (f.ru || f.de) : (f.de || f.ru);
@@ -1476,14 +1486,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   function showOverview(options = {}) {
     if (!overviewPage) return showProducts();
     setDrawer(false);
-    if (teaPage) teaPage.hidden = true;
-    if (recipesPage) recipesPage.hidden = true;
-    if (productPage) productPage.hidden = true;
-    diaryPage.hidden = true;
-    main.hidden = true;
-    footer.hidden = true;
-    overviewPage.hidden = false;
-    toggleMore(false);
+    activateScreen(overviewPage);
     document.body.dataset.workspaceView = 'overview';
     renderOverview();
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -1493,15 +1496,15 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   function overviewSearchSubmit(event) {
     event.preventDefault();
     const query = $('overviewSearch').value.trim();
-    if (!query) { showProducts(); return; }
+    // showProducts resets the category and favorites filters for a global dashboard search.
     $('search').value = query;
     saveFilters({ productQuery: query });
+    $('catalogOptions').open = false;
     showProducts();
-    $('catalog').scrollIntoView({ block: 'start' });
   }
   if (overviewPage) {
     $('overviewSearchForm').addEventListener('submit', overviewSearchSubmit);
-    $('overviewClearRecent').addEventListener('click', () => { try { sessionStorage.removeItem(RECENT_KEY); } catch {} renderOverview(); });
+    $('overviewClearRecent').addEventListener('click', () => { try { sessionStorage.removeItem(RECENT_KEY); } catch {} renderOverview(); if ($('overviewHistory').hidden) $('overviewSearch').focus({ preventScroll: true }); });
     $('overviewAllFavorites').dataset.nav = 'favorites';
     $('overviewAllDishes').dataset.nav = 'recipes';
     overviewPage.addEventListener('click', event => {
@@ -1640,18 +1643,12 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     const canonicalKey = resolvedKey ? resolvedKey.key : key;
     if (!main.hidden) { try { saveCatalogState(canonicalKey); } catch {} }
     setDrawer(false);
-    if (teaPage) teaPage.hidden = true;
-    if (recipesPage) recipesPage.hidden = true;
-    if (overviewPage) overviewPage.hidden = true;
-    diaryPage.hidden = true;
-    main.hidden = true;
-    footer.hidden = true;
-    productPage.hidden = false;
+    activateScreen(productPage);
     document.body.dataset.workspaceView = 'product';
     if (renderProductPage(canonicalKey) && resolvedKey) window.MeloraOverview?.remember(canonicalKey);
     window.scrollTo({ top: 0, behavior: 'instant' });
-    if (!options.keepHash) history.pushState(null, '', '#product/' + encodeURIComponent(canonicalKey));
-    window.dispatchEvent(new CustomEvent('meloralab:route', { detail: 'products' }));
+    if (!options.keepHash) setRoute('#product/' + encodeURIComponent(canonicalKey));
+    else announceRoute('#product/' + encodeURIComponent(canonicalKey));
   }
   function closeProductPage() {
     productPage.hidden = true;
@@ -1683,8 +1680,9 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   }
   function routeFromHash() {
     const hash = location.hash || '';
-    announceRoute(hash);
+    if (routeSection(hash) === 'science' || routeSection(hash) === 'lab') { showKnowledge(hash); return; }
     if (hash.startsWith('#product/')) {
+      announceRoute(hash);
       let key = '';
       try { key = decodeURIComponent(hash.slice('#product/'.length)); } catch { key = ''; }
       if (!productPage) return;
@@ -1701,7 +1699,11 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       return;
     }
     const knownRoute = hash === '#catalog' || hash === '#label' || hash === '#about' || hash === '#diary' || hash === '#recipes' || hash === '#tea' || hash === '#home' || hash === '';
-    if (!knownRoute) return;
+    if (!knownRoute) {
+      if ([main, overviewPage, productPage, recipesPage, diaryPage, teaPage, sciencePage].every(page => !page || page.hidden)) showOverview({ keepHash: true });
+      return;
+    }
+    announceRoute(hash);
     if (productPage) productPage.hidden = true;
     if (hash === '#catalog' || hash === '#label' || hash === '#about') {
       if (main.hidden) showCatalog();
@@ -1716,15 +1718,22 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   window.addEventListener('hashchange', routeFromHash);
   window.MeloraProductPage = { open: openProductPage, close: closeProductPage, route: routeFromHash };
   window.MeloraOverview = { show: showOverview, render: renderOverview, remember: rememberRecent };
-  window.MeloralabNavigation = { openCalculator, openDiary, showCatalog, showProducts, showRecipes, showOverview, closeDrawer, openCatalog, openProductPage };
+  window.MeloralabNavigation = { openCalculator, openDiary, showCatalog, showProducts, showRecipes, showOverview, closeDrawer, openCatalog, openProductPage, showKnowledge, closeMore: () => toggleMore(false) };
   document.addEventListener('meloralab:open-calculator', event => openCalculator(event.detail || {}));
   document.addEventListener('meloralab:open-diary', event => openDiary(event.detail || {}));
   document.addEventListener('click', event => {
     const target = event.target instanceof Element ? event.target : null;
     if (!target) return;
     if (moreMenu && !target.closest('#mobileMoreMenu') && !target.closest('#mobileMoreBtn')) toggleMore(false);
+    if (target.closest('.catalog-skip-link')) {
+      event.preventDefault();
+      const screen = [main, overviewPage, productPage, recipesPage, diaryPage, teaPage, sciencePage].find(page => page && !page.hidden);
+      const anchor = screen === main ? $('catalogTitle') : screen?.querySelector('h1, h2') || screen;
+      if (anchor) { anchor.setAttribute('tabindex', '-1'); anchor.focus(); anchor.scrollIntoView({ block: 'start' }); }
+      return;
+    }
     if (target.closest('#mobileMoreBtn')) { event.preventDefault(); toggleMore(); return; }
-    if (target.closest('#mobileAccountBtn')) { event.preventDefault(); toggleMore(false); $('accountBtn').click(); return; }
+    if (target.closest('#mobileMoreClose')) { event.preventDefault(); toggleMore(false); return; }
     if (target.closest('#navFavorites')) { event.preventDefault(); showCatalog(); if (!favoritesOnly) setCatalogFilters(activeCat, true); $('catalog').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); setRoute('#catalog'); return; }
     if (target.closest('.brand[href="#home"]')) { event.preventDefault(); clearCatalogReturnState(); showOverview(); return; }
     if (target.closest('[data-open-notebook]')) { event.preventDefault(); openDiary({ notebook: true }); return; }
@@ -1740,6 +1749,18 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       event.preventDefault();
       const jump = catalogLink.dataset.catalogJump;
       openCatalog(jump === 'search' ? 'search' : jump === 'heading' ? 'catalogTitle' : undefined);
+      return;
+    }
+    const helpLink = target.closest('#mobileMoreMenu [data-show-catalog]');
+    if (helpLink) {
+      event.preventDefault();
+      showCatalog(false);
+      const hash = helpLink.getAttribute('href');
+      setRoute(hash);
+      const section = $(hash.slice(1));
+      const heading = section?.querySelector('h2');
+      if (heading) { heading.tabIndex = -1; heading.focus({ preventScroll: true }); }
+      section?.scrollIntoView({ block: 'start', behavior: 'instant' });
       return;
     }
     if (target.closest('[data-show-catalog]')) { showCatalog(false); return; }

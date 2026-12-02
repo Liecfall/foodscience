@@ -7,16 +7,16 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+<link rel="stylesheet" href="assets/vendor/bootstrap-icons/font/bootstrap-icons.min.css?v=1.13.2">
 <link rel="stylesheet" href="tokens.css?v=1">
-<link rel="stylesheet" href="style.css?v=melora-workspace-26">
+<link rel="stylesheet" href="style.css?v=melora-workspace-26-ux4">
 <link rel="stylesheet" href="account.css?v=3">
 <link rel="stylesheet" href="dish.css?v=2">
-<link rel="stylesheet" href="science/science.css?v=1">
+<link rel="stylesheet" href="science/science.css?v=2">
 <link rel="stylesheet" href="science/lab/lab.css?v=1">
 <link rel="stylesheet" href="recipe-intelligence.css?v=1">
 </head><body>
-<a class="catalog-skip-link" href="#catalogTitle" data-catalog-jump="heading" data-t="skipToCatalog">Перейти к каталогу</a>
+<a class="catalog-skip-link" href="#home" data-t="skipToCatalog">Перейти к содержимому</a>
 <aside class="workspace-sidebar" id="workspaceSidebar" aria-label="Разделы MELORA">
  <a href="#home" class="workspace-brand" data-workspace="overview" aria-label="MELORA — обзор"><span class="workspace-brand-icon" aria-hidden="true"><i class="bi bi-flower1"></i></span><span class="workspace-brand-text">MELORA<small>WORKSPACE</small></span></a>
  <nav class="workspace-nav" aria-label="Разделы MELORA">
@@ -36,9 +36,12 @@
   <p class="workspace-group-label" id="workspaceGroupPersonal" data-workspace-label-ru="Личное" data-workspace-label-de="Persönlich">Личное</p>
   <button type="button" class="workspace-link" data-workspace="diary"><i class="bi bi-journal-text" aria-hidden="true"></i><span data-workspace-ru="Дневник" data-workspace-de="Tagebuch">Дневник</span></button>
   <button type="button" class="workspace-link" data-workspace="favorites"><i class="bi bi-heart" aria-hidden="true"></i><span data-workspace-ru="Избранное" data-workspace-de="Favoriten">Избранное</span></button>
-<button type="button" class="workspace-link" data-workspace="science"><i class="bi bi-journal-text" aria-hidden="true"></i><span data-workspace-ru="Наука о пище" data-workspace-de="Lebensmittelwissenschaft">Наука о пище</span></button>
+  <button type="button" class="workspace-link" data-workspace="notes"><i class="bi bi-book" aria-hidden="true"></i><span data-workspace-ru="Заметки" data-workspace-de="Notizen">Заметки</span></button>
+ </div>
+ <div class="workspace-group" role="group" aria-labelledby="workspaceGroupKnowledge">
+  <p class="workspace-group-label" id="workspaceGroupKnowledge" data-workspace-label-ru="Наука и практика" data-workspace-label-de="Wissen und Praxis">Наука и практика</p>
+  <button type="button" class="workspace-link" data-workspace="science"><i class="bi bi-journal-text" aria-hidden="true"></i><span data-workspace-ru="Наука о пище" data-workspace-de="Lebensmittelwissenschaft">Наука о пище</span></button>
   <button type="button" class="workspace-link" data-workspace="lab"><i class="bi bi-calculator" aria-hidden="true"></i><span data-workspace-ru="MELORA Lab" data-workspace-de="MELORA Lab">MELORA Lab</span></button>
-<button type="button" class="workspace-link" data-workspace="notes"><i class="bi bi-book" aria-hidden="true"></i><span data-workspace-ru="Заметки" data-workspace-de="Notizen">Заметки</span></button>
  </div>
 </nav>
  <div class="workspace-sidebar-foot">
@@ -48,18 +51,21 @@
  </div>
 </aside>
 <header><div class="wrap nav"><a class="brand" href="#home"><span class="mark" aria-hidden="true">m.</span> MELORA</a><button type="button" class="calculator-nav" data-open-nutrition><i class="bi bi-calculator" aria-hidden="true"></i><span data-t="mobileCalc">КБЖУ</span></button><nav class="navlinks primary-links" aria-label="Быстрая навигация"><a href="#catalog" id="catalogNav"><i class="bi bi-grid" aria-hidden="true"></i><span data-t="navProducts">Продукты</span></a><button type="button" id="navFavorites"><i class="bi bi-heart" aria-hidden="true"></i><span data-t="favorites">Избранное</span></button><button type="button" data-open-diary><i class="bi bi-journal-text" aria-hidden="true"></i><span data-t="diaryTitle">Дневник питания</span></button><button type="button" data-open-tea><i class="bi bi-cup-hot" aria-hidden="true"></i><span data-t="menuTea">Чайный уголок</span></button></nav><button type="button" class="account-btn" id="accountBtn" data-t="accountLogin" aria-label="Войти или создать аккаунт" title="Войти или создать аккаунт">Аккаунт</button><button type="button" class="lang" id="langBtn">DE / RU</button></div></header>
-<section id="overviewPage" class="overview-page" hidden aria-labelledby="overviewTitle">
+<section id="overviewPage" role="main" class="overview-page" hidden aria-labelledby="overviewTitle">
  <div class="wrap overview-wrap">
   <h1 id="overviewTitle" tabindex="-1" data-t="overviewTitle">Твой мир продуктов.</h1>
   <p class="overview-intro" data-t="overviewIntro">Изучай, анализируй и создавай — в одном пространстве.</p>
   <form class="overview-search" id="overviewSearchForm" role="search">
    <i class="bi bi-search" aria-hidden="true"></i>
    <input id="overviewSearch" type="search" autocomplete="off" aria-label="Найти продукт">
+   <button type="submit" class="overview-search-submit" data-t="overviewSearchSubmit">Найти</button>
   </form>
   <h2 class="overview-heading" data-t="quickAccess">Быстрый доступ</h2>
   <div class="overview-quick" id="overviewQuick"></div>
-  <div class="overview-section-head"><h2 class="overview-heading" data-t="recentTitle">Недавно просмотренные</h2><button type="button" class="overview-link" id="overviewClearRecent" data-t="clearHistory">Очистить историю</button></div>
-  <div class="overview-recent" id="overviewRecent"></div>
+  <div id="overviewHistory" hidden>
+   <div class="overview-section-head"><h2 class="overview-heading" data-t="recentTitle">Недавно просмотренные</h2><button type="button" class="overview-link" id="overviewClearRecent" data-t="clearHistory">Очистить историю</button></div>
+   <div class="overview-recent" id="overviewRecent"></div>
+  </div>
   <div class="overview-columns">
    <section class="overview-panel" aria-labelledby="overviewFavoritesTitle">
     <div class="overview-section-head"><h2 class="overview-heading" id="overviewFavoritesTitle" data-t="favorites">Избранное</h2><button type="button" class="overview-link" id="overviewAllFavorites" data-t="allLink">Все</button></div>
@@ -71,7 +77,7 @@
    </section>
   </div>
  </div>
-</section><section id="productDetailPage" class="product-page" hidden aria-labelledby="productPageTitle">
+</section><section id="productDetailPage" role="main" class="product-page" hidden aria-labelledby="productPageTitle">
  <div class="wrap product-page-wrap">
   <nav class="product-crumbs" aria-label="Навигация">
    <button type="button" class="product-back" id="productBack"><span aria-hidden="true">←</span> <span data-t="backToCatalog">Назад к каталогу</span></button>
@@ -79,7 +85,7 @@
   <div id="productPageBody"></div>
  </div>
 </section>
-<main id="home"><div class="wrap">
+<main id="home" hidden><div class="wrap">
 <section class="hero" aria-labelledby="homeTitle">
  <div class="hero-copy">
   <div class="eyebrow" data-t="eyebrow">Еда — понятнее, чем кажется</div>
@@ -94,7 +100,7 @@
   </div>
   <a class="hero-guide" href="#label"><i class="bi bi-info-circle" aria-hidden="true"></i><span data-t="labelButton">Как читать этикетку</span></a>
  </div>
- <div class="hero-art"><img class="hero-produce" src="assets/meloralab-watercolor/hero-produce.png" alt="" width="820" height="547" fetchpriority="high"></div>
+ <div class="hero-art"><img class="hero-produce" src="assets/meloralab-watercolor/hero-produce.png" alt="" width="820" height="547" loading="lazy" decoding="async"></div>
 </section>
 <section id="catalog" aria-labelledby="catalogTitle">
  <div class="catalog-heading">
@@ -107,7 +113,21 @@
     <input class="search" id="search" type="search" placeholder="Например: овсянка, Milch, яблоко…">
     <button type="button" class="catalog-clear-search" id="catalogClearSearch" data-catalog-action="search" aria-label="Очистить поиск" data-aria-label-ru="Очистить поиск" data-aria-label-de="Suche leeren" hidden><span aria-hidden="true">×</span></button>
    </div>
-   <div class="catalog-sort-field">
+ </div>
+ <div class="catalog-layout">
+  <div class="catalog-main">
+   <div class="catalog-status-row">
+    <div class="filters" id="filters"><button type="button" class="chip favorite-filter" id="favoritesToggle" aria-pressed="false"></button></div>
+    <p class="count" id="count" role="status"></p>
+   </div>
+   <details class="catalog-options melora-disclosure" id="catalogOptions">
+    <summary class="melora-disclosure-summary">
+     <i class="bi bi-sliders" aria-hidden="true"></i><span data-t="catalogOptionsTitle">Фильтры и вид</span>
+     <small id="catalogOptionsStatus"></small><i class="bi bi-chevron-down melora-disclosure-arrow" aria-hidden="true"></i>
+    </summary>
+    <div class="melora-disclosure-content">
+     <div class="catalog-options-fields">
+      <div class="catalog-sort-field">
     <label for="catalogSort" data-t="catalogSort">Сортировка</label>
     <select id="catalogSort">
      <option value="all" data-t="catalogSortAll">Все</option>
@@ -117,22 +137,15 @@
      <option value="protein" data-t="catalogSortProtein">По белку ↓ (на 100 г)</option>
     </select>
    </div>
- </div>
- <p class="catalog-sort-hint" id="catalogSortHint" data-t="catalogSortPopularHint" hidden>Сначала — подборка базовых продуктов MELORA.</p>
- <div class="catalog-layout">
-  <aside class="catalog-index" aria-label="Категории продуктов" data-aria-label-ru="Категории продуктов" data-aria-label-de="Produktkategorien">
-   <h3 data-t="categoriesTitle">Категории</h3>
-   <div class="category-grid" id="categoryGrid" role="group" tabindex="0" aria-label="Категории продуктов"></div>
-  </aside>
-  <div class="catalog-main">
-  <div class="catalog-view-toggle" role="group" aria-label="Вид каталога" data-aria-label-ru="Вид каталога" data-aria-label-de="Ansicht"><button type="button" id="catalogViewGrid" aria-pressed="true" data-t="viewGrid">Сетка</button><button type="button" id="catalogViewTable" aria-pressed="false" data-t="viewTable">Таблица</button></div>
-<div class="catalog-status-row">
-   <div class="filters" id="filters">
-    <button type="button" class="chip active" id="catalogAllCategories" data-catalog-action="category" aria-pressed="true"><span class="catalog-check" aria-hidden="true">✓</span><span data-t="catalogAllCategories">Все категории</span></button>
-    <button type="button" class="chip favorite-filter" id="favoritesToggle" aria-pressed="false"></button>
-   </div>
-   <p class="count" id="count" role="status"></p>
-  </div>
+      <div class="catalog-options-view"><span data-t="catalogViewLabel">Вид каталога</span><div class="catalog-view-toggle" role="group" aria-label="Вид каталога" data-aria-label-ru="Вид каталога" data-aria-label-de="Ansicht"><button type="button" id="catalogViewGrid" aria-pressed="true" data-t="viewGrid">Сетка</button><button type="button" id="catalogViewTable" aria-pressed="false" data-t="viewTable">Таблица</button></div></div>
+     </div>
+     <p class="catalog-sort-hint" id="catalogSortHint" data-t="catalogSortPopularHint" hidden>Сначала — подборка базовых продуктов MELORA.</p>
+     <div class="catalog-index">
+      <div class="catalog-category-heading"><h3 data-t="categoriesTitle">Категории</h3><button type="button" class="chip active" id="catalogAllCategories" data-catalog-action="category" aria-pressed="true"><span class="catalog-check" aria-hidden="true">✓</span><span data-t="catalogAllCategories">Все категории</span></button></div>
+      <div class="category-grid" id="categoryGrid" role="group" aria-label="Категории продуктов"></div>
+     </div>
+    </div>
+   </details>
   <div class="catalog-active-filters" id="catalogActiveFilters" role="group" aria-label="Активные фильтры" data-aria-label-ru="Активные фильтры" data-aria-label-de="Aktive Filter" hidden>
    <button type="button" class="catalog-filter-token" id="catalogCategoryToken" data-catalog-action="category"><span id="catalogCategoryName"></span><span aria-hidden="true">×</span></button>
    <button type="button" class="catalog-filter-token" id="catalogFavoritesToken" data-catalog-action="favorites" aria-label="Убрать фильтр «Избранное»" data-aria-label-ru="Убрать фильтр «Избранное»" data-aria-label-de="Favoritenfilter entfernen"><span data-t="favorites">Избранное</span><span aria-hidden="true">×</span></button>
@@ -148,7 +161,7 @@
     <button type="button" class="catalog-text-action" id="catalogEmptyFavorites" data-catalog-action="favorites" data-t="catalogShowAll">Искать также вне избранного</button>
    </div>
   </div>
-  <section id="comparePanel" hidden><span role="status"></span><button type="button" data-compare-open></button><button type="button" data-compare-clear></button></section>
+  <p id="compareStartHint" tabindex="-1" hidden class="compare-start-hint" data-t="compareStartHint">Выбери 2–3 продукта кнопкой сравнения на карточках или в таблице.</p><section id="comparePanel" hidden><span role="status"></span><button type="button" data-compare-open></button><button type="button" data-compare-clear></button></section>
   <div class="products" id="products"></div>
 <div class="catalog-table-wrap" id="productsTableWrap" role="region" aria-label="Таблица продуктов" tabindex="0" hidden></div>
  </div>
@@ -157,7 +170,7 @@
 <div hidden aria-hidden="true"><select id="foodSelect"></select><input id="grams" type="number" value="150"><div id="result"></div></div>
 <section id="about"><div class="section-head"><div><div class="kicker">04 / ABOUT MELORA</div><h2 data-t="aboutTitle">Знания о еде без лишнего шума.</h2></div><p data-t="aboutDesc">MELORA — независимый образовательный проект о пищевых продуктах. Мы объясняем термины и помогаем ориентироваться в маркировке.</p></div><div class="detail-grid"><article class="info-card"><h3 data-t="trustTitle">Как мы работаем с данными</h3><ul><li data-t="trust1">Справочные значения обозначаются как ориентировочные.</li><li data-t="trust2">Данные конкретного бренда нужно сверять с его упаковкой.</li><li data-t="trust3">Информация о безопасности не заменяет официальные рекомендации и требования.</li></ul></article><article class="info-card"><h3 data-t="scopeTitle">Что будет дальше</h3><p data-t="scopeDesc">Следующие обновления расширят базу продуктов, добавят подробный справочник пищевых добавок, объяснения аллергенов и больше материалов о хранении.</p></article></div></section>
 </div></main>
-<section id="recipesPage" class="recipes-page" hidden aria-labelledby="recipesPageTitle">
+<section id="recipesPage" role="main" class="recipes-page" hidden aria-labelledby="recipesPageTitle">
  <div class="wrap recipes-page-wrap">
   <div class="recipes-head">
    <div class="recipes-head-copy">
@@ -173,8 +186,13 @@
     </label>
     <div class="recipes-toolbar-actions">
      <button type="button" class="btn" id="dishCreateInDiary" data-dish-t="create">Создать блюдо</button>
-     <button type="button" class="btn ghost" id="dishExport" data-dish-t="export">Экспорт JSON</button>
-     <button type="button" class="btn ghost" id="dishImport" data-dish-t="import">Импорт JSON</button>
+     <details id="dishFiles" class="recipe-files melora-disclosure">
+      <summary class="melora-disclosure-summary"><i class="bi bi-file-earmark-arrow-down" aria-hidden="true"></i><span data-t="recipeFiles">Импорт / экспорт</span><i class="bi bi-chevron-down melora-disclosure-arrow" aria-hidden="true"></i></summary>
+      <div class="melora-disclosure-content">
+       <button type="button" class="btn ghost" id="dishImport" data-dish-t="import">Импорт JSON</button>
+       <button type="button" class="btn ghost" id="dishExport" data-dish-t="export">Экспорт JSON</button>
+      </div>
+     </details>
     </div>
     <input type="file" id="dishImportFile" accept="application/json,.json" hidden>
    </div>
@@ -242,7 +260,7 @@
  </section>
  </div>
 </section>
-<section id="teaPage" class="tea-page" hidden>
+<section id="teaPage" role="main" class="tea-page" hidden>
  <div class="tea-wrap">
   <div class="tea-topline"><button type="button" id="teaBack" class="tea-back">← <span data-ru="Назад к MELORA" data-de="Zurück zu MELORA">Назад к MELORA</span></button><span class="tea-count" id="teaCount" aria-live="polite">100 чаёв</span></div>
   <div class="tea-hero">
@@ -261,7 +279,7 @@
   <div class="tea-footer">MADE WITH A LITTLE EXTRA CARE · MELORA SIDE PROJECT</div>
  </div>
 </section>
-<footer class="footer"><div class="wrap footer-inner"><div><div class="brand"><span class="mark" aria-hidden="true">m.</span> MELORA</div><p data-t="footer">Знай, что ты ешь. Энциклопедия продуктов на русском и немецком.</p></div><div class="footlinks"><a href="#about" data-t="aboutLink">О проекте</a><a href="#label" data-t="labelLink">Этикетки</a><span>© <span id="year"></span> MELORA</span></div></div></footer>
+
 <dialog id="compareDialog" aria-labelledby="compareTitle"><header><h2 id="compareTitle"></h2><button type="button" data-close></button></header><p></p><small class="compare-hint" hidden></small><div class="compare-scroll"></div></dialog>
 <div class="modal" id="modal" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="modalTitle"><div class="modal-box"><button type="button" class="close" id="closeModal" aria-label="Закрыть" data-aria-label-ru="Закрыть" data-aria-label-de="Schließen">×</button><div id="modalContent"></div></div></div>
 <div class="drawer-backdrop" id="drawerBackdrop" aria-hidden="true"></div>
@@ -321,9 +339,9 @@
  </form>
  <form id="calculatorManualForm" class="calculator-manual-form" novalidate hidden></form>
  </section>
- 
+
 </aside>
-<section id="diaryPage" class="diary-page" hidden aria-labelledby="diaryPageTitle">
+<section id="diaryPage" role="main" class="diary-page" hidden aria-labelledby="diaryPageTitle">
  <div class="wrap diary-page-wrap">
   <div class="diary-page-heading">
    <div class="kicker">MELORA / JOURNAL</div>
@@ -342,7 +360,7 @@
   <section class="diary-goal"><h2 data-t="goalTitle">Цель калорий (необязательно)</h2><small data-t="goalNote">Цель — общая настройка и не применяется задним числом.</small><label for="diaryGoal" data-t="goalLabel">ккал в день</label><input id="diaryGoal" type="number" min="1" max="100000"><div class="diary-goal-actions"><button id="diaryGoalSave" type="button" data-t="goalSave">Сохранить цель</button><button id="diaryGoalClear" type="button" data-t="goalClear">Убрать цель</button></div><div id="diaryGoalStatus"></div></section>
   <details class="diary-collapsible"><summary data-t="diaryWeek">Неделя</summary><p id="diaryWeekAnnouncement" class="visually-hidden" role="status"></p><div id="diaryWeek"></div></details>
   <section class="diary-recent-panel"><h2 data-t="recentProducts">Недавно добавленные</h2><div id="diaryRecent" class="diary-recent"></div></section>
-  
+
   <details class="diary-collapsible diary-repeat-panel"><summary data-t="repeatPanel">Повторить приём пищи</summary><div class="diary-repeat-content"><button id="repeatQuick" type="button" data-t="repeatQuick">Повторить вчерашний завтрак</button><label for="repeatSourceDay" data-t="repeatSource">День-источник</label><input id="repeatSourceDay" type="date"><label for="repeatSourceMeal" data-t="meal">Приём пищи</label><select id="repeatSourceMeal"><option value="breakfast">Завтрак</option><option value="lunch">Обед</option><option value="dinner">Ужин</option><option value="snack">Перекус</option></select><div id="repeatPreview" class="repeat-preview"></div><label for="repeatTargetDay" data-t="repeatTarget">Добавить в день</label><input id="repeatTargetDay" type="date"><label for="repeatTargetMeal" data-t="meal">Приём пищи назначения</label><select id="repeatTargetMeal"><option value="">Выбери приём пищи</option><option value="breakfast">Завтрак</option><option value="lunch">Обед</option><option value="dinner">Ужин</option><option value="snack">Перекус</option></select><button id="repeatConfirm" class="btn" type="button" data-t="repeatConfirm">Повторить</button><small id="repeatMessage" aria-live="polite"></small></div></details>
   <section class="diary-notebook" id="diaryNotebook" aria-labelledby="diaryNotebookTitle">
    <div class="kicker">MELORA / NOTES</div><h2 id="diaryNotebookTitle" data-t="notebookTitle">Мой блокнот</h2>
@@ -363,6 +381,8 @@
 </section>
 
 <dialog class="account-dialog" id="accountDialog" aria-labelledby="accountDialogTitle"><div class="account-dialog-head"><button type="button" class="close" id="accountClose" aria-label="Закрыть" data-aria-label-ru="Закрыть" data-aria-label-de="Schließen">×</button></div><div id="accountContent"></div></dialog>
+<section id="sciencePage" role="main" hidden aria-label="MELORA"></section>
+<footer class="footer"><div class="wrap footer-inner"><div><div class="brand"><span class="mark" aria-hidden="true">m.</span> MELORA</div><p data-t="footer">Знай, что ты ешь. Энциклопедия продуктов на русском и немецком.</p></div><div class="footlinks"><a href="#about" data-t="aboutLink">О проекте</a><a href="#label" data-t="labelLink">Этикетки</a><span>© <span id="year"></span> MELORA</span></div></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 <script src="supabase-config.js"></script>
 <script src="sync-engine.js?v=2"></script>
@@ -374,7 +394,7 @@
 <script type="module" src="motion.js?v=2"></script>
 <script src="catalog-return-state.js?v=melora-2" defer></script>
 <script src="compare-logic.js?v=1" defer></script>
-<script src="compare-ui.js?v=3" defer></script>
+<script src="compare-ui.js?v=4" defer></script>
 <script src="text-search.js?v=1" defer></script>
 <script src="catalog-logic.js?v=4" defer></script>
 <script src="calculator-logic.js?v=4" defer></script>
@@ -386,30 +406,52 @@
 <script src="modal-focus.js?v=1" defer></script>
 <script src="dish-logic.js?v=1" defer></script>
 <script src="recipe-intelligence.js?v=1" defer></script>
-<script src="recipe-intelligence-ui.js?v=1" defer></script>
+<script src="recipe-intelligence-ui.js?v=2" defer></script>
 <script src="dish-ui.js?v=8" defer></script>
 <script src="melora-images.js?v=1" defer></script>
 <script src="product-key.js?v=2" defer></script>
 <script src="food-nutrients.js?v=1" defer></script>
 <script src="nutrient-labels.js?v=1" defer></script>
-<script src="nutrient-explorer.js?v=1" defer></script>
-<script src="script.js?v=355" defer></script>
-<script src="workspace-shell.js?v=8" defer></script>
-<nav class="mobile-journal-nav" aria-label="Быстрая навигация" data-aria-label-ru="Быстрая навигация" data-aria-label-de="Schnellnavigation"><button type="button" data-nav="overview"><span aria-hidden="true">⌂</span><small data-t="navOverview">Обзор</small></button><a href="#catalog" id="mobileCatalogNav"><span aria-hidden="true">⌕</span><small data-t="mobileCatalog">Каталог</small></a><button type="button" data-open-diary><span aria-hidden="true">▤</span><small data-t="diaryShort">Дневник</small></button><button type="button" data-open-nutrition><span aria-hidden="true">⚖</span><small data-t="mobileCalc">КБЖУ</small></button><button type="button" id="mobileMoreBtn" aria-expanded="false" aria-controls="mobileMoreMenu"><span aria-hidden="true">•••</span><small data-t="more">Ещё</small></button></nav>
-<div class="mobile-more-menu" id="mobileMoreMenu" role="group" aria-label="Дополнительные разделы" data-aria-label-ru="Дополнительные разделы" data-aria-label-de="Weitere Bereiche" hidden><button type="button" data-workspace="lab" id="mobileLabLink"><i class="bi bi-calculator" aria-hidden="true"></i><span>MELORA Lab</span></button><button type="button" data-workspace="science" id="mobileScienceLink"><i class="bi bi-journal-text" aria-hidden="true"></i><span data-t="navScience">Наука о пище</span></button><button type="button" data-nav="favorites"><i class="bi bi-heart" aria-hidden="true"></i><span data-t="moreFavorites">Избранное</span></button><button type="button" data-nav="compare"><i class="bi bi-columns-gap" aria-hidden="true"></i><span data-t="moreCompare">Сравнение</span></button><button type="button" data-nav="recipes"><i class="bi bi-list-ul" aria-hidden="true"></i><span data-t="moreRecipes">Мои блюда</span></button><button type="button" data-open-tea><span aria-hidden="true">♨</span><span data-t="moreTea">Чайный уголок</span></button><button type="button" data-open-diary data-open-notebook><span aria-hidden="true">▤</span><span data-t="moreNotebook">Блокнот</span></button><button type="button" data-nav="language"><i class="bi bi-translate" aria-hidden="true"></i><span data-t="moreLanguage">Язык</span></button><button type="button" id="mobileAccountBtn"><span aria-hidden="true">◉</span><span data-t="moreAccount">Аккаунт</span></button><a href="#label" data-show-catalog><span aria-hidden="true">ⓘ</span><span data-t="moreHelp">Как читать этикетку</span></a><a href="#about" data-show-catalog><span aria-hidden="true">⌂</span><span data-t="moreAbout">О проекте</span></a></div>
-<section id="sciencePage" hidden aria-labelledby="scienceTitle"></section>
+<script src="nutrient-explorer.js?v=3" defer></script>
+<script src="script.js?v=358" defer></script>
+<script src="workspace-shell.js?v=10" defer></script>
+<nav class="mobile-journal-nav" aria-label="Быстрая навигация" data-aria-label-ru="Быстрая навигация" data-aria-label-de="Schnellnavigation"><button type="button" data-nav="overview"><span aria-hidden="true">⌂</span><small data-t="navOverview">Обзор</small></button><a href="#catalog" id="mobileCatalogNav"><span aria-hidden="true">⌕</span><small data-t="mobileCatalog">Каталог</small></a><button type="button" data-open-diary><span aria-hidden="true">▤</span><small data-t="diaryShort">Дневник</small></button><button type="button" data-open-nutrition><span aria-hidden="true">⚖</span><small data-t="mobileCalc">КБЖУ</small></button><button type="button" id="mobileMoreBtn" aria-expanded="false" aria-haspopup="dialog" aria-controls="mobileMoreMenu"><span aria-hidden="true">•••</span><small data-t="more">Ещё</small></button></nav>
+<div class="mobile-more-menu" id="mobileMoreMenu" role="dialog" aria-modal="true" aria-labelledby="mobileMoreTitle" hidden>
+ <div class="mobile-more-header">
+  <h2 id="mobileMoreTitle" data-t="moreTitle">Ещё разделы</h2>
+  <button type="button" class="mobile-more-close" id="mobileMoreClose" aria-label="Закрыть меню" data-aria-label-ru="Закрыть меню" data-aria-label-de="Menü schließen"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+ </div>
+ <div class="mobile-more-group" role="group" aria-labelledby="mobileMoreTools">
+  <h3 id="mobileMoreTools" data-t="moreTools">Знания и инструменты</h3>
+  <div class="mobile-more-grid">
+   <button type="button" class="mobile-more-entry" data-workspace="science" id="mobileScienceLink"><i class="bi bi-book" aria-hidden="true"></i><span data-t="moreScience">Наука о пище</span></button>
+   <button type="button" class="mobile-more-entry" data-workspace="lab" id="mobileLabLink"><i class="bi bi-calculator" aria-hidden="true"></i><span data-t="navLab">Lab · расчёты</span></button>
+   <button type="button" class="mobile-more-entry" data-nav="compare"><i class="bi bi-columns-gap" aria-hidden="true"></i><span data-t="moreCompare">Сравнение</span></button>
+   <button type="button" class="mobile-more-entry" data-open-diary data-open-notebook><i class="bi bi-journal-text" aria-hidden="true"></i><span data-t="moreNotebook">Блокнот</span></button>
+  </div>
+ </div>
+ <div class="mobile-more-group" role="group" aria-labelledby="mobileMoreOther">
+  <h3 id="mobileMoreOther" data-t="moreOther">Дополнительно</h3>
+  <div class="mobile-more-grid">
+   <button type="button" class="mobile-more-entry" data-open-tea><i class="bi bi-cup-hot" aria-hidden="true"></i><span data-t="moreTea">Чайный уголок</span></button>
+   <a class="mobile-more-entry" href="#label" data-show-catalog><i class="bi bi-tag" aria-hidden="true"></i><span data-t="moreHelp">Как читать этикетку</span></a>
+   <a class="mobile-more-entry" href="#about" data-show-catalog><i class="bi bi-info-circle" aria-hidden="true"></i><span data-t="moreAbout">О проекте</span></a>
+  </div>
+ </div>
+</div>
+
 <script src="science/science-data.js?v=1" defer></script>
 <script src="science/allergens/allergen-data.js?v=1" defer></script>
 <script src="science/allergens/allergen-exceptions.js?v=1" defer></script>
-<script src="science/allergens/allergen-ui.js?v=2" defer></script>
+<script src="science/allergens/allergen-ui.js?v=3" defer></script>
 <script src="science/technology/technology-data.js?v=1" defer></script>
 <script src="science/technology/glossary-data.js?v=1" defer></script>
 <script src="science/technology/technology-logic.js?v=1" defer></script>
-<script src="science/technology/technology-ui.js?v=1" defer></script>
+<script src="science/technology/technology-ui.js?v=2" defer></script>
 <script src="science/lab/lab-catalog.js?v=1" defer></script>
 <script src="science/lab/lab-i18n.js?v=1" defer></script>
 <script src="science/lab/lab-format.js?v=1" defer></script>
 <script src="science/lab/lab-math.js?v=1" defer></script>
-<script src="science/lab/lab-ui.js?v=1" defer></script>
-<script src="science/science.js?v=4" defer></script>
+<script src="science/lab/lab-ui.js?v=2" defer></script>
+<script src="science/science.js?v=5" defer></script>
 </body></html>

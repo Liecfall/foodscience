@@ -48,7 +48,7 @@
 
   function tabsMarkup() {
     return Object.keys(I18N[lang()].tabs).map(function (tab) {
-      return '<button type="button" role="tab" class="ri-tab' + (state.tab === tab ? " active" : "") + '" data-ri-tab="' + tab + '" aria-selected="' + (state.tab === tab) + '">' + esc(I18N[lang()].tabs[tab]) + "</button>";
+      return '<button type="button" role="tab" class="ri-tab' + (state.tab === tab ? " active" : "") + '" data-ri-tab="' + tab + '" id="ri-tab-' + tab + '" aria-controls="ri-panel" tabindex="' + (state.tab === tab ? 0 : -1) + '" aria-selected="' + (state.tab === tab) + '">' + esc(I18N[lang()].tabs[tab]) + "</button>";
     }).join("");
   }
 
@@ -159,7 +159,7 @@
     if (!container) return;
     if (!ctx || !ctx.recipe || !ctx.nutrition) { container.hidden = true; container.innerHTML = ""; return; }
     container.hidden = false;
-    container.innerHTML = '<div class="ri-tabs" role="tablist">' + tabsMarkup() + '</div><div class="ri-panel" role="tabpanel">' +
+    container.innerHTML = '<div class="ri-tabs" role="tablist">' + tabsMarkup() + '</div><div class="ri-panel" id="ri-panel" role="tabpanel" aria-labelledby="ri-tab-' + state.tab + '">' +
       (state.tab === "composition" ? composition(ctx) : state.tab === "nutrients" ? nutrients(ctx) : state.tab === "allergens" ? allergens(ctx) : state.tab === "scaling" ? scaling(ctx) : compare(ctx)) + "</div>";
     root.MeloraRecipeIntelligenceUI.context = ctx;
     root.MeloraRecipeIntelligenceUI.state = state;
@@ -171,7 +171,7 @@
     var ctx = root.MeloraRecipeIntelligenceUI.context;
     if (!ctx) return;
     var tab = event.target.closest && event.target.closest("[data-ri-tab]");
-    if (tab) { state.tab = tab.getAttribute("data-ri-tab"); render(container, ctx); return; }
+    if (tab) { state.tab = tab.getAttribute("data-ri-tab"); render(container, ctx); container.querySelector("[data-ri-tab='" + state.tab + "']")?.focus({ preventScroll: true }); return; }
     if (event.target.matches && event.target.matches("[data-allergen]")) { setAllergen(ctx, event.target.getAttribute("data-allergen"), event.target.value); return; }
     if (event.target.matches && event.target.matches("[data-scale-mode]")) {
       state.scaleMode = event.target.value;
@@ -197,6 +197,15 @@
       state.tab = "composition";
     }
   }
+  document.addEventListener("keydown", function (event) {
+    var tab = event.target.closest?.("[data-ri-tab]");
+    if (!tab || !["ArrowLeft", "ArrowRight", "Home", "End"].includes(event.key)) return;
+    event.preventDefault();
+    var tabs = Array.from(tab.closest("[role=tablist]").querySelectorAll("[data-ri-tab]"));
+    var index = tabs.indexOf(tab);
+    var next = event.key === "Home" ? 0 : event.key === "End" ? tabs.length - 1 : (index + (event.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length;
+    tabs[next].click();
+  });
   document.addEventListener("click", handle);
   document.addEventListener("change", handle);
   document.addEventListener("input", function (event) {

@@ -141,6 +141,7 @@ test("unknown product stays missing after language switch and is never pushed by
 test("small-screen table and header controls have 44px targets without page overflow", async () => {
   await browse({ viewport: { width: 320, height: 700 } }, async page => {
     await go(page, "/#catalog");
+    if (!await page.locator('#catalogOptions').evaluate(node => node.open)) await page.locator('#catalogOptions summary').click();
     await page.locator('#catalogViewTable').click();
     const sizes = await page.locator('header .calculator-nav, header .account-btn, #productsTableWrap .favorite-btn, #productsTableWrap .compare-mini').evaluateAll(nodes => nodes.slice(0, 4).map(node => ({ width: node.getBoundingClientRect().width, height: node.getBoundingClientRect().height })));
     assert.equal(sizes.length, 4);
@@ -200,10 +201,12 @@ test("browser Back restores catalog query, category, favorites, sort, view and f
   await browse({ viewport: { width: 1280, height: 900 } }, async page => {
     await go(page, "/#catalog");
     await page.locator('#products .product[data-id="chicken"] .favorite-btn').click();
+    await page.locator('#catalogOptions summary').click();
     await page.locator('#categoryGrid [data-jump="meat"]').click();
     await page.locator('#favoritesToggle').click();
     await page.locator('#catalogSort').selectOption('protein');
     await page.locator('#search').fill('куриная');
+    if (!await page.locator('#catalogOptions').evaluate(node => node.open)) await page.locator('#catalogOptions summary').click();
     await page.locator('#catalogViewTable').click();
     await page.locator('#productsTableWrap tr[data-product-key="catalog:chicken"] .table-open').click();
     await page.locator('[data-modal-details]').click();
@@ -252,6 +255,7 @@ test("language switch keeps the product and its tab", async () => {
 test("table view favourite, sidebar compare and history work", async () => {
   await browse({ viewport: { width: 1280, height: 900 } }, async page => {
     await page.locator('#workspaceSidebar .workspace-link[data-workspace="products"]').click();
+    if (!await page.locator("#catalogOptions").evaluate(node => node.open)) await page.locator("#catalogOptions summary").click();
     await page.locator("#catalogViewTable").click();
     await page.waitForTimeout(500);
     assert.equal(await page.locator("#productsTableWrap tbody tr").count(), 304);
@@ -333,6 +337,7 @@ test("dashboard favorites update after removal and create dish opens the editor"
 test("history keeps 12 entries and shows 6 tiles", async () => {
   await browse({ viewport: { width: 1280, height: 900 } }, async page => {
     await page.evaluate(() => sessionStorage.removeItem("melora-recent-views-v1"));
+    await page.locator('#workspaceSidebar .workspace-link[data-workspace="products"]').click();
     const keys = await page.evaluate(() => [...document.querySelectorAll("#products [data-product-key]")].slice(0, 13).map(node => node.dataset.productKey));
     assert.equal(keys.length, 13);
     for (const key of keys) {

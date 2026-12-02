@@ -156,12 +156,8 @@
     page.innerHTML = html;
     page.hidden = false;
     document.body.classList.add("science-mode");
-    document.querySelectorAll("#workspaceSidebar .workspace-link").forEach(function (link) {
-      if (link.matches('[data-workspace="science"]')) { link.classList.add("active"); link.setAttribute("aria-current", "page"); }
-      else { link.classList.remove("active"); link.removeAttribute("aria-current"); }
-    });
     var heading = page.querySelector("h1");
-    if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus(); }
+    if (heading) { heading.setAttribute("tabindex", "-1"); page.setAttribute("aria-label", heading.textContent); heading.focus(); }
     document.title = (current.name === "home" ? tr("Пищевые технологии", "Lebensmitteltechnologie") : current.name === "compare" ? tr("Сравнение технологий", "Verfahrensvergleich") : current.name === "glossary" ? tr("Глоссарий", "Glossar") : current.name === "detail" ? current.item.names[lang()] : tr("Материал не найден", "Material nicht gefunden")) + " · MELORA";
   }
 
@@ -212,7 +208,5 @@
       }
     }
   });
-  window.addEventListener("hashchange", function () { if (handles(location.hash)) render(); });
   window.MeloraTechnology = { data: TECH, glossary: GLOSSARY, handles: handles, render: render, route: route };
-  if (handles(location.hash)) render();
 })();

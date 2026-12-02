@@ -94,10 +94,9 @@ test("account preserves email across all modes and a failed submission", async (
   });
 });
 
-test("mobile account dialog returns focus to the More menu button", async () => {
+test("mobile account dialog opens from the header and restores focus", async () => {
   await browse(async page => {
-    await page.locator("#mobileMoreBtn").click();
-    await page.locator("#mobileAccountBtn").click();
+    await page.locator("#accountBtn").click();
     await page.locator("#authEmail").waitFor();
     assert.equal(await page.locator(":focus").getAttribute("id"), "authEmail");
     for (let index = 0; index < 8; index++) {
@@ -106,7 +105,7 @@ test("mobile account dialog returns focus to the More menu button", async () => 
     }
     await page.keyboard.press("Escape");
     assert.equal(await page.locator("#accountDialog").evaluate(dialog => dialog.open), false);
-    assert.equal(await page.locator(":focus").getAttribute("id"), "mobileMoreBtn");
+    assert.equal(await page.locator(":focus").getAttribute("id"), "accountBtn");
   }, { width: 360, height: 720 });
 });
 

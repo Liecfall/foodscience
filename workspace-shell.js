@@ -7,7 +7,11 @@
   const links = [...sidebar.querySelectorAll("[data-workspace]")];
   function routeSection() {
     const hash = location.hash;
-    return hash === "#diary" ? "diary" : hash === "#recipes" ? "recipes" : hash === "#tea" ? "tea" : hash === "#home" || !hash ? "overview" : "products";
+    if (hash && !/^#(?:science|lab|product)(?:\/|$)/.test(hash) && !["#diary", "#recipes", "#tea", "#home", "#catalog", "#label", "#about"].includes(hash)) {
+      const current = document.body.dataset.workspaceView;
+      return current === "product" ? "products" : current || "overview";
+    }
+    return /^#lab(?:\/|$)/.test(hash) ? "lab" : /^#science(?:\/|$)/.test(hash) ? "science" : hash === "#diary" ? "diary" : hash === "#recipes" ? "recipes" : hash === "#tea" ? "tea" : hash === "#home" || !hash ? "overview" : "products";
   }
 
   try {
@@ -34,6 +38,16 @@
   }
 
   function activate(name) {
+    const mobile = document.querySelector(".mobile-journal-nav");
+    const current = name === "overview" || name === "recipes" ? '[data-nav="overview"]' : name === "products" ? "#mobileCatalogNav" : name === "diary" ? "[data-open-diary]" : "#mobileMoreBtn";
+    mobile?.querySelectorAll("a, button").forEach(button => {
+      if (button.matches(current)) button.setAttribute("aria-current", name === "recipes" ? "location" : "page");
+      else button.removeAttribute("aria-current");
+    });
+    document.querySelectorAll("#mobileMoreMenu [data-workspace], #mobileMoreMenu [data-nav], #mobileMoreMenu [data-open-tea]").forEach(button => {
+      if ((button.dataset.workspace || button.dataset.nav || (button.hasAttribute("data-open-tea") ? "tea" : "")) === name) button.setAttribute("aria-current", "page");
+      else button.removeAttribute("aria-current");
+    });
     document.body.dataset.workspaceView = name;
     for (const link of links) {
       if (link.classList.contains("workspace-link")) {
@@ -49,6 +63,7 @@
   }
 
   function handleAction(action, trigger) {
+    window.MeloralabNavigation.closeMore();
     if (action === "language") return languageButton.click();
     if (action === "account") return document.querySelector("#accountBtn").click();
     if (action === "overview") {
@@ -62,12 +77,18 @@
       showCatalog();
       const open = document.querySelector("#comparePanel [data-compare-open]");
       if (!open.disabled) open.click();
-      else document.querySelector("#productsTableWrap [data-compare-id], #products [data-compare-id]")?.focus({ preventScroll: true });
+      else {
+        const hint = document.querySelector("#compareStartHint");
+        hint.hidden = false;
+        hint.focus();
+        hint.scrollIntoView({ block: "nearest" });
+      }
     } else if (action === "calculator") window.MeloralabNavigation.openCalculator({ trigger: trigger?.closest?.("button") || document.activeElement });
     else if (action === "diary") window.MeloralabNavigation.openDiary();
+    else if (action === "science" || action === "lab") window.MeloralabNavigation.showKnowledge("#" + action);
     else if (action === "recipes") window.MeloralabNavigation.showRecipes();
     else if (action === "tea") document.querySelector("header [data-open-tea]").click();
-    else if (action === "notes") document.querySelector("#mobileMoreMenu [data-open-notebook]").click();
+    else if (action === "notes") window.MeloralabNavigation.openDiary({ notebook: true });
     activate(routeSection());
   }
 
@@ -79,10 +100,10 @@
   });
 
   document.addEventListener("click", event => {
-    const entry = event.target.closest("[data-nav]");
+    const entry = event.target.closest("[data-nav], #mobileMoreMenu [data-workspace]");
     if (!entry || sidebar.contains(entry)) return;
     event.preventDefault();
-    handleAction(entry.dataset.nav, entry);
+    handleAction(entry.dataset.nav || entry.dataset.workspace, entry);
   });
 
   window.addEventListener("meloralab:route", event => { if (event.detail) activate(event.detail); });
@@ -93,7 +114,7 @@
     localize();
   });
 
-  languageButton.addEventListener("click", () => requestAnimationFrame(localize));
+  window.addEventListener("meloralab:account-language", localize);
   collapse.setAttribute("aria-expanded", String(!document.body.classList.contains("workspace-collapsed")));
   activate(routeSection());
   localize();

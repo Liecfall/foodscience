@@ -156,12 +156,16 @@
     if (existing) return existing;
     var products = document.getElementById("products");
     if (!products || !products.parentNode) return null;
-    var shell = document.createElement("section");
+    var shell = document.createElement("details");
     shell.id = "nutrientExplorer";
     shell.className = "nutrient-explorer";
     shell.setAttribute("aria-labelledby", "nutrientExplorerTitle");
     shell.innerHTML =
-      '<div class="ne-heading"><h2 id="nutrientExplorerTitle">Nutrient Explorer</h2><p class="ne-hint"></p></div>' +
+      '<summary class="ne-summary">' +
+      '<svg class="ne-summary-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="3" y="10" width="5" height="11" rx="2"/><rect x="9.5" y="3" width="5" height="18" rx="2"/><rect x="16" y="7" width="5" height="14" rx="2"/></svg>' +
+      '<span id="nutrientExplorerTitle"></span>' +
+      '<svg class="ne-summary-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>' +
+      '</summary><div class="ne-content"><p class="ne-hint"></p>' +
       '<div class="ne-controls">' +
       '<label class="ne-field"><span class="ne-label"></span><select id="neNutrient"></select></label>' +
       '<label class="ne-field"><span class="ne-label"></span><input type="search" id="neSearch" autocomplete="off"></label>' +
@@ -169,7 +173,7 @@
       '<label class="ne-field"><span class="ne-label"></span><select id="neSort"><option value="desc"></option><option value="asc"></option></select></label>' +
       '</div>' +
       '<ol class="ne-ranking" id="neRanking"></ol>' +
-      '<div class="ne-compare" id="neCompare"></div>';
+      '<div class="ne-compare" id="neCompare"></div></div>';
     products.parentNode.insertBefore(shell, products);
     return shell;
   }
@@ -181,6 +185,7 @@
     var text = labels(current.lang);
     var shell = ensureShell();
     if (!shell) return;
+    shell.querySelector("#nutrientExplorerTitle").textContent = text.title;
     shell.querySelector(".ne-hint").textContent = text.hint;
     var select = document.getElementById("neNutrient");
     var options = nutrientEntries();
@@ -212,7 +217,10 @@
     var rows = ranking(ctx.data, state.key, { lang: ctx.lang, onlyData: state.onlyData, direction: state.direction });
     if (state.search) {
       var needle = state.search.toLowerCase();
-      rows = rows.filter(function (row) { return row.name.toLowerCase().indexOf(needle) !== -1; });
+      var matching = new Set(ctx.data.filter(function (food) {
+        return [food.ru, food.de].some(function (name) { return (name || "").toLowerCase().includes(needle); });
+      }).map(function (food) { return food.id; }));
+      rows = rows.filter(function (row) { return matching.has(row.id); });
     }
     var list = document.getElementById("neRanking");
     if (!ctx.data.length || !rows.length) {
@@ -263,7 +271,6 @@
       if (target.id === "neNutrient") { state.key = target.value; renderRanking(labels(state.ctx.lang)); }
       if (target.id === "neSort") { state.direction = target.value; renderRanking(labels(state.ctx.lang)); }
       if (target.id === "neOnlyData") { state.onlyData = target.checked; renderRanking(labels(state.ctx.lang)); }
-      if (target.id === "neSearch") { state.search = target.value.trim(); renderRanking(labels(state.ctx.lang)); }
       if (target.classList.contains("ne-compare-toggle")) {
         var id = target.getAttribute("data-id");
         var index = state.compare.indexOf(id);
@@ -271,6 +278,9 @@
         if (!target.checked && index !== -1) state.compare.splice(index, 1);
         if (state.compare.length > 3) { state.compare.shift(); }
         renderRanking(labels(state.ctx.lang));
+        // Recreated rows must not drop keyboard focus.
+        var replacement = Array.from(document.querySelectorAll(".ne-compare-toggle")).find(function (node) { return node.dataset.id === id; });
+        if (replacement) replacement.focus({ preventScroll: true });
       }
     });
   }
