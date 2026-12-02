@@ -1,0 +1,2732 @@
+[
+  {
+    "engine": "chromium",
+    "width": 320,
+    "height": 568,
+    "route": "home",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#home",
+    "view": "overview",
+    "visibleHeadings": [
+      "Твой мир продуктов.",
+      "Быстрый доступ"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 14,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nТвой мир продуктов.\n\nИзучай, анализируй и создавай — в одном пространстве.\n\nБыстрый доступ\nПродукты\n304 продуктов\n›\nДневник питания\nОткрыть дневник\n›\nМои блюда\nСоздать или открыть\n›\nПищевая ценность\nРассчитать порцию\n›\nНедавно просмотренные\n\nОткрой продукт, чтобы увидеть его здесь.\n\nИзбранное\nВсе\n\nДоб",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "height": 568,
+    "route": "catalog",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#catalog",
+    "view": "products",
+    "visibleHeadings": [
+      "Энциклопедия продуктов"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 26,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nЭнциклопедия продуктов\n\nИщи по названию, категории или описанию.\n\nПоиск продуктов\nСортировка\nВсе\nПопулярные\nПо названию\nПо калориям ↓ (на 100 г)\nПо белку ↓ (на 100 г)\nКатегории\nМолочные продукты\n22 продуктов\nМясо, птица и яйца\n26 продуктов\nРыба и морепродукты\n6 продуктов\nЗерновые и хлеб\n35 продуктов\nО",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "height": 568,
+    "route": "diary",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#diary",
+    "view": "diary",
+    "visibleHeadings": [
+      "Дневник питания"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 14,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nДневник питания\n\nЗаписи за день, итоги и планирование питания в одном месте.\n\nНа устройстве\nБез входа записи сохраняются только в этом браузере. Войди, чтобы переносить их между устройствами.\nПредыдущий день\nДата\nСегодня\nСледующий день\nОчистить дневник\n\nЗа этот день пока нет записей.\n\nДобавить продукт",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "height": 568,
+    "route": "recipes",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#recipes",
+    "view": "recipes",
+    "visibleHeadings": [
+      "Мои блюда"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 13,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nMELORA / RECIPES\nМои блюда\n\nСохранённые рецептуры: состав, масса и пищевая ценность. Хранятся в этом браузере и входят в экспорт данных аккаунта.\n\nСоздать блюдо\nЭкспорт JSON\nИмпорт JSON\n\nЗдесь появятся сохранённые блюда.\n\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "height": 568,
+    "route": "tea",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#tea",
+    "view": "tea",
+    "visibleHeadings": [
+      "Спешал фор Настюша"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 12,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\n← Назад к MELORA\n100 из 100 чаёв\nA LITTLE TEA CORNER · JUST FOR YOU\nСпешал фор Настюша\n\nНебольшая отдельная чайная вселенная: 100 сортов, ароматов и уютных идей. Не часть энциклопедии MELORA — просто особенный уголок.\n\nВсе виды\nЗелёный чай\nЧёрный чай\nБелый чай\nУлуны\nПуэры и тёмные чаи\nЯпонские чаи\nАро",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "height": 568,
+    "route": "science",
+    "title": "Наука о пище · MELORA",
+    "hash": "#science",
+    "view": "products",
+    "visibleHeadings": [
+      "Наука о пище"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 12,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\n\nMELORA SCIENCE\n\nНаука о пище\n\nПроверяемые справочные материалы о составе и технологии пищевых продуктов. Начните с пищевых добавок ЕС.\n\nПоиск по назв",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "height": 568,
+    "route": "science/additives",
+    "title": "Пищевые добавки · MELORA",
+    "hash": "#science/additives",
+    "view": "products",
+    "visibleHeadings": [
+      "Пищевые добавки"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "← Наука о пище",
+        "w": 110,
+        "h": 17,
+        "x": 16,
+        "y": 318
+      }
+    ],
+    "targetCount": 14,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\n\n← Наука о пище\n\nПищевые добавки\nПоиск\nКатегория\nВсе категории\nКрасители\nКонсерванты\nАнтиоксиданты\nЭмульгаторы\nРегуляторы кислотности\nЗагустители и ст",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "height": 568,
+    "route": "science/allergens",
+    "title": "Аллергены · MELORA",
+    "hash": "#science/allergens",
+    "view": "products",
+    "visibleHeadings": [
+      "Аллергены"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "← Наука о пище",
+        "w": 110,
+        "h": 17,
+        "x": 16,
+        "y": 318
+      }
+    ],
+    "targetCount": 13,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\n\n← Наука о пище\n\nАллергены\n\n14 групп, подлежащих обязательному указанию по Приложению II Регламента (ЕС) 1169/2011. Материалы не подтверждают отсутств",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "height": 568,
+    "route": "science/technology",
+    "title": "Пищевые технологии · MELORA",
+    "hash": "#science/technology",
+    "view": "products",
+    "visibleHeadings": [
+      "Пищевые технологии"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "← Наука о пище",
+        "w": 110,
+        "h": 17,
+        "x": 16,
+        "y": 318
+      }
+    ],
+    "targetCount": 12,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\n\n← Наука о пище\n\nПищевые технологии\n\nКак устроены промышленные процессы обработки и сохранения пищевых продуктов. Материалы носят учебный характер и н",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 320,
+    "height": 568,
+    "route": "lab",
+    "title": "MELORA Lab · MELORA",
+    "hash": "#lab",
+    "view": "products",
+    "visibleHeadings": [
+      "MELORA Lab"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 12,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\nMELORA Lab\n\nПрофессиональные калькуляторы для оценки рецептур, баланса массы и себестоимости. Результаты носят расчётный характер и не заменяют произв",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "route": "home",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#home",
+    "view": "overview",
+    "visibleHeadings": [
+      "Твой мир продуктов.",
+      "Быстрый доступ",
+      "Недавно просмотренные",
+      "Избранное"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 15,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nТвой мир продуктов.\n\nИзучай, анализируй и создавай — в одном пространстве.\n\nБыстрый доступ\nПродукты\n304 продуктов\n›\nДневник питания\nОткрыть дневник\n›\nМои блюда\nСоздать или открыть\n›\nПищевая ценность\nРассчитать порцию\n›\nНедавно просмотренные\n\nОткрой продукт, чтобы увидеть его здесь.\n\nИзбранное\nВсе\n\nДоб",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "route": "catalog",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#catalog",
+    "view": "products",
+    "visibleHeadings": [
+      "Энциклопедия продуктов",
+      "Nutrient Explorer"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "neOnlyData",
+        "w": 13,
+        "h": 13,
+        "x": 33,
+        "y": 797
+      }
+    ],
+    "targetCount": 30,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nЭнциклопедия продуктов\n\nИщи по названию, категории или описанию.\n\nПоиск продуктов\nСортировка\nВсе\nПопулярные\nПо названию\nПо калориям ↓ (на 100 г)\nПо белку ↓ (на 100 г)\nКатегории\nМолочные продукты\n22 продуктов\nМясо, птица и яйца\n26 продуктов\nРыба и морепродукты\n6 продуктов\nЗерновые и хлеб\n35 продуктов\nО",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "route": "diary",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#diary",
+    "view": "diary",
+    "visibleHeadings": [
+      "Дневник питания",
+      "Цель калорий (необязательно)"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 15,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nДневник питания\n\nЗаписи за день, итоги и планирование питания в одном месте.\n\nНа устройстве\nБез входа записи сохраняются только в этом браузере. Войди, чтобы переносить их между устройствами.\nПредыдущий день\nДата\nСегодня\nСледующий день\nОчистить дневник\n\nЗа этот день пока нет записей.\n\nДобавить продукт",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "route": "recipes",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#recipes",
+    "view": "recipes",
+    "visibleHeadings": [
+      "Мои блюда"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 13,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nMELORA / RECIPES\nМои блюда\n\nСохранённые рецептуры: состав, масса и пищевая ценность. Хранятся в этом браузере и входят в экспорт данных аккаунта.\n\nСоздать блюдо\nЭкспорт JSON\nИмпорт JSON\n\nЗдесь появятся сохранённые блюда.\n\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "route": "tea",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#tea",
+    "view": "tea",
+    "visibleHeadings": [
+      "Спешал фор Настюша"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 12,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\n← Назад к MELORA\n100 из 100 чаёв\nA LITTLE TEA CORNER · JUST FOR YOU\nСпешал фор Настюша\n\nНебольшая отдельная чайная вселенная: 100 сортов, ароматов и уютных идей. Не часть энциклопедии MELORA — просто особенный уголок.\n\nВсе виды\nЗелёный чай\nЧёрный чай\nБелый чай\nУлуны\nПуэры и тёмные чаи\nЯпонские чаи\nАро",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "route": "science",
+    "title": "Наука о пище · MELORA",
+    "hash": "#science",
+    "view": "products",
+    "visibleHeadings": [
+      "Наука о пище",
+      "Категории материалов"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 13,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\n\nMELORA SCIENCE\n\nНаука о пище\n\nПроверяемые справочные материалы о составе и технологии пищевых продуктов. Начните с пищевых добавок ЕС.\n\nПоиск по назв",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "route": "science/additives",
+    "title": "Пищевые добавки · MELORA",
+    "hash": "#science/additives",
+    "view": "products",
+    "visibleHeadings": [
+      "Пищевые добавки"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "← Наука о пище",
+        "w": 110,
+        "h": 17,
+        "x": 16,
+        "y": 321
+      },
+      {
+        "text": "Куркумин",
+        "w": 83,
+        "h": 20,
+        "x": 33,
+        "y": 798
+      }
+    ],
+    "targetCount": 16,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\n\n← Наука о пище\n\nПищевые добавки\nПоиск\nКатегория\nВсе категории\nКрасители\nКонсерванты\nАнтиоксиданты\nЭмульгаторы\nРегуляторы кислотности\nЗагустители и ст",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "route": "science/allergens",
+    "title": "Аллергены · MELORA",
+    "hash": "#science/allergens",
+    "view": "products",
+    "visibleHeadings": [
+      "Аллергены"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "← Наука о пище",
+        "w": 110,
+        "h": 17,
+        "x": 16,
+        "y": 321
+      },
+      {
+        "text": "Злаки, содержащие глютен",
+        "w": 226,
+        "h": 20,
+        "x": 33,
+        "y": 689
+      }
+    ],
+    "targetCount": 14,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\n\n← Наука о пище\n\nАллергены\n\n14 групп, подлежащих обязательному указанию по Приложению II Регламента (ЕС) 1169/2011. Материалы не подтверждают отсутств",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "route": "science/technology",
+    "title": "Пищевые технологии · MELORA",
+    "hash": "#science/technology",
+    "view": "products",
+    "visibleHeadings": [
+      "Пищевые технологии"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "← Наука о пище",
+        "w": 110,
+        "h": 17,
+        "x": 16,
+        "y": 321
+      }
+    ],
+    "targetCount": 18,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\n\n← Наука о пище\n\nПищевые технологии\n\nКак устроены промышленные процессы обработки и сохранения пищевых продуктов. Материалы носят учебный характер и н",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 390,
+    "height": 844,
+    "route": "lab",
+    "title": "MELORA Lab · MELORA",
+    "hash": "#lab",
+    "view": "products",
+    "visibleHeadings": [
+      "MELORA Lab",
+      "Калькуляторы (8)"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 17,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\nMELORA Lab\n\nПрофессиональные калькуляторы для оценки рецептур, баланса массы и себестоимости. Результаты носят расчётный характер и не заменяют произв",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 430,
+    "height": 932,
+    "route": "home",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#home",
+    "view": "overview",
+    "visibleHeadings": [
+      "Твой мир продуктов.",
+      "Быстрый доступ",
+      "Недавно просмотренные",
+      "Избранное",
+      "Мои блюда"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 16,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nТвой мир продуктов.\n\nИзучай, анализируй и создавай — в одном пространстве.\n\nБыстрый доступ\nПродукты\n304 продуктов\n›\nДневник питания\nОткрыть дневник\n›\nМои блюда\nСоздать или открыть\n›\nПищевая ценность\nРассчитать порцию\n›\nНедавно просмотренные\n\nОткрой продукт, чтобы увидеть его здесь.\n\nИзбранное\nВсе\n\nДоб",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 430,
+    "height": 932,
+    "route": "catalog",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#catalog",
+    "view": "products",
+    "visibleHeadings": [
+      "Энциклопедия продуктов",
+      "Nutrient Explorer"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "neOnlyData",
+        "w": 13,
+        "h": 13,
+        "x": 233,
+        "y": 719
+      },
+      {
+        "text": "Кале",
+        "w": 13,
+        "h": 13,
+        "x": 43,
+        "y": 847
+      },
+      {
+        "text": "Кале",
+        "w": 254,
+        "h": 22,
+        "x": 75,
+        "y": 844
+      },
+      {
+        "text": "Брюссельская капуста",
+        "w": 13,
+        "h": 13,
+        "x": 43,
+        "y": 891
+      },
+      {
+        "text": "Брюссельская капуста",
+        "w": 254,
+        "h": 22,
+        "x": 75,
+        "y": 888
+      }
+    ],
+    "targetCount": 34,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nЭнциклопедия продуктов\n\nИщи по названию, категории или описанию.\n\nПоиск продуктов\nСортировка\nВсе\nПопулярные\nПо названию\nПо калориям ↓ (на 100 г)\nПо белку ↓ (на 100 г)\nКатегории\nМолочные продукты\n22 продуктов\nМясо, птица и яйца\n26 продуктов\nРыба и морепродукты\n6 продуктов\nЗерновые и хлеб\n35 продуктов\nО",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 430,
+    "height": 932,
+    "route": "diary",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#diary",
+    "view": "diary",
+    "visibleHeadings": [
+      "Дневник питания",
+      "Цель калорий (необязательно)"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 18,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nДневник питания\n\nЗаписи за день, итоги и планирование питания в одном месте.\n\nНа устройстве\nБез входа записи сохраняются только в этом браузере. Войди, чтобы переносить их между устройствами.\nПредыдущий день\nДата\nСегодня\nСледующий день\nОчистить дневник\n\nЗа этот день пока нет записей.\n\nДобавить продукт",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 430,
+    "height": 932,
+    "route": "recipes",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#recipes",
+    "view": "recipes",
+    "visibleHeadings": [
+      "Мои блюда"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 13,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nMELORA / RECIPES\nМои блюда\n\nСохранённые рецептуры: состав, масса и пищевая ценность. Хранятся в этом браузере и входят в экспорт данных аккаунта.\n\nСоздать блюдо\nЭкспорт JSON\nИмпорт JSON\n\nЗдесь появятся сохранённые блюда.\n\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 430,
+    "height": 932,
+    "route": "tea",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#tea",
+    "view": "tea",
+    "visibleHeadings": [
+      "Спешал фор Настюша"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 12,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\n← Назад к MELORA\n100 из 100 чаёв\nA LITTLE TEA CORNER · JUST FOR YOU\nСпешал фор Настюша\n\nНебольшая отдельная чайная вселенная: 100 сортов, ароматов и уютных идей. Не часть энциклопедии MELORA — просто особенный уголок.\n\nВсе виды\nЗелёный чай\nЧёрный чай\nБелый чай\nУлуны\nПуэры и тёмные чаи\nЯпонские чаи\nАро",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 430,
+    "height": 932,
+    "route": "science",
+    "title": "Наука о пище · MELORA",
+    "hash": "#science",
+    "view": "products",
+    "visibleHeadings": [
+      "Наука о пище",
+      "Категории материалов"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 13,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\n\nMELORA SCIENCE\n\nНаука о пище\n\nПроверяемые справочные материалы о составе и технологии пищевых продуктов. Начните с пищевых добавок ЕС.\n\nПоиск по назв",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 430,
+    "height": 932,
+    "route": "science/additives",
+    "title": "Пищевые добавки · MELORA",
+    "hash": "#science/additives",
+    "view": "products",
+    "visibleHeadings": [
+      "Пищевые добавки"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "← Наука о пище",
+        "w": 110,
+        "h": 17,
+        "x": 16,
+        "y": 323
+      },
+      {
+        "text": "Куркумин",
+        "w": 83,
+        "h": 20,
+        "x": 33,
+        "y": 730
+      }
+    ],
+    "targetCount": 16,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\n\n← Наука о пище\n\nПищевые добавки\nПоиск\nКатегория\nВсе категории\nКрасители\nКонсерванты\nАнтиоксиданты\nЭмульгаторы\nРегуляторы кислотности\nЗагустители и ст",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 430,
+    "height": 932,
+    "route": "science/allergens",
+    "title": "Аллергены · MELORA",
+    "hash": "#science/allergens",
+    "view": "products",
+    "visibleHeadings": [
+      "Аллергены"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "← Наука о пище",
+        "w": 110,
+        "h": 17,
+        "x": 16,
+        "y": 323
+      },
+      {
+        "text": "Злаки, содержащие глютен",
+        "w": 226,
+        "h": 20,
+        "x": 33,
+        "y": 674
+      },
+      {
+        "text": "Ракообразные",
+        "w": 119,
+        "h": 20,
+        "x": 33,
+        "y": 875
+      }
+    ],
+    "targetCount": 15,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\n\n← Наука о пище\n\nАллергены\n\n14 групп, подлежащих обязательному указанию по Приложению II Регламента (ЕС) 1169/2011. Материалы не подтверждают отсутств",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 430,
+    "height": 932,
+    "route": "science/technology",
+    "title": "Пищевые технологии · MELORA",
+    "hash": "#science/technology",
+    "view": "products",
+    "visibleHeadings": [
+      "Пищевые технологии"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "← Наука о пище",
+        "w": 110,
+        "h": 17,
+        "x": 16,
+        "y": 323
+      }
+    ],
+    "targetCount": 20,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\n\n← Наука о пище\n\nПищевые технологии\n\nКак устроены промышленные процессы обработки и сохранения пищевых продуктов. Материалы носят учебный характер и н",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 430,
+    "height": 932,
+    "route": "lab",
+    "title": "MELORA Lab · MELORA",
+    "hash": "#lab",
+    "view": "products",
+    "visibleHeadings": [
+      "MELORA Lab",
+      "Калькуляторы (8)"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "Масштабирование рецептур",
+        "w": 235,
+        "h": 20,
+        "x": 33,
+        "y": 917
+      }
+    ],
+    "targetCount": 18,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\nMELORA Lab\n\nПрофессиональные калькуляторы для оценки рецептур, баланса массы и себестоимости. Результаты носят расчётный характер и не заменяют произв",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 820,
+    "height": 1180,
+    "route": "home",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#home",
+    "view": "overview",
+    "visibleHeadings": [
+      "Твой мир продуктов.",
+      "Быстрый доступ",
+      "Недавно просмотренные",
+      "Избранное",
+      "Мои блюда"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 17,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nТвой мир продуктов.\n\nИзучай, анализируй и создавай — в одном пространстве.\n\nБыстрый доступ\nПродукты\n304 продуктов\n›\nДневник питания\nОткрыть дневник\n›\nМои блюда\nСоздать или открыть\n›\nПищевая ценность\nРассчитать порцию\n›\nНедавно просмотренные\n\nОткрой продукт, чтобы увидеть его здесь.\n\nИзбранное\nВсе\n\nДоб",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 820,
+    "height": 1180,
+    "route": "catalog",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#catalog",
+    "view": "products",
+    "visibleHeadings": [
+      "Энциклопедия продуктов",
+      "Nutrient Explorer"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "neOnlyData",
+        "w": 13,
+        "h": 13,
+        "x": 556,
+        "y": 588
+      },
+      {
+        "text": "Кале",
+        "w": 13,
+        "h": 13,
+        "x": 54,
+        "y": 718
+      },
+      {
+        "text": "Брюссельская капуста",
+        "w": 13,
+        "h": 13,
+        "x": 54,
+        "y": 764
+      },
+      {
+        "text": "Перец сладкий",
+        "w": 13,
+        "h": 13,
+        "x": 54,
+        "y": 810
+      },
+      {
+        "text": "Киви",
+        "w": 13,
+        "h": 13,
+        "x": 54,
+        "y": 856
+      },
+      {
+        "text": "Брокколи",
+        "w": 13,
+        "h": 13,
+        "x": 54,
+        "y": 902
+      },
+      {
+        "text": "Капуста краснокочанная",
+        "w": 13,
+        "h": 13,
+        "x": 54,
+        "y": 948
+      },
+      {
+        "text": "Романеско",
+        "w": 13,
+        "h": 13,
+        "x": 54,
+        "y": 994
+      },
+      {
+        "text": "Цветная капуста",
+        "w": 13,
+        "h": 13,
+        "x": 54,
+        "y": 1040
+      },
+      {
+        "text": "Кольраби",
+        "w": 13,
+        "h": 13,
+        "x": 54,
+        "y": 1086
+      },
+      {
+        "text": "Апельсин",
+        "w": 13,
+        "h": 13,
+        "x": 54,
+        "y": 1132
+      },
+      {
+        "text": "Капуста брюссельская варёная",
+        "w": 13,
+        "h": 13,
+        "x": 54,
+        "y": 1178
+      }
+    ],
+    "targetCount": 52,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nЭнциклопедия продуктов\n\nИщи по названию, категории или описанию.\n\nПоиск продуктов\nСортировка\nВсе\nПопулярные\nПо названию\nПо калориям ↓ (на 100 г)\nПо белку ↓ (на 100 г)\nКатегории\nМолочные продукты\n22 продуктов\nМясо, птица и яйца\n26 продуктов\nРыба и морепродукты\n6 продуктов\nЗерновые и хлеб\n35 продуктов\nО",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 820,
+    "height": 1180,
+    "route": "diary",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#diary",
+    "view": "diary",
+    "visibleHeadings": [
+      "Дневник питания",
+      "Цель калорий (необязательно)",
+      "Недавно добавленные"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 18,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nДневник питания\n\nЗаписи за день, итоги и планирование питания в одном месте.\n\nНа устройстве\nБез входа записи сохраняются только в этом браузере. Войди, чтобы переносить их между устройствами.\nПредыдущий день\nДата\nСегодня\nСледующий день\nОчистить дневник\n\nЗа этот день пока нет записей.\n\nДобавить продукт",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 820,
+    "height": 1180,
+    "route": "recipes",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#recipes",
+    "view": "recipes",
+    "visibleHeadings": [
+      "Мои блюда"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 13,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nMELORA / RECIPES\nМои блюда\n\nСохранённые рецептуры: состав, масса и пищевая ценность. Хранятся в этом браузере и входят в экспорт данных аккаунта.\n\nСоздать блюдо\nЭкспорт JSON\nИмпорт JSON\n\nЗдесь появятся сохранённые блюда.\n\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 820,
+    "height": 1180,
+    "route": "tea",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#tea",
+    "view": "tea",
+    "visibleHeadings": [
+      "Спешал фор Настюша"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 12,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\n← Назад к MELORA\n100 из 100 чаёв\nA LITTLE TEA CORNER · JUST FOR YOU\nСпешал фор Настюша\n\nНебольшая отдельная чайная вселенная: 100 сортов, ароматов и уютных идей. Не часть энциклопедии MELORA — просто особенный уголок.\n\nВсе виды\nЗелёный чай\nЧёрный чай\nБелый чай\nУлуны\nПуэры и тёмные чаи\nЯпонские чаи\nАро",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 820,
+    "height": 1180,
+    "route": "science",
+    "title": "Наука о пище · MELORA",
+    "hash": "#science",
+    "view": "products",
+    "visibleHeadings": [
+      "Наука о пище",
+      "Категории материалов",
+      "Справочник пищевых добавок",
+      "Пищевые технологии",
+      "Справочник аллергенов"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 16,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\n\nMELORA SCIENCE\n\nНаука о пище\n\nПроверяемые справочные материалы о составе и технологии пищевых продуктов. Начните с пищевых добавок ЕС.\n\nПоиск по назв",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 820,
+    "height": 1180,
+    "route": "science/additives",
+    "title": "Пищевые добавки · MELORA",
+    "hash": "#science/additives",
+    "view": "products",
+    "visibleHeadings": [
+      "Пищевые добавки"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "← Наука о пище",
+        "w": 118,
+        "h": 19,
+        "x": 28,
+        "y": 264
+      },
+      {
+        "text": "Куркумин",
+        "w": 83,
+        "h": 20,
+        "x": 45,
+        "y": 542
+      },
+      {
+        "text": "Каротины",
+        "w": 82,
+        "h": 20,
+        "x": 304,
+        "y": 542
+      },
+      {
+        "text": "Сорбиновая кислота",
+        "w": 170,
+        "h": 20,
+        "x": 564,
+        "y": 542
+      },
+      {
+        "text": "Сорбат калия",
+        "w": 111,
+        "h": 20,
+        "x": 45,
+        "y": 801
+      },
+      {
+        "text": "Бензоат натрия",
+        "w": 127,
+        "h": 20,
+        "x": 304,
+        "y": 801
+      },
+      {
+        "text": "Нитрит натрия",
+        "w": 120,
+        "h": 20,
+        "x": 564,
+        "y": 801
+      },
+      {
+        "text": "Аскорбиновая кислота",
+        "w": 188,
+        "h": 20,
+        "x": 45,
+        "y": 1036
+      },
+      {
+        "text": "Лецитины",
+        "w": 83,
+        "h": 20,
+        "x": 304,
+        "y": 1036
+      },
+      {
+        "text": "Лимонная кислота",
+        "w": 154,
+        "h": 20,
+        "x": 564,
+        "y": 1036
+      }
+    ],
+    "targetCount": 24,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\n\n← Наука о пище\n\nПищевые добавки\nПоиск\nКатегория\nВсе категории\nКрасители\nКонсерванты\nАнтиоксиданты\nЭмульгаторы\nРегуляторы кислотности\nЗагустители и ст",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 820,
+    "height": 1180,
+    "route": "science/allergens",
+    "title": "Аллергены · MELORA",
+    "hash": "#science/allergens",
+    "view": "products",
+    "visibleHeadings": [
+      "Аллергены"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "← Наука о пище",
+        "w": 118,
+        "h": 19,
+        "x": 28,
+        "y": 264
+      },
+      {
+        "text": "Ракообразные",
+        "w": 119,
+        "h": 20,
+        "x": 304,
+        "y": 604
+      },
+      {
+        "text": "Яйца",
+        "w": 40,
+        "h": 20,
+        "x": 564,
+        "y": 604
+      },
+      {
+        "text": "Рыба",
+        "w": 43,
+        "h": 20,
+        "x": 45,
+        "y": 928
+      },
+      {
+        "text": "Арахис",
+        "w": 60,
+        "h": 20,
+        "x": 304,
+        "y": 928
+      },
+      {
+        "text": "Соя",
+        "w": 31,
+        "h": 20,
+        "x": 564,
+        "y": 928
+      }
+    ],
+    "targetCount": 19,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\n\n← Наука о пище\n\nАллергены\n\n14 групп, подлежащих обязательному указанию по Приложению II Регламента (ЕС) 1169/2011. Материалы не подтверждают отсутств",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 820,
+    "height": 1180,
+    "route": "science/technology",
+    "title": "Пищевые технологии · MELORA",
+    "hash": "#science/technology",
+    "view": "products",
+    "visibleHeadings": [
+      "Пищевые технологии"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "← Наука о пище",
+        "w": 118,
+        "h": 19,
+        "x": 28,
+        "y": 264
+      },
+      {
+        "text": "Пастеризация",
+        "w": 116,
+        "h": 20,
+        "x": 45,
+        "y": 689
+      },
+      {
+        "text": "Стерилизация",
+        "w": 117,
+        "h": 20,
+        "x": 304,
+        "y": 689
+      },
+      {
+        "text": "Ферментация",
+        "w": 113,
+        "h": 20,
+        "x": 45,
+        "y": 1108
+      },
+      {
+        "text": "Эмульгирование",
+        "w": 139,
+        "h": 20,
+        "x": 304,
+        "y": 1108
+      },
+      {
+        "text": "Гомогенизация",
+        "w": 125,
+        "h": 20,
+        "x": 564,
+        "y": 1108
+      }
+    ],
+    "targetCount": 27,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\n\n← Наука о пище\n\nПищевые технологии\n\nКак устроены промышленные процессы обработки и сохранения пищевых продуктов. Материалы носят учебный характер и н",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 820,
+    "height": 1180,
+    "route": "lab",
+    "title": "MELORA Lab · MELORA",
+    "hash": "#lab",
+    "view": "products",
+    "visibleHeadings": [
+      "MELORA Lab",
+      "Калькуляторы (8)"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "Массовая доля",
+        "w": 125,
+        "h": 20,
+        "x": 304,
+        "y": 708
+      },
+      {
+        "text": "Материальный баланс",
+        "w": 185,
+        "h": 20,
+        "x": 304,
+        "y": 946
+      },
+      {
+        "text": "Потребность в сырье",
+        "w": 176,
+        "h": 20,
+        "x": 45,
+        "y": 1160
+      },
+      {
+        "text": "Себестоимость",
+        "w": 129,
+        "h": 20,
+        "x": 304,
+        "y": 1160
+      }
+    ],
+    "targetCount": 25,
+    "bodyText": "Перейти к каталогу\nm.\nMELORA\nКБЖУ\nВойти\nDE / RU\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n⌂\nОбзор\n⌕\nКаталог\n▤\nДневник\n⚖\nКБЖУ\n•••\nЕщё\nMELORA Lab\n\nПрофессиональные калькуляторы для оценки рецептур, баланса массы и себестоимости. Результаты носят расчётный характер и не заменяют произв",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1024,
+    "height": 768,
+    "route": "home",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#home",
+    "view": "overview",
+    "visibleHeadings": [
+      "Твой мир продуктов.",
+      "Быстрый доступ",
+      "Недавно просмотренные",
+      "Избранное",
+      "Мои блюда"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 20,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nТвой мир продуктов.\n\nИзучай, анализируй и создавай — в одном пространстве.\n\nБыстрый доступ\nПродукты\n304 продуктов\n›\nДневник питания\nОткрыть ",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1024,
+    "height": 768,
+    "route": "catalog",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#catalog",
+    "view": "products",
+    "visibleHeadings": [
+      "Энциклопедия продуктов",
+      "Nutrient Explorer"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "neOnlyData",
+        "w": 13,
+        "h": 13,
+        "x": 793,
+        "y": 545
+      },
+      {
+        "text": "Кале",
+        "w": 13,
+        "h": 13,
+        "x": 291,
+        "y": 674
+      },
+      {
+        "text": "Брюссельская капуста",
+        "w": 13,
+        "h": 13,
+        "x": 291,
+        "y": 720
+      },
+      {
+        "text": "Перец сладкий",
+        "w": 13,
+        "h": 13,
+        "x": 291,
+        "y": 766
+      }
+    ],
+    "targetCount": 39,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nЭнциклопедия продуктов\n\nИщи по названию, категории или описанию.\n\nПоиск продуктов\nСортировка\nВсе\nПопулярные\nПо названию\nПо калориям ↓ (на 10",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1024,
+    "height": 768,
+    "route": "diary",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#diary",
+    "view": "diary",
+    "visibleHeadings": [
+      "Дневник питания",
+      "Цель калорий (необязательно)"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 21,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nДневник питания\n\nЗаписи за день, итоги и планирование питания в одном месте.\n\nНа устройстве\nБез входа записи сохраняются только в этом брауз",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1024,
+    "height": 768,
+    "route": "recipes",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#recipes",
+    "view": "recipes",
+    "visibleHeadings": [
+      "Мои блюда"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 16,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nMELORA / RECIPES\nМои блюда\n\nСохранённые рецептуры: состав, масса и пищевая ценность. Хранятся в этом браузере и входят в экспорт данных акка",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1024,
+    "height": 768,
+    "route": "tea",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#tea",
+    "view": "tea",
+    "visibleHeadings": [
+      "Спешал фор Настюша"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 15,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\n← Назад к MELORA\n100 из 100 чаёв\nA LITTLE TEA CORNER · JUST FOR YOU\nСпешал фор Настюша\n\nНебольшая отдельная чайная вселенная: 100 сортов, ар",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1024,
+    "height": 768,
+    "route": "science",
+    "title": "Наука о пище · MELORA",
+    "hash": "#science",
+    "view": "products",
+    "visibleHeadings": [
+      "Наука о пище",
+      "Категории материалов"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "О проекте",
+        "w": 60,
+        "h": 19,
+        "x": 757,
+        "y": 87
+      },
+      {
+        "text": "Этикетки",
+        "w": 54,
+        "h": 19,
+        "x": 833,
+        "y": 87
+      }
+    ],
+    "targetCount": 16,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n\nMELORA SCIENCE\n\nНаука о пище\n\n",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1024,
+    "height": 768,
+    "route": "science/additives",
+    "title": "Пищевые добавки · MELORA",
+    "hash": "#science/additives",
+    "view": "products",
+    "visibleHeadings": [
+      "Пищевые добавки"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "О проекте",
+        "w": 60,
+        "h": 19,
+        "x": 757,
+        "y": 87
+      },
+      {
+        "text": "Этикетки",
+        "w": 54,
+        "h": 19,
+        "x": 833,
+        "y": 87
+      },
+      {
+        "text": "← Наука о пище",
+        "w": 118,
+        "h": 19,
+        "x": 260,
+        "y": 200
+      },
+      {
+        "text": "Куркумин",
+        "w": 83,
+        "h": 20,
+        "x": 277,
+        "y": 491
+      },
+      {
+        "text": "Каротины",
+        "w": 82,
+        "h": 20,
+        "x": 652,
+        "y": 491
+      },
+      {
+        "text": "Сорбиновая кислота",
+        "w": 170,
+        "h": 20,
+        "x": 277,
+        "y": 702
+      },
+      {
+        "text": "Сорбат калия",
+        "w": 111,
+        "h": 20,
+        "x": 652,
+        "y": 702
+      }
+    ],
+    "targetCount": 22,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n\n← Наука о пище\n\nПищевые добавк",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1024,
+    "height": 768,
+    "route": "science/allergens",
+    "title": "Аллергены · MELORA",
+    "hash": "#science/allergens",
+    "view": "products",
+    "visibleHeadings": [
+      "Аллергены"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "О проекте",
+        "w": 60,
+        "h": 19,
+        "x": 757,
+        "y": 87
+      },
+      {
+        "text": "Этикетки",
+        "w": 54,
+        "h": 19,
+        "x": 833,
+        "y": 87
+      },
+      {
+        "text": "← Наука о пище",
+        "w": 118,
+        "h": 19,
+        "x": 260,
+        "y": 200
+      },
+      {
+        "text": "Злаки, содержащие глютен",
+        "w": 226,
+        "h": 20,
+        "x": 277,
+        "y": 553
+      },
+      {
+        "text": "Ракообразные",
+        "w": 119,
+        "h": 20,
+        "x": 652,
+        "y": 553
+      }
+    ],
+    "targetCount": 18,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n\n← Наука о пище\n\nАллергены\n\n14 ",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1024,
+    "height": 768,
+    "route": "science/technology",
+    "title": "Пищевые технологии · MELORA",
+    "hash": "#science/technology",
+    "view": "products",
+    "visibleHeadings": [
+      "Пищевые технологии"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "О проекте",
+        "w": 60,
+        "h": 19,
+        "x": 757,
+        "y": 87
+      },
+      {
+        "text": "Этикетки",
+        "w": 54,
+        "h": 19,
+        "x": 833,
+        "y": 87
+      },
+      {
+        "text": "← Наука о пище",
+        "w": 118,
+        "h": 19,
+        "x": 260,
+        "y": 200
+      },
+      {
+        "text": "Пастеризация",
+        "w": 116,
+        "h": 20,
+        "x": 277,
+        "y": 694
+      },
+      {
+        "text": "Стерилизация",
+        "w": 117,
+        "h": 20,
+        "x": 652,
+        "y": 694
+      }
+    ],
+    "targetCount": 26,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n\n← Наука о пище\n\nПищевые технол",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1024,
+    "height": 768,
+    "route": "lab",
+    "title": "MELORA Lab · MELORA",
+    "hash": "#lab",
+    "view": "products",
+    "visibleHeadings": [
+      "MELORA Lab",
+      "Калькуляторы (8)"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "О проекте",
+        "w": 60,
+        "h": 19,
+        "x": 757,
+        "y": 87
+      },
+      {
+        "text": "Этикетки",
+        "w": 54,
+        "h": 19,
+        "x": 833,
+        "y": 87
+      },
+      {
+        "text": "Масштабирование рецептур",
+        "w": 235,
+        "h": 20,
+        "x": 277,
+        "y": 681
+      },
+      {
+        "text": "Массовая доля",
+        "w": 125,
+        "h": 20,
+        "x": 652,
+        "y": 681
+      }
+    ],
+    "targetCount": 22,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\nMELORA Lab\n\nПрофессиональные ка",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "height": 900,
+    "route": "home",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#home",
+    "view": "overview",
+    "visibleHeadings": [
+      "Твой мир продуктов.",
+      "Быстрый доступ",
+      "Недавно просмотренные",
+      "Избранное",
+      "Мои блюда"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 22,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nТвой мир продуктов.\n\nИзучай, анализируй и создавай — в одном пространстве.\n\nБыстрый доступ\nПродукты\n304 продуктов\n›\nДневник питания\nОткрыть ",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "height": 900,
+    "route": "catalog",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#catalog",
+    "view": "products",
+    "visibleHeadings": [
+      "Энциклопедия продуктов",
+      "Nutrient Explorer"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "neOnlyData",
+        "w": 13,
+        "h": 13,
+        "x": 799,
+        "y": 552
+      },
+      {
+        "text": "Кале",
+        "w": 13,
+        "h": 13,
+        "x": 297,
+        "y": 603
+      },
+      {
+        "text": "Брюссельская капуста",
+        "w": 13,
+        "h": 13,
+        "x": 297,
+        "y": 649
+      },
+      {
+        "text": "Перец сладкий",
+        "w": 13,
+        "h": 13,
+        "x": 297,
+        "y": 695
+      },
+      {
+        "text": "Киви",
+        "w": 13,
+        "h": 13,
+        "x": 297,
+        "y": 741
+      },
+      {
+        "text": "Брокколи",
+        "w": 13,
+        "h": 13,
+        "x": 297,
+        "y": 787
+      },
+      {
+        "text": "Капуста краснокочанная",
+        "w": 13,
+        "h": 13,
+        "x": 297,
+        "y": 833
+      },
+      {
+        "text": "Романеско",
+        "w": 13,
+        "h": 13,
+        "x": 297,
+        "y": 879
+      }
+    ],
+    "targetCount": 49,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nЭнциклопедия продуктов\n\nИщи по названию, категории или описанию.\n\nПоиск продуктов\nСортировка\nВсе\nПопулярные\nПо названию\nПо калориям ↓ (на 10",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "height": 900,
+    "route": "diary",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#diary",
+    "view": "diary",
+    "visibleHeadings": [
+      "Дневник питания",
+      "Цель калорий (необязательно)"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 23,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nДневник питания\n\nЗаписи за день, итоги и планирование питания в одном месте.\n\nНа устройстве\nБез входа записи сохраняются только в этом брауз",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "height": 900,
+    "route": "recipes",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#recipes",
+    "view": "recipes",
+    "visibleHeadings": [
+      "Мои блюда"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 18,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nMELORA / RECIPES\nМои блюда\n\nСохранённые рецептуры: состав, масса и пищевая ценность. Хранятся в этом браузере и входят в экспорт данных акка",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "height": 900,
+    "route": "tea",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#tea",
+    "view": "tea",
+    "visibleHeadings": [
+      "Спешал фор Настюша"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 17,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\n← Назад к MELORA\n100 из 100 чаёв\nA LITTLE TEA CORNER · JUST FOR YOU\nСпешал фор Настюша\n\nНебольшая отдельная чайная вселенная: 100 сортов, ар",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "height": 900,
+    "route": "science",
+    "title": "Наука о пище · MELORA",
+    "hash": "#science",
+    "view": "products",
+    "visibleHeadings": [
+      "Наука о пище",
+      "Категории материалов",
+      "Справочник пищевых добавок"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "О проекте",
+        "w": 60,
+        "h": 19,
+        "x": 1173,
+        "y": 87
+      },
+      {
+        "text": "Этикетки",
+        "w": 54,
+        "h": 19,
+        "x": 1249,
+        "y": 87
+      }
+    ],
+    "targetCount": 19,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n\nMELORA SCIENCE\n\nНаука о пище\n\n",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "height": 900,
+    "route": "science/additives",
+    "title": "Пищевые добавки · MELORA",
+    "hash": "#science/additives",
+    "view": "products",
+    "visibleHeadings": [
+      "Пищевые добавки"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "О проекте",
+        "w": 60,
+        "h": 19,
+        "x": 1173,
+        "y": 87
+      },
+      {
+        "text": "Этикетки",
+        "w": 54,
+        "h": 19,
+        "x": 1249,
+        "y": 87
+      },
+      {
+        "text": "← Наука о пище",
+        "w": 118,
+        "h": 19,
+        "x": 324,
+        "y": 200
+      },
+      {
+        "text": "Куркумин",
+        "w": 83,
+        "h": 20,
+        "x": 341,
+        "y": 501
+      },
+      {
+        "text": "Каротины",
+        "w": 82,
+        "h": 20,
+        "x": 601,
+        "y": 501
+      },
+      {
+        "text": "Сорбиновая кислота",
+        "w": 170,
+        "h": 20,
+        "x": 860,
+        "y": 501
+      },
+      {
+        "text": "Сорбат калия",
+        "w": 111,
+        "h": 20,
+        "x": 1120,
+        "y": 501
+      },
+      {
+        "text": "Бензоат натрия",
+        "w": 127,
+        "h": 20,
+        "x": 341,
+        "y": 760
+      },
+      {
+        "text": "Нитрит натрия",
+        "w": 120,
+        "h": 20,
+        "x": 601,
+        "y": 760
+      },
+      {
+        "text": "Аскорбиновая кислота",
+        "w": 188,
+        "h": 20,
+        "x": 860,
+        "y": 760
+      },
+      {
+        "text": "Лецитины",
+        "w": 83,
+        "h": 20,
+        "x": 1120,
+        "y": 760
+      }
+    ],
+    "targetCount": 28,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n\n← Наука о пище\n\nПищевые добавк",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "height": 900,
+    "route": "science/allergens",
+    "title": "Аллергены · MELORA",
+    "hash": "#science/allergens",
+    "view": "products",
+    "visibleHeadings": [
+      "Аллергены"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "О проекте",
+        "w": 60,
+        "h": 19,
+        "x": 1173,
+        "y": 87
+      },
+      {
+        "text": "Этикетки",
+        "w": 54,
+        "h": 19,
+        "x": 1249,
+        "y": 87
+      },
+      {
+        "text": "← Наука о пище",
+        "w": 118,
+        "h": 19,
+        "x": 324,
+        "y": 200
+      },
+      {
+        "text": "Ракообразные",
+        "w": 119,
+        "h": 20,
+        "x": 601,
+        "y": 564
+      },
+      {
+        "text": "Яйца",
+        "w": 40,
+        "h": 20,
+        "x": 860,
+        "y": 564
+      },
+      {
+        "text": "Рыба",
+        "w": 43,
+        "h": 20,
+        "x": 1120,
+        "y": 564
+      },
+      {
+        "text": "Арахис",
+        "w": 60,
+        "h": 20,
+        "x": 341,
+        "y": 888
+      },
+      {
+        "text": "Соя",
+        "w": 31,
+        "h": 20,
+        "x": 601,
+        "y": 888
+      },
+      {
+        "text": "Молоко и лактоза",
+        "w": 145,
+        "h": 20,
+        "x": 860,
+        "y": 888
+      },
+      {
+        "text": "Орехи",
+        "w": 51,
+        "h": 20,
+        "x": 1120,
+        "y": 888
+      }
+    ],
+    "targetCount": 26,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n\n← Наука о пище\n\nАллергены\n\n14 ",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "height": 900,
+    "route": "science/technology",
+    "title": "Пищевые технологии · MELORA",
+    "hash": "#science/technology",
+    "view": "products",
+    "visibleHeadings": [
+      "Пищевые технологии"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "О проекте",
+        "w": 60,
+        "h": 19,
+        "x": 1173,
+        "y": 87
+      },
+      {
+        "text": "Этикетки",
+        "w": 54,
+        "h": 19,
+        "x": 1249,
+        "y": 87
+      },
+      {
+        "text": "← Наука о пище",
+        "w": 118,
+        "h": 19,
+        "x": 324,
+        "y": 200
+      },
+      {
+        "text": "Пастеризация",
+        "w": 116,
+        "h": 20,
+        "x": 341,
+        "y": 648
+      },
+      {
+        "text": "Стерилизация",
+        "w": 117,
+        "h": 20,
+        "x": 601,
+        "y": 648
+      },
+      {
+        "text": "Ферментация",
+        "w": 113,
+        "h": 20,
+        "x": 1120,
+        "y": 669
+      }
+    ],
+    "targetCount": 30,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n\n← Наука о пище\n\nПищевые технол",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1440,
+    "height": 900,
+    "route": "lab",
+    "title": "MELORA Lab · MELORA",
+    "hash": "#lab",
+    "view": "products",
+    "visibleHeadings": [
+      "MELORA Lab",
+      "Калькуляторы (8)"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "О проекте",
+        "w": 60,
+        "h": 19,
+        "x": 1173,
+        "y": 87
+      },
+      {
+        "text": "Этикетки",
+        "w": 54,
+        "h": 19,
+        "x": 1249,
+        "y": 87
+      },
+      {
+        "text": "Масштабирование рецептур",
+        "w": 235,
+        "h": 20,
+        "x": 391,
+        "y": 668
+      },
+      {
+        "text": "Массовая доля",
+        "w": 125,
+        "h": 20,
+        "x": 704,
+        "y": 668
+      },
+      {
+        "text": "Смешивание и разбавление",
+        "w": 231,
+        "h": 20,
+        "x": 1016,
+        "y": 668
+      },
+      {
+        "text": "Сухое вещество и влажность",
+        "w": 241,
+        "h": 20,
+        "x": 391,
+        "y": 855
+      },
+      {
+        "text": "Материальный баланс",
+        "w": 185,
+        "h": 20,
+        "x": 704,
+        "y": 855
+      },
+      {
+        "text": "Выход продукции и потери",
+        "w": 222,
+        "h": 20,
+        "x": 1016,
+        "y": 855
+      }
+    ],
+    "targetCount": 28,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\nMELORA Lab\n\nПрофессиональные ка",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1920,
+    "height": 1080,
+    "route": "home",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#home",
+    "view": "overview",
+    "visibleHeadings": [
+      "Твой мир продуктов.",
+      "Быстрый доступ",
+      "Недавно просмотренные",
+      "Избранное",
+      "Мои блюда"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 23,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nТвой мир продуктов.\n\nИзучай, анализируй и создавай — в одном пространстве.\n\nБыстрый доступ\nПродукты\n304 продуктов\n›\nДневник питания\nОткрыть ",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1920,
+    "height": 1080,
+    "route": "catalog",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#catalog",
+    "view": "products",
+    "visibleHeadings": [
+      "Энциклопедия продуктов",
+      "Nutrient Explorer"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "neOnlyData",
+        "w": 13,
+        "h": 13,
+        "x": 891,
+        "y": 552
+      },
+      {
+        "text": "Кале",
+        "w": 13,
+        "h": 13,
+        "x": 389,
+        "y": 603
+      },
+      {
+        "text": "Брюссельская капуста",
+        "w": 13,
+        "h": 13,
+        "x": 389,
+        "y": 649
+      },
+      {
+        "text": "Перец сладкий",
+        "w": 13,
+        "h": 13,
+        "x": 389,
+        "y": 695
+      },
+      {
+        "text": "Киви",
+        "w": 13,
+        "h": 13,
+        "x": 389,
+        "y": 741
+      },
+      {
+        "text": "Брокколи",
+        "w": 13,
+        "h": 13,
+        "x": 389,
+        "y": 787
+      },
+      {
+        "text": "Капуста краснокочанная",
+        "w": 13,
+        "h": 13,
+        "x": 389,
+        "y": 833
+      },
+      {
+        "text": "Романеско",
+        "w": 13,
+        "h": 13,
+        "x": 389,
+        "y": 879
+      },
+      {
+        "text": "Цветная капуста",
+        "w": 13,
+        "h": 13,
+        "x": 389,
+        "y": 925
+      },
+      {
+        "text": "Кольраби",
+        "w": 13,
+        "h": 13,
+        "x": 389,
+        "y": 971
+      },
+      {
+        "text": "Апельсин",
+        "w": 13,
+        "h": 13,
+        "x": 389,
+        "y": 1017
+      },
+      {
+        "text": "Капуста брюссельская варёная",
+        "w": 13,
+        "h": 13,
+        "x": 389,
+        "y": 1063
+      }
+    ],
+    "targetCount": 58,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nЭнциклопедия продуктов\n\nИщи по названию, категории или описанию.\n\nПоиск продуктов\nСортировка\nВсе\nПопулярные\nПо названию\nПо калориям ↓ (на 10",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1920,
+    "height": 1080,
+    "route": "diary",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#diary",
+    "view": "diary",
+    "visibleHeadings": [
+      "Дневник питания",
+      "Цель калорий (необязательно)",
+      "Недавно добавленные"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 24,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nДневник питания\n\nЗаписи за день, итоги и планирование питания в одном месте.\n\nНа устройстве\nБез входа записи сохраняются только в этом брауз",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1920,
+    "height": 1080,
+    "route": "recipes",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#recipes",
+    "view": "recipes",
+    "visibleHeadings": [
+      "Мои блюда"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 19,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nMELORA / RECIPES\nМои блюда\n\nСохранённые рецептуры: состав, масса и пищевая ценность. Хранятся в этом браузере и входят в экспорт данных акка",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1920,
+    "height": 1080,
+    "route": "tea",
+    "title": "MELORA — энциклопедия продуктов",
+    "hash": "#tea",
+    "view": "tea",
+    "visibleHeadings": [
+      "Спешал фор Настюша"
+    ],
+    "overflow": 0,
+    "smallTargets": [],
+    "targetCount": 18,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\n← Назад к MELORA\n100 из 100 чаёв\nA LITTLE TEA CORNER · JUST FOR YOU\nСпешал фор Настюша\n\nНебольшая отдельная чайная вселенная: 100 сортов, ар",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1920,
+    "height": 1080,
+    "route": "science",
+    "title": "Наука о пище · MELORA",
+    "hash": "#science",
+    "view": "products",
+    "visibleHeadings": [
+      "Наука о пище",
+      "Категории материалов",
+      "Справочник пищевых добавок",
+      "Пищевые технологии"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "О проекте",
+        "w": 60,
+        "h": 19,
+        "x": 1553,
+        "y": 87
+      },
+      {
+        "text": "Этикетки",
+        "w": 54,
+        "h": 19,
+        "x": 1629,
+        "y": 87
+      }
+    ],
+    "targetCount": 21,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n\nMELORA SCIENCE\n\nНаука о пище\n\n",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1920,
+    "height": 1080,
+    "route": "science/additives",
+    "title": "Пищевые добавки · MELORA",
+    "hash": "#science/additives",
+    "view": "products",
+    "visibleHeadings": [
+      "Пищевые добавки"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "О проекте",
+        "w": 60,
+        "h": 19,
+        "x": 1553,
+        "y": 87
+      },
+      {
+        "text": "Этикетки",
+        "w": 54,
+        "h": 19,
+        "x": 1629,
+        "y": 87
+      },
+      {
+        "text": "← Наука о пище",
+        "w": 118,
+        "h": 19,
+        "x": 564,
+        "y": 200
+      },
+      {
+        "text": "Куркумин",
+        "w": 83,
+        "h": 20,
+        "x": 581,
+        "y": 501
+      },
+      {
+        "text": "Каротины",
+        "w": 82,
+        "h": 20,
+        "x": 841,
+        "y": 501
+      },
+      {
+        "text": "Сорбиновая кислота",
+        "w": 170,
+        "h": 20,
+        "x": 1100,
+        "y": 501
+      },
+      {
+        "text": "Сорбат калия",
+        "w": 111,
+        "h": 20,
+        "x": 1360,
+        "y": 501
+      },
+      {
+        "text": "Бензоат натрия",
+        "w": 127,
+        "h": 20,
+        "x": 581,
+        "y": 760
+      },
+      {
+        "text": "Нитрит натрия",
+        "w": 120,
+        "h": 20,
+        "x": 841,
+        "y": 760
+      },
+      {
+        "text": "Аскорбиновая кислота",
+        "w": 188,
+        "h": 20,
+        "x": 1100,
+        "y": 760
+      },
+      {
+        "text": "Лецитины",
+        "w": 83,
+        "h": 20,
+        "x": 1360,
+        "y": 760
+      },
+      {
+        "text": "Лимонная кислота",
+        "w": 154,
+        "h": 20,
+        "x": 581,
+        "y": 1044
+      }
+    ],
+    "targetCount": 33,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n\n← Наука о пище\n\nПищевые добавк",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1920,
+    "height": 1080,
+    "route": "science/allergens",
+    "title": "Аллергены · MELORA",
+    "hash": "#science/allergens",
+    "view": "products",
+    "visibleHeadings": [
+      "Аллергены"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "О проекте",
+        "w": 60,
+        "h": 19,
+        "x": 1553,
+        "y": 87
+      },
+      {
+        "text": "Этикетки",
+        "w": 54,
+        "h": 19,
+        "x": 1629,
+        "y": 87
+      },
+      {
+        "text": "← Наука о пище",
+        "w": 118,
+        "h": 19,
+        "x": 564,
+        "y": 200
+      },
+      {
+        "text": "Ракообразные",
+        "w": 119,
+        "h": 20,
+        "x": 841,
+        "y": 564
+      },
+      {
+        "text": "Яйца",
+        "w": 40,
+        "h": 20,
+        "x": 1100,
+        "y": 564
+      },
+      {
+        "text": "Рыба",
+        "w": 43,
+        "h": 20,
+        "x": 1360,
+        "y": 564
+      },
+      {
+        "text": "Арахис",
+        "w": 60,
+        "h": 20,
+        "x": 581,
+        "y": 888
+      },
+      {
+        "text": "Соя",
+        "w": 31,
+        "h": 20,
+        "x": 841,
+        "y": 888
+      },
+      {
+        "text": "Молоко и лактоза",
+        "w": 145,
+        "h": 20,
+        "x": 1100,
+        "y": 888
+      },
+      {
+        "text": "Орехи",
+        "w": 51,
+        "h": 20,
+        "x": 1360,
+        "y": 888
+      }
+    ],
+    "targetCount": 27,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n\n← Наука о пище\n\nАллергены\n\n14 ",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1920,
+    "height": 1080,
+    "route": "science/technology",
+    "title": "Пищевые технологии · MELORA",
+    "hash": "#science/technology",
+    "view": "products",
+    "visibleHeadings": [
+      "Пищевые технологии"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "О проекте",
+        "w": 60,
+        "h": 19,
+        "x": 1553,
+        "y": 87
+      },
+      {
+        "text": "Этикетки",
+        "w": 54,
+        "h": 19,
+        "x": 1629,
+        "y": 87
+      },
+      {
+        "text": "← Наука о пище",
+        "w": 118,
+        "h": 19,
+        "x": 564,
+        "y": 200
+      },
+      {
+        "text": "Пастеризация",
+        "w": 116,
+        "h": 20,
+        "x": 581,
+        "y": 648
+      },
+      {
+        "text": "Стерилизация",
+        "w": 117,
+        "h": 20,
+        "x": 841,
+        "y": 648
+      },
+      {
+        "text": "Ферментация",
+        "w": 113,
+        "h": 20,
+        "x": 1360,
+        "y": 669
+      },
+      {
+        "text": "Эмульгирование",
+        "w": 139,
+        "h": 20,
+        "x": 581,
+        "y": 1067
+      },
+      {
+        "text": "Гомогенизация",
+        "w": 125,
+        "h": 20,
+        "x": 841,
+        "y": 1067
+      },
+      {
+        "text": "Реакция Майяра",
+        "w": 136,
+        "h": 20,
+        "x": 1100,
+        "y": 1067
+      },
+      {
+        "text": "Измельчение",
+        "w": 111,
+        "h": 20,
+        "x": 1360,
+        "y": 1047
+      }
+    ],
+    "targetCount": 35,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\n\n← Наука о пище\n\nПищевые технол",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  },
+  {
+    "engine": "chromium",
+    "width": 1920,
+    "height": 1080,
+    "route": "lab",
+    "title": "MELORA Lab · MELORA",
+    "hash": "#lab",
+    "view": "products",
+    "visibleHeadings": [
+      "MELORA Lab",
+      "Калькуляторы (8)"
+    ],
+    "overflow": 0,
+    "smallTargets": [
+      {
+        "text": "О проекте",
+        "w": 60,
+        "h": 19,
+        "x": 1553,
+        "y": 87
+      },
+      {
+        "text": "Этикетки",
+        "w": 54,
+        "h": 19,
+        "x": 1629,
+        "y": 87
+      },
+      {
+        "text": "Масштабирование рецептур",
+        "w": 235,
+        "h": 20,
+        "x": 631,
+        "y": 668
+      },
+      {
+        "text": "Массовая доля",
+        "w": 125,
+        "h": 20,
+        "x": 944,
+        "y": 668
+      },
+      {
+        "text": "Смешивание и разбавление",
+        "w": 231,
+        "h": 20,
+        "x": 1256,
+        "y": 668
+      },
+      {
+        "text": "Сухое вещество и влажность",
+        "w": 241,
+        "h": 20,
+        "x": 631,
+        "y": 855
+      },
+      {
+        "text": "Материальный баланс",
+        "w": 185,
+        "h": 20,
+        "x": 944,
+        "y": 855
+      },
+      {
+        "text": "Выход продукции и потери",
+        "w": 222,
+        "h": 20,
+        "x": 1256,
+        "y": 855
+      },
+      {
+        "text": "Потребность в сырье",
+        "w": 176,
+        "h": 20,
+        "x": 631,
+        "y": 1067
+      },
+      {
+        "text": "Себестоимость",
+        "w": 129,
+        "h": 20,
+        "x": 944,
+        "y": 1067
+      }
+    ],
+    "targetCount": 31,
+    "bodyText": "Перейти к каталогу\nMELORA\nWORKSPACE\nОбзор\n\nЭНЦИКЛОПЕДИЯ\n\nПродукты\nЧай\n\nИНСТРУМЕНТЫ\n\nСравнение\nПищевая ценность\nМои блюда\n\nЛИЧНОЕ\n\nДневник\nИзбранное\nНаука о пище\nMELORA Lab\nЗаметки\nDE / RU\nАккаунт\nСвернуть меню\nm.\nMELORA\n\nЗнай, что ты ешь. Энциклопедия продуктов на русском и немецком.\n\nО проекте\nЭтикетки\n© 2026 MELORA\nMELORA Lab\n\nПрофессиональные ка",
+    "errors": [
+      "Failed to load resource: net::ERR_FAILED"
+    ]
+  }
+]

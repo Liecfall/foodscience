@@ -1,0 +1,37 @@
+[
+  {
+    "case": "science-to-catalog",
+    "state": {
+      "hash": "#catalog",
+      "scienceVisible": true,
+      "bodyClass": "science-mode",
+      "catalogDisplay": "block"
+    }
+  },
+  {
+    "case": "science-language",
+    "state": {
+      "lang": "de",
+      "heading": "Наука о пище"
+    }
+  },
+  {
+    "case": "mobile-more-landscape",
+    "state": {
+      "height": 176,
+      "top": 80,
+      "bottom": 256,
+      "viewport": 320,
+      "overflowY": "auto",
+      "scrollHeight": 498,
+      "clientHeight": 174
+    }
+  },
+  {
+    "case": "recipe-draft-after-calculator",
+    "state": {
+      "builderHidden": true,
+      "title": "Незавершённое блюдо"
+    }
+  }
+]

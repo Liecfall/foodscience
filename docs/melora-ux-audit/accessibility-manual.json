@@ -1,0 +1,51 @@
+[
+  {
+    "case": "nutrient-checkbox-keyboard",
+    "before": "<input type=\"checkbox\" class=\"ne-compare-toggle\" data-id=\"usda-168421\" aria-label=\"Кале\">",
+    "after": "<body data-workspace-view=\"products\">\n<a class=\"catalog-skip-link\" href=\"#catalogTitle\" data-catalog-jump=\"heading\" data"
+  },
+  {
+    "case": "mobile-current",
+    "count": 0
+  },
+  {
+    "case": "recipe-tab-keyboard",
+    "before": "nutrients",
+    "after": null
+  },
+  {
+    "case": "main-landmark",
+    "route": "home",
+    "count": 0
+  },
+  {
+    "case": "main-landmark",
+    "route": "catalog",
+    "count": 1
+  },
+  {
+    "case": "main-landmark",
+    "route": "diary",
+    "count": 0
+  },
+  {
+    "case": "main-landmark",
+    "route": "recipes",
+    "count": 0
+  },
+  {
+    "case": "main-landmark",
+    "route": "tea",
+    "count": 0
+  },
+  {
+    "case": "main-landmark",
+    "route": "science",
+    "count": 0
+  },
+  {
+    "case": "main-landmark",
+    "route": "lab",
+    "count": 0
+  }
+]

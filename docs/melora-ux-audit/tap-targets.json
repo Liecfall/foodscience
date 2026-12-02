@@ -1,0 +1,754 @@
+[
+  {
+    "width": 320,
+    "height": 568,
+    "route": "home",
+    "total": 14,
+    "below44": []
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "route": "catalog",
+    "total": 26,
+    "below44": [
+      {
+        "name": "Сетка",
+        "width": 67,
+        "height": 42
+      },
+      {
+        "name": "Таблица",
+        "width": 81,
+        "height": 42
+      }
+    ]
+  },
+  {
+    "width": 320,
+    "height": 568,
+    "route": "diary",
+    "total": 14,
+    "below44": [
+      {
+        "name": "diaryDate",
+        "width": 118,
+        "height": 42
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "home",
+    "total": 15,
+    "below44": [
+      {
+        "name": "Все",
+        "width": 34,
+        "height": 44
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "catalog",
+    "total": 30,
+    "below44": [
+      {
+        "name": "Сетка",
+        "width": 67,
+        "height": 42
+      },
+      {
+        "name": "Таблица",
+        "width": 81,
+        "height": 42
+      },
+      {
+        "name": "Витамин A (RAE)\nВитамин C\nВитамин D",
+        "width": 298,
+        "height": 38
+      },
+      {
+        "name": "neSearch",
+        "width": 186,
+        "height": 26
+      },
+      {
+        "name": "neOnlyData",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "По убыванию\nПо возрастанию",
+        "width": 152,
+        "height": 38
+      }
+    ]
+  },
+  {
+    "width": 390,
+    "height": 844,
+    "route": "diary",
+    "total": 15,
+    "below44": [
+      {
+        "name": "diaryDate",
+        "width": 153,
+        "height": 42
+      }
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "route": "home",
+    "total": 16,
+    "below44": [
+      {
+        "name": "Все",
+        "width": 34,
+        "height": 44
+      }
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "route": "catalog",
+    "total": 34,
+    "below44": [
+      {
+        "name": "Сетка",
+        "width": 67,
+        "height": 42
+      },
+      {
+        "name": "Таблица",
+        "width": 81,
+        "height": 42
+      },
+      {
+        "name": "Витамин A (RAE)\nВитамин C\nВитамин D",
+        "width": 298,
+        "height": 38
+      },
+      {
+        "name": "neSearch",
+        "width": 186,
+        "height": 26
+      },
+      {
+        "name": "neOnlyData",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "По убыванию\nПо возрастанию",
+        "width": 152,
+        "height": 38
+      },
+      {
+        "name": "Кале",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Кале",
+        "width": 254,
+        "height": 22
+      },
+      {
+        "name": "Брюссельская капуста",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Брюссельская капуста",
+        "width": 254,
+        "height": 22
+      }
+    ]
+  },
+  {
+    "width": 430,
+    "height": 932,
+    "route": "diary",
+    "total": 18,
+    "below44": [
+      {
+        "name": "diaryDate",
+        "width": 169,
+        "height": 42
+      },
+      {
+        "name": "diaryGoal",
+        "width": 179,
+        "height": 42
+      }
+    ]
+  },
+  {
+    "width": 820,
+    "height": 1180,
+    "route": "home",
+    "total": 17,
+    "below44": [
+      {
+        "name": "Все",
+        "width": 36,
+        "height": 44
+      }
+    ]
+  },
+  {
+    "width": 820,
+    "height": 1180,
+    "route": "catalog",
+    "total": 52,
+    "below44": [
+      {
+        "name": "Сетка",
+        "width": 67,
+        "height": 42
+      },
+      {
+        "name": "Таблица",
+        "width": 81,
+        "height": 42
+      },
+      {
+        "name": "Витамин A (RAE)\nВитамин C\nВитамин D",
+        "width": 298,
+        "height": 38
+      },
+      {
+        "name": "neSearch",
+        "width": 186,
+        "height": 26
+      },
+      {
+        "name": "neOnlyData",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "По убыванию\nПо возрастанию",
+        "width": 152,
+        "height": 38
+      },
+      {
+        "name": "Кале",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Кале",
+        "width": 562,
+        "height": 24
+      },
+      {
+        "name": "Брюссельская капуста",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Брюссельская капуста",
+        "width": 562,
+        "height": 24
+      },
+      {
+        "name": "Перец сладкий",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Перец сладкий",
+        "width": 573,
+        "height": 24
+      },
+      {
+        "name": "Киви",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Киви",
+        "width": 569,
+        "height": 24
+      },
+      {
+        "name": "Брокколи",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Брокколи",
+        "width": 569,
+        "height": 24
+      },
+      {
+        "name": "Капуста краснокочанная",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Капуста краснокочанная",
+        "width": 558,
+        "height": 24
+      },
+      {
+        "name": "Романеско",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Романеско",
+        "width": 572,
+        "height": 24
+      }
+    ]
+  },
+  {
+    "width": 820,
+    "height": 1180,
+    "route": "diary",
+    "total": 18,
+    "below44": [
+      {
+        "name": "diaryDate",
+        "width": 149,
+        "height": 42
+      },
+      {
+        "name": "diaryGoal",
+        "width": 170,
+        "height": 42
+      }
+    ]
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "route": "home",
+    "total": 20,
+    "below44": [
+      {
+        "name": "Все",
+        "width": 36,
+        "height": 42
+      },
+      {
+        "name": "Все рецептуры",
+        "width": 122,
+        "height": 42
+      }
+    ]
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "route": "catalog",
+    "total": 39,
+    "below44": [
+      {
+        "name": "Сетка",
+        "width": 67,
+        "height": 42
+      },
+      {
+        "name": "Таблица",
+        "width": 81,
+        "height": 42
+      },
+      {
+        "name": "Витамин A (RAE)\nВитамин C\nВитамин D",
+        "width": 298,
+        "height": 38
+      },
+      {
+        "name": "neSearch",
+        "width": 186,
+        "height": 26
+      },
+      {
+        "name": "neOnlyData",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "По убыванию\nПо возрастанию",
+        "width": 152,
+        "height": 38
+      },
+      {
+        "name": "Кале",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Кале",
+        "width": 524,
+        "height": 24
+      },
+      {
+        "name": "Брюссельская капуста",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Брюссельская капуста",
+        "width": 524,
+        "height": 24
+      },
+      {
+        "name": "Перец сладкий",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Перец сладкий",
+        "width": 535,
+        "height": 24
+      }
+    ]
+  },
+  {
+    "width": 1024,
+    "height": 768,
+    "route": "diary",
+    "total": 21,
+    "below44": [
+      {
+        "name": "diaryDate",
+        "width": 149,
+        "height": 42
+      },
+      {
+        "name": "diaryGoal",
+        "width": 170,
+        "height": 42
+      },
+      {
+        "name": "Сохранить цель",
+        "width": 124,
+        "height": 38
+      },
+      {
+        "name": "Убрать цель",
+        "width": 102,
+        "height": 38
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "home",
+    "total": 22,
+    "below44": [
+      {
+        "name": "Все",
+        "width": 36,
+        "height": 42
+      },
+      {
+        "name": "Все рецептуры",
+        "width": 122,
+        "height": 42
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "catalog",
+    "total": 49,
+    "below44": [
+      {
+        "name": "Сетка",
+        "width": 67,
+        "height": 42
+      },
+      {
+        "name": "Таблица",
+        "width": 81,
+        "height": 42
+      },
+      {
+        "name": "Витамин A (RAE)\nВитамин C\nВитамин D",
+        "width": 298,
+        "height": 38
+      },
+      {
+        "name": "neSearch",
+        "width": 186,
+        "height": 26
+      },
+      {
+        "name": "neOnlyData",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "По убыванию\nПо возрастанию",
+        "width": 152,
+        "height": 38
+      },
+      {
+        "name": "Кале",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Кале",
+        "width": 927,
+        "height": 24
+      },
+      {
+        "name": "Брюссельская капуста",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Брюссельская капуста",
+        "width": 927,
+        "height": 24
+      },
+      {
+        "name": "Перец сладкий",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Перец сладкий",
+        "width": 938,
+        "height": 24
+      },
+      {
+        "name": "Киви",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Киви",
+        "width": 934,
+        "height": 24
+      },
+      {
+        "name": "Брокколи",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Брокколи",
+        "width": 934,
+        "height": 24
+      },
+      {
+        "name": "Капуста краснокочанная",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Капуста краснокочанная",
+        "width": 923,
+        "height": 24
+      },
+      {
+        "name": "Романеско",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Романеско",
+        "width": 937,
+        "height": 24
+      }
+    ]
+  },
+  {
+    "width": 1440,
+    "height": 900,
+    "route": "diary",
+    "total": 23,
+    "below44": [
+      {
+        "name": "diaryDate",
+        "width": 149,
+        "height": 42
+      },
+      {
+        "name": "diaryGoal",
+        "width": 170,
+        "height": 42
+      },
+      {
+        "name": "Сохранить цель",
+        "width": 124,
+        "height": 38
+      },
+      {
+        "name": "Убрать цель",
+        "width": 102,
+        "height": 38
+      }
+    ]
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "route": "home",
+    "total": 23,
+    "below44": [
+      {
+        "name": "Все",
+        "width": 36,
+        "height": 42
+      },
+      {
+        "name": "Все рецептуры",
+        "width": 122,
+        "height": 42
+      }
+    ]
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "route": "catalog",
+    "total": 58,
+    "below44": [
+      {
+        "name": "Сетка",
+        "width": 67,
+        "height": 42
+      },
+      {
+        "name": "Таблица",
+        "width": 81,
+        "height": 42
+      },
+      {
+        "name": "Витамин A (RAE)\nВитамин C\nВитамин D",
+        "width": 298,
+        "height": 38
+      },
+      {
+        "name": "neSearch",
+        "width": 186,
+        "height": 26
+      },
+      {
+        "name": "neOnlyData",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "По убыванию\nПо возрастанию",
+        "width": 152,
+        "height": 38
+      },
+      {
+        "name": "Кале",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Кале",
+        "width": 1223,
+        "height": 24
+      },
+      {
+        "name": "Брюссельская капуста",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Брюссельская капуста",
+        "width": 1223,
+        "height": 24
+      },
+      {
+        "name": "Перец сладкий",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Перец сладкий",
+        "width": 1234,
+        "height": 24
+      },
+      {
+        "name": "Киви",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Киви",
+        "width": 1230,
+        "height": 24
+      },
+      {
+        "name": "Брокколи",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Брокколи",
+        "width": 1230,
+        "height": 24
+      },
+      {
+        "name": "Капуста краснокочанная",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Капуста краснокочанная",
+        "width": 1219,
+        "height": 24
+      },
+      {
+        "name": "Романеско",
+        "width": 13,
+        "height": 13
+      },
+      {
+        "name": "Романеско",
+        "width": 1233,
+        "height": 24
+      }
+    ]
+  },
+  {
+    "width": 1920,
+    "height": 1080,
+    "route": "diary",
+    "total": 24,
+    "below44": [
+      {
+        "name": "diaryDate",
+        "width": 149,
+        "height": 42
+      },
+      {
+        "name": "diaryGoal",
+        "width": 170,
+        "height": 42
+      },
+      {
+        "name": "Сохранить цель",
+        "width": 124,
+        "height": 38
+      },
+      {
+        "name": "Убрать цель",
+        "width": 102,
+        "height": 38
+      }
+    ]
+  }
+]

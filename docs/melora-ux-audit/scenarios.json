@@ -1,0 +1,71 @@
+[
+  {
+    "name": "product-modal-and-page",
+    "actions": 2,
+    "status": "PASS",
+    "detail": {
+      "modal": true,
+      "heading": "Куриная грудка",
+      "hash": "#product/catalog%3Achicken"
+    }
+  },
+  {
+    "name": "calculator-add-and-diary",
+    "actions": 5,
+    "status": "PASS",
+    "detail": {
+      "summary": "Яйцо куриное · 150 г",
+      "confirmation": "Добавлено в дневник: Яйцо куриное · 150 г.",
+      "rows": 1,
+      "restored": 1
+    }
+  },
+  {
+    "name": "recipe-create-edit-intelligence",
+    "actions": 7,
+    "status": "PASS",
+    "detail": {
+      "saved": 1,
+      "scale": "Масштабирование\nЧто масштабируем\nЦелевую массу\nКоэффициент\nКоличество порций\nКакая масса\nИсходная масса ингредиентов\nМасса готового блюда\nЗначение\n\nИсходная рец",
+      "nutrients": "Витамины\nПоказатель\tна 100 г\tна порцию\tИсточники\nВитамин A (RAE)\t16 µg\t16 µg\tизвестно 1 из 1 · полные данные · USDA FoodData Central\nВитамин C\t2,3 mg\t2,3 mg\tизв"
+    }
+  },
+  {
+    "name": "lab-sample-and-invalid",
+    "actions": 3,
+    "status": "PASS",
+    "detail": {
+      "sample": "Результат\nКоэффициент\n5,0000\nСуммарная масса\n50,000 kg\nЦелевая масса\n50,000 kg\nРасхождение\n0,000 g\nВода\n30,000 kg\nСоль\n1,000 kg\nМука\n19,000 kg\n\nОбъяснение: Все ингредиенты пересчит",
+      "invalid": "Исправьте введённые данные\n\nРасчёт невозможен при этих данных."
+    }
+  },
+  {
+    "name": "tea-to-science",
+    "actions": 2,
+    "status": "PASS",
+    "detail": {
+      "hash": "#science",
+      "teaVisible": true,
+      "scienceVisible": true,
+      "moreVisible": true
+    }
+  },
+  {
+    "name": "desktop-lab-nav",
+    "actions": 1,
+    "status": "PASS",
+    "detail": {
+      "hash": "#home"
+    }
+  },
+  {
+    "name": "empty-state-language",
+    "actions": 2,
+    "status": "PASS",
+    "detail": {
+      "empty": "По запросу «zzzz-test-impossible» ничего не найдено.\n\nПопробуй другое название, категорию или слово из описания.\n\nОчистить поиск",
+      "lang": "de",
+      "de": "Keine Treffer für „zzzz-test-impossible“.\n\nVersuche einen anderen Namen, eine Kategorie oder ein Wort aus der Beschreibung.\n\nSuche leeren"
+    }
+  }
+]

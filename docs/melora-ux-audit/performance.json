@@ -1,0 +1,96 @@
+[
+  {
+    "width": 390,
+    "domNodes": 9448,
+    "products": 304,
+    "images": 316,
+    "imagesLoaded": 5,
+    "requests": 61,
+    "transferBytes": 2208454,
+    "domContentLoaded": 214,
+    "load": 420,
+    "lcp": 456,
+    "longTasks": 0,
+    "topResources": [
+      [
+        "food-nutrients.js?v=1",
+        659211
+      ],
+      [
+        "hero-produce.png",
+        641352
+      ],
+      [
+        "style.css?v=melora-workspace-26",
+        159553
+      ],
+      [
+        "script.js?v=355",
+        138969
+      ],
+      [
+        "food-data.js?v=meloralab-1",
+        102062
+      ],
+      [
+        "account.js?v=7",
+        58675
+      ],
+      [
+        "technology-data.js?v=1",
+        48414
+      ],
+      [
+        "dish-ui.js?v=8",
+        33119
+      ]
+    ]
+  },
+  {
+    "width": 1440,
+    "domNodes": 9448,
+    "products": 304,
+    "images": 316,
+    "imagesLoaded": 13,
+    "requests": 69,
+    "transferBytes": 2257599,
+    "domContentLoaded": 227,
+    "load": 481,
+    "lcp": 224,
+    "longTasks": 0,
+    "topResources": [
+      [
+        "food-nutrients.js?v=1",
+        659211
+      ],
+      [
+        "hero-produce.png",
+        641352
+      ],
+      [
+        "style.css?v=melora-workspace-26",
+        159553
+      ],
+      [
+        "script.js?v=355",
+        138969
+      ],
+      [
+        "food-data.js?v=meloralab-1",
+        102062
+      ],
+      [
+        "account.js?v=7",
+        58675
+      ],
+      [
+        "technology-data.js?v=1",
+        48414
+      ],
+      [
+        "dish-ui.js?v=8",
+        33119
+      ]
+    ]
+  }
+]

@@ -1,0 +1,81 @@
+[
+  {
+    "id": "catalog-search-ru-de",
+    "actions": 2,
+    "actual": {
+      "ru": 2,
+      "de": 4
+    }
+  },
+  {
+    "id": "filter-clear-sort",
+    "actions": 4,
+    "actual": {
+      "filtered": 22,
+      "sorted": 22,
+      "all": 304
+    }
+  },
+  {
+    "id": "favorite-persist-filter",
+    "actions": 3,
+    "actual": {
+      "pressed": "true",
+      "only": 1
+    }
+  },
+  {
+    "id": "compare-two",
+    "actions": 3,
+    "actual": {
+      "visible": 1,
+      "heading": [
+        ""
+      ]
+    }
+  },
+  {
+    "id": "nutrient-explorer-bilingual",
+    "actions": 2,
+    "actual": {
+      "matches": 0
+    }
+  },
+  {
+    "id": "tea-search",
+    "actions": 1,
+    "actual": {
+      "exists": 1,
+      "cards": 3
+    }
+  },
+  {
+    "id": "science-search-additive",
+    "actions": 2,
+    "actual": {
+      "hash": "#science/additives",
+      "results": 1
+    }
+  },
+  {
+    "id": "glossary-search",
+    "actions": 1,
+    "actual": {
+      "cards": 2
+    }
+  },
+  {
+    "id": "notes-persistence",
+    "actions": 2,
+    "actual": {
+      "restored": true
+    }
+  },
+  {
+    "id": "calculator-invalid-mass",
+    "actions": 3,
+    "actual": {
+      "error": "Укажи массу больше 0 и не более 5000 г. Подходит точка или запятая."
+    }
+  }
+]
