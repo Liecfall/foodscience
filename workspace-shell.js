@@ -39,9 +39,9 @@
 
   function activate(name) {
     const mobile = document.querySelector(".mobile-journal-nav");
-    const current = name === "overview" ? '[data-nav="overview"]' : name === "products" ? "#mobileCatalogNav" : name === "diary" ? "[data-open-diary]" : "#mobileMoreBtn";
+    const current = name === "overview" || name === "recipes" ? '[data-nav="overview"]' : name === "products" ? "#mobileCatalogNav" : name === "diary" ? "[data-open-diary]" : "#mobileMoreBtn";
     mobile?.querySelectorAll("a, button").forEach(button => {
-      if (button.matches(current)) button.setAttribute("aria-current", "page");
+      if (button.matches(current)) button.setAttribute("aria-current", name === "recipes" ? "location" : "page");
       else button.removeAttribute("aria-current");
     });
     document.querySelectorAll("#mobileMoreMenu [data-workspace], #mobileMoreMenu [data-nav], #mobileMoreMenu [data-open-tea]").forEach(button => {
@@ -88,7 +88,7 @@
     else if (action === "science" || action === "lab") window.MeloralabNavigation.showKnowledge("#" + action);
     else if (action === "recipes") window.MeloralabNavigation.showRecipes();
     else if (action === "tea") document.querySelector("header [data-open-tea]").click();
-    else if (action === "notes") document.querySelector("#mobileMoreMenu [data-open-notebook]").click();
+    else if (action === "notes") window.MeloralabNavigation.openDiary({ notebook: true });
     activate(routeSection());
   }
 

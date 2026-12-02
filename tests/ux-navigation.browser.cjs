@@ -78,18 +78,20 @@ test("mobile navigation, direct knowledge URLs and history expose only one scree
     assert.equal(await page.evaluate(() => location.hash), "#lab");
     await page.goForward();
     await assertScreen(page, "#home");
-    await more(page, '[data-nav="recipes"]');
+    await page.locator('.mobile-journal-nav [data-nav="overview"]').click();
+    await page.locator('#overviewQuick [data-nav="recipes"]').click();
+    assert.equal(await page.locator('.mobile-journal-nav [data-nav="overview"]').getAttribute("aria-current"), "location");
     await assertScreen(page, "#recipesPage");
     await more(page, '[data-workspace="science"]');
     await assertScreen(page, "#sciencePage");
     await page.goto(origin + "/#science/allergens");
     await page.reload({ waitUntil: "domcontentloaded" });
     await assertScreen(page, "#sciencePage");
-    await more(page, '[data-nav="language"]');
+    await page.locator('#langBtn').click();
     assert.match(await page.locator("#sciencePage h1").innerText(), /Allergene/);
     await more(page, '[data-workspace="lab"]');
     await assertScreen(page, "#sciencePage");
-    await more(page, '[data-nav="language"]');
+    await page.locator('#langBtn').click();
     assert.equal(await page.evaluate(() => document.documentElement.lang), "ru");
     await page.locator(".mobile-journal-nav [data-open-diary]").click();
     await assertScreen(page, "#diaryPage");
@@ -260,5 +262,75 @@ test("recipe import and export are secondary actions, with create always availab
     await page.locator("#dishCreateInDiary").click();
     assert.equal(await page.locator("#dishBuilder").isVisible(), true);
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  });
+});
+
+test("mobile More has seven grouped destinations, no dashboard duplicates, safe bounds and keyboard dismissal", async () => {
+  for (const [width, height] of [[320,568],[390,844],[820,1180],[667,375]]) {
+    await browse({ viewport: { width, height }, reducedMotion: "reduce" }, async page => {
+      const trigger = page.locator("#mobileMoreBtn"), menu = page.locator("#mobileMoreMenu");
+      for (const language of ["ru","de"]) {
+        if (language === "de") await page.locator("#langBtn").click();
+        await trigger.click();
+        assert.equal(await menu.getAttribute("role"), "dialog");
+        assert.equal(await menu.locator(".mobile-more-entry").count(), 7);
+        assert.equal(await menu.locator(".mobile-more-group").count(), 2);
+        assert.equal(await menu.locator('[data-nav="favorites"],[data-nav="recipes"],[data-nav="language"],#mobileAccountBtn').count(), 0);
+        assert.equal(await menu.locator("h2").innerText(), language === "ru" ? "Ещё разделы" : "Weitere Bereiche");
+        const bounds = await menu.boundingBox(), nav = await page.locator(".mobile-journal-nav").boundingBox();
+        assert.ok(bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= width + 1);
+        assert.ok(bounds.y + bounds.height <= nav.y + 1, "menu must not overlap bottom navigation");
+        for (const entry of await menu.locator(".mobile-more-entry").all()) assert.ok((await entry.boundingBox()).height >= 44);
+        assert.equal(await page.evaluate(() => document.activeElement.id), "mobileScienceLink");
+        for (let i=0;i<9;i++) {
+          await page.keyboard.press("Tab");
+          assert.equal(await menu.evaluate(node => node.contains(document.activeElement)), true);
+        }
+        await page.locator("#mobileMoreClose").click();
+        assert.equal(await menu.isVisible(), false);
+        assert.equal(await trigger.getAttribute("aria-expanded"), "false");
+        assert.equal(await page.evaluate(() => document.activeElement.id), "mobileMoreBtn");
+        await trigger.click();
+        await page.keyboard.press("Escape");
+        assert.equal(await menu.isVisible(), false);
+        assert.equal(await page.evaluate(() => document.activeElement.id), "mobileMoreBtn");
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      }
+      await trigger.click();
+      await page.setViewportSize({width: 1024, height: 768});
+      await page.waitForFunction(() => document.getElementById("mobileMoreMenu").hidden);
+      assert.equal(await page.locator("#overviewPage").evaluate(node => node.inert), false);
+    });
+  }
+});
+test("all compact-menu destinations and removed duplicate routes remain reachable", async () => {
+  await browse({ viewport: {width:390,height:844}, reducedMotion:"reduce" }, async page => {
+    await page.locator("#overviewAllFavorites").click();
+    await assertScreen(page, "#home");
+    assert.equal(await page.locator("#favoritesToggle").getAttribute("aria-pressed"), "true");
+    await page.locator('.mobile-journal-nav [data-nav="overview"]').click();
+    await page.locator('#overviewQuick [data-nav="recipes"]').click();
+    await assertScreen(page, "#recipesPage");
+    await more(page, '[data-nav="compare"]');
+    await assertScreen(page, "#home");
+    assert.equal(await page.locator("#compareStartHint").isVisible(), true);
+    await more(page, "[data-open-notebook]");
+    await assertScreen(page, "#diaryPage");
+    await page.waitForFunction(() => document.activeElement.id === "diaryNotebookTitle");
+    await more(page, "[data-open-tea]");
+    await assertScreen(page, "#teaPage");
+    await more(page, '[href="#label"]');
+    await assertScreen(page, "#home");
+    assert.equal(await page.evaluate(() => location.hash), "#label");
+    assert.equal(await page.evaluate(() => document.activeElement.closest("section")?.id), "label");
+    await more(page, '[href="#about"]');
+    await assertScreen(page, "#home");
+    assert.equal(await page.evaluate(() => location.hash), "#about");
+    assert.equal(await page.evaluate(() => document.activeElement.closest("section")?.id), "about");
+    // Selecting the same anchor again still closes the menu and focuses the heading.
+    await more(page, '[href="#about"]');
+    assert.equal(await page.evaluate(() => document.activeElement.closest("section")?.id), "about");
+    await page.locator("#langBtn").click();
+    assert.equal(await page.evaluate(() => document.documentElement.lang), "de");
   });
 });

@@ -39,7 +39,7 @@ async function browse(options, callback) {
 async function openRecipes(page) {
   const entry = page.locator('#workspaceSidebar .workspace-link[data-workspace="recipes"]');
   if (await entry.isVisible()) await entry.click();
-  else await page.locator("#mobileMoreBtn").click();
+  else { await page.locator('.mobile-journal-nav [data-nav="overview"]').click(); await page.locator('#overviewQuick [data-nav="recipes"]').click(); }
   await page.locator("#recipesPage").waitFor();
   await page.locator("#dishListView").waitFor();
 }
