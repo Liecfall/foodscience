@@ -149,7 +149,7 @@ test("unrelated catalog rendering keeps the open Explorer intact, while language
     assert.equal(await page.locator(".ne-compare-toggle:checked").count(), 1);
     await page.locator('#workspaceSidebar .workspace-link[data-workspace="language"]').click();
     await page.waitForFunction(() => document.documentElement.lang === "de");
-    assert.match(await page.locator("#nutrientExplorer .ne-hint").innerText(), /Nährstoff/);
+    assert.match(await page.locator("#nutrientExplorer .ne-content > .ne-hint").innerText(), /Nährstoff/);
     assert.equal(await page.evaluate(() => document.querySelector("#neRanking .ne-row") !== window.__explorerRowBeforeCatalogSearch), true);
     assert.equal(await page.locator("#neSearch").inputValue(), "Hähnchen");
     assert.equal(await page.locator(".ne-compare-toggle:checked").count(), 1);

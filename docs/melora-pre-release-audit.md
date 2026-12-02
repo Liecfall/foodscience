@@ -35,3 +35,9 @@ See [security audit](pre-release-security-audit.md). Fixed account deletion of a
 - Do not merge a failing run. Any failure requires diagnosis and a new confirmed run. A green run is necessary but does not establish full production readiness: physical mobile smoke; real staging Auth and RLS verification; restore exercise; source and privacy limitations above. No automatic deployment, DNS updates, production migration, or `main` merge in this task.
 
 **Disposition:** retain the existing draft PR. Review the real-device and staging gates before a public rollout. New feature development, SEO and custom-domain changes are out of scope for this recovery.
+
+### Early integrated Chromium CI evidence
+
+[Run 62](https://github.com/Liecfall/foodscience/actions/runs/46948681273) at `7bbeb936` and [run 63](https://github.com/Liecfall/foodscience/actions/runs/46949025845) at `40b17c3` each ran 254 unit tests successfully and 94/95 browser tests successfully. The sole failure was strict locator ambiguity in the new Explorer regression: two legitimate `.ne-hint` paragraphs matched, including the actual German introductory hint. The test selector was narrowed to the direct introduction `.ne-content > .ne-hint`; no application code was changed to dismiss the assertion. This does not constitute a green browser run on the recovered final head.
+
+[Run 64 WebKit](https://github.com/Liecfall/foodscience/actions/runs/46949408539/job/143706250458) checked the PR merge of recovered head `f3c889c4abe2d374151da67c7f4a25cd42355168` into unchanged `main` `3532cae7915f516370f70f01993774972100e4c1`. All **5/5** selected smoke tests passed, including RU/DE mobile header hit-testing and tabs at 320/390px. This is WebKit emulation, not real Apple hardware. Final full suite and diagnostics remain gated on the latest corrected test revision.
