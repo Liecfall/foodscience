@@ -368,6 +368,12 @@ test("mobile catalog touch sizing and reflow at phone, landscape and tablet widt
     await browse({viewport:{width,height},hasTouch:true},async page=>{
       await page.goto(origin+"/#catalog",{waitUntil:"domcontentloaded"});
       await page.locator("#products .product").first().waitFor();
+      assert.equal(await page.locator(".mobile-journal-nav").isVisible(),true,"bottom navigation at "+width);
+      assert.equal(await page.locator(".primary-links").isVisible(),false,"compact header at "+width);
+      if(process.env.MELORA_SCREENSHOTS){
+        await fs.mkdir(process.env.MELORA_SCREENSHOTS,{recursive:true});
+        await page.screenshot({path:path.join(process.env.MELORA_SCREENSHOTS,"catalog-closed-"+width+"x"+height+".png"),fullPage:false});
+      }
       await page.locator("#nutrientExplorer summary").click();
       await page.locator("#neRanking .ne-row").first().waitFor();
       assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,"viewport "+width);
@@ -382,4 +388,20 @@ test("mobile catalog touch sizing and reflow at phone, landscape and tablet widt
       }
     });
   }
+});
+
+test("new product source links and descriptions wrap on a narrow phone", async () => {
+  await browse({viewport:{width:320,height:740},hasTouch:true},async page=>{
+    await page.goto(origin+"/#product/usda-171061",{waitUntil:"domcontentloaded"});
+    await page.locator('.product-tab[data-tab="sources"]').click();
+    const source=page.locator(".product-source-panel");
+    await source.waitFor();
+    assert.match(await source.innerText(),/FDC 171061/);
+    assert.match(await source.innerText(),/Производная копия USDA/);
+    assert.equal(await source.evaluate(node=>[...node.querySelectorAll("dt,dd")].every(el=>el.scrollWidth<=el.clientWidth+1)),true);
+    if(process.env.MELORA_SCREENSHOTS){
+      await fs.mkdir(process.env.MELORA_SCREENSHOTS,{recursive:true});
+      await page.screenshot({path:path.join(process.env.MELORA_SCREENSHOTS,"source-320x740.png"),fullPage:false});
+    }
+  });
 });

@@ -6,7 +6,7 @@ Baseline: main `3532cae7915f516370f70f01993774972100e4c1`. No production, DNS, S
 
 - Progressive catalog batches of 36 items, preserving full-dataset search, filter and sort. Both grid and table use the same limit and return snapshot; the load-more action focuses the first newly shown product.
 - Collapsed Nutrient Explorer skips its ranking, comparison and controls re-render. Opening the native details element initializes the contents.
-- Touch targets for catalog controls, iOS-friendly 16px form input size, responsive Explorer control grid, readable mobile bottom navigation and native table scrolling.
+- Touch targets for catalog controls, iOS-friendly 16px form input size, responsive Explorer control grid, consistent mobile header/bottom navigation up to 899px, wrapping long data source metadata and native table scrolling.
 - Browser tests cover 320/390/430/768/844 landscape/899 widths and catalog return, focus, load more and full search. The CI job saves mobile screenshots. Existing dual-language and desktop tests remain.
 - Initial catalog renders 36 cards instead of 304 (88.2% fewer), or 36 instead of the expanded 352 (89.8% fewer). Nutrient JS file raw bytes: 658,911 → 399,301 (39.4% smaller), despite 48 additional products. Gzip: 36,761 → 37,088 bytes. No unmeasured claims about LCP or actual network speed.
 
@@ -21,3 +21,5 @@ Regenerate: `node scripts/expand-catalog.mjs && node scripts/export-products.mjs
 ## Verification and release
 
 Local unit tests and syntax checks; CI browser tests must be green before merging. Direct USDA source cross-check and a real iPhone Safari / Android Chrome smoke test are recommended before production. Existing deployed site and main remain untouched.
+
+First CI run: 246 unit, 87/88 browser; the only assertion failure was a case-sensitive old search test because the new chicken liver ranks above chicken breast. The corrected test asserts all result names match the case-insensitive query and retains the original chicken ID. The two new mobile/batch tests passed. The first six mobile screenshots also exposed a tablet-width header inconsistency and prompted the final 899px navigation and source-metadata improvements.
