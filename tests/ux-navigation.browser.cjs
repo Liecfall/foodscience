@@ -545,6 +545,14 @@ test("pre-release compact RU/DE mobile header and product tabs remain fully tapp
         }
         const calculator = page.locator('body > header .calculator-nav');
         assert.match(await calculator.innerText(), language === "de" ? /Nährwerte/ : /КБЖУ/);
+        const bottomCalculator = page.locator('.mobile-journal-nav [data-open-nutrition]');
+        assert.equal(await bottomCalculator.getAttribute("aria-label"), language === "de" ? "Nährwertrechner" : "Калькулятор КБЖУ");
+        const bottomLabel = bottomCalculator.locator("small");
+        assert.equal(await bottomLabel.innerText(), language === "de" ? "Rechner" : "КБЖУ");
+        assert.equal(await bottomLabel.evaluate(node => {
+          const range = document.createRange(); range.selectNodeContents(node);
+          return range.getClientRects().length;
+        }), 1, "bottom calculator label has no awkward line break");
         await calculator.tap();
         await page.locator("#nutritionDrawer.open").waitFor();
         await page.locator("#drawerClose").tap();
