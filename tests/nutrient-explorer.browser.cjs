@@ -33,7 +33,7 @@ async function browse(options, callback) {
 }
 
 const numbers = async page => page.locator("#neRanking .ne-value").allInnerTexts();
-async function openCatalog(page) { await page.evaluate(() => { location.hash = "#catalog"; }); await page.reload({ waitUntil: "domcontentloaded" }); await page.waitForTimeout(1200); }
+async function openCatalog(page) { await page.evaluate(() => { location.hash = "#catalog"; }); await page.reload({ waitUntil: "domcontentloaded" }); await page.waitForTimeout(1200); await page.locator("#nutrientExplorer > summary").click(); }
 
 test("explorer ranks products by a selected nutrient", async () => {
   await browse({ viewport: { width: 1280, height: 1000 } }, async page => {

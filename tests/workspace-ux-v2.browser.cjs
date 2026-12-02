@@ -333,6 +333,7 @@ test("dashboard favorites update after removal and create dish opens the editor"
 test("history keeps 12 entries and shows 6 tiles", async () => {
   await browse({ viewport: { width: 1280, height: 900 } }, async page => {
     await page.evaluate(() => sessionStorage.removeItem("melora-recent-views-v1"));
+    await page.locator('#workspaceSidebar .workspace-link[data-workspace="products"]').click();
     const keys = await page.evaluate(() => [...document.querySelectorAll("#products [data-product-key]")].slice(0, 13).map(node => node.dataset.productKey));
     assert.equal(keys.length, 13);
     for (const key of keys) {

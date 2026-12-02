@@ -328,9 +328,9 @@
   function route() {
     var hash = location.hash || "";
     if (hash === "#lab" || hash === "#lab/") return { name: "home" };
-    var detail = hash.match(/^#lab\/([a-z0-9-]+)/);
+    var detail = hash.match(/^#lab\/([a-z0-9-]+)\/?$/);
     if (detail) return byId(detail[1]) ? { name: "calc", id: detail[1] } : { name: "notfound" };
-    return null;
+    return handles(hash) ? { name: "notfound" } : null;
   }
 
   function render() {
@@ -340,12 +340,8 @@
     page.innerHTML = current.name === "home" ? pageHome() : current.name === "calc" ? pageCalc(current.id) : pageNotFound();
     page.hidden = false;
     document.body.classList.add("science-mode");
-    document.querySelectorAll("#workspaceSidebar .workspace-link").forEach(function (link) {
-      if (link.matches('[data-workspace="lab"]')) { link.classList.add("active"); link.setAttribute("aria-current", "page"); }
-      else { link.classList.remove("active"); link.removeAttribute("aria-current"); }
-    });
     var heading = page.querySelector("h1");
-    if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus(); }
+    if (heading) { heading.setAttribute("tabindex", "-1"); page.setAttribute("aria-label", heading.textContent); heading.focus(); }
     document.title = (current.name === "home" ? ui("title") : current.name === "calc" ? t(current.id, "title") : ui("notFoundTitle")) + " · MELORA";
   }
 
@@ -386,9 +382,26 @@
     if (kind === "add-row") {
       var box = document.querySelector('[data-rows="' + action.getAttribute("data-kind") + '"]');
       if (box) box.insertAdjacentHTML("beforeend", '<div class="lab-row" data-row><label class="lab-field"><span>' + esc(ui("name")) + '</span><input data-field="name"></label><label class="lab-field"><span>' + esc(ui("mass")) + '</span><span class="lab-inline"><input data-field="mass" inputmode="decimal">' + unitSelect("unit", "kg") + '</span></label>' + (action.getAttribute("data-kind") === "cost" ? '<label class="lab-field"><span>' + esc(ui("price")) + '</span><input data-field="price" inputmode="decimal"></label>' : "") + '<button type="button" class="lab-row-remove" data-lab-action="remove-row" aria-label="' + esc(ui("remove")) + '">×</button></div>');
+      if (box) {
+        var addForm = document.getElementById("labForm");
+        clearResult();
+        saveDraft(addForm.dataset.calc, collectDraft(addForm.dataset.calc));
+        box.lastElementChild?.querySelector("input")?.focus();
+      }
       return;
     }
-    if (kind === "remove-row") { var row = action.closest("[data-row]"); if (row) row.remove(); return; }
+    if (kind === "remove-row") {
+      var row = action.closest("[data-row]");
+      if (row) {
+        var rowForm = document.getElementById("labForm");
+        var focus = row.nextElementSibling?.querySelector("input") || row.previousElementSibling?.querySelector("input") || rowForm.querySelector('[data-lab-action="add-row"]');
+        row.remove();
+        clearResult();
+        saveDraft(rowForm.dataset.calc, collectDraft(rowForm.dataset.calc));
+        focus?.focus();
+      }
+      return;
+    }
     var formId = document.getElementById("labForm");
     if (!formId) return;
     var calc = formId.getAttribute("data-calc");
@@ -434,7 +447,5 @@
     }
   }
 
-  window.addEventListener("hashchange", function () { if (handles(location.hash)) render(); });
   window.MeloraLab = { data: CATALOG, handles: handles, render: render, route: route };
-  if (handles(location.hash)) render();
 })();

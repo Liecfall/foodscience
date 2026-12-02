@@ -78,17 +78,8 @@
     page.innerHTML = content;
     page.hidden = false;
     document.body.classList.add("science-mode");
-    document.querySelectorAll("#workspaceSidebar .workspace-link").forEach(function (link) {
-      if (link.matches('[data-workspace="science"]')) {
-        link.classList.add("active");
-        link.setAttribute("aria-current", "page");
-      } else {
-        link.classList.remove("active");
-        link.removeAttribute("aria-current");
-      }
-    });
     var heading = page.querySelector("h1");
-    if (heading) { heading.setAttribute("tabindex", "-1"); heading.focus(); }
+    if (heading) { heading.setAttribute("tabindex", "-1"); page.setAttribute("aria-label", heading.textContent); heading.focus(); }
   }
 
   function handles(hash) { return /^#science\/allergens(\/|$)/.test(hash || ""); }
@@ -102,7 +93,5 @@
     var count = document.querySelector(".science-count");
     if (count) count.textContent = tr("Найдено", "Gefunden") + ": " + filtered().length;
   });
-  window.addEventListener("hashchange", function () { if (handles(location.hash)) render(); });
   window.MeloraAllergens = { data: DATA, handles: handles, render: render, filtered: filtered, matches: matches };
-  if (handles(location.hash)) render();
 })();

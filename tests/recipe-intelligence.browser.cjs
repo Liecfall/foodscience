@@ -77,7 +77,14 @@ test("composition separates input and output mass; nutrients show completeness",
     assert.match(composition, /Масса готового блюда/);
     assert.match(composition, /200/);
     assert.match(composition, /150/);
-    await page.locator('[data-ri-tab="nutrients"]').click();
+    await page.locator('[data-ri-tab="composition"]').focus();
+    await page.keyboard.press("ArrowRight");
+    assert.equal(await page.locator('[data-ri-tab="nutrients"]').evaluate(tab => tab === document.activeElement && tab.getAttribute("aria-selected") === "true"), true);
+    await page.keyboard.press("Home");
+    assert.equal(await page.locator('[data-ri-tab="composition"]').evaluate(tab => tab === document.activeElement), true);
+    await page.keyboard.press("ArrowRight");
+    await page.keyboard.press("Enter");
+    assert.equal(await page.locator('[data-ri-tab="nutrients"]').evaluate(tab => tab === document.activeElement), true);
     await page.waitForTimeout(300);
     const nutrients = await page.locator("#dishIntelligence .ri-panel").innerText();
     assert.match(nutrients, /Витамин/);

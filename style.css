@@ -2012,3 +2012,35 @@ body .extended-badge { display: inline-block; margin-top: 6px; padding: 2px 8px;
   body .ne-row { grid-template-columns: 26px minmax(0,1fr) auto; }
   body .ne-source { display: none; }
 }
+
+/* Workspace usability: compact secondary tools and clear current destinations. */
+body .nutrient-explorer { padding: 0 14px; margin-bottom: 12px; }
+body .nutrient-explorer[open] { padding-bottom: 14px; }
+body .ne-summary { min-height: 44px; padding: 10px 0; cursor: pointer; color: var(--green); font-weight: 600; }
+body .ne-summary::marker { color: var(--green); }
+body .ne-pick { display: grid; place-items: center; min-width: 44px; min-height: 44px; cursor: pointer; }
+body .ne-pick input { width: 20px; height: 20px; margin: 0; cursor: pointer; }
+body .ne-row { grid-template-columns: 44px minmax(0,1fr) auto auto; }
+body .ne-field select, body .ne-field input[type="search"], body .ne-check { min-height: 44px; }
+body .ne-field input[type="search"] { max-width: 100%; }
+body .catalog-view-toggle button { min-height: 44px; }
+body .compare-start-hint { padding: 12px 14px; border: 1px solid var(--outline); border-radius: 12px; background: var(--soft); }
+body .mobile-journal-nav [aria-current="page"], body .mobile-more-menu [aria-current="page"] { color: var(--green); background: var(--sage); border-radius: 10px; font-weight: 700; }
+@media (max-width: 700px) {
+  body .ne-row { grid-template-columns: 44px minmax(0,1fr) auto; gap: 6px; padding: 4px; }
+  body .diary-date-tools :is(button,input) { min-height: 44px; }
+}
+/* Keep account, language and collapse controls available on short desktop screens. */
+@media (min-width: 900px) {
+  #workspaceSidebar { gap: var(--space-2); overflow: hidden; }
+  #workspaceSidebar .workspace-brand { flex-shrink: 0; }
+  #workspaceSidebar .workspace-nav { flex: 1 1 auto; min-height: 0; overflow-y: auto; align-content: start; gap: 2px; }
+  #workspaceSidebar .workspace-group { gap: 2px; }
+  #workspaceSidebar .workspace-group + .workspace-group { margin-top: var(--space-1); }
+  #workspaceSidebar .workspace-group-label { margin-top: var(--space-1); }
+  #workspaceSidebar .workspace-sidebar-foot { flex-shrink: 0; margin-block-start: 0; padding-block-start: var(--space-2); }
+}
+@media (min-width: 900px) {
+  #workspaceSidebar :is(.workspace-link, .workspace-collapse) { padding-block: 4px; line-height: 1.35; }
+  #workspaceSidebar .workspace-nav { gap: 1px; }
+}

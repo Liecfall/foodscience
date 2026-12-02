@@ -1,0 +1,180 @@
+"use strict";
+
+const assert = require("node:assert/strict");
+const { test } = require("node:test");
+const fs = require("node:fs/promises");
+const path = require("node:path");
+const { chromium } = require("playwright");
+
+const root = path.resolve(__dirname, "..");
+const origin = "http://melora.test";
+
+async function browse(options, callback) {
+  const browser = await chromium.launch(process.env.CHROMIUM_PATH
+    ? { executablePath: process.env.CHROMIUM_PATH } : { channel: "chrome" });
+  try {
+    const page = await browser.newPage(options);
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    await page.route("**/*", async route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== origin) return route.abort();
+      if (url.pathname === "/supabase-config.js") {
+        return route.fulfill({ contentType: "text/javascript", body: "" });
+      }
+      const file = path.resolve(root, url.pathname === "/" ? "index.html" : "." + url.pathname);
+      if (!file.startsWith(root + path.sep) || !await fs.stat(file).then(value => value.isFile(), () => false)) {
+        return route.fulfill({ status: 404 });
+      }
+      return route.fulfill({ path: file });
+    });
+    await page.goto(origin, { waitUntil: "domcontentloaded" });
+    await callback(page);
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+}
+
+
+const screens = "#home, #overviewPage, #productDetailPage, #diaryPage, #recipesPage, #teaPage, #sciencePage";
+async function assertScreen(page, target) {
+  await page.waitForFunction(id => !document.querySelector(id).hidden, target);
+  assert.deepEqual(await page.locator(screens).evaluateAll(nodes => nodes.filter(node => !node.hidden).map(node => "#" + node.id)), [target]);
+  assert.equal(await page.getByRole("main").count(), 1);
+}
+async function more(page, action) {
+  await page.locator("#mobileMoreBtn").click();
+  await page.locator("#mobileMoreMenu " + action).click();
+  assert.equal(await page.locator("#mobileMoreMenu").isVisible(), false);
+  assert.equal(await page.locator("#mobileMoreBtn").getAttribute("aria-expanded"), "false");
+}
+test("mobile navigation, direct knowledge URLs and history expose only one screen", async () => {
+  await browse({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, async page => {
+    await assertScreen(page, "#overviewPage");
+    await page.locator("#mobileMoreBtn").click();
+    assert.match(await page.locator("#mobileScienceLink").innerText(), /Наука о пище/);
+    await page.locator("#mobileScienceLink").click();
+    await assertScreen(page, "#sciencePage");
+    assert.equal(await page.locator("#mobileMoreMenu").isVisible(), false);
+    assert.equal(await page.locator(".science-destinations a").count(), 4);
+    const category = await page.locator(".science-cat").first().getAttribute("data-science-category");
+    await page.locator(".science-cat").first().click();
+    await page.locator("[data-science-filter-cat]").waitFor();
+    assert.equal(await page.locator("[data-science-filter-cat]").inputValue(), category);
+    await page.goBack();
+    await page.locator(".science-destinations").waitFor();
+    assert.equal(await page.locator("#mobileMoreBtn").getAttribute("aria-current"), "page");
+    assert.equal(await page.locator("#mobileScienceLink").getAttribute("aria-current"), "page");
+    assert.equal(await page.evaluate(() => (document.querySelector("#sciencePage").compareDocumentPosition(document.querySelector("footer")) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0), true);
+    await more(page, '[data-workspace="lab"]');
+    await assertScreen(page, "#sciencePage");
+    assert.equal(await page.evaluate(() => location.hash), "#lab");
+    await page.locator("#mobileCatalogNav").click();
+    await assertScreen(page, "#home");
+    assert.equal(await page.locator("#mobileCatalogNav").getAttribute("aria-current"), "page");
+    await page.goBack();
+    await assertScreen(page, "#sciencePage");
+    assert.equal(await page.evaluate(() => location.hash), "#lab");
+    await page.goForward();
+    await assertScreen(page, "#home");
+    await more(page, '[data-nav="recipes"]');
+    await assertScreen(page, "#recipesPage");
+    await more(page, '[data-workspace="science"]');
+    await assertScreen(page, "#sciencePage");
+    await page.goto(origin + "/#science/allergens");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    await assertScreen(page, "#sciencePage");
+    await more(page, '[data-nav="language"]');
+    assert.match(await page.locator("#sciencePage h1").innerText(), /Allergene/);
+    await more(page, '[data-workspace="lab"]');
+    await assertScreen(page, "#sciencePage");
+    await more(page, '[data-nav="language"]');
+    assert.equal(await page.evaluate(() => document.documentElement.lang), "ru");
+    await page.locator(".mobile-journal-nav [data-open-diary]").click();
+    await assertScreen(page, "#diaryPage");
+    assert.equal(await page.locator(".mobile-journal-nav [data-open-diary]").getAttribute("aria-current"), "page");
+  });
+});
+test("desktop switches freely between science, lab, catalog, recipes and diary", async () => {
+  await browse({ viewport: { width: 1440, height: 900 } }, async page => {
+    for (const [section, screen] of [["science", "#sciencePage"], ["lab", "#sciencePage"], ["recipes", "#recipesPage"], ["science", "#sciencePage"], ["diary", "#diaryPage"], ["lab", "#sciencePage"], ["products", "#home"], ["overview", "#overviewPage"]]) {
+      await page.locator('#workspaceSidebar .workspace-link[data-workspace="' + section + '"]').click();
+      await assertScreen(page, screen);
+      assert.equal(await page.locator('#workspaceSidebar .workspace-link[data-workspace="' + section + '"]').getAttribute("aria-current"), "page");
+      assert.equal(await page.locator("#workspaceSidebar [aria-current=page]").count(), 1);
+    }
+    await page.locator('#workspaceSidebar [data-workspace="compare"]').click();
+    assert.equal(await page.locator("#compareStartHint").isVisible(), true);
+    assert.equal(await page.evaluate(() => document.activeElement.id), "compareStartHint");
+  });
+});
+test("catalog starts with compact explorer, real rows are reachable, bilingual search preserves checkbox focus", async () => {
+  await browse({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, async page => {
+    assert.equal(await page.locator("#products .product").count(), 0, "hidden catalog is not rendered on startup");
+    await page.locator("#mobileCatalogNav").click();
+    await assertScreen(page, "#home");
+    assert.equal(await page.locator("#products .product").count(), 304);
+    assert.equal(await page.locator("#products .product").first().evaluate(node => node.getBoundingClientRect().top < document.querySelector(".mobile-journal-nav").getBoundingClientRect().top), true);
+    assert.equal(await page.locator("#nutrientExplorer").evaluate(node => node.open), false);
+    await page.locator("#nutrientExplorer summary").click();
+    await page.locator("#neSearch").fill("Hähnchen");
+    const toggle = page.locator(".ne-compare-toggle").first();
+    await toggle.waitFor();
+    assert.match(await page.locator(".ne-row").first().innerText(), /Курин/);
+    await toggle.focus();
+    await page.keyboard.press("Space");
+    assert.equal(await page.locator(".ne-compare-toggle").first().evaluate(node => node === document.activeElement && node.checked), true);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  });
+});
+test("closing the nutrition calculator leaves an unsaved recipe draft intact", async () => {
+  await browse({ viewport: { width: 1440, height: 900 } }, async page => {
+    await page.locator('#workspaceSidebar [data-workspace="recipes"]').click();
+    await page.locator("#dishCreateInDiary").click();
+    await page.locator("#dishTitleRu").fill("Несохранённое блюдо");
+    await page.locator('#workspaceSidebar [data-workspace="calculator"]').click();
+    await page.locator("#drawerClose").click();
+    assert.equal(await page.locator("#dishBuilder").isVisible(), true);
+    assert.equal(await page.locator("#dishTitleRu").inputValue(), "Несохранённое блюдо");
+  });
+});
+test("lab row changes invalidate the calculated result and survive reload", async () => {
+  await browse({ viewport: { width: 1440, height: 900 } }, async page => {
+    await page.goto(origin + "/#lab/scaling");
+    await page.locator('[data-lab-action="example"]').click();
+    await page.locator('button[form="labForm"]').click();
+    assert.equal(await page.locator('[data-lab-action="copy"]').isEnabled(), true);
+    const rows = page.locator("#labForm [data-row]");
+    const count = await rows.count();
+    await page.locator('[data-lab-action="add-row"]').click();
+    assert.equal(await rows.count(), count + 1);
+    assert.equal(await page.locator('[data-lab-action="copy"]').isDisabled(), true);
+    assert.equal(await page.locator("#labResult").innerText(), "");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    assert.equal(await rows.count(), count + 1);
+    await rows.last().locator('[data-lab-action="remove-row"]').click();
+    await page.reload({ waitUntil: "domcontentloaded" });
+    assert.equal(await rows.count(), count);
+  });
+});
+
+test("knowledge and catalog layouts fit narrow mobile, tablet and desktop in both languages", async () => {
+  for (const [width, height] of [[320, 740], [390, 844], [820, 1180], [1440, 900]]) {
+    await browse({ viewport: { width, height }, hasTouch: width < 900 }, async page => {
+      for (const language of ["ru", "de"]) {
+        await page.evaluate(lang => localStorage.setItem("foodlab-lang", lang), language);
+        await page.reload({ waitUntil: "domcontentloaded" });
+        for (const hash of ["#science", "#science/allergens", "#science/technology", "#science/technology/compare", "#science/glossary", "#lab", "#lab/scaling", "#catalog"]) {
+          await page.goto(origin + "/" + hash, { waitUntil: "domcontentloaded" });
+          await assertScreen(page, hash === "#catalog" ? "#home" : "#sciencePage");
+          assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, width + " " + language + " " + hash);
+        }
+      }
+      if (width >= 900) {
+        const collapse = await page.locator("#workspaceCollapse").boundingBox();
+        assert.ok(collapse.y + collapse.height <= height, "collapse must be reachable without scrolling sidebar");
+      }
+    });
+  }
+});

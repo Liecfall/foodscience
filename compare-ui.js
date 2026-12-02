@@ -16,10 +16,11 @@ function createComparison({products, nameOf, art, escape, language, calculate}) 
   function compactButton(food) {
     const active = ids.includes(food.id);
     const name = escape(label()+" · "+nameOf(food));
-    return '<button type="button" class="compare-mini" data-compare-id="'+escape(food.id)+'" data-compare-compact aria-label="'+name+'" title="'+escape(label())+'" aria-pressed="'+active+'"><i class="bi bi-columns-gap" aria-hidden="true"></i></button>';
+    return '<button type="button" class="compare-mini" data-compare-id="'+escape(food.id)+'" data-compare-compact aria-label="'+name+'" title="'+escape(label())+'" aria-pressed="'+active+'"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.6"/><rect x="14" y="4" width="7" height="16" rx="1.6"/></svg></button>';
   }
   function refresh() {
     panel.hidden = !ids.length;
+    if (ids.length >= 2) document.querySelector("#compareStartHint").hidden = true;
     openButton.disabled = ids.length < 2;
     openButton.textContent = label();
     panel.querySelector("[data-compare-clear]").textContent = text("Очистить","Auswahl leeren");

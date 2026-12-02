@@ -1,6 +1,4 @@
 /* MELORA Science — mêmes tokens Workspace, accent #244B3C */
-body.science-mode main#home,
-body.science-mode > section#recipesPage { display: none !important; }
 #sciencePage { background: #F7F8F5; color: #202723; min-height: 100vh; padding: 32px 0 64px; }
 .science-wrap { max-width: 1080px; margin: 0 auto; padding: 0 28px; }
 .science-hero { margin-bottom: 28px; }
@@ -82,4 +80,16 @@ body.science-mode .footer { position: static; margin-top: 24px; }
 @media (max-width: 700px) {
   .tech-compare-table th, .tech-compare-table td { min-width: 220px; }
   .tech-home-links { display: block; }
+}
+
+/* The destinations are visible before the long reference directory. */
+.science-destinations { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 8px; margin: 0 0 20px; }
+.science-destinations a { display: flex; align-items: center; justify-content: space-between; gap: 8px; min-height: 44px; padding: 8px 12px; border: 1px solid #DDE3DD; border-radius: 12px; background: #fff; color: #244B3C; font-weight: 600; text-decoration: none; }
+.science-destinations a:hover, a.science-cat:hover { border-color: #244B3C; background: #EEF2ED; }
+a.science-cat { display: block; color: inherit; text-decoration: none; }
+@media (max-width: 700px) {
+  .science-destinations { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .science-destinations a { font-size: .85rem; overflow-wrap: anywhere; }
+  .science-hero { margin-bottom: 12px; }
+  .lab-wrap h1 { font-size: clamp(1.9rem, 5vw, 2.4rem); line-height: 1.15; }
 }
