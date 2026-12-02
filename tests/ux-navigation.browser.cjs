@@ -515,3 +515,60 @@ test("pre-release desktop accessibility and keyboard navigation at 1024 and 1920
     });
   }
 });
+
+
+test("pre-release compact RU/DE mobile header and product tabs remain fully tappable at 320 and 390px", async () => {
+  for (const [width, height] of [[320,740], [390,844]]) {
+    await browse({ viewport: { width, height }, hasTouch: true, isMobile: true, reducedMotion: "reduce" }, async page => {
+      for (const language of ["ru", "de"]) {
+        if (language === "de") await page.locator("#langBtn").tap();
+        assert.equal(await page.evaluate(() => document.documentElement.lang), language);
+        const checkHeader = () => page.locator('body > header .nav').evaluate(nav => {
+          const box = nav.getBoundingClientRect();
+          const children = [...nav.querySelectorAll(':scope > .brand, :scope > .calculator-nav, :scope > .account-btn, :scope > .lang')];
+          const controls = children.map(node => {
+            const r = node.getBoundingClientRect();
+            // Verify real hit testing, not just document.scrollWidth (the app hides overflow).
+            const hit = document.elementFromPoint((r.left + r.right) / 2, (r.top + r.bottom) / 2);
+            return { left: r.left, right: r.right, width: r.width, height: r.height, hittable: node.contains(hit) };
+          });
+          return { left: box.left, right: box.right, controls };
+        });
+        // Both guest account labels are supported; production auth remains stubbed.
+        const header = await checkHeader();
+        assert.equal(header.controls.length, 4);
+        for (const [i, control] of header.controls.entries()) {
+          assert.ok(control.width >= 44 && control.height >= 44, language + " " + width + ": " + JSON.stringify(control));
+          assert.ok(control.left >= header.left - 1 && control.right <= header.right + 1, "header control clipped: " + JSON.stringify(control));
+          assert.ok(control.hittable, "header control not hittable: " + i);
+          if (i) assert.ok(control.left >= header.controls[i-1].right - 1, "overlapping header controls");
+        }
+        const calculator = page.locator('body > header .calculator-nav');
+        assert.match(await calculator.innerText(), language === "de" ? /Nährwerte/ : /КБЖУ/);
+        await calculator.tap();
+        await page.locator("#nutritionDrawer.open").waitFor();
+        await page.locator("#drawerClose").tap();
+        await page.goto(origin + "/#product/chicken");
+        await assertScreen(page, "#productDetailPage");
+        const tablist = page.locator(".product-tabs");
+        const bounds = await tablist.boundingBox();
+        assert.ok(bounds.x >= 0 && bounds.x + bounds.width <= width + 1);
+        const targets = await tablist.locator(".product-tab").evaluateAll(nodes => nodes.map(node => {
+          const r = node.getBoundingClientRect(); return { width: r.width, height: r.height };
+        }));
+        assert.equal(targets.length, 6);
+        for (const target of targets) assert.ok(target.width >= 44 && target.height >= 44, "undersized product tab: " + JSON.stringify(target));
+        await tablist.locator('[data-tab="sources"]').tap();
+        assert.equal(await tablist.locator('[data-tab="sources"]').getAttribute("aria-selected"), "true");
+        assert.equal(await page.locator("#ppanel-sources").isVisible(), true);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), true);
+        if (process.env.MELORA_SCREENSHOTS) {
+          await fs.mkdir(process.env.MELORA_SCREENSHOTS, { recursive: true });
+          await page.screenshot({path: path.join(process.env.MELORA_SCREENSHOTS, "mobile-product-" + language + "-" + width + "x" + height + ".png"), fullPage: false});
+        }
+        await page.goto(origin + "/#home");
+        await assertScreen(page, "#overviewPage");
+      }
+    });
+  }
+});

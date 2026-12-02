@@ -4,7 +4,9 @@ import vm from 'node:vm';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const read = f => fs.readFileSync(path.join(root,f),'utf8');
+// Strip Windows CRLF before locating the generated block markers.
+// Always write canonical LF so repeated regeneration (and mixed line endings) is stable.
+const read = f => fs.readFileSync(path.join(root,f),'utf8').replace(/\r\n/g,'\n');
 const write = (f,s) => fs.writeFileSync(path.join(root,f),s);
 const batch = JSON.parse(read('data/catalog-expansion.json'));
 const allergenNames = {nuts:['орехи','Schalenfrüchte'],soy:['соя','Soja'],sesame:['кунжут','Sesam'],milk:['молоко','Milch'],wheat:['пшеница (глютен)','Weizen (Gluten)'],molluscs:['моллюски','Weichtiere']};
@@ -45,12 +47,15 @@ const foodRows = batch.products.map(r => {
     'Состав и пищевая ценность зависят от обработки. Учитывай состояние продукта, указанное в названии.',
     'Zusammensetzung und Nährwerte hängen von der Verarbeitung ab. Den angegebenen Produktzustand beachten.'];
 });
-let food=read('food-data.js').replace(/\n\/\/ BEGIN REVIEWED EXPANSION[\s\S]*?\/\/ END REVIEWED EXPANSION\n/g,'\n');
+// Match the complete block at line boundaries without consuming the newline
+// before the next marker; this also removes adjacent duplicate blocks.
+const removeReviewedBlocks = src => src.replace(/^ *\/\/ BEGIN REVIEWED EXPANSION\n[\s\S]*?^ *\/\/ END REVIEWED EXPANSION\n/gm,'');
+let food=removeReviewedBlocks(read('food-data.js'));
 const fishIds=['173717','175116','175119','175176','167638','171964','174202','174209','174183','175167','171956','173687','175180'];
 for(const id of fishIds) food=food.replace('"usda-'+id+'","meat"','"usda-'+id+'","fish"');
 food=food.replace('window.MELORALAB_FOODS=foods;', '// BEGIN REVIEWED EXPANSION\nfoods.push(...[\n'+foodRows.map(row=>JSON.stringify(row)).join(',\n')+'\n]);\n// END REVIEWED EXPANSION\nwindow.MELORALAB_FOODS=foods;');
 write('food-data.js',food);
-let images=read('melora-images.js').replace(/\n    \/\/ BEGIN REVIEWED EXPANSION[\s\S]*?\/\/ END REVIEWED EXPANSION\n/g,'\n');
+let images=removeReviewedBlocks(read('melora-images.js'));
 images=images.replace('    "zucchini": "zucchini.svg"', '    // BEGIN REVIEWED EXPANSION\n'+foodRows.map(([id])=>'    '+JSON.stringify(id)+': '+JSON.stringify(id+'.svg')+',').join('\n')+'\n    // END REVIEWED EXPANSION\n    "zucchini": "zucchini.svg"');
 write('melora-images.js',images);
 const header=read('food-nutrients.js').split('window.MELORA_NUTRIENTS =')[0];

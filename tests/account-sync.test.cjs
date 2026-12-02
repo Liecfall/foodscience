@@ -19,9 +19,15 @@ function setup() {
     globalThis.confirm=()=>true;
     globalThis.FOODLAB_SUPABASE_CONFIG={url:"https://mock.example.test",publishableKey:"fake"};
     globalThis.supabase={createClient:()=>clientMock};
-    globalThis.db={diary_entries:[{user_id:'a',entry_id:'one',data:{id:'one',grams:100},updated_at:'r1',deleted_at:null}],favorites:[{user_id:'a',favorite_key:'catalog:apple',source:'catalog',catalog_product_id:'apple',updated_at:'r1',deleted_at:null}],user_notes:[{user_id:'a',content:'old',updated_at:'r1'}],user_settings:[{user_id:'a',goal:1800,updated_at:'r1'}]};
+    globalThis.db={diary_entries:[{user_id:'a',entry_id:'one',data:{id:'one',grams:100},updated_at:'r1',deleted_at:null}],favorites:[{user_id:'a',favorite_key:'catalog:apple',source:'catalog',catalog_product_id:'apple',updated_at:'r1',deleted_at:null}],user_notes:[{user_id:'a',content:'old',updated_at:'r1'}],user_settings:[{user_id:'a',goal:1800,updated_at:'r1'}],user_dishes:[]};
     globalThis.fail=false;globalThis.race=false;globalThis.inflight=false;globalThis.writes=0;
     let revision=1;
+    globalThis.pauseNextRead=false;
+    globalThis.pauseCloudRead=()=>{
+      pauseNextRead=true;
+      globalThis.readStarted=new Promise(resolve=>{globalThis.markReadStarted=resolve});
+      globalThis.readReleased=new Promise(resolve=>{globalThis.releaseRead=resolve});
+    };
     globalThis.authMode="ok";globalThis.signOutCalls=0;
     globalThis.deletions=[];globalThis.deleteError=null;globalThis.delayDelete=null;globalThis.sessionUser="a";
     globalThis.clientMock={auth:{
@@ -46,9 +52,14 @@ function setup() {
           if(race && operation==='update'){db[table][0].updated_at='raced';race=false;}
           let rows=db[table].filter(r=>filters.every(f=>f(r)));
           if(operation==='update'){writes++;rows.forEach(r=>Object.assign(r,payload,{updated_at:'r'+(++revision)}));}
-          if(operation==='insert'){writes++;const pk=table==='diary_entries'?'entry_id':table==='favorites'?'favorite_key':'user_id';if(db[table].some(r=>r.user_id===payload.user_id&&r[pk]===payload[pk]))return Promise.resolve({error:new Error('duplicate'),data:null}).then(resolve,reject);const r={...payload,updated_at:'r'+(++revision)};db[table].push(r);rows=[r];}
+          if(operation==='insert'){writes++;const pk=table==='diary_entries'?'entry_id':table==='favorites'?'favorite_key':table==='user_dishes'?'dish_id':'user_id';if(db[table].some(r=>r.user_id===payload.user_id&&r[pk]===payload[pk]))return Promise.resolve({error:new Error('duplicate'),data:null}).then(resolve,reject);const r={...payload,updated_at:'r'+(++revision)};db[table].push(r);rows=[r];}
           if(inflight&&operation==='update'){inflight=false;MeloralabStore.setItem('foodlab-nutrition-diary-v1',JSON.stringify({version:2,entries:[{id:'one',grams:350}]}));}
-          return Promise.resolve({data:JSON.parse(JSON.stringify(rows.slice(start,end+1))),error:null}).then(resolve,reject);
+          const response={data:JSON.parse(JSON.stringify(rows.slice(start,end+1))),error:null};
+          if(pauseNextRead&&operation==='select'){
+            pauseNextRead=false;markReadStarted();
+            return readReleased.then(()=>response).then(resolve,reject);
+          }
+          return Promise.resolve(response).then(resolve,reject);
         }catch(error){return Promise.reject(error).then(resolve,reject);}
       }};return q;
     }};
@@ -59,8 +70,9 @@ function setup() {
   const marker="  ensureUI();";
   assert.equal(source.split(marker).length,2);
   source=source.replace("  ensureUI();","  // Headless UI.");
+  source=source.replace("  function showAccount() {", "  function showAccount() { if (!$(\"accountContent\")) return;");
   assert.ok(source.includes("  initialize();"));
-  source=source.replace("  initialize();","  globalThis.api={syncNow,clearUserCache,onAuthChange,logout,deleteAccount,exportSnapshot,bind(){client=clientMock;user={id:'a',email:'Owner@example.test'};}};api.bind();");
+  source=source.replace("  initialize();","  globalThis.api={syncNow,clearUserCache,onAuthChange,logout,deleteAccount,exportSnapshot,importGuest,bind(){client=clientMock;user={id:'a',email:'Owner@example.test'};}};api.bind();");
   vm.runInContext(source,context);
   return code=>vm.runInContext(code,context);
 }
@@ -389,4 +401,67 @@ test("a damaged shared allergen store is not exported or erased wholesale", asyn
   assert.equal(await run("api.deleteAccount('УДАЛИТЬ',true)"), true);
   assert.equal(run("MeloralabAccountSync.getState().signedIn"), false);
   assert.equal(run("localStorage.getItem('melora-recipe-allergens-v2')"), "broken other-account data");
+});
+
+
+test("guest import preserves diary, favorite, recipe, note and setting edits while cloud read is delayed", async()=>{
+  const run=setup();
+  run(`localStorage.setItem('melora-dishes-sync-v1','1'); db.user_notes=[]; db.user_settings=[];
+    db.user_dishes=[{user_id:'a',dish_id:'dish:mine',data:{id:'dish:mine',name:'Before'},updated_at:'r1',deleted_at:null}];`);
+  assert.equal(await run("api.syncNow()"), true);
+  run(`localStorage.setItem('foodlab-nutrition-diary-v1',JSON.stringify({version:2,entries:[{id:'one',grams:5},{id:'guest-entry',grams:20}]}));
+    localStorage.setItem('foodlab-favorites-v1',JSON.stringify({version:1,items:[{source:'catalog',id:'banana'}]}));
+    localStorage.setItem('foodlab-dishes-v1',JSON.stringify({version:1,items:[{id:'dish:guest',name:'Guest'}],undo:null}));
+    localStorage.setItem('foodlab-free-notes-v1','guest note');
+    localStorage.setItem('foodlab-diary-settings-v1',JSON.stringify({goal:1800}));
+    pauseCloudRead();`);
+  const pending=run("api.importGuest()");
+  await run("readStarted");
+  run(`MeloralabStore.setItem('foodlab-nutrition-diary-v1',JSON.stringify({version:2,entries:[{id:'one',grams:250},{id:'local-entry',grams:50}]}));
+    MeloralabStore.setItem('foodlab-favorites-v1',JSON.stringify({version:1,items:[{source:'catalog',id:'cherry'}]}));
+    MeloralabStore.setItem('foodlab-dishes-v1',JSON.stringify({version:1,items:[{id:'dish:mine',name:'Edited'},{id:'dish:local',name:'New'}],undo:{item:{id:'dish:undo'}}}));
+    MeloralabStore.setItem('foodlab-free-notes-v1','local note');
+    MeloralabStore.setItem('foodlab-diary-settings-v1',JSON.stringify({goal:2200}));
+    releaseRead();`);
+  await pending;
+  const local=JSON.parse(run("JSON.stringify(api.exportSnapshot('a'))"));
+  assert.deepEqual(Object.fromEntries(local.diary.map(x=>[x.id,x.grams])),{one:250,'local-entry':50,'guest-entry':20});
+  assert.deepEqual(local.favorites.map(x=>x.id).sort(),['banana','cherry']);
+  assert.deepEqual(Object.fromEntries(local.dishes.items.map(x=>[x.id,x.name])),{'dish:mine':'Edited','dish:local':'New','dish:guest':'Guest'});
+  assert.equal(local.dishes.undo.item.id,'dish:undo');
+  assert.equal(local.notes,'local note');
+  assert.equal(local.settings.goal,2200);
+  assert.equal(run("db.diary_entries.find(x=>x.entry_id==='one').data.grams"),250);
+  assert.equal(run("db.diary_entries.find(x=>x.entry_id==='guest-entry').data.grams"),20);
+  assert.equal(run("JSON.parse(localStorage.getItem('foodlab-nutrition-diary-v1')).entries[0].grams"),5);
+  assert.equal(run("localStorage.getItem('foodlab-free-notes-v1')"),'guest note');
+});
+
+test("guest import interrupted by account switch never writes into the new account", async()=>{
+  const run=setup();
+  assert.equal(await run("api.syncNow()"),true);
+  run(`localStorage.setItem('foodlab-nutrition-diary-v1',JSON.stringify({version:2,entries:[{id:'guest-entry',grams:20}]})); pauseCloudRead();`);
+  const pending=run("api.importGuest()");
+  await run("readStarted");
+  await run("api.onAuthChange({id:'b'})");
+  run("releaseRead()");
+  await pending;
+  assert.equal(run("MeloralabAccountSync.getState().scope"),'b');
+  assert.equal(run("JSON.parse(MeloralabStore.getItem('foodlab-nutrition-diary-v1')).entries.length"),0);
+  assert.equal(run("db.diary_entries.some(x=>x.entry_id==='guest-entry')"),false);
+  assert.equal(run("JSON.parse(localStorage.getItem('foodlab-nutrition-diary-v1')).entries[0].id"),'guest-entry');
+});
+
+test("guest import retains cloud recipes if the account's local recipe cache is absent", async()=>{
+  const run=setup();
+  run(`localStorage.setItem('melora-dishes-sync-v1','1');
+    db.user_dishes=[{user_id:'a',dish_id:'dish:cloud',data:{id:'dish:cloud',name:'Existing'},updated_at:'r1',deleted_at:null}];`);
+  assert.equal(await run("api.syncNow()"),true);
+  run(`localStorage.removeItem('foodlab-user:a:foodlab-dishes-v1');
+    localStorage.setItem('foodlab-dishes-v1',JSON.stringify({version:1,items:[{id:'dish:guest',name:'Imported'}],undo:null}));`);
+  await run("api.importGuest()");
+  const data=JSON.parse(run("JSON.stringify(api.exportSnapshot('a'))"));
+  assert.deepEqual(data.dishes.items.map(x=>x.id).sort(),['dish:cloud','dish:guest']);
+  assert.equal(run("db.user_dishes.find(x=>x.dish_id==='dish:cloud').deleted_at"),null);
+  assert.equal(run("db.user_dishes.find(x=>x.dish_id==='dish:guest').data.name"),'Imported');
 });

@@ -97,3 +97,61 @@ test('new allergen flags describe Annex II groups, not unknown traces',()=>{
     assert.match(byId.get(p.id)[12],/Kennzeichnung des konkreten Produkts prüfen/);
   }
 });
+
+function withCrLfGeneratedCatalog(runTest) {
+  const os=require('node:os');
+  const {execFileSync}=require('node:child_process');
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'melora-catalog-crlf-'));
+  const generated=['food-data.js','food-nutrients.js','melora-images.js'];
+  const sources=['scripts/expand-catalog.mjs','data/catalog-expansion.json',...generated];
+  const normalized=src=>src.replace(/\r\n/g,'\n');
+  const crlf=src=>normalized(src).replace(/\n/g,'\r\n');
+  const baseline=Object.fromEntries(generated.map(file=>[file,normalized(fs.readFileSync(path.join(root,file),'utf8'))]));
+  try {
+    for (const file of sources) {
+      const target=path.join(tmp,file);
+      fs.mkdirSync(path.dirname(target),{recursive:true});
+      fs.writeFileSync(target,crlf(fs.readFileSync(path.join(root,file),'utf8')));
+    }
+    function runGenerator(run,{rewriteCrLf=true}={}) {
+      // Git's core.autocrlf or a Windows editor can rewrite generated files before a rerun.
+      if (rewriteCrLf) for (const file of generated) {
+        const target=path.join(tmp,file);
+        fs.writeFileSync(target,crlf(fs.readFileSync(target,'utf8')));
+      }
+      execFileSync(process.execPath,[path.join(tmp,'scripts/expand-catalog.mjs')],{cwd:tmp});
+      const current={window:{}};
+      for (const file of generated) vm.runInNewContext(fs.readFileSync(path.join(tmp,file),'utf8'),current);
+      const catalog=current.window.MELORALAB_FOODS;
+      assert.equal(catalog.length,352,`run ${run}: product count`);
+      assert.equal(new Set(catalog.map(row=>row[0])).size,352,`run ${run}: distinct IDs`);
+      assert.equal(Object.keys(current.window.MELORA_NUTRIENTS).length,151,`run ${run}: enriched count`);
+      for(const file of generated) assert.equal(fs.readFileSync(path.join(tmp,file),'utf8'),baseline[file],`run ${run}: ${file} is byte-identical to canonical baseline`);
+    }
+    runTest({tmp,baseline,crlf,runGenerator});
+  } finally {
+    fs.rmSync(tmp,{recursive:true,force:true});
+  }
+}
+
+test('catalog generator remains idempotent on CRLF checkout and repeated Windows reruns',()=>{
+  withCrLfGeneratedCatalog(({runGenerator})=>{
+    runGenerator(1);
+    runGenerator(2);
+  });
+});
+
+test('catalog generator repairs adjacent duplicated expansion blocks left by previous Windows reruns',()=>{
+  withCrLfGeneratedCatalog(({tmp,baseline,crlf,runGenerator})=>{
+    for(const file of ['food-data.js','melora-images.js']) {
+      const block=/^ *\/\/ BEGIN REVIEWED EXPANSION\n[\s\S]*?^ *\/\/ END REVIEWED EXPANSION\n/gm;
+      // Old generator could append another complete generated block immediately after the CRLF one.
+      const broken=baseline[file].replace(block,match=>crlf(match)+match+crlf(match));
+      assert.notEqual(broken,baseline[file]);
+      // Also emulate a generated LF block alongside CRLF source content.
+      fs.writeFileSync(path.join(tmp,file),broken);
+    }
+    runGenerator('repair',{rewriteCrLf:false});
+    runGenerator('after repair');
+  });
+});

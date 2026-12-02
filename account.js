@@ -870,18 +870,24 @@
     busy=true; const id=user.id, token=epoch, button=$("confirmImport"); if(button)button.disabled=true;
     try {
       if(syncTask)await syncTask;
-      guard(id,token); const g=guestSnapshot(), local=readValues(id), remote=await fetchCloud(id,token); guard(id,token);
+      guard(id,token);
+      const g=guestSnapshot(), remote=await fetchCloud(id,token);
+      guard(id,token);
+      // Cloud reads may be delayed while this account is edited locally.
+      // Read the latest local values only after the request and account guard.
+      const local=readValues(id);
       for(const name of ["diary","favorites"]){
         const rows=local[name]||remote.values[name]||[], known=new Set([...rows,...(remote.values[name]||[])].map(x=>x.id));
         const extra=g[name].filter(x=>!known.has(x.id));
         if(extra.length) window.MeloralabStore.setItem(keys[name],JSON.stringify(name==="diary"?{version:2,entries:[...rows,...extra]}:{version:1,items:[...rows,...extra]}));
       }
       if (dishesEnabled() && g.dishes.length) {
-        const known = new Set([...(local.dishes||[]), ...(remote.values.dishes||[])].map(x=>x.id));
+        const rows = local.dishes || remote.values.dishes || [];
+        const known = new Set([...rows, ...(remote.values.dishes||[])].map(x=>x.id));
         const extra = g.dishes.filter(x=>!known.has(x.id));
         if (extra.length) {
           const current = window.MeloraDishSync.parse(localStorage.getItem(prefix(id)+dishesKey));
-          window.MeloralabStore.setItem(dishesKey, window.MeloraDishSync.serialize([...(local.dishes||[]), ...extra], current.undo));
+          window.MeloralabStore.setItem(dishesKey, window.MeloraDishSync.serialize([...rows, ...extra], current.undo));
         }
       }
       if (!Object.prototype.hasOwnProperty.call(local,"notes") && !Object.prototype.hasOwnProperty.call(remote.values,"notes") && g.notes) window.MeloralabStore.setItem(keys.notes,g.notes);
