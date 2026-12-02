@@ -178,3 +178,87 @@ test("knowledge and catalog layouts fit narrow mobile, tablet and desktop in bot
     });
   }
 });
+
+test("compact catalog filters remain accessible and preserve the current view at narrow and desktop sizes", async () => {
+  for (const width of [320, 390, 820, 1440]) {
+    await browse({ viewport: { width, height: 900 } }, async page => {
+      await page.goto(origin + "/#catalog");
+      const details = page.locator("#catalogOptions");
+      const summary = details.locator("summary");
+      assert.equal(await details.evaluate(node => node.open), false);
+      assert.equal(await page.locator("#search").isVisible(), true);
+      assert.equal(await page.locator("#favoritesToggle").isVisible(), true);
+      assert.equal(await page.locator("#catalogSort").isVisible(), false);
+      assert.ok((await summary.boundingBox()).height >= 44);
+      await summary.focus();
+      await page.keyboard.press("Space");
+      assert.equal(await details.evaluate(node => node.open), true);
+      assert.equal(await page.locator("#categoryGrid").evaluate(node => node.scrollWidth <= node.clientWidth + 1), true);
+      await page.locator('#categoryGrid [data-jump="meat"]').click();
+      await page.locator("#catalogSort").selectOption("name");
+      await page.locator("#catalogViewTable").click();
+      await summary.click();
+      assert.equal(await page.locator("#productsTableWrap").isVisible(), true);
+      assert.equal(await page.locator("#catalogCategoryToken").isVisible(), true);
+      assert.match(await page.locator("#catalogOptionsStatus").innerText(), /По названию.*Таблица/);
+      await page.locator("#catalogCategoryToken").click();
+      assert.equal(await summary.evaluate(node => document.activeElement === node), true);
+      assert.equal(await page.locator("#catalogCategoryToken").isVisible(), false);
+      await summary.click();
+      assert.equal(await page.locator("#catalogSort").inputValue(), "name");
+      assert.equal(await page.locator("#catalogViewTable").getAttribute("aria-pressed"), "true");
+      await page.locator(width < 900 ? "#langBtn" : '#workspaceSidebar [data-workspace="language"]').click();
+      assert.match(await summary.innerText(), /Filter & Ansicht/);
+      assert.equal(await details.evaluate(node => node.open), true);
+      assert.match(await page.locator("#catalogOptionsStatus").innerText(), /Nach Name.*Tabelle/);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    });
+  }
+});
+test("dashboard search submits with a button and starts a fresh global search", async () => {
+  await browse({ viewport: { width: 390, height: 844 } }, async page => {
+    await page.goto(origin + "/#catalog");
+    await page.locator("#catalogOptions summary").click();
+    await page.locator('#categoryGrid [data-jump="meat"]').click();
+    await page.locator("#favoritesToggle").click();
+    await page.locator('.mobile-journal-nav [data-nav="overview"]').click();
+    assert.equal(await page.locator("#overviewHistory").isVisible(), false);
+    await page.locator("#overviewSearch").fill("Lachs");
+    await page.locator("#overviewSearchForm button[type=submit]").click();
+    await assertScreen(page, "#home");
+    assert.equal(await page.locator("#search").inputValue(), "Lachs");
+    assert.equal(await page.locator("#favoritesToggle").getAttribute("aria-pressed"), "false");
+    assert.equal(await page.locator("#catalogAllCategories").getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator("#catalogOptions").evaluate(node => node.open), false);
+    assert.ok(await page.locator('#products [data-id="salmon"]').count() > 0);
+    await page.locator('#products [data-id="salmon"] [data-open-product]').click();
+    await page.locator("[data-modal-details]").click();
+    await assertScreen(page, "#productDetailPage");
+    await page.locator('.mobile-journal-nav [data-nav="overview"]').click();
+    assert.equal(await page.locator("#overviewHistory").isVisible(), true);
+    await page.locator("#overviewClearRecent").click();
+    assert.equal(await page.locator("#overviewHistory").isVisible(), false);
+    assert.equal(await page.evaluate(() => document.activeElement.id), "overviewSearch");
+  });
+});
+test("recipe import and export are secondary actions, with create always available", async () => {
+  await browse({ viewport: { width: 320, height: 780 } }, async page => {
+    await page.goto(origin + "/#recipes");
+    const files = page.locator("#dishFiles");
+    assert.equal(await files.evaluate(node => node.open), false);
+    assert.equal(await page.locator("#dishCreateInDiary").isVisible(), true);
+    assert.equal(await page.locator("#dishImport").isVisible(), false);
+    await files.locator("summary").click();
+    assert.equal(await page.locator("#dishImport").isVisible(), true);
+    assert.equal(await page.locator("#dishExport").isDisabled(), true);
+    await page.locator("#langBtn").click();
+    assert.match(await files.locator("summary").innerText(), /Import \/ Export/);
+    const chooser = page.waitForEvent("filechooser");
+    await page.locator("#dishImport").click();
+    await (await chooser).setFiles([]);
+    await files.locator("summary").click();
+    await page.locator("#dishCreateInDiary").click();
+    assert.equal(await page.locator("#dishBuilder").isVisible(), true);
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+  });
+});
