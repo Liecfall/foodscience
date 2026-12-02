@@ -123,7 +123,9 @@ test("search finds a product outside the top-12", async () => {
     await page.waitForTimeout(300);
     const rows = await page.locator("#neRanking .ne-row").count();
     assert.ok(rows >= 1, "search result expected");
-    assert.match(await page.locator("#neRanking .ne-row").first().innerText(), /Курин/);
+    // New chicken-liver and other chicken entries may legitimately rank above breast.
+    for (const name of await page.locator("#neRanking .ne-name").allTextContents()) assert.match(name, /курин/i);
+    assert.ok(await page.locator('#neRanking .ne-row[data-id="chicken"]').count(), "original product is still returned outside the initial ranking");
     await page.locator(".ne-compare-toggle").first().check();
     assert.equal(await page.locator(".ne-compare-toggle:checked").count(), 1);
   });
