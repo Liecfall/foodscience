@@ -43,3 +43,10 @@ See [security audit](pre-release-security-audit.md). Fixed account deletion of a
 [Run 64 WebKit](https://github.com/Liecfall/foodscience/actions/runs/46949408539/job/143706250458) checked the PR merge of recovered head `f3c889c4abe2d374151da67c7f4a25cd42355168` into unchanged `main` `3532cae7915f516370f70f01993774972100e4c1`. All **5/5** selected smoke tests passed, including RU/DE mobile header hit-testing and tabs at 320/390px. This is WebKit emulation, not real Apple hardware. Final full suite and diagnostics remain gated on the latest corrected test revision.
 
 Run 64 Chromium completed with 259/259 unit and 95/96 browser tests; only the previously identified ambiguous Explorer selector failed. The new mobile header/tab hit-test passed in both engines. Manual review of the 19 CI screenshot files (artifact [mobile-catalog-screenshots](https://github.com/Liecfall/foodscience/actions/runs/46949408539/artifacts/15643197154)) confirmed the restored 320/390px upper header. One remaining narrow-screen visual defect was evident: the bottom German calculator label wrapped its final letter. It now uses the short label `Rechner` with full accessible name `Nährwertrechner`; the existing touch test verifies a single rendered line and the localized accessible name. This is a focused additional visual correction, not a redesign. Fresh CI is still the release gate.
+
+### Final recorded CI and follow-up
+Run [70](https://github.com/Liecfall/foodscience/actions/runs/46950886871)
+checked the merge of `f9e99a60d8c2e7b6588c478bbc20d8d3f4c37901` into
+unchanged main and passed 259/259 unit, 96/96 Chromium, 5/5 WebKit.
+The subsequent [staging release-gate report](melora-staging-release-gates.md)
+records live database verification and remaining release blockers.
