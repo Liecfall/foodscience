@@ -1844,8 +1844,8 @@
   {
     "id": "usda-169246",
     "cat": "fruit",
-    "ru": "Лук-порей сырой",
-    "de": "Lauch, roh"
+    "ru": "Лук-порей сырой (луковица и нижняя часть листьев)",
+    "de": "Lauch, roh (Zwiebel und unterer Blattteil)"
   },
   {
     "id": "usda-172232",
@@ -1933,27 +1933,27 @@
   },
   {
     "id": "usda-173469",
-    "cat": "other",
+    "cat": "oils",
     "ru": "Уксус яблочный",
     "de": "Apfelessig"
   },
   {
     "id": "usda-172241",
-    "cat": "other",
+    "cat": "oils",
     "ru": "Уксус бальзамический",
     "de": "Balsamicoessig"
   },
   {
     "id": "usda-168588",
     "cat": "legumes",
-    "ru": "Миндальная паста без соли",
-    "de": "Mandelmus, ohne Salz"
+    "ru": "Миндальная паста без добавления соли",
+    "de": "Mandelmus, ohne Salzzusatz"
   },
   {
     "id": "usda-170163",
     "cat": "legumes",
-    "ru": "Паста из кешью без соли",
-    "de": "Cashewmus, ohne Salz"
+    "ru": "Паста из кешью без добавления соли",
+    "de": "Cashewmus, ohne Salzzusatz"
   },
   {
     "id": "usda-170581",
@@ -1964,8 +1964,8 @@
   {
     "id": "usda-170569",
     "cat": "legumes",
-    "ru": "Бразильские орехи сушёные",
-    "de": "Paranüsse, getrocknet"
+    "ru": "Бразильские орехи сушёные, небланшированные",
+    "de": "Paranüsse, getrocknet, unblanchiert"
   },
   {
     "id": "usda-170182",
@@ -1994,8 +1994,8 @@
   {
     "id": "usda-173801",
     "cat": "legumes",
-    "ru": "Нут консервированный, промытый",
-    "de": "Kichererbsen aus der Dose, abgespült"
+    "ru": "Нут консервированный, без жидкости, промытый",
+    "de": "Kichererbsen aus der Dose, abgetropft und abgespült"
   },
   {
     "id": "usda-174284",
@@ -2042,8 +2042,8 @@
   {
     "id": "usda-168910",
     "cat": "grain",
-    "ru": "Макароны цельнозерновые варёные",
-    "de": "Vollkornnudeln, gekocht"
+    "ru": "Макароны цельнозерновые пшеничные варёные",
+    "de": "Weizenvollkornnudeln, gekocht"
   },
   {
     "id": "usda-168914",
@@ -2066,14 +2066,14 @@
   {
     "id": "usda-172376",
     "cat": "meat",
-    "ru": "Голень куриная запечённая без кожи",
+    "ru": "Мясо куриной голени запечённое (без кожи и костей)",
     "de": "Hähnchenunterkeule, gebraten, nur Fleisch"
   },
   {
     "id": "usda-171975",
     "cat": "fish",
-    "ru": "Моллюски (венерки), варёные",
-    "de": "Venusmuscheln, gegart"
+    "ru": "Двустворчатые моллюски (клемы), варёные, смешанные виды",
+    "de": "Clams (Muscheln, gemischte Arten), feucht gegart"
   },
   {
     "id": "usda-167742",
@@ -2084,14 +2084,14 @@
   {
     "id": "usda-175171",
     "cat": "fish",
-    "ru": "Устрицы восточные, приготовленные сухим жаром",
-    "de": "Amerikanische Austern, trocken gegart"
+    "ru": "Устрицы восточные дикие, приготовленные сухим жаром",
+    "de": "Amerikanische Austern, wild, trocken gegart"
   },
   {
     "id": "usda-169094",
     "cat": "fruit",
-    "ru": "Оливки чёрные консервированные",
-    "de": "Schwarze Oliven aus der Dose"
+    "ru": "Оливки зрелые консервированные",
+    "de": "Reife Oliven aus der Dose"
   },
   {
     "id": "usda-170173",
@@ -2101,14 +2101,14 @@
   },
   {
     "id": "usda-174277",
-    "cat": "other",
+    "cat": "oils",
     "ru": "Соевый соус из сои и пшеницы",
     "de": "Sojasauce aus Soja und Weizen"
   },
   {
     "id": "usda-170545",
     "cat": "drinks",
-    "ru": "Томатный сок без добавленной соли",
-    "de": "Tomatensaft, ohne Salzzusatz"
+    "ru": "Томатный сок без добавленной соли, консервированный",
+    "de": "Tomatensaft, ohne Salzzusatz, aus der Dose"
   }
 ]

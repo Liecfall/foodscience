@@ -182,12 +182,14 @@
   }
 
   function refresh(ctx) {
+    var contextChanged = !ctx || ctx !== state.ctx;
     if (ctx) state.ctx = ctx;
     var current = state.ctx;
     if (!current) return;
     var text = labels(current.lang);
-    var shell = ensureShell();
-    if (!shell) return;
+    var existing = document.getElementById("nutrientExplorer");
+    var shell = existing || ensureShell();
+    if (!shell || (existing && !contextChanged)) return;
     shell.querySelector("#nutrientExplorerTitle").textContent = text.title;
     // No ranking, options or comparison DOM work when the disclosure is collapsed.
     if (!shell.open) return;

@@ -54,6 +54,7 @@ function setup() {
     }};
   `,context);
   vm.runInContext(fs.readFileSync(path.join(__dirname,"..","sync-engine.js"),"utf8"),context);
+  vm.runInContext(fs.readFileSync(path.join(__dirname,"..","dish-sync.js"),"utf8"),context);
   let source=fs.readFileSync(path.join(__dirname,"..","account.js"),"utf8");
   const marker="  ensureUI();";
   assert.equal(source.split(marker).length,2);
@@ -265,10 +266,12 @@ test("deletion failure retains the signed-in account and local copy", async () =
 
 test("successful deletion logs out without clearing the browser copy by default", async () => {
   const run = setup();
-  run("document.documentElement.lang='de'; MeloralabStore.setItem('foodlab-free-notes-v1','keep')");
+  run(`document.documentElement.lang='de'; MeloralabStore.setItem('foodlab-free-notes-v1','keep');
+    localStorage.setItem("melora-recipe-allergens-v2", JSON.stringify({"a|dish:example":{milk:"contains"}}));`);
   assert.equal(await run("api.deleteAccount('löschen')"), true);
   assert.equal(run("MeloralabAccountSync.getState().signedIn"), false);
   assert.equal(run("localStorage.getItem('foodlab-user:a:foodlab-free-notes-v1')"), "keep");
+  assert.equal(run("JSON.parse(localStorage.getItem('melora-recipe-allergens-v2'))['a|dish:example'].milk"), "contains");
   assert.equal(run("signOutCalls"), 0);
 });
 
@@ -320,6 +323,28 @@ test("a local deletion and another device's edit remain an explicit conflict", a
   assert.equal(run("MeloralabAccountSync.getState().conflicts[0].remote.grams"), 250);
 });
 
+test("confirmed account deletion clears only its recipe metadata and allergen marks, even when sync is disabled", async () => {
+  const run = setup();
+  run(`for (const scope of ["a", "b", "guest"]) {
+    MeloraDishSync.markRestore(localStorage, scope, "dish:example", "rev1");
+    MeloraDishSync.recordRevisions(localStorage, scope, [{dish_id:"dish:example",updated_at:"rev1"}]);
+  }
+  localStorage.setItem("melora-recipe-allergens-v2", JSON.stringify({
+    "a|dish:example": {milk:"contains"}, "a|draft:example": {eggs:"cross"},
+    "b|dish:example": {milk:"cross"}, "guest|dish:example": {eggs:"contains"},
+    "aa|dish:example": {nuts:"contains"}
+  }));`);
+  assert.equal(await run("api.deleteAccount('УДАЛИТЬ',true)"), true);
+  for (const key of ["melora-dish-restores-v1", "melora-dish-revisions-v1"]) {
+    assert.equal(run(`localStorage.getItem('${key}:a')`), null);
+    for (const scope of ["b", "guest"]) assert.notEqual(run(`localStorage.getItem('${key}:${scope}')`), null);
+  }
+  assert.deepEqual(JSON.parse(run("localStorage.getItem('melora-recipe-allergens-v2')")), {
+    "b|dish:example": {milk:"cross"}, "guest|dish:example": {eggs:"contains"},
+    "aa|dish:example": {nuts:"contains"}
+  });
+});
+
 test("corrupt local dishes cannot block exporting the synchronized account data", async () => {
   const run = setup();
   assert.equal(await run("api.syncNow()"), true);
@@ -328,4 +353,40 @@ test("corrupt local dishes cannot block exporting the synchronized account data"
   assert.equal(snapshot.dishesRaw, "partial JSON");
   assert.equal(snapshot.diary[0].id, "one");
   assert.equal(snapshot.syncBase.diary[0].id, "one");
+});
+
+test("corrupt local dishes do not block recovery export with recipe sync enabled", async () => {
+  const run = setup();
+  assert.equal(await run("api.syncNow()"), true);
+  run("localStorage.setItem('melora-dishes-sync-v1','1'); MeloralabStore.setItem('foodlab-dishes-v1','partial JSON')");
+  const snapshot = run("api.exportSnapshot('a')");
+  assert.equal(snapshot.dishesRaw, "partial JSON");
+  assert.equal(snapshot.diary[0].id, "one");
+  assert.equal(snapshot.syncBase.diary[0].id, "one");
+});
+
+test("account export includes only the selected account's allergen marks", async () => {
+  const run = setup();
+  await run("api.syncNow()");
+  run(`localStorage.setItem("melora-recipe-allergens-v2", JSON.stringify({
+    "a|dish:example": {milk:"contains"}, "a|draft:example": {eggs:"cross"},
+    "aa|dish:example": {nuts:"contains"}, "b|dish:example": {milk:"cross"},
+    "guest|dish:example": {eggs:"contains"}
+  }));`);
+  const data = JSON.parse(run("JSON.stringify(api.exportSnapshot('a'))"));
+  assert.deepEqual(data.recipeAllergens, {"dish:example":{milk:"contains"},"draft:example":{eggs:"cross"}});
+});
+
+
+test("a damaged shared allergen store is not exported or erased wholesale", async () => {
+  const run = setup();
+  await run("api.syncNow()");
+  run(`localStorage.setItem("melora-recipe-allergens-v2", "broken other-account data");`);
+  const data = JSON.parse(run("JSON.stringify(api.exportSnapshot('a'))"));
+  assert.equal(data.recipeAllergensUnavailable, true);
+  assert.equal(data.recipeAllergens, undefined);
+  assert.doesNotMatch(JSON.stringify(data), /other-account data/);
+  assert.equal(await run("api.deleteAccount('УДАЛИТЬ',true)"), true);
+  assert.equal(run("MeloralabAccountSync.getState().signedIn"), false);
+  assert.equal(run("localStorage.getItem('melora-recipe-allergens-v2')"), "broken other-account data");
 });

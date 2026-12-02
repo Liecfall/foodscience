@@ -87,3 +87,23 @@ test("normalizes bilingual words and ranks names, categories and descriptions", 
   assert.deepEqual(query("зеленый"),["tea"]);
   assert.deepEqual(query("чай сыр"),[]);
 });
+
+test("cached text stays correct across data edits, changing labels and replacement records", () => {
+  const product = { id: "sample", ru: "Сыр", de: "Käse", cat: "dairy", descDe: "Eiweiß", descRu: "Белок" };
+  const source = [product];
+  const search = (query, categoryLabels = { dairy: "Молочные" }) => ids({ query, sortMode: "all", categoryLabels }, source);
+  assert.deepEqual(search("сыр eiweiss"), ["sample"]);
+  assert.deepEqual(search("сыр eiweiss"), ["sample"]); // warm index
+  assert.deepEqual(search("молочные"), ["sample"]);
+  assert.deepEqual(search("молочные", { dairy: "Новая категория" }), []);
+  assert.deepEqual(search("новая", { dairy: "Новая категория" }), ["sample"]);
+  product.ru = "Творог";
+  product.descDe = "Calcium";
+  assert.deepEqual(search("сыр eiweiss"), []);
+  assert.deepEqual(search("творог calcium"), ["sample"]);
+  product.cat = "other";
+  assert.deepEqual(search("молочные"), []);
+  source[0] = { ...product, de: "Quark", descRu: "Свежий" };
+  assert.deepEqual(search("kase"), []);
+  assert.deepEqual(search("quark свежий"), ["sample"]);
+});

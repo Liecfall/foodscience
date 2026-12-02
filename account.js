@@ -14,6 +14,7 @@
   const keys = { diary: "foodlab-nutrition-diary-v1", favorites: "foodlab-favorites-v1", notes: "foodlab-free-notes-v1", settings: "foodlab-diary-settings-v1" };
   const undoKey = "foodlab-diary-undo-v1";
   const dishesKey = "foodlab-dishes-v1";
+  const recipeAllergensKey = "melora-recipe-allergens-v2"; // recipe-intelligence-ui.js
   const dishesEnabled = () => { try { return window.MeloraDishSync?.enabled(localStorage) === true; } catch { return false; } };
   let dishesAvailable = false, dishesChecked = false, deletingAccount = false;
   const activeNames = () => [...Object.keys(keys), ...(dishesEnabled() ? ["dishes"] : [])];
@@ -311,7 +312,7 @@
   }
 
   function validGoal(value) { return value === null || typeof value === "number" && Number.isFinite(value) && value > 0 && value <= 100000; }
-  function readValues(id) {
+  function readValues(id, includeDishes = dishesEnabled()) {
     const out = {};
     for (const [name,key] of Object.entries(keys)) {
       const raw = localStorage.getItem(prefix(id)+key); if (raw === null) continue;
@@ -324,7 +325,7 @@
       if (name === "favorites" && rows.some(x => x?.source !== "catalog")) throw new Error("Invalid favorite source");
       window.MeloralabSync.planCollection({base:[],local:rows,remote:[]}); out[name] = rows;
     }
-    if (dishesEnabled()) {
+    if (includeDishes) {
       const raw = localStorage.getItem(prefix(id) + dishesKey);
       if (raw !== null) {
         const parsed = window.MeloraDishSync.parse(raw);
@@ -702,6 +703,29 @@
     }
   }
   window.MeloralabAccountSync = {getState,resolveConflict,isDiaryDeletionConfirmed};
+  function readAllergenMarks() {
+    const all = JSON.parse(localStorage.getItem(recipeAllergensKey) || "{}");
+    if (!all || typeof all !== "object" || Array.isArray(all)) throw new Error("Invalid allergen marks");
+    return all;
+  }
+  function clearRecipeAllergens(id) {
+    const all = readAllergenMarks();
+    const accountKeys = Object.keys(all).filter(key => key.startsWith(id + "|"));
+    if (!accountKeys.length) return;
+    for (const key of accountKeys) delete all[key];
+    if (Object.keys(all).length) localStorage.setItem(recipeAllergensKey, JSON.stringify(all));
+    else localStorage.removeItem(recipeAllergensKey);
+  }
+  function exportRecipeAllergens(id) {
+    const scope = id + "|";
+    try {
+      return {recipeAllergens: Object.fromEntries(Object.entries(readAllergenMarks())
+        .filter(([key]) => key.startsWith(scope)).map(([key, value]) => [key.slice(scope.length), value]))};
+    } catch {
+      // A damaged shared store cannot be exported without risking disclosure of other accounts.
+      return {recipeAllergensUnavailable: true};
+    }
+  }
   function clearUserCache(id, confirmed, includeDishes = false, allowUnsynced = false) {
     if (!confirmed) return false;
     const scope = prefix(id);
@@ -712,6 +736,13 @@
         if (!key?.startsWith(scope)) continue;
         if (keepDishes && key === scope + dishesKey) continue;
         localStorage.removeItem(key);
+      }
+      // These recipe-sync metadata keys are independently scoped in dish-sync.js.
+      // Remove only this account’s keys; keep metadata when retaining its recipes.
+      if (!keepDishes) {
+        localStorage.removeItem("melora-dish-restores-v1:" + id);
+        localStorage.removeItem("melora-dish-revisions-v1:" + id);
+        clearRecipeAllergens(id);
       }
       return true;
     }
@@ -868,10 +899,11 @@
       catch { dishes = { dishesRaw: rawDishes }; }
     }
     return {
-      version: 1, exportedAt: new Date().toISOString(), ...readValues(id),
+      // Recipes have their own recovery-friendly export above, even with sync enabled.
+      version: 1, exportedAt: new Date().toISOString(), ...readValues(id, false),
       syncBase: readBase(id),
       conflicts: JSON.parse(localStorage.getItem(conflictKey(id)) || "null"),
-      ...dishes
+      ...dishes, ...exportRecipeAllergens(id)
     };
   }
   function exportData() {

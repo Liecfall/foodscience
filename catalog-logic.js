@@ -36,23 +36,44 @@
   const { normalize } = typeof module === "object" && module.exports
     ? require("./text-search.js") : root.MeloralabTextSearch;
 
+  // Stable catalog records are reused on each keystroke. Keep normalized fields
+  // per record, and invalidate them if any searchable value is edited in place.
+  const searchFields = new WeakMap();
+  function fieldsFor(product) {
+    const { ru, de, descRu, descDe } = product;
+    const cached = searchFields.get(product);
+    if (cached && cached.ru === ru && cached.de === de &&
+        cached.descRu === descRu && cached.descDe === descDe) return cached;
+    const next = { ru, de, descRu, descDe,
+      names: normalize([ru, de].join(" ")),
+      descriptions: normalize([descRu, descDe].join(" ")) };
+    searchFields.set(product, next);
+    return next;
+  }
+
   function listProducts(products, { query, category, sortMode, language, categoryLabels = {} }) {
     const words = normalize(query).split(" ").filter(Boolean);
     const mode = normalizeSortMode(sortMode);
     const matches = [];
+    const categories = new Map();
     for (const product of products) {
       if (category !== "all" && product.cat !== category) continue;
       if (!words.length) {
         if (!query.trim()) matches.push({ product, score: 0 });
         continue;
       }
-      const fields = [
-        normalize([product.ru, product.de].join(" ")),
-        normalize(categoryLabels[product.cat]),
-        normalize([product.descRu, product.descDe].join(" "))
-      ];
-      const ranks = words.map(word => fields.findIndex(field => field.includes(word)));
-      if (!ranks.includes(-1)) matches.push({ product, score: Math.max(...ranks) });
+      const fields = fieldsFor(product);
+      if (!categories.has(product.cat)) categories.set(product.cat, normalize(categoryLabels[product.cat]));
+      const categoryText = categories.get(product.cat);
+      let score = 0;
+      let matched = true;
+      for (const word of words) {
+        if (fields.names.includes(word)) continue;
+        if (categoryText.includes(word)) score = Math.max(score, 1);
+        else if (fields.descriptions.includes(word)) score = 2;
+        else { matched = false; break; }
+      }
+      if (matched) matches.push({ product, score });
     }
     if (mode === "all" && words.length) matches.sort((a, b) => a.score - b.score);
     const filtered = matches.map(match => match.product);

@@ -12,6 +12,8 @@ Baseline: main `3532cae7915f516370f70f01993774972100e4c1`. No production, DNS, S
 
 ## Data
 
+**Stage 2 update (2026-12-02):** the 48 additions have since been verified against the official USDA SR Legacy archive. See [pre-release data audit](pre-release-data-audit.md) and [integrated stage 2 report](melora-pre-release-audit.md). The following describes the earlier state.
+
 304 → 352 catalog products, 103 → 151 with expanded nutrient values. 48 new unique FDC IDs, bilingual names, illustrations, state-specific descriptions, allergens and missing nutrient values omitted. Existing IDs and numeric values preserved. 13 seafood items reclassified from meat to fish.
 
 Source: USDA SR Legacy 2018-04 (CC0), via derived CSV snapshot [pinned at commit 8122e0e](https://github.com/DavidArthur2/food-nutrition-dataset/blob/8122e0ee99db68086b2d741e8b6ef43a98c9c4b2/foods.csv), blob SHA `53da612a4da20ee0b156f79d412e78fd4f648923`. The chosen subset and original field values are recorded in `data/catalog-expansion.json`. Direct USDA downloads/API were not available in the execution environment; data are explicitly labelled derived and direct source confirmation is still pending. Do not treat this batch as independently verified against USDA before release. Vitamin K was not imported because the mirrored column does not distinguish the required nutrient identity. Source fields retain original snapshot dates, not the current date. No allergen safety claims.

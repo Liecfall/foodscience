@@ -4,7 +4,12 @@
     "mirror": "https://github.com/DavidArthur2/food-nutrition-dataset/blob/8122e0ee99db68086b2d741e8b6ef43a98c9c4b2/foods.csv",
     "blobSha": "53da612a4da20ee0b156f79d412e78fd4f648923",
     "license": "CC0",
-    "verification": "Exact curated English descriptions and complete macros from pinned derived CSV; direct FDC API comparison pending."
+    "verification": "All 48 records and every retained nutrient value exactly matched against the official USDA SR Legacy CSV archive; no missing value was imputed.",
+    "verifiedAt": "2026-12-02",
+    "officialArchive": "https://fdc.nal.usda.gov/fdc-datasets/FoodData_Central_sr_legacy_food_csv_2018-04.zip",
+    "archiveSha256": "b80817294b8850530aaedf2e515c02593b1824f763a0ff356e5c2081643e6fd0",
+    "matchedValues": 1423,
+    "missingValues": 65
   },
   "products": [
     {
@@ -164,8 +169,8 @@
       "id": "usda-169246",
       "category": "fruit",
       "emoji": "🌿",
-      "ru": "Лук-порей сырой",
-      "de": "Lauch, roh",
+      "ru": "Лук-порей сырой (луковица и нижняя часть листьев)",
+      "de": "Lauch, roh (Zwiebel und unterer Blattteil)",
       "allergens": [],
       "source": {
         "slug": "leeks",
@@ -910,7 +915,7 @@
     },
     {
       "id": "usda-173469",
-      "category": "other",
+      "category": "oils",
       "emoji": "🫙",
       "ru": "Уксус яблочный",
       "de": "Apfelessig",
@@ -961,7 +966,7 @@
     },
     {
       "id": "usda-172241",
-      "category": "other",
+      "category": "oils",
       "emoji": "🫙",
       "ru": "Уксус бальзамический",
       "de": "Balsamicoessig",
@@ -999,8 +1004,8 @@
       "id": "usda-168588",
       "category": "legumes",
       "emoji": "🥜",
-      "ru": "Миндальная паста без соли",
-      "de": "Mandelmus, ohne Salz",
+      "ru": "Миндальная паста без добавления соли",
+      "de": "Mandelmus, ohne Salzzusatz",
       "allergens": [
         "nuts"
       ],
@@ -1051,8 +1056,8 @@
       "id": "usda-170163",
       "category": "legumes",
       "emoji": "🥜",
-      "ru": "Паста из кешью без соли",
-      "de": "Cashewmus, ohne Salz",
+      "ru": "Паста из кешью без добавления соли",
+      "de": "Cashewmus, ohne Salzzusatz",
       "allergens": [
         "nuts"
       ],
@@ -1153,8 +1158,8 @@
       "id": "usda-170569",
       "category": "legumes",
       "emoji": "🌰",
-      "ru": "Бразильские орехи сушёные",
-      "de": "Paranüsse, getrocknet",
+      "ru": "Бразильские орехи сушёные, небланшированные",
+      "de": "Paranüsse, getrocknet, unblanchiert",
       "allergens": [
         "nuts"
       ],
@@ -1407,8 +1412,8 @@
       "id": "usda-173801",
       "category": "legumes",
       "emoji": "🥫",
-      "ru": "Нут консервированный, промытый",
-      "de": "Kichererbsen aus der Dose, abgespült",
+      "ru": "Нут консервированный, без жидкости, промытый",
+      "de": "Kichererbsen aus der Dose, abgetropft und abgespült",
       "allergens": [],
       "source": {
         "slug": "canned-chickpeas",
@@ -1816,8 +1821,8 @@
       "id": "usda-168910",
       "category": "grain",
       "emoji": "🍝",
-      "ru": "Макароны цельнозерновые варёные",
-      "de": "Vollkornnudeln, gekocht",
+      "ru": "Макароны цельнозерновые пшеничные варёные",
+      "de": "Weizenvollkornnudeln, gekocht",
       "allergens": [
         "wheat"
       ],
@@ -2022,7 +2027,7 @@
       "id": "usda-172376",
       "category": "meat",
       "emoji": "🍗",
-      "ru": "Голень куриная запечённая без кожи",
+      "ru": "Мясо куриной голени запечённое (без кожи и костей)",
       "de": "Hähnchenunterkeule, gebraten, nur Fleisch",
       "allergens": [],
       "source": {
@@ -2073,8 +2078,8 @@
       "id": "usda-171975",
       "category": "fish",
       "emoji": "🦪",
-      "ru": "Моллюски (венерки), варёные",
-      "de": "Venusmuscheln, gegart",
+      "ru": "Двустворчатые моллюски (клемы), варёные, смешанные виды",
+      "de": "Clams (Muscheln, gemischte Arten), feucht gegart",
       "allergens": [
         "molluscs"
       ],
@@ -2173,8 +2178,8 @@
       "id": "usda-175171",
       "category": "fish",
       "emoji": "🦪",
-      "ru": "Устрицы восточные, приготовленные сухим жаром",
-      "de": "Amerikanische Austern, trocken gegart",
+      "ru": "Устрицы восточные дикие, приготовленные сухим жаром",
+      "de": "Amerikanische Austern, wild, trocken gegart",
       "allergens": [
         "molluscs"
       ],
@@ -2226,8 +2231,8 @@
       "id": "usda-169094",
       "category": "fruit",
       "emoji": "🫒",
-      "ru": "Оливки чёрные консервированные",
-      "de": "Schwarze Oliven aus der Dose",
+      "ru": "Оливки зрелые консервированные",
+      "de": "Reife Oliven aus der Dose",
       "allergens": [],
       "source": {
         "slug": "black-olives",
@@ -2320,7 +2325,7 @@
     },
     {
       "id": "usda-174277",
-      "category": "other",
+      "category": "oils",
       "emoji": "🫙",
       "ru": "Соевый соус из сои и пшеницы",
       "de": "Sojasauce aus Soja und Weizen",
@@ -2376,8 +2381,8 @@
       "id": "usda-170545",
       "category": "drinks",
       "emoji": "🧃",
-      "ru": "Томатный сок без добавленной соли",
-      "de": "Tomatensaft, ohne Salzzusatz",
+      "ru": "Томатный сок без добавленной соли, консервированный",
+      "de": "Tomatensaft, ohne Salzzusatz, aus der Dose",
       "allergens": [],
       "source": {
         "slug": "tomato-juice",

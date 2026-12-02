@@ -184,6 +184,7 @@ let catalogVisibleLimit = CATALOG_BATCH;
 let catalogRenderSignature = null;
 let catalogRestoreLimit = null;
 let catalogDirty = true;
+let catalogExplorerContext;
 function render(){
  comparison.refresh();
  // The dashboard and other routes do not need hundreds of hidden product cards.
@@ -207,8 +208,11 @@ function render(){
  $("#catalogLoadMore").hidden = visible.length >= products.length;
  $("#catalogLoadMore").textContent = t("catalogLoadMore");
  if (window.MeloraNutrientExplorer) {
-   const nutrientNames = ((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).names || {};
-   window.MeloraNutrientExplorer.refresh({ data, lang, nameOf: key => nutrientNames[key] || key });
+   if (!catalogExplorerContext || catalogExplorerContext.lang !== lang) {
+     const nutrientNames = ((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).names || {};
+     catalogExplorerContext = { data, lang, nameOf: key => nutrientNames[key] || key };
+   }
+   window.MeloraNutrientExplorer.refresh(catalogExplorerContext);
  }
   const cards=catalogView==="grid" ? visible.map(f=>{
   const key=f._favoriteKey||favoriteKey(f),name=lang==="ru"?(f.ru||f.de):(f.de||f.ru);
@@ -1330,7 +1334,10 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       if (main.hidden || nutrition.classList.contains('open')) return;
       const card = [...document.querySelectorAll('[data-product-key]')].find(item => item.dataset.productKey === state.cardKey);
       window.scrollTo({ top: state.scrollY, behavior: 'instant' });
-      if (card) requestAnimationFrame(() => (card.querySelector('[data-open-product]') || card.querySelector('.product-open'))?.focus({ preventScroll: true }));
+      requestAnimationFrame(() => {
+        if (main.hidden || nutrition.classList.contains('open')) return;
+        modalFocus.focus(card?.querySelector('[data-open-product]'), $('catalogTitle'));
+      });
     });
     return true;
   }
@@ -1375,6 +1382,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     showCatalog(false);
     setRoute('#catalog');
     $('catalog').scrollIntoView({ block: 'start', behavior: 'instant' });
+    $('catalogTitle').focus({ preventScroll: true });
   }
   function openCatalog(focusId) {
     if (focusId) clearCatalogReturnState();
@@ -1441,12 +1449,13 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     window.scrollTo({ top: 0, behavior: 'instant' });
     setRoute('#tea');
     document.dispatchEvent(new CustomEvent('meloralab:tea-open'));
+    $('teaPageTitle').focus({ preventScroll: true });
   }
   function closeTea() {
     if (!teaPage) return;
     teaPage.hidden = true;
     if (teaReturn === 'diary') showDiary();
-    else { showCatalog(); setRoute('#catalog'); }
+    else { openCatalog(); }
   }
 
 
@@ -1621,7 +1630,8 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       ['identifier', source.fdcId ? ('FDC ' + source.fdcId) : (source.blsCode || '')],
       ['license', source.license],
       ['citation', source.citation],
-      ...(source.provenance === 'derived-csv' ? [['database', lang === 'ru' ? 'Производная копия USDA; прямая сверка ожидается' : 'Abgeleitete USDA-Daten; direkter Abgleich ausstehend']] : []),
+      ...(source.provenance === 'derived-csv' ? [['verification', isRu ? 'Производная копия USDA; прямая сверка ожидается' : 'Abgeleitete USDA-Daten; direkter Abgleich ausstehend']] : []),
+      ...(source.provenance === 'derived-csv-verified' ? [['verification', isRu ? 'Сверено с официальным архивом USDA' : 'Mit dem offiziellen USDA-Archiv abgeglichen'], ['verified', source.verifiedAt]] : []),
       ['retrieved', source.retrievedAt]
     ].filter(([, value]) => value) : [];
     const sourcePanel = '<div class="product-panel product-source-panel"><h2>' + esc(labels.sourceTitle || t('tabSources')) + '</h2>' + (source ? '<dl class="nutrient-list">' + sourceRows.map(([key, value]) => sourceValue(key, value)).join('') + '</dl>' + (source.fdcId ? '<p><a href="https://fdc.nal.usda.gov/fdc-app.html#/food-details/' + encodeURIComponent(source.fdcId) + '/nutrients" target="_blank" rel="noopener noreferrer">' + esc(labels.openSource) + '</a></p>' : '') : '<p class="product-note">' + esc(labels.missing || t('noData')) + '</p>') + '<p class="product-note">' + esc(labels.sourceNote || t('sourceNote')) + '</p></div>';
@@ -1635,7 +1645,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     };
     return '<div class="product-hero"><div class="product-hero-art">' + productArt(f) + '</div><div class="product-hero-copy"><div class="kicker">' + esc(category) + '</div><h1 tabindex="-1" id="productPageTitle">' + esc(name) + '</h1>' + (alt ? '<div class="product-alt" lang="' + (isRu ? 'de' : 'ru') + '">' + esc(alt) + '</div>' : '') + '<p>' + esc(desc) + '</p><div class="product-actions">' + favoriteButton(f) + comparison.cardButton(f) + '<button type="button" class="btn" data-product-portion>' + esc(t('portionCalculate')) + '</button></div></div></div>'
       + '<div class="product-tabs" role="tablist" aria-label="' + esc(t('tabsLabel') || 'Разделы') + '">' + tabs.map(([id, label], index) => '<button type="button" class="product-tab" role="tab" id="ptab-' + id + '" aria-controls="ppanel-' + id + '" aria-selected="' + (index === 0) + '" tabindex="' + (index === 0 ? 0 : -1) + '" data-tab="' + id + '">' + esc(label) + '</button>').join('') + '</div>'
-      + '<div class="product-panels">' + tabs.map(([id], index) => '<div class="product-panels-inner" role="tabpanel" id="ppanel-' + id + '" aria-labelledby="ptab-' + id + '" data-panel="' + id + '"' + (index === 0 ? '' : ' hidden') + '>' + panels[id] + '</div>').join('') + '</div>';
+      + '<div class="product-panels">' + tabs.map(([id], index) => '<div class="product-panels-inner" role="tabpanel" tabindex="0" id="ppanel-' + id + '" aria-labelledby="ptab-' + id + '" data-panel="' + id + '"' + (index === 0 ? '' : ' hidden') + '>' + panels[id] + '</div>').join('') + '</div>';
   }
   function selectProductTab(id) {
     for (const tab of productPage.querySelectorAll('.product-tab')) {
@@ -1762,7 +1772,20 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     }
     if (target.closest('#mobileMoreBtn')) { event.preventDefault(); toggleMore(); return; }
     if (target.closest('#mobileMoreClose')) { event.preventDefault(); toggleMore(false); return; }
-    if (target.closest('#navFavorites')) { event.preventDefault(); showCatalog(); if (!favoritesOnly) setCatalogFilters(activeCat, true); $('catalog').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); setRoute('#catalog'); return; }
+    if (target.closest('#navFavorites')) {
+      event.preventDefault();
+      // Explicit Favorites navigation opens the complete saved collection, not
+      // stale search/category filters from the last catalog visit.
+      clearCatalogReturnState();
+      $('search').value = '';
+      saveFilters({ productQuery: '' });
+      setCatalogFilters('all', true);
+      showCatalog(false);
+      $('catalog').scrollIntoView({ block: 'start', behavior: 'instant' });
+      $('catalogTitle').focus({ preventScroll: true });
+      setRoute('#catalog');
+      return;
+    }
     if (target.closest('.brand[href="#home"]')) { event.preventDefault(); clearCatalogReturnState(); showOverview(); return; }
     if (target.closest('[data-open-notebook]')) { event.preventDefault(); openDiary({ notebook: true }); return; }
     if (target.closest('#calculatorOpenDiary')) { event.preventDefault(); openDiary({ day: savedPortion?.day }); return; }

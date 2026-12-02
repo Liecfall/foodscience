@@ -9,7 +9,7 @@ const write = (f,s) => fs.writeFileSync(path.join(root,f),s);
 const batch = JSON.parse(read('data/catalog-expansion.json'));
 const allergenNames = {nuts:['орехи','Schalenfrüchte'],soy:['соя','Soja'],sesame:['кунжут','Sesam'],milk:['молоко','Milch'],wheat:['пшеница (глютен)','Weizen (Gluten)'],molluscs:['моллюски','Weichtiere']};
 const groups = {
-  vitamins:{vitamin_a_rae_ug:'vitaminA',vitamin_c_mg:'vitaminC',vitamin_d_ug:'vitaminD',vitamin_e_mg:'vitaminE',vitamin_b6_mg:'vitaminB6',vitamin_b12_ug:'vitaminB12',folate_dfe_ug:'folateDFE',thiamin_mg:'thiamin',riboflavin_mg:'riboflavin',niacin_mg:'niacin'},
+  vitamins:{vitamin_a_rae_ug:'vitaminA',vitamin_c_mg:'vitaminC',vitamin_d_ug:'vitaminD',vitamin_e_mg:'vitaminE',vitamin_k_ug:'vitaminK1',vitamin_b6_mg:'vitaminB6',vitamin_b12_ug:'vitaminB12',folate_dfe_ug:'folateDFE',thiamin_mg:'thiamin',riboflavin_mg:'riboflavin',niacin_mg:'niacin'},
   minerals:{sodium_mg:'sodium',potassium_mg:'potassium',calcium_mg:'calcium',iron_mg:'iron',magnesium_mg:'magnesium',phosphorus_mg:'phosphorus',zinc_mg:'zinc'},
   fattyAcids:{saturated_fat_g:'saturatedFat',monounsaturated_fat_g:'monounsaturatedFat',polyunsaturated_fat_g:'polyunsaturatedFat',cholesterol_mg:'cholesterol'},
   other:{fiber_g:'fiber',sugars_g:'sugars',water_g:'water'}
@@ -29,14 +29,14 @@ const foodRows = batch.products.map(r => {
     for (const [field,key] of Object.entries(fields)) {
       if (!Object.hasOwn(v,field)) continue;
       const unit=field.endsWith('_ug')?'µg':field.endsWith('_mg')?'mg':'g';
-      mapped[key]={value:v[field],unit,...(v[field]===0?{origin:'USDA SR Legacy, derived CSV'}:{})};
+      mapped[key]={value:v[field],unit,...(v[field]===0?{origin:'USDA SR Legacy (verified official CSV)'}:{})};
     }
     if (Object.keys(mapped).length) nutrientGroups[group]=mapped;
   }
-  entries[r.id] = {source:{provider:'USDA FoodData Central',fdcId:Number(s.fdc_id),description:s.usda_description,dataType:'SR Legacy',database:'SR Legacy',version:'2018-04',license:'Public domain (CC0 1.0)',retrievedAt:s.retrieved_on,provenance:'derived-csv',citation:batch.source.mirror},basis:{amount:100,unit:'g'},groups:nutrientGroups};
+  entries[r.id] = {source:{provider:'USDA FoodData Central',fdcId:Number(s.fdc_id),description:s.usda_description,dataType:'SR Legacy',database:'SR Legacy',version:'2018-04',license:'Public domain (CC0 1.0)',retrievedAt:s.retrieved_on,provenance:'derived-csv-verified',verifiedAt:batch.source.verifiedAt,verifiedArchive:batch.source.officialArchive,verifiedArchiveSha256:batch.source.archiveSha256,originalMirror:batch.source.mirror,citation:s.fdc_url},basis:{amount:100,unit:'g'},groups:nutrientGroups};
   return [r.id,r.category,r.emoji,r.ru,r.de,
-    'Справочные значения на 100 г: '+r.ru+'. USDA SR Legacy, FDC '+s.fdc_id+' (производная копия данных).',
-    'Referenzwerte je 100 g: '+r.de+'. USDA SR Legacy, FDC '+s.fdc_id+' (abgeleitete Datenkopie).',
+    'Справочные значения на 100 г: '+r.ru+'. USDA SR Legacy, FDC '+s.fdc_id+' (сверено с официальным архивом USDA).',
+    'Referenzwerte je 100 g: '+r.de+'. USDA SR Legacy, FDC '+s.fdc_id+' (mit offiziellem USDA-Archiv abgeglichen).',
     v.protein_g,v.fat_g,v.carbs_g,v.energy_kcal,
     (a.length?'Содержит: '+a.map(x=>x[0]).join(', ')+'. ':'')+warnRu,
     (a.length?'Enthält: '+a.map(x=>x[1]).join(', ')+'. ':'')+warnDe,

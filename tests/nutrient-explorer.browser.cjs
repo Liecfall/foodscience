@@ -130,3 +130,28 @@ test("search finds a product outside the top-12", async () => {
     assert.equal(await page.locator(".ne-compare-toggle:checked").count(), 1);
   });
 });
+
+test("unrelated catalog rendering keeps the open Explorer intact, while language changes refresh it", async () => {
+  await browse({ viewport: { width: 1280, height: 1000 } }, async page => {
+    await openCatalog(page);
+    await page.locator("#neSearch").fill("Hähnchen");
+    await page.locator(".ne-compare-toggle").first().check();
+    await page.evaluate(() => {
+      window.__explorerRowBeforeCatalogSearch = document.querySelector("#neRanking .ne-row");
+      window.__explorerOptionBeforeCatalogSearch = document.querySelector("#neNutrient option");
+    });
+    await page.locator("#search").fill("Milch");
+    assert.equal(await page.evaluate(() => (
+      document.querySelector("#neRanking .ne-row") === window.__explorerRowBeforeCatalogSearch &&
+      document.querySelector("#neNutrient option") === window.__explorerOptionBeforeCatalogSearch
+    )), true, "catalog search must not rebuild the open, independent ranking or options");
+    assert.equal(await page.locator("#neSearch").inputValue(), "Hähnchen");
+    assert.equal(await page.locator(".ne-compare-toggle:checked").count(), 1);
+    await page.locator('#workspaceSidebar .workspace-link[data-workspace="language"]').click();
+    await page.waitForFunction(() => document.documentElement.lang === "de");
+    assert.match(await page.locator("#nutrientExplorer .ne-hint").innerText(), /Nährstoff/);
+    assert.equal(await page.evaluate(() => document.querySelector("#neRanking .ne-row") !== window.__explorerRowBeforeCatalogSearch), true);
+    assert.equal(await page.locator("#neSearch").inputValue(), "Hähnchen");
+    assert.equal(await page.locator(".ne-compare-toggle:checked").count(), 1);
+  });
+});

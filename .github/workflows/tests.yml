@@ -6,12 +6,17 @@ on:
   pull_request:
     branches: [main]
 
+permissions:
+  contents: read
+
 jobs:
   test:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -28,6 +33,19 @@ jobs:
           CHROMIUM_PATH="$(node -p "require('playwright').chromium.executablePath()")"
           test -x "$CHROMIUM_PATH"
           CHROMIUM_PATH="$CHROMIUM_PATH" MELORA_SCREENSHOTS=artifacts/mobile-catalog npm run test:browser
+      - name: Synthetic performance diagnostics
+        run: |
+          mkdir -p artifacts/performance
+          CHROMIUM_PATH="$(node -p "require('playwright').chromium.executablePath()")"
+          CHROMIUM_PATH="$CHROMIUM_PATH" node scripts/measure-browser-performance.cjs > artifacts/performance/browser-performance.json
+          node scripts/benchmark-catalog.cjs > artifacts/performance/catalog-cpu.json
+      - name: Save performance diagnostics
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: performance-diagnostics
+          path: artifacts/performance
+          if-no-files-found: ignore
       - name: Save mobile catalog screenshots
         if: always()
         uses: actions/upload-artifact@v4
@@ -35,3 +53,20 @@ jobs:
           name: mobile-catalog-screenshots
           path: artifacts/mobile-catalog
           if-no-files-found: ignore
+
+  webkit-smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install test dependencies
+        run: npm ci
+      - name: Install Playwright WebKit
+        run: npx playwright install --with-deps webkit
+      - name: WebKit accessibility and navigation smoke tests
+        run: MELORA_BROWSER=webkit node --test --test-name-pattern '^(pre-release|mobile navigation)' tests/ux-navigation.browser.cjs

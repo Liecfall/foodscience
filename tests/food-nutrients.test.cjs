@@ -34,7 +34,7 @@ test("USDA entries keep fdcId, SR Legacy data type and CC0 license", () => {
     assert.equal(entry.source.dataType, "SR Legacy", id);
     assert.match(entry.source.license, /CC0|public domain/i, id);
     assert.ok(entry.source.fdcId > 0, id);
-    assert.equal(entry.source.retrievedAt, entry.source.provenance === "derived-csv" ? EXPANSION.products.find(row => row.id === id).source.retrieved_on : REPORT.retrievedAt, id);
+    assert.equal(entry.source.retrievedAt, EXPANSION.products.find(row => row.id === id)?.source.retrieved_on || REPORT.retrievedAt, id);
   }
 });
 

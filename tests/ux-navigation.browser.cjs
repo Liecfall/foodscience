@@ -4,13 +4,14 @@ const assert = require("node:assert/strict");
 const { test } = require("node:test");
 const fs = require("node:fs/promises");
 const path = require("node:path");
-const { chromium } = require("playwright");
+const { chromium, webkit } = require("playwright");
 
 const root = path.resolve(__dirname, "..");
 const origin = "http://melora.test";
 
 async function browse(options, callback) {
-  const browser = await chromium.launch(process.env.CHROMIUM_PATH
+  // Chromium is the full CI baseline; WebKit is opt-in for release smoke checks.
+  const browser = process.env.MELORA_BROWSER === "webkit" ? await webkit.launch() : await chromium.launch(process.env.CHROMIUM_PATH
     ? { executablePath: process.env.CHROMIUM_PATH } : { channel: "chrome" });
   try {
     const page = await browser.newPage(options);
@@ -397,11 +398,120 @@ test("new product source links and descriptions wrap on a narrow phone", async (
     const source=page.locator(".product-source-panel");
     await source.waitFor();
     assert.match(await source.innerText(),/FDC 171061/);
-    assert.match(await source.innerText(),/Производная копия USDA/);
+    // The verified provenance is supplied by the data-quality release changes.
+    const verification = await page.evaluate(() => window.MELORA_NUTRIENTS["usda-171061"].source);
+    assert.equal(verification.provenance, "derived-csv-verified");
+    assert.match(verification.verifiedAt, /^\d{4}-\d{2}-\d{2}$/);
+    assert.match(await source.innerText(), /Сверено с официальным архивом USDA/);
+    assert.ok((await source.innerText()).includes(verification.verifiedAt));
     assert.equal(await source.evaluate(node=>[...node.querySelectorAll("dt,dd")].every(el=>el.scrollWidth<=el.clientWidth+1)),true);
+    await page.locator("#langBtn").click();
+    await source.waitFor();
+    assert.match(await source.innerText(), /Mit dem offiziellen USDA-Archiv abgeglichen/);
+    assert.ok((await source.innerText()).includes(verification.verifiedAt));
     if(process.env.MELORA_SCREENSHOTS){
       await fs.mkdir(process.env.MELORA_SCREENSHOTS,{recursive:true});
       await page.screenshot({path:path.join(process.env.MELORA_SCREENSHOTS,"source-320x740.png"),fullPage:false});
     }
   });
+});
+
+
+test("pre-release explicit favorites navigation reveals all saved items, regardless of earlier catalog filters", async () => {
+  await browse({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" }, async page => {
+    await page.locator('#workspaceSidebar [data-workspace="products"]').click();
+    await assertScreen(page, "#home");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "catalogTitle");
+    for (const id of ["chicken", "egg"]) {
+      await page.locator('#products [data-id="' + id + '"] .favorite-btn').click();
+    }
+    await page.locator("#catalogOptions summary").click();
+    await page.locator('#categoryGrid [data-jump="dairy"]').click();
+    await page.locator("#search").fill("unfindable-melora-item-xyz");
+    assert.equal(await page.locator("#catalogEmpty").isVisible(), true);
+    await page.locator('#workspaceSidebar .workspace-link[data-workspace="overview"]').click();
+    await page.locator("#overviewAllFavorites").click();
+    await assertScreen(page, "#home");
+    assert.equal(await page.locator("#search").inputValue(), "");
+    assert.equal(await page.locator("#favoritesToggle").getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator("#catalogAllCategories").getAttribute("aria-pressed"), "true");
+    assert.deepEqual((await page.locator("#products .product").evaluateAll(nodes => nodes.map(node => node.dataset.id))).sort(), ["chicken", "egg"]);
+    assert.equal(await page.evaluate(() => document.activeElement.id), "catalogTitle");
+  });
+});
+
+test("pre-release compare keeps stable names and restores visible focus after selection changes", async () => {
+  await browse({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" }, async page => {
+    // Leave a hidden full product page containing a compare button before catalog in the DOM.
+    await page.goto(origin + "/#product/chicken");
+    await assertScreen(page, "#productDetailPage");
+    await page.locator('#workspaceSidebar [data-workspace="products"]').click();
+    await assertScreen(page, "#home");
+    const chicken = page.locator('#products [data-id="chicken"] .compare-mini');
+    const originalName = await chicken.getAttribute("aria-label");
+    await chicken.click();
+    assert.equal(await chicken.getAttribute("aria-label"), originalName);
+    assert.equal(await chicken.getAttribute("aria-pressed"), "true");
+    assert.equal(await chicken.getAttribute("title"), "Убрать из сравнения");
+    await page.locator("#search").fill("Hähnchen");
+    assert.equal(await chicken.getAttribute("title"), "Убрать из сравнения");
+    assert.equal(await chicken.getAttribute("aria-label"), originalName);
+    await page.locator("#search").fill("");
+    await page.locator('#products [data-id="egg"] .compare-mini').click();
+    await page.locator("#comparePanel [data-compare-open]").click();
+    await page.locator('#compareDialog [data-remove="egg"]').click();
+    assert.equal(await page.locator("#compareDialog").isVisible(), false);
+    assert.equal(await chicken.evaluate(node => node === document.activeElement && node.getClientRects().length > 0), true);
+    assert.equal(await chicken.getAttribute("aria-pressed"), "true");
+  });
+});
+
+test("pre-release desktop accessibility and keyboard navigation at 1024 and 1920px", async () => {
+  for (const [width, height] of [[1024,768], [1920,1080]]) {
+    await browse({ viewport: { width, height }, reducedMotion: "reduce" }, async page => {
+      await page.locator('#workspaceSidebar [data-workspace="language"]').click();
+      assert.equal(await page.evaluate(() => document.documentElement.lang), "de");
+      const nav = page.locator("#workspaceSidebar .workspace-nav");
+      assert.equal(await nav.getAttribute("aria-label"), "MELORA-Bereiche");
+      assert.equal(await page.locator("#workspaceSidebar .workspace-brand").getAttribute("aria-label"), "MELORA – Übersicht");
+      const collapse = page.locator("#workspaceCollapse");
+      await collapse.click();
+      assert.equal(await collapse.getAttribute("aria-expanded"), "false");
+      assert.equal(await collapse.getAttribute("aria-label"), "Menü ausklappen");
+      const products = nav.getByRole("button", { name: "Lebensmittel", exact: true });
+      await products.focus();
+      await page.keyboard.press("Enter");
+      await assertScreen(page, "#home");
+      assert.equal(await page.evaluate(() => document.activeElement.id), "catalogTitle");
+      await page.locator("#catalogOptions summary").click();
+      await page.locator("#catalogViewTable").click();
+      assert.equal(await page.locator("#productsTableWrap").getAttribute("aria-label"), "Lebensmitteltabelle");
+      await page.locator("#productsTableWrap [data-open-product]").first().click();
+      await page.locator("[data-modal-details]").click();
+      await assertScreen(page, "#productDetailPage");
+      assert.equal(await page.locator(".product-crumbs").getAttribute("aria-label"), "Brotkrumennavigation");
+      const tab = page.locator('.product-tab[data-tab="nutrition"]');
+      await tab.focus();
+      await page.keyboard.press("End");
+      assert.equal(await page.locator('.product-tab[aria-selected="true"]').getAttribute("data-tab"), "sources");
+      await page.keyboard.press("Tab");
+      assert.equal(await page.evaluate(() => document.activeElement.id), "ppanel-sources");
+      await nav.getByRole("button", { name: "Tee", exact: true }).click();
+      await assertScreen(page, "#teaPage");
+      assert.equal(await page.evaluate(() => document.activeElement.id), "teaPageTitle");
+      await page.locator("#teaBack").click();
+      await assertScreen(page, "#home");
+      for (const [hash, screen] of [["#diary", "#diaryPage"], ["#recipes", "#recipesPage"], ["#science/allergens", "#sciencePage"], ["#catalog", "#home"]]) {
+        await page.goto(origin + "/" + hash);
+        await assertScreen(page, screen);
+        const bounds = await page.locator(screen).boundingBox(), sidebar = await page.locator("#workspaceSidebar").boundingBox();
+        assert.ok(bounds.x >= sidebar.x + sidebar.width - 1, screen + " does not overlap navigation at " + width);
+        assert.ok(bounds.x + bounds.width <= width + 1, screen + " stays inside the viewport at " + width);
+      }
+      if (process.env.MELORA_SCREENSHOTS) {
+        await fs.mkdir(process.env.MELORA_SCREENSHOTS, { recursive: true });
+        await page.screenshot({path: path.join(process.env.MELORA_SCREENSHOTS, "desktop-catalog-" + width + "x" + height + ".png"), fullPage: false});
+      }
+    });
+  }
 });
