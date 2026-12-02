@@ -2159,3 +2159,36 @@ body .catalog-table-wrap { position: relative; }
   body .mobile-more-menu .mobile-more-entry { padding-inline: 7px; gap: 6px; font-size: .75rem; }
   body .mobile-more-entry > span { hyphens: manual; overflow-wrap: break-word; }
 }
+
+/* Progressive catalog controls. Keep the final action clear of the mobile navigation. */
+body .catalog-pagination { display: flex; flex-direction: column; align-items: center; gap: 8px; padding: 18px 0 4px; }
+body .catalog-pagination[hidden], body .catalog-pagination button[hidden] { display: none; }
+body .catalog-pagination p { margin: 0; color: var(--muted); font-size: .85rem; }
+body .catalog-pagination button { min-height: 44px; min-width: 180px; }
+body .catalog-pagination button:focus-visible { outline: 2px solid var(--green); outline-offset: 3px; }
+@media (max-width: 899px) {
+  html { scroll-padding-bottom: calc(80px + env(safe-area-inset-bottom, 0px)); }
+  body .catalog-pagination { padding-bottom: 12px; }
+  body :is(.catalog-tools, .catalog-options, .ne-controls, .nutrition-drawer, .account-dialog, .diary-page, .recipes-page) :is(input:not([type=checkbox]):not([type=radio]), select, textarea) {
+    font-size: 16px;
+    min-width: 0;
+  }
+  body :is(.catalog-tools, .catalog-options, .ne-controls) :is(input:not([type=checkbox]), select, button) { min-height: 44px; }
+  body .ne-summary { min-height: 48px; }
+  body .ne-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  body .ne-field { min-width: 0; }
+  body .ne-field :is(input:not([type=checkbox]),select) { width: 100%; max-width: 100%; box-sizing: border-box; }
+  body .ne-check { min-height: 44px; }
+  body .ne-row { min-height: 44px; }
+  body .ne-pick { min-height: 44px; display: flex; align-items: center; justify-content: center; }
+  body .ne-name { min-width: 0; overflow-wrap: anywhere; }
+  body .catalog-table-wrap { overscroll-behavior-x: contain; }
+  body .mobile-journal-nav small { white-space: normal; text-align: center; overflow-wrap: anywhere; }
+}
+@media (max-width: 430px) {
+  body .ne-controls { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  body .catalog-pagination button { width: 100%; }
+  body .ne-row { grid-template-columns: 44px minmax(0, 1fr) auto; gap: 5px; }
+}
+
+@media (max-width: 700px) { body .ne-row { grid-template-columns: 44px minmax(0, 1fr) auto; } }

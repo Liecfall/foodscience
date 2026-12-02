@@ -40,7 +40,7 @@ test("resolves every existing catalog ID without changing it", () => {
   const context = { window: {} };
   vm.runInNewContext(fs.readFileSync(require.resolve("../food-data.js"), "utf8"), context);
   const foods = context.window.MELORALAB_FOODS;
-  assert.equal(foods.length, 304);
+  assert.equal(foods.length, 352);
   assert.equal(new Set(foods.map(food => food[0])).size, foods.length);
   for (const [id] of foods) {
     const expected = { id, key: `catalog:${id}` };

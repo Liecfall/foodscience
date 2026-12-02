@@ -48,7 +48,7 @@ Object.assign(T.ru, {
   catalogRemoveCategoryName: "Убрать категорию «{name}»", catalogEmptyQuery: "По запросу «{query}» ничего не найдено.",
   catalogEmptyHint: "Попробуй другое название, категорию или слово из описания.", catalogEmptyFilters: "Нет продуктов с этими фильтрами.",
   catalogShowAll: "Искать также вне избранного", catalogFoundOne: "Найдено: {count} продукт",
-  catalogFoundFew: "Найдено: {count} продукта", catalogFoundMany: "Найдено: {count} продуктов"
+  catalogFoundFew: "Найдено: {count} продукта", catalogFoundMany: "Найдено: {count} продуктов", catalogLoadMore: "Показать ещё", catalogShown: "Показано {shown} из {total}"
 });
 Object.assign(T.de, {
   heroFindFood: "Produkt finden", skipToCatalog: "Zum Inhalt springen", compareStartHint: "Wähle 2–3 Lebensmittel über die Vergleichsschaltfläche auf den Karten oder in der Tabelle.", catalogSearchIntro: "Suche nach Name, Kategorie oder Beschreibung.",
@@ -61,7 +61,7 @@ Object.assign(T.de, {
   catalogRemoveCategoryName: "Kategorie „{name}“ entfernen", catalogEmptyQuery: "Keine Treffer für „{query}“.",
   catalogEmptyHint: "Versuche einen anderen Namen, eine Kategorie oder ein Wort aus der Beschreibung.", catalogEmptyFilters: "Keine Produkte für diese Filter.",
   catalogShowAll: "Auch außerhalb der Favoriten suchen", catalogFoundOne: "{count} Produkt gefunden",
-  catalogFoundMany: "{count} Produkte gefunden"
+  catalogFoundMany: "{count} Produkte gefunden", catalogLoadMore: "Weitere anzeigen", catalogShown: "{shown} von {total} angezeigt"
 });
 let lang="ru";try{lang=storage.getItem("foodlab-lang")==="de"?"de":"ru"}catch{}
 const FILTERS_KEY="foodlab-filters-v1";
@@ -178,6 +178,11 @@ const CATALOG_VIEW_KEY="melora-catalog-view-v1";
  }
  function syncCatalogView(){const grid=$("#catalogViewGrid"),table=$("#catalogViewTable");if(grid)grid.setAttribute("aria-pressed",String(catalogView!=="table"));if(table)table.setAttribute("aria-pressed",String(catalogView==="table"));}
  function setCatalogView(mode){catalogView=mode==="table"?"table":"grid";try{localStorage.setItem(CATALOG_VIEW_KEY,catalogView)}catch{}syncCatalogView();render();}
+// Only materialize the currently visible batch; search and sorting still operate on the full catalog.
+const CATALOG_BATCH = 36;
+let catalogVisibleLimit = CATALOG_BATCH;
+let catalogRenderSignature = null;
+let catalogRestoreLimit = null;
 let catalogDirty = true;
 function render(){
  comparison.refresh();
@@ -188,23 +193,43 @@ function render(){
  const products = listProducts(favoritesOnly ? favoriteProducts() : data, {
    query, category: activeCat, sortMode: catalogSortMode, language: lang, categoryLabels: searchCategoryLabels
  });
+ const signature = JSON.stringify([query, activeCat, favoritesOnly, catalogSortMode, lang]);
+ if (catalogRestoreLimit !== null) {
+   catalogVisibleLimit = Math.max(CATALOG_BATCH, Math.min(products.length, catalogRestoreLimit));
+   catalogRestoreLimit = null;
+ } else if (signature !== catalogRenderSignature) catalogVisibleLimit = CATALOG_BATCH;
+ catalogRenderSignature = signature;
+ const visible = products.slice(0, catalogVisibleLimit);
  renderCatalogControls(query, products.length);
+ const pagination = $("#catalogPagination");
+ pagination.hidden = products.length <= CATALOG_BATCH;
+ $("#catalogPageStatus").textContent = t("catalogShown").replace("{shown}", visible.length.toLocaleString(lang)).replace("{total}", products.length.toLocaleString(lang));
+ $("#catalogLoadMore").hidden = visible.length >= products.length;
+ $("#catalogLoadMore").textContent = t("catalogLoadMore");
  if (window.MeloraNutrientExplorer) {
    const nutrientNames = ((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).names || {};
    window.MeloraNutrientExplorer.refresh({ data, lang, nameOf: key => nutrientNames[key] || key });
  }
-  const cards=catalogView==="grid" ? products.map(f=>{
+  const cards=catalogView==="grid" ? visible.map(f=>{
   const key=f._favoriteKey||favoriteKey(f),name=lang==="ru"?(f.ru||f.de):(f.de||f.ru);
    return `<article class="product" data-id="${esc(f.id)}" data-product-key="${esc(key)}"><div class="prod-top"><span class="emoji">${productArt(f)}</span><span class="prod-tools">${favoriteButton(f)}${comparison.compactButton(f)}</span></div><span class="tag">${esc(t(catKey[f.cat]||"catOther"))}</span><h3><button type="button" class="product-open" data-open-product><span class="product-open-text">${esc(name)}</span></button></h3>${f.brand?`<div class="sub">${esc(f.brand)}</div>`:""}${window.MELORA_NUTRIENTS && window.MELORA_NUTRIENTS[f.id] ? '<span class="extended-badge">' + esc(((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).extended || "Расширенные данные") + '</span>' : ""}<div class="macros"><div class="macro"><strong>${displayMetric(f.p,1)} g</strong><span>${t("proteinShort")}</span></div><div class="macro"><strong>${displayMetric(f.fat,1)} g</strong><span>${t("fatShort")}</span></div><div class="macro"><strong>${displayMetric(f.carb,1)} g</strong><span>${t("carbsShort")}</span></div><div class="macro"><strong>${displayMetric(f.cal,0)}</strong><span>kcal</span></div></div></article>`;
  }).join("") : "";
   $("#products").innerHTML=cards;
   $("#products").hidden=catalogView!=="grid";
-  $("#productsTableWrap").innerHTML=catalogView==="table"?catalogTable(products):"";
+  $("#productsTableWrap").innerHTML=catalogView==="table"?catalogTable(visible):"";
   $("#productsTableWrap").hidden=catalogView!=="table";
   syncCatalogView();
  }
 function renderSelect(){let s=$("#foodSelect"),old=s.value;s.innerHTML=data.map(f=>`<option value="${f.id}">${esc(lang==="ru"?f.ru:f.de)}</option>`).join("");if(data.some(f=>f.id===old))s.value=old;calc();localizeCalculator()}
 function calc(){let f=data.find(x=>x.id===$("#foodSelect").value)||data[0],g=Math.max(0,Math.min(5000,Number($("#grams").value)||0)),m=g/100;$("#result").innerHTML=`<small>${t("portionResult")} · ${g} g</small><strong>${scaledMetric(f.cal,m,0)} kcal</strong><small>${scaledMetric(f.cal,m*4.184,0)} ${t("kJ")}</small><div class="macros"><div class="macro"><strong>${scaledMetric(f.p,m)} g</strong><span>${t("protein")}</span></div><div class="macro"><strong>${scaledMetric(f.fat,m)} g</strong><span>${t("fat")}</span></div><div class="macro"><strong>${scaledMetric(f.carb,m)} g</strong><span>${t("carbs")}</span></div></div>`}
+$("#catalogLoadMore").addEventListener("click", () => {
+  const firstNew = catalogVisibleLimit;
+  catalogVisibleLimit += CATALOG_BATCH;
+  render();
+  const region = catalogView === "table" ? $("#productsTableWrap") : $("#products");
+  const next = region.querySelectorAll("[data-open-product]")[firstNew];
+  next?.focus();
+});
 let openProductKey="",openProductRecord=null;
 const modalFocus = window.MeloralabModalFocus;
 function openProduct(key, trigger = document.activeElement){let f=findProductByKey(key)||(openProductRecord&&openProductKey===key?openProductRecord:null),ru=lang==="ru";if(!f)return;openProductKey=key;openProductRecord=f;$("#modalContent").innerHTML=`<div class="kicker">${t(catKey[f.cat]||"catOther")}</div><div class="workspace-modal-art">${productArt(f)}</div><div class="modal-title-row"><h2 class="modal-title" id="modalTitle">${esc(ru?(f.ru||f.de):(f.de||f.ru))}</h2>${favoriteButton(f,"modal-favorite")}</div><div class="modal-sub">${esc(ru?(f.de||f.ru):(f.ru||f.de))}</div><div class="modal-cols"><div><h4>${t("description")}</h4><p>${esc(ru?(f.descRu||""):(f.descDe||""))}</p><h4>${t("allergens")}</h4><p>${esc(ru?(f.allRu||""):(f.allDe||""))}</p><h4>${t("storage")}</h4><p>${esc(ru?(f.storeRu||""):(f.storeDe||""))}</p></div><div><h4>${t("energy")} · 100 g</h4><table class="nutri-table"><tr><td>${t("energy")}</td><td>${displayMetric(f.cal,0)} kcal</td></tr><tr><td>${t("protein")}</td><td>${displayMetric(f.p,1)} g</td></tr><tr><td>${t("fat")}</td><td>${displayMetric(f.fat,1)} g</td></tr><tr><td>${t("carbs")}</td><td>${displayMetric(f.carb,1)} g</td></tr></table><h4 style="margin-top:18px">${t("production")}</h4><p>${esc(ru?(f.procRu||""):(f.procDe||""))}</p></div></div><div class="disclaimer">${esc(t("sourceNote"))}</div><div class="modal-actions">${comparison.cardButton(f)}<button type="button" class="btn" data-modal-portion>${t("portionCalculate")}</button><button type="button" class="btn ghost" data-modal-details>${t("details") || "Подробнее"}</button></div>`;
@@ -1280,6 +1305,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       category: activeCat,
       favoritesOnly,
       sortMode: catalogSortMode,
+      visibleLimit: catalogVisibleLimit,
       scrollY: window.scrollY,
       cardKey: cardKey || card?.dataset.productKey || focusedProduct?.dataset.productKey || catalogReturnMemory?.cardKey || visibleProduct?.dataset.productKey || ''
     };
@@ -1298,6 +1324,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     favoritesOnly = state.favoritesOnly;
     saveFilters({ productQuery: state.query, productCategory: activeCat, favoritesOnly });
     if (state.sortMode) setCatalogSort(state.sortMode);
+    catalogRestoreLimit = Number.isFinite(state.visibleLimit) ? state.visibleLimit : CATALOG_BATCH;
     render();
     requestAnimationFrame(() => {
       if (main.hidden || nutrition.classList.contains('open')) return;
@@ -1594,6 +1621,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       ['identifier', source.fdcId ? ('FDC ' + source.fdcId) : (source.blsCode || '')],
       ['license', source.license],
       ['citation', source.citation],
+      ...(source.provenance === 'derived-csv' ? [['database', lang === 'ru' ? 'Производная копия USDA; прямая сверка ожидается' : 'Abgeleitete USDA-Daten; direkter Abgleich ausstehend']] : []),
       ['retrieved', source.retrievedAt]
     ].filter(([, value]) => value) : [];
     const sourcePanel = '<div class="product-panel"><h2>' + esc(labels.sourceTitle || t('tabSources')) + '</h2>' + (source ? '<dl class="nutrient-list">' + sourceRows.map(([key, value]) => sourceValue(key, value)).join('') + '</dl>' + (source.fdcId ? '<p><a href="https://fdc.nal.usda.gov/fdc-app.html#/food-details/' + encodeURIComponent(source.fdcId) + '/nutrients" target="_blank" rel="noopener noreferrer">' + esc(labels.openSource) + '</a></p>' : '') : '<p class="product-note">' + esc(labels.missing || t('noData')) + '</p>') + '<p class="product-note">' + esc(labels.sourceNote || t('sourceNote')) + '</p></div>';

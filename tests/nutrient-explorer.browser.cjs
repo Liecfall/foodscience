@@ -33,7 +33,7 @@ async function browse(options, callback) {
 }
 
 const numbers = async page => page.locator("#neRanking .ne-value").allInnerTexts();
-async function openCatalog(page) { await page.evaluate(() => { location.hash = "#catalog"; }); await page.reload({ waitUntil: "domcontentloaded" }); await page.waitForTimeout(1200); await page.locator("#nutrientExplorer > summary").click(); }
+async function openCatalog(page) { await page.evaluate(() => { location.hash = "#catalog"; }); await page.reload({ waitUntil: "domcontentloaded" }); await page.waitForTimeout(1200); await page.locator("#nutrientExplorer > summary").click(); await page.locator("#neRanking .ne-row").first().waitFor(); }
 
 test("Explorer header matches compact disclosure design and preserves controls on reopening", async () => {
   for (const width of [320, 390, 1440]) {

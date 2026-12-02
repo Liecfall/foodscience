@@ -14,7 +14,7 @@ window.MELORA_NUTRIENT_LABELS = {
     extended: "Расширенные данные",
     sourceTitle: "Источник данных",
     sourceNote: "Значения взяты из официальных баз: Bundeslebensmittelschlüssel BLS 4.0 (Max Rubner-Institut, CC BY 4.0) и USDA FoodData Central (SR Legacy, CC0). Пересчёт на 100 г. Отсутствующие нутриенты не отображаются и не заменяются нулями.",
-    fields: { provider: "Издатель", database: "База и версия", description: "Описание продукта в базе", identifier: "Исходный идентификатор", license: "Лицензия", citation: "Цитирование", retrieved: "Дата получения" },
+    fields: { provider: "Издатель", database: "База и версия", description: "Описание продукта в базе", identifier: "Исходный идентификатор", license: "Лицензия", citation: "Цитирование", retrieved: "Дата получения данных" },
     openSource: "Открыть запись в USDA FoodData Central",
     names: {
       vitaminA: "Витамин A (RAE)", vitaminC: "Витамин C", vitaminD: "Витамин D", vitaminE: "Витамин E", vitaminK: "Витамин K", vitaminK1: "Витамин K1 (филлохинон)", vitaminKTotal: "Витамин K, всего",

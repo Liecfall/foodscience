@@ -27,4 +27,11 @@ jobs:
         run: |
           CHROMIUM_PATH="$(node -p "require('playwright').chromium.executablePath()")"
           test -x "$CHROMIUM_PATH"
-          CHROMIUM_PATH="$CHROMIUM_PATH" npm run test:browser
+          CHROMIUM_PATH="$CHROMIUM_PATH" MELORA_SCREENSHOTS=artifacts/mobile-catalog npm run test:browser
+      - name: Save mobile catalog screenshots
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mobile-catalog-screenshots
+          path: artifacts/mobile-catalog
+          if-no-files-found: ignore

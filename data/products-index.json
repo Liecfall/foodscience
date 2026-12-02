@@ -1519,67 +1519,67 @@
   },
   {
     "id": "usda-173717",
-    "cat": "meat",
+    "cat": "fish",
     "ru": "Форель радужная сырая",
     "de": "Regenbogenforelle, roh"
   },
   {
     "id": "usda-175116",
-    "cat": "meat",
+    "cat": "fish",
     "ru": "Сельдь атлантическая сырая",
     "de": "Atlantischer Hering, roh"
   },
   {
     "id": "usda-175119",
-    "cat": "meat",
+    "cat": "fish",
     "ru": "Скумбрия атлантическая сырая",
     "de": "Atlantische Makrele, roh"
   },
   {
     "id": "usda-175176",
-    "cat": "meat",
+    "cat": "fish",
     "ru": "Тилапия сырая",
     "de": "Tilapia, roh"
   },
   {
     "id": "usda-167638",
-    "cat": "meat",
+    "cat": "fish",
     "ru": "Палтус сырой",
     "de": "Heilbutt, roh"
   },
   {
     "id": "usda-171964",
-    "cat": "meat",
+    "cat": "fish",
     "ru": "Пикша сырая",
     "de": "Schellfisch, roh"
   },
   {
     "id": "usda-174202",
-    "cat": "meat",
+    "cat": "fish",
     "ru": "Крабовое мясо варёное",
     "de": "Krabbenfleisch, gekocht"
   },
   {
     "id": "usda-174209",
-    "cat": "meat",
+    "cat": "fish",
     "ru": "Лобстер варёный",
     "de": "Hummer, gekocht"
   },
   {
     "id": "usda-174183",
-    "cat": "meat",
+    "cat": "fish",
     "ru": "Анчоусы в масле",
     "de": "Sardellen in Öl"
   },
   {
     "id": "usda-175167",
-    "cat": "meat",
+    "cat": "fish",
     "ru": "Лосось атлантический выращенный, сырой",
     "de": "Zuchtlachs aus dem Atlantik, roh"
   },
   {
     "id": "usda-171956",
-    "cat": "meat",
+    "cat": "fish",
     "ru": "Треска атлантическая приготовленная",
     "de": "Atlantischer Kabeljau, gegart"
   },
@@ -1597,13 +1597,13 @@
   },
   {
     "id": "usda-173687",
-    "cat": "meat",
+    "cat": "fish",
     "ru": "Чавыча копчёная",
     "de": "Geräucherter Königslachs (Chinook)"
   },
   {
     "id": "usda-175180",
-    "cat": "meat",
+    "cat": "fish",
     "ru": "Креветки варёные",
     "de": "Garnelen, gekocht"
   },
@@ -1822,5 +1822,293 @@
     "cat": "prepared",
     "ru": "Горошек консервированный",
     "de": "Erbsen aus der Dose"
+  },
+  {
+    "id": "usda-168386",
+    "cat": "fruit",
+    "ru": "Артишок варёный без соли",
+    "de": "Artischocke, gekocht, ohne Salz"
+  },
+  {
+    "id": "usda-169385",
+    "cat": "fruit",
+    "ru": "Фенхель, луковица сырая",
+    "de": "Fenchelknolle, roh"
+  },
+  {
+    "id": "usda-169231",
+    "cat": "fruit",
+    "ru": "Имбирь, корень сырой",
+    "de": "Ingwerwurzel, roh"
+  },
+  {
+    "id": "usda-169246",
+    "cat": "fruit",
+    "ru": "Лук-порей сырой",
+    "de": "Lauch, roh"
+  },
+  {
+    "id": "usda-172232",
+    "cat": "fruit",
+    "ru": "Базилик свежий",
+    "de": "Basilikum, frisch"
+  },
+  {
+    "id": "usda-169997",
+    "cat": "fruit",
+    "ru": "Кинза свежая",
+    "de": "Korianderblätter, frisch"
+  },
+  {
+    "id": "usda-170416",
+    "cat": "fruit",
+    "ru": "Петрушка свежая",
+    "de": "Petersilie, frisch"
+  },
+  {
+    "id": "usda-170417",
+    "cat": "fruit",
+    "ru": "Пастернак сырой",
+    "de": "Pastinake, roh"
+  },
+  {
+    "id": "usda-169991",
+    "cat": "fruit",
+    "ru": "Мангольд сырой",
+    "de": "Mangold, roh"
+  },
+  {
+    "id": "usda-170390",
+    "cat": "fruit",
+    "ru": "Пак-чой сырой",
+    "de": "Pak Choi, roh"
+  },
+  {
+    "id": "usda-169979",
+    "cat": "fruit",
+    "ru": "Пекинская капуста сырая",
+    "de": "Chinakohl, roh"
+  },
+  {
+    "id": "usda-169255",
+    "cat": "fruit",
+    "ru": "Шампиньоны портобелло сырые",
+    "de": "Portobello-Pilze, roh"
+  },
+  {
+    "id": "usda-168437",
+    "cat": "fruit",
+    "ru": "Шиитаке приготовленные без соли",
+    "de": "Shiitake, gegart, ohne Salz"
+  },
+  {
+    "id": "usda-168448",
+    "cat": "fruit",
+    "ru": "Тыква обыкновенная сырая",
+    "de": "Kürbis, roh"
+  },
+  {
+    "id": "usda-170010",
+    "cat": "fruit",
+    "ru": "Горох сахарный в стручках сырой",
+    "de": "Zuckerschoten, roh"
+  },
+  {
+    "id": "usda-168195",
+    "cat": "fruit",
+    "ru": "Клементин свежий",
+    "de": "Clementine, frisch"
+  },
+  {
+    "id": "usda-169105",
+    "cat": "fruit",
+    "ru": "Мандарин свежий",
+    "de": "Mandarine, frisch"
+  },
+  {
+    "id": "usda-173573",
+    "cat": "oils",
+    "ru": "Масло авокадо",
+    "de": "Avocadoöl"
+  },
+  {
+    "id": "usda-173469",
+    "cat": "other",
+    "ru": "Уксус яблочный",
+    "de": "Apfelessig"
+  },
+  {
+    "id": "usda-172241",
+    "cat": "other",
+    "ru": "Уксус бальзамический",
+    "de": "Balsamicoessig"
+  },
+  {
+    "id": "usda-168588",
+    "cat": "legumes",
+    "ru": "Миндальная паста без соли",
+    "de": "Mandelmus, ohne Salz"
+  },
+  {
+    "id": "usda-170163",
+    "cat": "legumes",
+    "ru": "Паста из кешью без соли",
+    "de": "Cashewmus, ohne Salz"
+  },
+  {
+    "id": "usda-170581",
+    "cat": "legumes",
+    "ru": "Фундук",
+    "de": "Haselnüsse"
+  },
+  {
+    "id": "usda-170569",
+    "cat": "legumes",
+    "ru": "Бразильские орехи сушёные",
+    "de": "Paranüsse, getrocknet"
+  },
+  {
+    "id": "usda-170182",
+    "cat": "legumes",
+    "ru": "Орехи пекан",
+    "de": "Pekannüsse"
+  },
+  {
+    "id": "usda-170591",
+    "cat": "legumes",
+    "ru": "Кедровые орехи сушёные",
+    "de": "Pinienkerne, getrocknet"
+  },
+  {
+    "id": "usda-170148",
+    "cat": "legumes",
+    "ru": "Семена конопли очищенные",
+    "de": "Hanfsamen, geschält"
+  },
+  {
+    "id": "usda-173757",
+    "cat": "legumes",
+    "ru": "Нут варёный без соли",
+    "de": "Kichererbsen, gekocht, ohne Salz"
+  },
+  {
+    "id": "usda-173801",
+    "cat": "legumes",
+    "ru": "Нут консервированный, промытый",
+    "de": "Kichererbsen aus der Dose, abgespült"
+  },
+  {
+    "id": "usda-174284",
+    "cat": "legumes",
+    "ru": "Чечевица красная сухая",
+    "de": "Rote Linsen, trocken"
+  },
+  {
+    "id": "usda-174272",
+    "cat": "legumes",
+    "ru": "Темпе",
+    "de": "Tempeh"
+  },
+  {
+    "id": "usda-170189",
+    "cat": "legumes",
+    "ru": "Тахини из обжаренного кунжута",
+    "de": "Tahin aus geröstetem Sesam"
+  },
+  {
+    "id": "usda-171257",
+    "cat": "dairy",
+    "ru": "Сметана",
+    "de": "Saure Sahne"
+  },
+  {
+    "id": "usda-170874",
+    "cat": "dairy",
+    "ru": "Пахта кисломолочная нежирная",
+    "de": "Buttermilch, kultiviert, fettarm"
+  },
+  {
+    "id": "usda-172175",
+    "cat": "dairy",
+    "ru": "Сыр с голубой плесенью",
+    "de": "Blauschimmelkäse"
+  },
+  {
+    "id": "usda-168893",
+    "cat": "grain",
+    "ru": "Мука пшеничная цельнозерновая",
+    "de": "Weizenvollkornmehl"
+  },
+  {
+    "id": "usda-168910",
+    "cat": "grain",
+    "ru": "Макароны цельнозерновые варёные",
+    "de": "Vollkornnudeln, gekocht"
+  },
+  {
+    "id": "usda-168914",
+    "cat": "grain",
+    "ru": "Рисовая лапша варёная",
+    "de": "Reisnudeln, gekocht"
+  },
+  {
+    "id": "usda-168626",
+    "cat": "meat",
+    "ru": "Печень говяжья тушёная",
+    "de": "Rinderleber, geschmort"
+  },
+  {
+    "id": "usda-171061",
+    "cat": "meat",
+    "ru": "Печень куриная варёная",
+    "de": "Hühnerleber, gekocht"
+  },
+  {
+    "id": "usda-172376",
+    "cat": "meat",
+    "ru": "Голень куриная запечённая без кожи",
+    "de": "Hähnchenunterkeule, gebraten, nur Fleisch"
+  },
+  {
+    "id": "usda-171975",
+    "cat": "fish",
+    "ru": "Моллюски (венерки), варёные",
+    "de": "Venusmuscheln, gegart"
+  },
+  {
+    "id": "usda-167742",
+    "cat": "fish",
+    "ru": "Морские гребешки на пару",
+    "de": "Jakobsmuscheln, gedämpft"
+  },
+  {
+    "id": "usda-175171",
+    "cat": "fish",
+    "ru": "Устрицы восточные, приготовленные сухим жаром",
+    "de": "Amerikanische Austern, trocken gegart"
+  },
+  {
+    "id": "usda-169094",
+    "cat": "fruit",
+    "ru": "Оливки чёрные консервированные",
+    "de": "Schwarze Oliven aus der Dose"
+  },
+  {
+    "id": "usda-170173",
+    "cat": "other",
+    "ru": "Кокосовое молоко консервированное",
+    "de": "Kokosmilch aus der Dose"
+  },
+  {
+    "id": "usda-174277",
+    "cat": "other",
+    "ru": "Соевый соус из сои и пшеницы",
+    "de": "Sojasauce aus Soja und Weizen"
+  },
+  {
+    "id": "usda-170545",
+    "cat": "drinks",
+    "ru": "Томатный сок без добавленной соли",
+    "de": "Tomatensaft, ohne Salzzusatz"
   }
 ]

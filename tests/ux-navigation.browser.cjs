@@ -116,7 +116,7 @@ test("catalog starts with compact explorer, real rows are reachable, bilingual s
     assert.equal(await page.locator("#products .product").count(), 0, "hidden catalog is not rendered on startup");
     await page.locator("#mobileCatalogNav").click();
     await assertScreen(page, "#home");
-    assert.equal(await page.locator("#products .product").count(), 304);
+    assert.equal(await page.locator("#products .product").count(), 36);
     assert.equal(await page.locator("#products .product").first().evaluate(node => node.getBoundingClientRect().top < document.querySelector(".mobile-journal-nav").getBoundingClientRect().top), true);
     assert.equal(await page.locator("#nutrientExplorer").evaluate(node => node.open), false);
     await page.locator("#nutrientExplorer summary").click();
@@ -333,4 +333,53 @@ test("all compact-menu destinations and removed duplicate routes remain reachabl
     await page.locator("#langBtn").click();
     assert.equal(await page.evaluate(() => document.documentElement.lang), "de");
   });
+});
+
+test("progressive catalog searches the entire dataset and restores later batches", async () => {
+  await browse({viewport:{width:390,height:844},isMobile:true,hasTouch:true}, async page => {
+    await page.goto(origin+"/#catalog",{waitUntil:"domcontentloaded"});
+    await page.locator("#products .product").first().waitFor();
+    assert.equal(await page.locator("#products .product").count(),36);
+    assert.equal(await page.locator("#neRanking .ne-row").count(),0);
+    assert.match(await page.locator("#catalogPageStatus").innerText(),/36.*352/);
+    await page.locator("#catalogLoadMore").click();
+    assert.equal(await page.locator("#products .product").count(),72);
+    const later=page.locator("#products .product").nth(36);
+    const key=await later.getAttribute("data-product-key");
+    assert.equal(await page.evaluate(()=>document.activeElement.closest("[data-product-key]")?.dataset.productKey),key);
+    await later.locator("[data-open-product]").click();
+    await page.locator("[data-modal-details]").click();
+    await page.locator("#productBack").click();
+    await page.locator("#products .product").first().waitFor();
+    assert.equal(await page.locator("#products .product").count(),72);
+    await page.locator("#search").fill("Томатный сок без добавленной соли");
+    await page.locator('#products [data-id="usda-170545"]').waitFor();
+    assert.equal(await page.locator("#products .product").count(),1);
+    assert.equal(await page.locator("#catalogLoadMore").isVisible(),false);
+    await page.locator("#search").fill("");
+    assert.equal(await page.locator("#products .product").count(),36);
+    await page.locator("#nutrientExplorer summary").click();
+    await page.locator("#neRanking .ne-row").first().waitFor();
+  });
+});
+
+test("mobile catalog touch sizing and reflow at phone, landscape and tablet widths", async () => {
+  for (const [width,height] of [[320,720],[390,844],[430,932],[768,1024],[844,390],[899,1024]]) {
+    await browse({viewport:{width,height},hasTouch:true},async page=>{
+      await page.goto(origin+"/#catalog",{waitUntil:"domcontentloaded"});
+      await page.locator("#products .product").first().waitFor();
+      await page.locator("#nutrientExplorer summary").click();
+      await page.locator("#neRanking .ne-row").first().waitFor();
+      assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),true,"viewport "+width);
+      for(const selector of ["#search","#neNutrient","#neSearch","#neSort","#catalogLoadMore"]){
+        const metrics=await page.locator(selector).evaluate(node=>({height:node.getBoundingClientRect().height,font:parseFloat(getComputedStyle(node).fontSize)}));
+        assert.ok(metrics.height>=43.5,selector+" height at "+width+": "+metrics.height);
+        if(selector!=="#catalogLoadMore")assert.ok(metrics.font>=16,selector+" mobile font at "+width+": "+metrics.font);
+      }
+      if(process.env.MELORA_SCREENSHOTS){
+        await fs.mkdir(process.env.MELORA_SCREENSHOTS,{recursive:true});
+        await page.screenshot({path:path.join(process.env.MELORA_SCREENSHOTS,"catalog-"+width+"x"+height+".png"),fullPage:false});
+      }
+    });
+  }
 });

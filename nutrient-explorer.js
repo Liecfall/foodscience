@@ -174,6 +174,9 @@
       '</div>' +
       '<ol class="ne-ranking" id="neRanking"></ol>' +
       '<div class="ne-compare" id="neCompare"></div></div>';
+    shell.addEventListener("toggle", function () {
+      if (shell.open) refresh();
+    });
     products.parentNode.insertBefore(shell, products);
     return shell;
   }
@@ -186,6 +189,8 @@
     var shell = ensureShell();
     if (!shell) return;
     shell.querySelector("#nutrientExplorerTitle").textContent = text.title;
+    // No ranking, options or comparison DOM work when the disclosure is collapsed.
+    if (!shell.open) return;
     shell.querySelector(".ne-hint").textContent = text.hint;
     var select = document.getElementById("neNutrient");
     var options = nutrientEntries();

@@ -18,6 +18,7 @@ const BLS_REPORT = JSON.parse(fs.readFileSync(path.join(root, "data/bls-extract-
 const UNIT_FIXTURES = JSON.parse(fs.readFileSync(path.join(root, "data/bls-unit-fixtures.json"), "utf8"));
 const ALA_FIXTURES = JSON.parse(fs.readFileSync(path.join(root, "data/usda-ala-fixtures.json"), "utf8"));
 
+const EXPANSION = JSON.parse(fs.readFileSync(path.join(root, "data/catalog-expansion.json"), "utf8"));
 const byFdcId = Object.fromEntries(Object.entries(nutrients).filter(([, entry]) => entry.source.fdcId).map(([id, entry]) => [entry.source.fdcId, { id, entry }]));
 
 test("dataset has at least 100 products without duplicate ids", () => {
@@ -33,7 +34,7 @@ test("USDA entries keep fdcId, SR Legacy data type and CC0 license", () => {
     assert.equal(entry.source.dataType, "SR Legacy", id);
     assert.match(entry.source.license, /CC0|public domain/i, id);
     assert.ok(entry.source.fdcId > 0, id);
-    assert.equal(entry.source.retrievedAt, REPORT.retrievedAt, id);
+    assert.equal(entry.source.retrievedAt, entry.source.provenance === "derived-csv" ? EXPANSION.products.find(row => row.id === id).source.retrieved_on : REPORT.retrievedAt, id);
   }
 });
 
