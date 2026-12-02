@@ -48,11 +48,16 @@ test("database audit generator refuses production and always emits rollback", ()
   const invoke = (...args) => spawnSync(process.execPath, [file, ...args], {encoding:"utf8"});
   assert.equal(invoke("rls","avgvvekorkdgswrchxuf").status,2);
   assert.equal(invoke("hardened","unknown").status,2);
-  for (const mode of ["rls","baseline","hardened"]) {
+  for (const mode of ["rls","baseline","hardened","live"]) {
     const result = invoke(mode,"mnexoodyzurttdglauuq");
     assert.equal(result.status,0,result.stderr);
     assert.ok(result.stdout.startsWith("begin;"));
     assert.match(result.stdout, /rollback;\nselect 'PASS'/);
     assert.doesNotMatch(result.stdout, /\bcommit\s*;/i);
+    if (mode === "live") {
+      assert.doesNotMatch(result.stdout, /\b(create|drop|alter)\s+(policy|function)\b/i);
+      assert.match(result.stdout, /expected 20 optimized policies/);
+      assert.match(result.stdout, /melora.revision_test_mode = 'hardened'/);
+    }
   }
 });

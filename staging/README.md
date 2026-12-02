@@ -196,3 +196,20 @@ node staging/two-profile-sync.cjs
 Не использовать личные пароли или production. Live-логин и письмо
 остаются предрелизными воротами. Старые примеры с hosted URL выше —
 исторические; текущий runner их отклоняет.
+
+## 10. Установленный staging hardening (02.12.2026)
+
+После отдельного согласования миграция уже применена только в staging.
+Для проверки существующих политик/функций используйте новый режим:
+
+```sh
+node staging/build-pre-release-check.cjs live mnexoodyzurttdglauuq
+```
+
+Весь SQL-вывод выполнить одним запросом в согласованном staging, не в
+production. Режим live не применяет DDL и откатывает тестовые записи.
+Не применять повторно исторический draft hardening. Реальный Auth/API,
+письма, удаление и ограниченный backup/restore проверены; подробности и
+открытые UI/device gates в [актуальном отчёте](../docs/melora-staging-live-verification.md).
+`delete-account-entrypoint.ts` предназначен исключительно для staging
+с существующими handler.ts и lockfile. Не использовать его на production.

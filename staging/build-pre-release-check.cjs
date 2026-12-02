@@ -7,7 +7,7 @@ const read = file => fs.readFileSync(path.join(root, file), "utf8");
 const target = JSON.parse(read("staging/staging-target.json"));
 const production = JSON.parse(read("staging/production-target.json"));
 const [mode, suppliedRef] = process.argv.slice(2);
-if (!["rls","baseline","hardened"].includes(mode) ||
+if (!["rls","baseline","hardened","live"].includes(mode) ||
     !target.approvedAt || !target.approvedBy ||
     suppliedRef !== target.ref || target.ref === production.ref ||
     target.ref !== "mnexoodyzurttdglauuq") {
@@ -30,7 +30,8 @@ if (mode === "rls") {
 } else if (mode === "baseline") {
   parts.push("set local melora.revision_test_mode = 'baseline';", revisions);
 } else {
-  parts.push(read("supabase/drafts/pre-release-rls-hardening.sql"));
+  // "live" checks the already-applied schema without executing any DDL.
+  if (mode === "hardened") parts.push(read("supabase/drafts/pre-release-rls-hardening.sql"));
   parts.push(`do $metadata$
 begin
   if (select count(*) from pg_policies where schemaname='public' and tablename in ('diary_entries','favorites','user_notes','user_settings','user_dishes') and (coalesce(qual,'') || coalesce(with_check,'')) like '%SELECT auth.uid()%') <> 20 then
