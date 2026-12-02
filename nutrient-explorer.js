@@ -161,7 +161,11 @@
     shell.className = "nutrient-explorer";
     shell.setAttribute("aria-labelledby", "nutrientExplorerTitle");
     shell.innerHTML =
-      '<summary class="ne-summary"><span id="nutrientExplorerTitle"></span></summary><p class="ne-hint"></p>' +
+      '<summary class="ne-summary">' +
+      '<svg class="ne-summary-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="3" y="10" width="5" height="11" rx="2"/><rect x="9.5" y="3" width="5" height="18" rx="2"/><rect x="16" y="7" width="5" height="14" rx="2"/></svg>' +
+      '<span id="nutrientExplorerTitle"></span>' +
+      '<svg class="ne-summary-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"/></svg>' +
+      '</summary><div class="ne-content"><p class="ne-hint"></p>' +
       '<div class="ne-controls">' +
       '<label class="ne-field"><span class="ne-label"></span><select id="neNutrient"></select></label>' +
       '<label class="ne-field"><span class="ne-label"></span><input type="search" id="neSearch" autocomplete="off"></label>' +
@@ -169,7 +173,7 @@
       '<label class="ne-field"><span class="ne-label"></span><select id="neSort"><option value="desc"></option><option value="asc"></option></select></label>' +
       '</div>' +
       '<ol class="ne-ranking" id="neRanking"></ol>' +
-      '<div class="ne-compare" id="neCompare"></div>';
+      '<div class="ne-compare" id="neCompare"></div></div>';
     products.parentNode.insertBefore(shell, products);
     return shell;
   }
@@ -181,7 +185,7 @@
     var text = labels(current.lang);
     var shell = ensureShell();
     if (!shell) return;
-    shell.querySelector("#nutrientExplorerTitle").textContent = current.lang === "de" ? "Nährstoffe entdecken" : "Исследовать нутриенты";
+    shell.querySelector("#nutrientExplorerTitle").textContent = text.title;
     shell.querySelector(".ne-hint").textContent = text.hint;
     var select = document.getElementById("neNutrient");
     var options = nutrientEntries();

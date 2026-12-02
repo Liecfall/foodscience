@@ -35,6 +35,43 @@ async function browse(options, callback) {
 const numbers = async page => page.locator("#neRanking .ne-value").allInnerTexts();
 async function openCatalog(page) { await page.evaluate(() => { location.hash = "#catalog"; }); await page.reload({ waitUntil: "domcontentloaded" }); await page.waitForTimeout(1200); await page.locator("#nutrientExplorer > summary").click(); }
 
+test("Explorer header matches compact disclosure design and preserves controls on reopening", async () => {
+  for (const width of [320, 390, 1440]) {
+    await browse({ viewport: { width, height: 900 }, hasTouch: width < 900 }, async page => {
+      await page.goto(origin + "/#catalog", { waitUntil: "domcontentloaded" });
+      const explorer = page.locator("#nutrientExplorer");
+      const header = explorer.locator("summary");
+      await header.waitFor();
+      assert.equal(await header.innerText(), "Nutrient Explorer");
+      assert.equal(await explorer.evaluate(node => node.open), false);
+      assert.equal(await page.locator("#neNutrient").isVisible(), false);
+      assert.ok(await header.evaluate(node => {
+        const bounds = node.getBoundingClientRect();
+        const icon = node.querySelector(".ne-summary-icon").getBoundingClientRect();
+        const title = node.querySelector("#nutrientExplorerTitle").getBoundingClientRect();
+        const arrow = node.querySelector(".ne-summary-chevron").getBoundingClientRect();
+        return bounds.height >= 44 && icon.right <= title.left && title.right < arrow.left && bounds.right - arrow.right <= 20;
+      }), "icon and title on the left, chevron on the right, touch-friendly height");
+      const arrow = header.locator(".ne-summary-chevron");
+      assert.equal(await arrow.evaluate(node => getComputedStyle(node).transform), "none");
+      await arrow.click();
+      assert.equal(await explorer.evaluate(node => node.open), true);
+      assert.notEqual(await arrow.evaluate(node => getComputedStyle(node).transform), "none");
+      await page.locator("#neSort").selectOption("asc");
+      await page.locator("#neSearch").fill("Курин");
+      await header.focus();
+      await page.keyboard.press("Space");
+      assert.equal(await explorer.evaluate(node => node.open), false);
+      assert.equal(await page.locator("#neSearch").isVisible(), false);
+      await page.keyboard.press("Enter");
+      assert.equal(await explorer.evaluate(node => node.open), true);
+      assert.equal(await page.locator("#neSort").inputValue(), "asc");
+      assert.equal(await page.locator("#neSearch").inputValue(), "Курин");
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    });
+  }
+});
+
 test("explorer ranks products by a selected nutrient", async () => {
   await browse({ viewport: { width: 1280, height: 1000 } }, async page => {
     await openCatalog(page);
