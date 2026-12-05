@@ -10,9 +10,9 @@
     - passwords are read from env and never printed.
 
   Required env:
-    STAGING_URL        site copy under test (must expose supabase-config.js)
+    STAGING_URL        locally served site copy (must expose supabase-config.js)
     EMAIL_A/PASSWORD_A account A (both profiles)
-    EMAIL_B/PASSWORD_B optional account B for isolation
+    EMAIL_B/PASSWORD_B separate staging account B for isolation
     SUPABASE_ANON_KEY  staging publishable/anon key
 
   Usage: node staging/two-profile-sync.cjs
@@ -21,6 +21,8 @@
 const fs = require("fs");
 const path = require("path");
 const { chromium } = require("playwright");
+const { randomUUID } = require("node:crypto");
+const { localSite, fixtureIds, replaceFixtures, cleanupUrl, makeFixtureRecipe } = require("./profile-safety.cjs");
 
 const stagingDir = __dirname;
 
@@ -56,20 +58,21 @@ if (staging.ref === production.ref) {
 }
 
 const { STAGING_URL, EMAIL_A, PASSWORD_A, EMAIL_B, PASSWORD_B, SUPABASE_ANON_KEY } = process.env;
-if (!STAGING_URL || !EMAIL_A || !PASSWORD_A || !SUPABASE_ANON_KEY) {
-  console.error("Missing STAGING_URL / EMAIL_A / PASSWORD_A / SUPABASE_ANON_KEY");
+if (!STAGING_URL || !EMAIL_A || !PASSWORD_A || !EMAIL_B || !PASSWORD_B || !SUPABASE_ANON_KEY) {
+  console.error("Missing STAGING_URL / both test accounts / SUPABASE_ANON_KEY");
   process.exit(2);
 }
-if (!/^https?:\/\//.test(STAGING_URL)) {
-  console.error("REFUSED: STAGING_URL must be an http(s) URL");
-  process.exit(2);
-}
+let site;
+try { site = localSite(STAGING_URL); }
+catch (error) { console.error(error.message); process.exit(2); }
+const runId = "dish:it-" + randomUUID();
+const runFixtures = fixtureIds(runId);
 
 const supabaseUrl = "https://" + staging.ref + ".supabase.co";
 const authStorageKey = "sb-" + staging.ref + "-auth-token";
 
 async function verifySiteConfig() {
-  const response = await fetch(new URL("/supabase-config.js", STAGING_URL).href);
+  const response = await fetch(new URL("supabase-config.js", site.href.endsWith("/") ? site.href : site.href + "/").href, { redirect: "error" });
   assert(response.ok, "cannot read supabase-config.js from the test site");
   const text = await response.text();
   const match = text.match(/https:\/\/([a-z0-9]+)\.supabase\.co/);
@@ -85,7 +88,7 @@ async function login(email, password) {
     body: JSON.stringify({ email, password })
   });
   const body = await response.json();
-  if (!response.ok || !body.access_token) throw new Error("login failed for " + email + ": " + (body.msg || response.status));
+  if (!response.ok || !body.access_token) throw new Error("staging password login failed (HTTP " + response.status + ")");
   return {
     access_token: body.access_token,
     refresh_token: body.refresh_token,
@@ -97,33 +100,52 @@ async function login(email, password) {
 }
 
 async function openProfile(browser, session) {
-  const context = await browser.newContext();
-  await context.addInitScript(([key, value]) => {
-    localStorage.setItem(key, value);
+  const context = await browser.newContext({ serviceWorkers: "block" });
+  await context.route("**/*", route => {
+    const host = new URL(route.request().url()).hostname;
+    if (host.endsWith(".supabase.co") && host !== staging.ref + ".supabase.co") return route.abort();
+    return route.continue();
+  });
+  await context.addInitScript(([key, value, origin]) => {
+    if (location.origin !== origin) return;
+    if (!localStorage.getItem(key)) localStorage.setItem(key, value);
     localStorage.setItem("melora-dishes-sync-v1", "1");
-  }, [authStorageKey, JSON.stringify(session)]);
+  }, [authStorageKey, JSON.stringify(session), site.origin]);
   const page = await context.newPage();
   const errors = [];
   page.on("pageerror", error => errors.push(error.message));
   await page.goto(STAGING_URL, { waitUntil: "domcontentloaded" });
-  await page.waitForTimeout(1500);
+  await page.waitForFunction(id => window.MeloralabAccountSync?.getState?.().scope === id, session.user.id, { timeout: 15000 });
   const scope = await page.evaluate(() => window.MeloralabAccountSync?.getState?.().scope || null);
-  assert(scope, "account session was not restored on the test site");
+  assert(scope === session.user.id, "account session was not restored for the expected staging user");
   return { context, page, scope, errors };
 }
 
 const dishesKey = userId => "foodlab-user:" + userId + ":foodlab-dishes-v1";
-const recipe = (id, name, grams = 150) => ({
-  id, name, portions: 1,
-  ingredients: [{ foodId: "chicken", grams }],
-  totals: { kcal: 330, protein: 46 }
-});
+const recipe = makeFixtureRecipe;
 
-async function writeLocal(profile, items, undo = null) {
-  await profile.page.evaluate(([key, payload]) => {
-    localStorage.setItem(key, JSON.stringify(payload));
-  }, [dishesKey(profile.scope), { version: 1, items, undo }]);
-  await profile.page.evaluate(() => window.dispatchEvent(new CustomEvent("meloralab:local-data-changed", { detail: {} })));
+async function writeLocal(profile, items, restoreId = null) {
+  // Read the current snapshot inside the page before mutating it. Preserve
+  // unrelated recipes, metadata and undo state even if other entries exist.
+  const key = dishesKey(profile.scope);
+  const current = await profile.page.evaluate(key => {
+    const raw = localStorage.getItem(key);
+    return raw ? JSON.parse(raw) : { version: 1, items: [], undo: null };
+  }, key);
+  const payload = replaceFixtures(current, runFixtures, items);
+  await profile.page.evaluate(([key, original, payload, expectedScope, restoreId]) => {
+    const raw = localStorage.getItem(key);
+    const latest = raw ? JSON.parse(raw) : { version: 1, items: [], undo: null };
+    if (JSON.stringify(latest) !== JSON.stringify(original)) throw new Error("REFUSED: recipe snapshot changed during fixture edit");
+    const state = window.MeloralabAccountSync?.getState?.();
+    if (state?.scope !== expectedScope) throw new Error("REFUSED: scope changed during fixture edit");
+    if (restoreId) {
+      const mod = window.MeloraDishSync;
+      const revision = mod?.revisionFor?.(localStorage, state.scope, restoreId);
+      if (!revision || !mod.markRestore(localStorage, state.scope, restoreId, revision)) throw new Error("Missing restore revision");
+    }
+    window.MeloralabStore.setItem("foodlab-dishes-v1", JSON.stringify(payload));
+  }, [key, current, payload, profile.scope, restoreId]);
 }
 
 async function readLocal(profile) {
@@ -146,22 +168,13 @@ async function uiSync(profile) {
   await profile.page.waitForTimeout(200);
 }
 
-async function resetProfiles(a1, a2, session) {
-  await fetch(supabaseUrl + "/rest/v1/user_dishes?user_id=eq." + a1.scope, {
+async function cleanupFixtures(session) {
+  const url = cleanupUrl(supabaseUrl, session.user.id, runFixtures);
+  const response = await fetch(url, {
     method: "DELETE",
     headers: { apikey: SUPABASE_ANON_KEY, Authorization: "Bearer " + session.access_token }
   });
-  for (const profile of [a1, a2]) {
-    await profile.page.evaluate(scope => {
-      for (const key of Object.keys(localStorage)) {
-        if (key.startsWith("foodlab-user:" + scope) || key.startsWith("melora-dish-restores") || key.startsWith("melora-dish-revisions")) {
-          localStorage.removeItem(key);
-        }
-      }
-    }, profile.scope);
-    await profile.page.reload({ waitUntil: "domcontentloaded" });
-    await profile.page.waitForTimeout(1200);
-  }
+  assert(response.ok, "fixture-only cleanup failed (HTTP " + response.status + ")");
 }
 
 async function waitSynced(profile, check, timeoutMs, label) {
@@ -172,9 +185,7 @@ async function waitSynced(profile, check, timeoutMs, label) {
     if (attempts++ % 3 === 0) await uiSync(profile);
     await new Promise(resolve => setTimeout(resolve, 1000));
   }
-  const state = await profile.page.evaluate(() => window.MeloralabAccountSync?.getState?.());
-  const local = await readLocal(profile);
-  assert(false, "timeout: " + label + " state=" + JSON.stringify(state) + " local=" + JSON.stringify(local));
+  assert(false, "timeout: " + label);
 }
 
 async function waitFor(check, timeoutMs, label) {
@@ -200,28 +211,33 @@ async function conflictVisible(profile) {
 
 async function chooseConflict(profile, choice) {
   const index = choice === "local" ? 1 : 2;
-  await profile.page.evaluate(index => {
+  await profile.page.evaluate(([index, expectedScope, allowed]) => {
+    const state = window.MeloralabAccountSync?.getState?.();
+    if (state?.scope !== expectedScope || !state.conflicts.length ||
+        state.conflicts.some(item => item.dataset !== "dishes" || !allowed.includes(item.id))) {
+      throw new Error("REFUSED: conflict outside this test run");
+    }
     const button = document.querySelector(`#syncConflicts .sync-conflict-card .sync-conflict-versions > div:nth-child(${index}) button`);
-    button?.click();
-  }, index);
+    if (!button || button.disabled) throw new Error("Missing enabled test conflict choice");
+    button.click();
+  }, [index, profile.scope, runFixtures]);
   await profile.page.waitForTimeout(2000);
 }
 
 async function main() {
   await verifySiteConfig();
 
-  const browser = await chromium.launch({ channel: "chrome" });
+  const browser = await chromium.launch(process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {});
   const results = {};
   try {
     const sessionA = await login(EMAIL_A, PASSWORD_A);
     const a1 = await openProfile(browser, sessionA);
-    const a2 = await openProfile(browser, sessionA);
+    const a2 = await openProfile(browser, await login(EMAIL_A, PASSWORD_A));
     assert(a1.scope === a2.scope, "profiles must represent one account");
-    await resetProfiles(a1, a2, sessionA);
     await uiSync(a1);
     await uiSync(a2);
 
-    const id = "dish:it-" + Date.now().toString(16);
+    const [id, deleteId] = runFixtures;
     await writeLocal(a1, []);
     await uiSync(a1);
     await uiSync(a2);
@@ -234,7 +250,7 @@ async function main() {
 
     await writeLocal(a1, [recipe(id, "Integration dish edited", 180)]);
     await uiSync(a1);
-    await waitSynced(a2, async () => (await readLocal(a2)).items.some(item => item.id === id && item.name.endsWith("edited")), 30000, "edit visible in profile 2");
+    await waitSynced(a2, async () => (await readLocal(a2)).items.some(item => item.id === id && item.ru.endsWith("edited")), 30000, "edit visible in profile 2");
     results.edit = true;
 
     // Offline edit is preserved and sent after reconnect.
@@ -243,7 +259,7 @@ async function main() {
     await a1.page.waitForTimeout(1200);
     await a1.context.setOffline(false);
     await uiSync(a1);
-    await waitSynced(a2, async () => (await readLocal(a2)).items.some(item => item.id === id && item.name.endsWith("offline")), 30000, "offline edit reaches profile 2 after reconnect");
+    await waitSynced(a2, async () => (await readLocal(a2)).items.some(item => item.id === id && item.ru.endsWith("offline")), 30000, "offline edit reaches profile 2 after reconnect");
     results.offline = true;
 
     // Conflict: both profiles edit while offline, then sync both.
@@ -272,10 +288,8 @@ async function main() {
     await uiSync(a2);
 
     // Delete and intentional restore on a fresh recipe (independent of the conflict above).
-    await resetProfiles(a1, a2, sessionA);
     await uiSync(a1);
     await uiSync(a2);
-    const deleteId = id + "-d";
     await writeLocal(a1, [recipe(deleteId, "Delete dish")]);
     await uiSync(a1);
     await waitSynced(a2, async () => (await readLocal(a2)).items.some(item => item.id === deleteId), 30000, "fresh recipe visible in profile 2");
@@ -289,17 +303,7 @@ async function main() {
     await waitSynced(a2, async () => !(await readLocal(a2)).items.some(item => item.id === deleteId), 30000, "delete visible in profile 2");
     results.delete = true;
 
-    await writeLocal(a1, [recipe(deleteId, "Restored dish", 180)]);
-    await a1.page.evaluate(([key, dishId]) => {
-      const state = window.MeloralabAccountSync?.getState?.();
-      const mod = window.MeloraDishSync;
-      const revision = mod?.revisionFor?.(localStorage, state?.scope, dishId);
-      if (revision) mod.markRestore(localStorage, state.scope, dishId, revision);
-      const raw = JSON.parse(localStorage.getItem(key));
-      raw.items = [{ id: dishId, name: "Restored dish", portions: 1, ingredients: [{ foodId: "chicken", grams: 180 }], totals: { kcal: 330 } }];
-      localStorage.setItem(key, JSON.stringify(raw));
-      window.dispatchEvent(new CustomEvent("meloralab:local-data-changed", { detail: {} }));
-    }, [dishesKey(a1.scope), deleteId]);
+    await writeLocal(a1, [recipe(deleteId, "Restored dish", 180)], deleteId);
     await uiSync(a1);
     await waitSynced(a2, async () => (await readLocal(a2)).items.some(item => item.id === deleteId), 30000, "restore visible in profile 2");
     results.restore = true;
@@ -309,14 +313,15 @@ async function main() {
       const b = await openProfile(browser, sessionB);
       assert(b.scope !== a1.scope, "account B must differ from A");
       const bDishes = await readLocal(b);
-      assert(!bDishes.items.some(item => item.id === id), "account B sees account A recipe");
+      assert(!bDishes.items.some(item => runFixtures.includes(item.id)), "account B sees account A recipe");
       results.isolation = true;
       await b.context.close();
     }
 
-    assert(a1.errors.length === 0 && a2.errors.length === 0, "page errors: " + [...a1.errors, ...a2.errors].join("; "));
+    assert(a1.errors.length === 0 && a2.errors.length === 0, "unexpected page error (details omitted to avoid exposing account data)");
     await a1.context.close();
     await a2.context.close();
+    await cleanupFixtures(sessionA);
     console.log(JSON.stringify({ status: "passed", results }, null, 1));
   } finally {
     await browser.close();

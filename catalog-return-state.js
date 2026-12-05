@@ -13,7 +13,8 @@
       favoritesOnly: value.favoritesOnly === true,
       sortMode: typeof value.sortMode === "string" ? value.sortMode : null,
       scrollY: Number.isFinite(value.scrollY) ? Math.max(0, value.scrollY) : 0,
-      cardKey: typeof value.cardKey === "string" ? value.cardKey : ""
+      cardKey: typeof value.cardKey === "string" ? value.cardKey : "",
+      ...(Number.isSafeInteger(value.visibleLimit) && value.visibleLimit > 0 ? { visibleLimit: value.visibleLimit } : {})
     };
   }
 

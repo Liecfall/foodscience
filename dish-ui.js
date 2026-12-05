@@ -367,7 +367,11 @@
       listView.hidden = true;
       builder.hidden = false;
       updatePreview();
-      requestAnimationFrame(() => { if (!builder.hidden) form.elements.ru.focus(); });
+      // Don't steal focus if the user has already started entering a title or an
+      // ingredient before this deferred autofocus runs (and close its suggestions).
+      requestAnimationFrame(() => {
+        if (!builder.hidden && !builder.contains(document.activeElement)) form.elements.ru.focus();
+      });
     }
 
     function close(restoreFocus = false) {
@@ -570,9 +574,10 @@
     function onScopeChange() {
       const nextScope = getScope();
       if (scope === nextScope) return false;
+      // A draft belongs to the account that opened it, even during a scope switch.
+      close(true);
       scope = nextScope;
       cachedRaw = undefined;
-      close(true);
       report(listStatus);
       renderList();
       return true;

@@ -23,3 +23,6 @@ const header = `/* Generated data. Do not edit by hand.
    DOI 10.25826/Data20251217-134202-0). Values per 100 g; missing nutrients omitted. */\n`;
 fs.writeFileSync(path.join(root, "food-nutrients.js"), header + "window.MELORA_NUTRIENTS = " + JSON.stringify(nutrients, null, 2) + ";\n", "utf8");
 console.log(JSON.stringify({ total: Object.keys(nutrients).length, bls: merged }, null, 1));
+
+// Preserve the explicitly attributed catalog expansion after regenerating BLS/USDA.
+await import("./expand-catalog.mjs");

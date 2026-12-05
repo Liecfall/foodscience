@@ -181,3 +181,68 @@ test("comparison excludes current recipe from options and selection", async () =
     assert.equal(secondValues.includes(secondId), false);
   });
 });
+
+
+test("account switching cancels the previous scope's unsaved allergen draft only", async () => {
+  await browse(async page => {
+    await page.evaluate(() => {
+      window.MeloralabAccountSync = { getState: () => ({ scope: "user-a" }) };
+      window.dispatchEvent(new Event("meloralab:account-data-loaded"));
+    });
+    await openRecipes(page);
+    await createDraft(page, "Черновик для A");
+    await clickTab(page, "allergens");
+    await page.locator('[data-allergen="milk"]').selectOption("contains");
+    const draft = await page.evaluate(() => {
+      const ctx = window.MeloraRecipeIntelligenceUI.context;
+      const key = "melora-recipe-allergens-v2";
+      const all = JSON.parse(localStorage.getItem(key) || "{}");
+      const draftKey = ctx.scope + "|" + ctx.draftKey;
+      const mark = all[draftKey];
+      all["user-a|dish:saved-a"] = { milk: "contains" };
+      all["user-b|dish:saved-b"] = { milk: "cross" };
+      localStorage.setItem(key, JSON.stringify(all));
+      return { draftKey, mark };
+    });
+    assert.match(draft.draftKey, /^user-a\|draft:/);
+    assert.equal(draft.mark.milk, "contains");
+    const after = await page.evaluate(() => {
+      window.MeloralabAccountSync = { getState: () => ({ scope: "user-b" }) };
+      window.dispatchEvent(new Event("meloralab:account-data-loaded"));
+      return JSON.parse(localStorage.getItem("melora-recipe-allergens-v2") || "{}");
+    });
+    assert.equal(await page.locator("#dishBuilder").isVisible(), false);
+    assert.equal(after[draft.draftKey], undefined);
+    assert.deepEqual(after["user-a|dish:saved-a"], { milk: "contains" });
+    assert.deepEqual(after["user-b|dish:saved-b"], { milk: "cross" });
+  });
+});
+
+test("opening consecutive recipe drafts does not steal focus from an ingredient before the next animation frame", async () => {
+  await browse(async page => {
+    await openRecipes(page);
+    for (let attempt = 0; attempt < 3; attempt++) {
+      // Execute the early focus and input in the same frame as the new editor.
+      // This reproduces the race without relying on fixed sleeps or CI speed.
+      await page.evaluate(() => {
+        document.getElementById("dishCreateInDiary").click();
+        const input = document.querySelector('#dishIngredients [data-dish-field="name"]');
+        input.focus();
+        input.value = "Курин";
+        input.dispatchEvent(new Event("input", { bubbles: true }));
+      });
+      await page.evaluate(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))));
+      const input = page.locator('#dishIngredients [data-dish-field="name"]').first();
+      assert.equal(await input.evaluate(node => node === document.activeElement), true, "draft " + (attempt + 1));
+      assert.equal(await input.getAttribute("aria-expanded"), "true");
+      await page.locator('#dishIngredients [role="option"]').first().waitFor();
+      await page.keyboard.press("ArrowDown");
+      await page.keyboard.press("Enter");
+      await page.locator('#dishIngredients [data-dish-field="grams"]').fill("100");
+      await page.locator("#dishTitleRu").fill("Черновик " + (attempt + 1));
+      await page.locator("#dishIntelligence").waitFor();
+      await page.locator("#dishBack").click();
+      await page.locator("#dishListView").waitFor();
+    }
+  });
+});

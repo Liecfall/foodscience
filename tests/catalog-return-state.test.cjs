@@ -44,3 +44,13 @@ test("fails safely when session storage is unavailable", () => {
   assert.equal(state.read(blocked), null);
   assert.equal(state.clear(blocked), false);
 });
+
+test("return snapshot preserves the loaded catalog batch, rejects invalid limits", () => {
+  const storage = memoryStorage();
+  const base = {query:"",category:"all",cardKey:"catalog:usda-170545",visibleLimit:72};
+  assert.ok(state.save(storage,base));
+  assert.equal(state.take(storage).visibleLimit,72);
+  for (const visibleLimit of [0,-5,2.1,Infinity,"72"]) {
+    assert.equal(state.normalize({...base,visibleLimit}).visibleLimit,undefined);
+  }
+});

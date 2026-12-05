@@ -9,7 +9,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/vendor/bootstrap-icons/font/bootstrap-icons.min.css?v=1.13.2">
 <link rel="stylesheet" href="tokens.css?v=1">
-<link rel="stylesheet" href="style.css?v=melora-workspace-26-ux4">
+<link rel="stylesheet" href="style.css?v=melora-mobile-catalog-3">
 <link rel="stylesheet" href="account.css?v=3">
 <link rel="stylesheet" href="dish.css?v=2">
 <link rel="stylesheet" href="science/science.css?v=2">
@@ -18,8 +18,8 @@
 </head><body>
 <a class="catalog-skip-link" href="#home" data-t="skipToCatalog">Перейти к содержимому</a>
 <aside class="workspace-sidebar" id="workspaceSidebar" aria-label="Разделы MELORA">
- <a href="#home" class="workspace-brand" data-workspace="overview" aria-label="MELORA — обзор"><span class="workspace-brand-icon" aria-hidden="true"><i class="bi bi-flower1"></i></span><span class="workspace-brand-text">MELORA<small>WORKSPACE</small></span></a>
- <nav class="workspace-nav" aria-label="Разделы MELORA">
+ <a href="#home" class="workspace-brand" data-workspace="overview" aria-label="MELORA — обзор" data-aria-label-ru="MELORA — обзор" data-aria-label-de="MELORA – Übersicht"><span class="workspace-brand-icon" aria-hidden="true"><i class="bi bi-flower1"></i></span><span class="workspace-brand-text">MELORA<small>WORKSPACE</small></span></a>
+ <nav class="workspace-nav" aria-label="Разделы MELORA" data-aria-label-ru="Разделы MELORA" data-aria-label-de="MELORA-Bereiche">
  <button type="button" class="workspace-link" data-workspace="overview"><i class="bi bi-house" aria-hidden="true"></i><span data-workspace-ru="Обзор" data-workspace-de="Übersicht">Обзор</span></button>
  <div class="workspace-group" role="group" aria-labelledby="workspaceGroupEncyclopedia">
   <p class="workspace-group-label" id="workspaceGroupEncyclopedia" data-workspace-label-ru="Энциклопедия" data-workspace-label-de="Lexikon">Энциклопедия</p>
@@ -79,7 +79,7 @@
  </div>
 </section><section id="productDetailPage" role="main" class="product-page" hidden aria-labelledby="productPageTitle">
  <div class="wrap product-page-wrap">
-  <nav class="product-crumbs" aria-label="Навигация">
+  <nav class="product-crumbs" aria-label="Навигация" data-aria-label-ru="Навигация" data-aria-label-de="Brotkrumennavigation">
    <button type="button" class="product-back" id="productBack"><span aria-hidden="true">←</span> <span data-t="backToCatalog">Назад к каталогу</span></button>
   </nav>
   <div id="productPageBody"></div>
@@ -163,7 +163,8 @@
   </div>
   <p id="compareStartHint" tabindex="-1" hidden class="compare-start-hint" data-t="compareStartHint">Выбери 2–3 продукта кнопкой сравнения на карточках или в таблице.</p><section id="comparePanel" hidden><span role="status"></span><button type="button" data-compare-open></button><button type="button" data-compare-clear></button></section>
   <div class="products" id="products"></div>
-<div class="catalog-table-wrap" id="productsTableWrap" role="region" aria-label="Таблица продуктов" tabindex="0" hidden></div>
+<div class="catalog-table-wrap" id="productsTableWrap" role="region" aria-label="Таблица продуктов" data-aria-label-ru="Таблица продуктов" data-aria-label-de="Lebensmitteltabelle" tabindex="0" hidden></div>
+  <div class="catalog-pagination" id="catalogPagination" hidden><p id="catalogPageStatus" role="status"></p><button class="btn ghost" type="button" id="catalogLoadMore">Показать ещё</button></div>
  </div>
 </div></section>
 <section id="label"><div class="callout"><div><div class="kicker" data-t="labelKicker">ПОЛЕЗНЫЙ НАВЫК</div><h2 data-t="labelTitle">Читай этикетку увереннее.</h2><p data-t="labelDesc">Три пункта, которые помогут понять упаковку и сравнить похожие продукты.</p></div><div class="label-steps"><div class="label-step"><b>01</b><strong data-t="label1">Список ингредиентов</strong><span data-t="label1d">Ингредиенты обычно перечислены по убыванию массы на момент использования при производстве.</span></div><div class="label-step"><b>02</b><strong data-t="label2">Аллергены</strong><span data-t="label2d">Проверь выделенные аллергены и предупреждения. Не полагайся только на один фрагмент упаковки.</span></div><div class="label-step"><b>03</b><strong data-t="label3">Пищевая ценность</strong><span data-t="label3d">Для сравнения смотри значения на 100 г или 100 мл, а не только на порцию.</span></div></div></div></section>
@@ -260,13 +261,13 @@
  </section>
  </div>
 </section>
-<section id="teaPage" role="main" class="tea-page" hidden>
+<section id="teaPage" role="main" class="tea-page" aria-labelledby="teaPageTitle" hidden>
  <div class="tea-wrap">
   <div class="tea-topline"><button type="button" id="teaBack" class="tea-back">← <span data-ru="Назад к MELORA" data-de="Zurück zu MELORA">Назад к MELORA</span></button><span class="tea-count" id="teaCount" aria-live="polite">100 чаёв</span></div>
   <div class="tea-hero">
    <svg class="tea-illustration" viewBox="0 0 120 100" aria-hidden="true"><path d="M24 38h56v29c0 13-9 22-22 22H47c-13 0-23-9-23-22Z"/><path d="M80 44h10a12 12 0 0 1 0 24H80M31 29c-7-9 7-10 1-19m20 19c-7-9 7-10 1-19m20 19c-7-9 7-10 1-19M18 92h78"/></svg>
    <div class="tea-kicker">A LITTLE TEA CORNER · JUST FOR YOU</div>
-   <h1>Спешал фор <em>Настюша</em></h1>
+   <h1 id="teaPageTitle" tabindex="-1" lang="ru">Спешал фор <em>Настюша</em></h1>
    <p data-ru="Небольшая отдельная чайная вселенная: 100 сортов, ароматов и уютных идей. Не часть энциклопедии MELORA — просто особенный уголок." data-de="Eine kleine, eigene Teewelt: 100 Sorten, Aromen und gemütliche Ideen. Kein Teil der MELORA-Enzyklopädie – einfach eine besondere Ecke.">Небольшая отдельная чайная вселенная: 100 сортов, ароматов и уютных идей. Не часть энциклопедии MELORA — просто особенный уголок.</p>
   </div>
   <div class="tea-controls">
@@ -387,16 +388,16 @@
 <script src="supabase-config.js"></script>
 <script src="sync-engine.js?v=2"></script>
 <script src="dish-sync.js?v=3" defer></script>
-<script src="account.js?v=7"></script>
-<script src="food-data.js?v=meloralab-1" defer></script>
+<script src="account.js?v=9"></script>
+<script src="food-data.js?v=melora-catalog-3" defer></script>
 <script src="tea-data.js?v=meloralab-1" defer></script>
 <script src="tea-logic.js?v=1" defer></script>
 <script type="module" src="motion.js?v=2"></script>
-<script src="catalog-return-state.js?v=melora-2" defer></script>
+<script src="catalog-return-state.js?v=melora-3" defer></script>
 <script src="compare-logic.js?v=1" defer></script>
-<script src="compare-ui.js?v=4" defer></script>
+<script src="compare-ui.js?v=5" defer></script>
 <script src="text-search.js?v=1" defer></script>
-<script src="catalog-logic.js?v=4" defer></script>
+<script src="catalog-logic.js?v=5" defer></script>
 <script src="calculator-logic.js?v=4" defer></script>
 <script src="diary-undo.js?v=2" defer></script>
 <script src="diary-storage.js?v=1" defer></script>
@@ -407,15 +408,15 @@
 <script src="dish-logic.js?v=1" defer></script>
 <script src="recipe-intelligence.js?v=1" defer></script>
 <script src="recipe-intelligence-ui.js?v=2" defer></script>
-<script src="dish-ui.js?v=8" defer></script>
-<script src="melora-images.js?v=1" defer></script>
+<script src="dish-ui.js?v=9" defer></script>
+<script src="melora-images.js?v=2" defer></script>
 <script src="product-key.js?v=2" defer></script>
-<script src="food-nutrients.js?v=1" defer></script>
-<script src="nutrient-labels.js?v=1" defer></script>
-<script src="nutrient-explorer.js?v=3" defer></script>
-<script src="script.js?v=358" defer></script>
-<script src="workspace-shell.js?v=10" defer></script>
-<nav class="mobile-journal-nav" aria-label="Быстрая навигация" data-aria-label-ru="Быстрая навигация" data-aria-label-de="Schnellnavigation"><button type="button" data-nav="overview"><span aria-hidden="true">⌂</span><small data-t="navOverview">Обзор</small></button><a href="#catalog" id="mobileCatalogNav"><span aria-hidden="true">⌕</span><small data-t="mobileCatalog">Каталог</small></a><button type="button" data-open-diary><span aria-hidden="true">▤</span><small data-t="diaryShort">Дневник</small></button><button type="button" data-open-nutrition><span aria-hidden="true">⚖</span><small data-t="mobileCalc">КБЖУ</small></button><button type="button" id="mobileMoreBtn" aria-expanded="false" aria-haspopup="dialog" aria-controls="mobileMoreMenu"><span aria-hidden="true">•••</span><small data-t="more">Ещё</small></button></nav>
+<script src="food-nutrients.js?v=3" defer></script>
+<script src="nutrient-labels.js?v=2" defer></script>
+<script src="nutrient-explorer.js?v=5" defer></script>
+<script src="script.js?v=362" defer></script>
+<script src="workspace-shell.js?v=11" defer></script>
+<nav class="mobile-journal-nav" aria-label="Быстрая навигация" data-aria-label-ru="Быстрая навигация" data-aria-label-de="Schnellnavigation"><button type="button" data-nav="overview"><span aria-hidden="true">⌂</span><small data-t="navOverview">Обзор</small></button><a href="#catalog" id="mobileCatalogNav"><span aria-hidden="true">⌕</span><small data-t="mobileCatalog">Каталог</small></a><button type="button" data-open-diary><span aria-hidden="true">▤</span><small data-t="diaryShort">Дневник</small></button><button type="button" data-open-nutrition aria-label="Калькулятор КБЖУ" data-aria-label-ru="Калькулятор КБЖУ" data-aria-label-de="Nährwertrechner"><span aria-hidden="true">⚖</span><small data-t="mobileCalcShort">КБЖУ</small></button><button type="button" id="mobileMoreBtn" aria-expanded="false" aria-haspopup="dialog" aria-controls="mobileMoreMenu"><span aria-hidden="true">•••</span><small data-t="more">Ещё</small></button></nav>
 <div class="mobile-more-menu" id="mobileMoreMenu" role="dialog" aria-modal="true" aria-labelledby="mobileMoreTitle" hidden>
  <div class="mobile-more-header">
   <h2 id="mobileMoreTitle" data-t="moreTitle">Ещё разделы</h2>
