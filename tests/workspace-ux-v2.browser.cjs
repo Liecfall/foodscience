@@ -61,7 +61,7 @@ test("product routes accept plain, canonical and broken ids", async () => {
   });
 });
 
-test("all 304 catalog products open in quick and full detail views", async () => {
+test("all catalog products open in quick and full detail views", async () => {
   await browse({ viewport: { width: 1280, height: 900 } }, async page => {
     const failures = await page.evaluate(() => {
       const failures = [];
@@ -258,7 +258,7 @@ test("table view favourite, sidebar compare and history work", async () => {
     if (!await page.locator("#catalogOptions").evaluate(node => node.open)) await page.locator("#catalogOptions summary").click();
     await page.locator("#catalogViewTable").click();
     await page.waitForTimeout(500);
-    assert.equal(await page.locator("#productsTableWrap tbody tr").count(), 304);
+    assert.equal(await page.locator("#productsTableWrap tbody tr").count(), 36);
     await page.locator("#productsTableWrap .favorite-btn").first().click();
     await page.waitForTimeout(300);
     assert.equal(await page.locator("#productsTableWrap .favorite-btn").first().getAttribute("aria-pressed"), "true");

@@ -25,8 +25,8 @@ test("every catalog product has a Soft Vector illustration file", () => {
   const { window } = createSandbox();
   const images = window.MeloraImages;
   const foods = window.MELORALAB_FOODS;
-  assert.equal(images.productCount, 304);
-  assert.equal(foods.length, 304);
+  assert.equal(images.productCount, 352);
+  assert.equal(foods.length, 352);
 
   const seen = new Set();
   const missing = [];

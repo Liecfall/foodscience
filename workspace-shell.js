@@ -25,6 +25,7 @@
       if (label) {
         label.textContent = label.dataset[language === "de" ? "workspaceDe" : "workspaceRu"];
         link.title = label.textContent;
+        link.setAttribute("aria-label", label.textContent);
       }
     }
     sidebar.setAttribute("aria-label", language === "de" ? "MELORA-Bereiche" : "Разделы MELORA");
@@ -35,6 +36,7 @@
       ? language === "de" ? "Menü ausklappen" : "Развернуть меню"
       : language === "de" ? "Menü einklappen" : "Свернуть меню";
     collapse.title = collapse.querySelector("span").textContent;
+    collapse.setAttribute("aria-label", collapse.title);
   }
 
   function activate(name) {

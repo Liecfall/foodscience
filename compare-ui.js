@@ -13,10 +13,11 @@ function createComparison({products, nameOf, art, escape, language, calculate}) 
     const active = ids.includes(food.id);
     return '<button type="button" class="portion-action" data-compare-id="'+escape(food.id)+'" aria-label="'+escape(label()+" · "+nameOf(food))+'" aria-pressed="'+active+'">'+(active?"✓ ":"")+label()+'</button>';
   }
+  const compactTitle = active => active ? text("Убрать из сравнения", "Aus Vergleich entfernen") : label();
   function compactButton(food) {
     const active = ids.includes(food.id);
     const name = escape(label()+" · "+nameOf(food));
-    return '<button type="button" class="compare-mini" data-compare-id="'+escape(food.id)+'" data-compare-compact aria-label="'+name+'" title="'+escape(label())+'" aria-pressed="'+active+'"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.6"/><rect x="14" y="4" width="7" height="16" rx="1.6"/></svg></button>';
+    return '<button type="button" class="compare-mini" data-compare-id="'+escape(food.id)+'" data-compare-compact aria-label="'+name+'" title="'+escape(compactTitle(active))+'" aria-pressed="'+active+'"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.6"/><rect x="14" y="4" width="7" height="16" rx="1.6"/></svg></button>';
   }
   function refresh() {
     panel.hidden = !ids.length;
@@ -33,9 +34,9 @@ function createComparison({products, nameOf, art, escape, language, calculate}) 
       button.setAttribute("aria-pressed", String(active));
       if (button.hasAttribute("data-compare-compact")) {
         const food = known.get(button.dataset.compareId);
-        const state = active ? text("Убрать из сравнения","Aus Vergleich entfernen") : label();
-        button.setAttribute("aria-label", food ? state+" · "+nameOf(food) : state);
-        button.title = state;
+        // Toggle buttons retain a stable accessible name; aria-pressed announces the selection.
+        button.setAttribute("aria-label", food ? label()+" · "+nameOf(food) : label());
+        button.title = compactTitle(active);
       } else {
         button.textContent = (active?"✓ ":"")+label();
       }
@@ -49,9 +50,15 @@ function createComparison({products, nameOf, art, escape, language, calculate}) 
     ids = result.ids; persist();
   }
   function close() {
-    window.MeloralabModalFocus.release(dialog);
+    const modalFocus = window.MeloralabModalFocus;
+    const trigger = modalFocus.release(dialog);
     dialog.close();
-    (openButton.disabled || panel.hidden ? document.querySelector("[data-compare-id]") || document.querySelector("#search") : openButton).focus({preventScroll:true});
+    const buttons = [...document.querySelectorAll("[data-compare-id]")];
+    // The catalog and the last product detail coexist in the DOM. Skip hidden
+    // controls and restore focus to a selected, visible toggle where possible.
+    modalFocus.focus(trigger, openButton,
+      ...buttons.filter(button => ids.includes(button.dataset.compareId)),
+      ...buttons, document.querySelector("#search"));
   }
   function table() {
     const foods = ids.map(id=>known.get(id));
