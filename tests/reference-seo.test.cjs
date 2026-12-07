@@ -1,0 +1,59 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const root = path.join(__dirname,'..');
+const base='https://meloralab.de';
+const sitemap=fs.readFileSync(path.join(root,'sitemap.xml'),'utf8');
+const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
+const context={window:{}};
+for(const file of ['food-data.js','science/science-data.js','science/allergens/allergen-data.js','science/technology/technology-data.js','science/technology/glossary-data.js'])vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),context);
+const groups=['MELORALAB_FOODS','MELORA_ADDITIVES','MELORA_ALLERGENS','MELORA_TECHNOLOGIES','MELORA_GLOSSARY'];
+test('Sitemap lists every generated reference page once using the production host',()=>{
+  assert.equal(urls.length,3+2*groups.reduce((sum,key)=>sum+context.window[key].length,0));
+  assert.equal(new Set(urls).size,urls.length);
+  assert.ok(urls.every(u=>u.startsWith(base+'/')&&!u.includes('#')));
+  assert.ok(fs.readFileSync(path.join(root,'robots.txt'),'utf8').includes('Sitemap: '+base+'/sitemap.xml'));
+});
+test('Every public reference page has matching canonical, bilingual alternates, actual content and existing relative links',()=>{
+  for(const url of urls.slice(1)){
+    const pathname=new URL(url).pathname;
+    const file=path.join(root,pathname,'index.html');
+    const page=fs.readFileSync(file,'utf8');
+    const lang=pathname.split('/')[2], other=lang==='ru'?'de':'ru';
+    const alt=url.replace('/reference/'+lang+'/','/reference/'+other+'/');
+    assert.ok(page.includes('<html lang="'+lang+'">'),url);
+    assert.ok(page.includes('rel="canonical" href="'+url+'"'),url);
+    assert.ok(page.includes('hreflang="'+other+'" href="'+alt+'"'),url);
+    assert.ok(urls.includes(alt),url);
+    assert.match(page,/<h1>[^<]+<\/h1>/);
+    assert.match(page,/<meta name="description" content="[^"]+">/);
+    assert.doesNotMatch(page,/\bundefined\b|\[object Object\]/);
+    assert.ok(page.includes('application/ld+json'));
+    for(const match of page.matchAll(/(?:href|src)="([^"]+)"/g)){
+      const href=match[1];
+      if(/^https?:\/\//.test(href))continue;
+      const resolved=path.resolve(path.dirname(file),href.split('#')[0]);
+      assert.ok(resolved.startsWith(root+path.sep)||resolved===root,'unexpected link path '+href);
+      assert.ok(fs.existsSync(resolved),url+' broken link '+href);
+    }
+  }
+});
+test('Every product page contains the catalog food name and a 100 g nutrition table',()=>{
+  for(const food of context.window.MELORALAB_FOODS){
+    for(const [lang,index] of [['ru',3],['de',4]]){
+      const page=fs.readFileSync(path.join(root,'reference',lang,'foods',food[0],'index.html'),'utf8');
+      assert.ok(page.includes('<table>'));
+      assert.ok(page.includes('100'));
+      assert.ok(page.includes('#product/catalog%3A'+food[0]));
+      assert.ok(page.includes(food[index].replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/'/g,'&#39;').replace(/</g,'&lt;').replace(/>/g,'&gt;')));
+    }
+  }
+});
+
+test('Generated output is reproducible and has no stale indexed pages',()=>{
+  require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/build-reference.mjs'),'--check']);
+  const files=fs.readdirSync(path.join(root,'reference'),{recursive:true}).filter(x=>x.endsWith('index.html'));
+  assert.equal(files.length,urls.length-1);
+});
