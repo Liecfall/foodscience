@@ -2159,3 +2159,8 @@ body .catalog-table-wrap { position: relative; }
   body .mobile-more-menu .mobile-more-entry { padding-inline: 7px; gap: 6px; font-size: .75rem; }
   body .mobile-more-entry > span { hyphens: manual; overflow-wrap: break-word; }
 }
+
+
+/* MELORA Nature brand mark. Keep existing brand layout and sizes. */
+body .mark.melora-logo { background: transparent; border: 0; border-radius: 0; object-fit: contain; flex: none; }
+#workspaceSidebar .workspace-brand-icon .melora-logo { display: block; width: 28px; height: 28px; object-fit: contain; }

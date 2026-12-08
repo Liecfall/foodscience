@@ -11,7 +11,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/vendor/bootstrap-icons/font/bootstrap-icons.min.css?v=1.13.2">
 <link rel="stylesheet" href="tokens.css?v=1">
-<link rel="stylesheet" href="style.css?v=melora-workspace-26-ux4">
+<link rel="stylesheet" href="style.css?v=melora-workspace-26-ux4-logo-nature">
 <link rel="stylesheet" href="account.css?v=3">
 <link rel="stylesheet" href="dish.css?v=2">
 <link rel="stylesheet" href="science/science.css?v=2">
@@ -20,7 +20,7 @@
 </head><body>
 <a class="catalog-skip-link" href="#home" data-t="skipToCatalog">Перейти к содержимому</a>
 <aside class="workspace-sidebar" id="workspaceSidebar" aria-label="Разделы MELORA">
- <a href="#home" class="workspace-brand" data-workspace="overview" aria-label="MELORA — обзор"><span class="workspace-brand-icon" aria-hidden="true"><i class="bi bi-flower1"></i></span><span class="workspace-brand-text">MELORA<small>WORKSPACE</small></span></a>
+ <a href="#home" class="workspace-brand" data-workspace="overview" aria-label="MELORA — обзор"><span class="workspace-brand-icon" aria-hidden="true"><img class="melora-logo" src="assets/meloralab-logo.png" alt="" width="28" height="28"></span><span class="workspace-brand-text">MELORA<small>WORKSPACE</small></span></a>
  <nav class="workspace-nav" aria-label="Разделы MELORA">
  <button type="button" class="workspace-link" data-workspace="overview"><i class="bi bi-house" aria-hidden="true"></i><span data-workspace-ru="Обзор" data-workspace-de="Übersicht">Обзор</span></button>
  <div class="workspace-group" role="group" aria-labelledby="workspaceGroupEncyclopedia">
@@ -52,7 +52,7 @@
   <button type="button" class="workspace-link workspace-collapse" id="workspaceCollapse" aria-expanded="true" aria-controls="workspaceSidebar"><i class="bi bi-layout-sidebar-inset" aria-hidden="true"></i><span data-workspace-ru="Свернуть меню" data-workspace-de="Menü einklappen">Свернуть меню</span></button>
  </div>
 </aside>
-<header><div class="wrap nav"><a class="brand" href="#home"><span class="mark" aria-hidden="true">m.</span> MELORA</a><button type="button" class="calculator-nav" data-open-nutrition><i class="bi bi-calculator" aria-hidden="true"></i><span data-t="mobileCalc">КБЖУ</span></button><nav class="navlinks primary-links" aria-label="Быстрая навигация"><a href="#catalog" id="catalogNav"><i class="bi bi-grid" aria-hidden="true"></i><span data-t="navProducts">Продукты</span></a><button type="button" id="navFavorites"><i class="bi bi-heart" aria-hidden="true"></i><span data-t="favorites">Избранное</span></button><button type="button" data-open-diary><i class="bi bi-journal-text" aria-hidden="true"></i><span data-t="diaryTitle">Дневник питания</span></button><button type="button" data-open-tea><i class="bi bi-cup-hot" aria-hidden="true"></i><span data-t="menuTea">Чайный уголок</span></button></nav><button type="button" class="account-btn" id="accountBtn" data-t="accountLogin" aria-label="Войти или создать аккаунт" title="Войти или создать аккаунт">Аккаунт</button><button type="button" class="lang" id="langBtn">DE / RU</button></div></header>
+<header><div class="wrap nav"><a class="brand" href="#home"><img class="mark melora-logo" src="assets/meloralab-logo.png" alt="" width="38" height="38" aria-hidden="true"> MELORA</a><button type="button" class="calculator-nav" data-open-nutrition><i class="bi bi-calculator" aria-hidden="true"></i><span data-t="mobileCalc">КБЖУ</span></button><nav class="navlinks primary-links" aria-label="Быстрая навигация"><a href="#catalog" id="catalogNav"><i class="bi bi-grid" aria-hidden="true"></i><span data-t="navProducts">Продукты</span></a><button type="button" id="navFavorites"><i class="bi bi-heart" aria-hidden="true"></i><span data-t="favorites">Избранное</span></button><button type="button" data-open-diary><i class="bi bi-journal-text" aria-hidden="true"></i><span data-t="diaryTitle">Дневник питания</span></button><button type="button" data-open-tea><i class="bi bi-cup-hot" aria-hidden="true"></i><span data-t="menuTea">Чайный уголок</span></button></nav><button type="button" class="account-btn" id="accountBtn" data-t="accountLogin" aria-label="Войти или создать аккаунт" title="Войти или создать аккаунт">Аккаунт</button><button type="button" class="lang" id="langBtn">DE / RU</button></div></header>
 <section id="overviewPage" role="main" class="overview-page" hidden aria-labelledby="overviewTitle">
  <div class="wrap overview-wrap">
   <h1 id="overviewTitle" tabindex="-1" data-t="overviewTitle">Твой мир продуктов.</h1>
@@ -385,7 +385,7 @@
 
 <dialog class="account-dialog" id="accountDialog" aria-labelledby="accountDialogTitle"><div class="account-dialog-head"><button type="button" class="close" id="accountClose" aria-label="Закрыть" data-aria-label-ru="Закрыть" data-aria-label-de="Schließen">×</button></div><div id="accountContent"></div></dialog>
 <section id="sciencePage" role="main" hidden aria-label="MELORA"></section>
-<footer class="footer"><div class="wrap footer-inner"><div><div class="brand"><span class="mark" aria-hidden="true">m.</span> MELORA</div><p data-t="footer">Знай, что ты ешь. Энциклопедия продуктов на русском и немецком.</p></div><div class="footlinks"><a href="#about" data-t="aboutLink">О проекте</a><a href="#label" data-t="labelLink">Этикетки</a><span>© <span id="year"></span> MELORA</span></div></div></footer>
+<footer class="footer"><div class="wrap footer-inner"><div><div class="brand"><img class="mark melora-logo" src="assets/meloralab-logo.png" alt="" width="38" height="38" aria-hidden="true"> MELORA</div><p data-t="footer">Знай, что ты ешь. Энциклопедия продуктов на русском и немецком.</p></div><div class="footlinks"><a href="#about" data-t="aboutLink">О проекте</a><a href="#label" data-t="labelLink">Этикетки</a><span>© <span id="year"></span> MELORA</span></div></div></footer>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0"></script>
 <script src="supabase-config.js"></script>
 <script src="sync-engine.js?v=2"></script>
