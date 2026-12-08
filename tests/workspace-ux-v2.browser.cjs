@@ -425,3 +425,20 @@ test("recipe sync status is hidden by default and follows sync events", async ()
     assert.match(await page.locator("#dishSyncStatus").innerText(), /Konflikt/);
   });
 });
+
+
+test("homepage title and brand introduction survive localization and science navigation", async () => {
+  await browse({ viewport: { width: 1280, height: 900 } }, async page => {
+    await page.locator("#overviewPage").waitFor({ state: "visible" });
+    assert.equal(await page.title(), "MELORA (MeloraLab) — энциклопедия продуктов и пищевой науки");
+    assert.equal(await page.locator('#overviewPage [data-t="overviewIntro"]').innerText(), "MELORA — энциклопедия продуктов и пищевой науки на русском и немецком.");
+    await go(page, "/#science");
+    await page.locator("#sciencePage").waitFor({ state: "visible" });
+    assert.notEqual(await page.title(), "MELORA (MeloraLab) — энциклопедия продуктов и пищевой науки");
+    await go(page, "/#home");
+    assert.equal(await page.title(), "MELORA (MeloraLab) — энциклопедия продуктов и пищевой науки");
+    await page.locator('#workspaceSidebar .workspace-link[data-workspace="language"]').click();
+    assert.equal(await page.title(), "MELORA (MeloraLab) — Lebensmittellexikon");
+    assert.equal(await page.locator('#overviewPage [data-t="overviewIntro"]').innerText(), "MELORA — Lexikon für Lebensmittel und Lebensmittelwissenschaft auf Deutsch und Russisch.");
+  });
+});
