@@ -146,3 +146,37 @@ body #compareDialog td { font-variant-numeric:tabular-nums; }
 @media(forced-colors:active) { body #compareDialog .compare-metric-track { border:1px solid CanvasText; } body #compareDialog .compare-metric-track > span { background:Highlight; } }
 body #compareDialog .compare-scale-note { display:block; margin-top:4px; color:var(--muted); font-size:.75rem; line-height:1.35; }
 body #diaryPage .diary-totals { margin-bottom:12px; }
+
+/* Food catalog only: stronger artwork, subtle category palette, readable nutrition. */
+body #catalog .product {
+  --food-tile:#eaf0e5; --food-chip:#e6eee2; --food-ink:#36563e;
+  border-radius:16px; border-color:#d8e1d7;
+}
+body #catalog .product[data-food-category="meat"] { --food-tile:#f4e5df; --food-chip:#f6e8e2; --food-ink:#804c39; }
+body #catalog .product[data-food-category="fish"] { --food-tile:#e3edf0; --food-chip:#e2eef2; --food-ink:#345d71; }
+body #catalog .product[data-food-category="dairy"] { --food-tile:#e9edf4; --food-chip:#e7edf5; --food-ink:#435c7b; }
+body #catalog .product[data-food-category="grain"] { --food-tile:#f1e7d5; --food-chip:#f3ead9; --food-ink:#795727; }
+body #catalog .product[data-food-category="fruit"] { --food-tile:#e5efdb; --food-chip:#e5efdc; --food-ink:#42632d; }
+body #catalog .product[data-food-category="legumes"] { --food-tile:#eee5d9; --food-chip:#f0e9dc; --food-ink:#775932; }
+body #catalog .product[data-food-category="oils"] { --food-tile:#f3ebd2; --food-chip:#f5efd9; --food-ink:#756022; }
+body #catalog .product[data-food-category="drinks"] { --food-tile:#e2ecee; --food-chip:#e4edf0; --food-ink:#356170; }
+body #catalog .product[data-food-category="snacks"] { --food-tile:#f0e4eb; --food-chip:#f2e7ee; --food-ink:#794c66; }
+body #catalog .product[data-food-category="prepared"] { --food-tile:#f3e7d9; --food-chip:#f5ebdf; --food-ink:#80582d; }
+body #catalog .product .prod-top .emoji { background:var(--food-tile); border-radius:11px; }
+body #catalog .product .prod-top .emoji .product-art--soft {
+  inset:0; width:100%; height:100%; padding:0;
+  filter:saturate(1.3) contrast(1.05);
+  transform:scale(1.12);
+}
+body #catalog .product > .tag { background:var(--food-chip); color:var(--food-ink); font-weight:650; }
+body #catalog .product h3 { font-weight:700; letter-spacing:-.015em; }
+body #catalog .product .macros { background:#f3f6f1; }
+body #catalog .product .macro:last-child { background:#e5eee3; border-radius:6px; }
+body #catalog .product:hover { border-color:#9bb39e; box-shadow:0 3px 12px #244b3c0c; }
+@media(prefers-reduced-motion:no-preference) {
+  body #catalog .product { transition:border-color 150ms ease,box-shadow 150ms ease; }
+}
+@media(forced-colors:active) {
+  body #catalog .product .prod-top .emoji .product-art--soft { filter:none; }
+  body #catalog .product > .tag { color:CanvasText; background:Canvas; }
+}
