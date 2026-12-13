@@ -63,6 +63,17 @@ Object.assign(T.de, {
   catalogShowAll: "Auch außerhalb der Favoriten suchen", catalogFoundOne: "{count} Produkt gefunden",
   catalogFoundMany: "{count} Produkte gefunden"
 });
+Object.assign(T.ru, {
+  productVideoOpen: "Смотреть обзор",
+  productVideoTitle: "Обзор MELORA",
+  productVideoError: "Не удалось загрузить видео."
+});
+Object.assign(T.de, {
+  productVideoOpen: "Video ansehen",
+  productVideoTitle: "MELORA im Überblick",
+  productVideoError: "Das Video konnte nicht geladen werden."
+});
+
 let lang="ru";try{lang=storage.getItem("foodlab-lang")==="de"?"de":"ru"}catch{}
 const FILTERS_KEY="foodlab-filters-v1";
 let savedFilters={};try{savedFilters=JSON.parse(storage.getItem(FILTERS_KEY)||"{}")||{}}catch{}
