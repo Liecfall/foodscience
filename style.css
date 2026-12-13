@@ -2164,3 +2164,38 @@ body .catalog-table-wrap { position: relative; }
 /* MELORA Nature brand mark. Keep existing brand layout and sizes. */
 body .mark.melora-logo { background: transparent; border: 0; border-radius: 0; object-fit: contain; flex: none; }
 #workspaceSidebar .workspace-brand-icon .melora-logo { display: block; width: 28px; height: 28px; object-fit: contain; }
+
+/* UI/UX polish: retain existing workspace tokens and component structure. */
+body .footer .brand { color: var(--ink); }
+body .overview-link { min-width: 44px; }
+body .overview-card-body strong { overflow-wrap: break-word; }
+body .product-tab { min-height: 44px; }
+body .diary-page :is(#diaryGoal, .diary-repeat-content input, .diary-repeat-content select),
+body #dishSearch { min-height: 44px; }
+body #catalog .product .macro strong { font-variant-numeric: tabular-nums; }
+body .overview-intro a:focus-visible { text-decoration: underline; }
+
+@media (max-width: 359px) {
+  body .overview-quick { grid-template-columns: minmax(0, 1fr); gap: 8px; }
+  body .overview-card { min-height: 64px; }
+  body .overview-card small { display: block; overflow: visible; }
+}
+@media (max-width: 700px) {
+  body .overview-card-body strong { hyphens: auto; }
+  body .overview-card-body small { overflow-wrap: break-word; }
+}
+
+/* Weekly energy chart: more vertical room, exact scale shown next to the legend. */
+body .week-chart-plot { height: clamp(100px, 16vw, 144px); }
+body .week-chart figcaption { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+body .week-chart-scale { color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+body .week-chart-date { font-variant-numeric: tabular-nums; }
+body .overview-card:active, body .overview-search-submit:active { background: var(--sage); border-color: var(--outline); color: var(--green); }
+@media (prefers-reduced-motion: no-preference) {
+  body .overview-card { transition: background-color 120ms ease, border-color 120ms ease, transform 120ms ease; }
+  body .overview-card:active { transform: translateY(1px); }
+}
+
+/* Date labels may wrap on compact screens; keep both lines inside the figure. */
+body .week-chart { padding-bottom: 2.75rem; }
+body .week-chart-date { line-height: 1.3; }

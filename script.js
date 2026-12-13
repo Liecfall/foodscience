@@ -500,7 +500,7 @@ function renderDiaryWeek(entries) {
       <td>${count}</td></tr>`).join("");
     const chartMax = Math.max(diaryGoal || 0, ...week.days.map(day => day.totals.kcal.value ?? 0), 1);
     const chart = `<figure class="week-chart" aria-hidden="true">
-      <figcaption>${t("weekDailyEnergy")}${diaryGoal ? " · " + t("goalValue") + " " + formatDiaryMetric({ value: diaryGoal }, "diaryKcalUnit") : ""}</figcaption>
+      <figcaption>${t("weekDailyEnergy")}${diaryGoal ? " · " + t("goalValue") + " " + formatDiaryMetric({ value: diaryGoal }, "diaryKcalUnit") : ""}<span class="week-chart-scale">0–${esc(formatDiaryMetric({ value: chartMax }, "diaryKcalUnit"))}</span></figcaption>
       <div class="week-chart-plot">
         ${diaryGoal ? `<span class="week-chart-goal" style="--goal-position:${diaryGoal / chartMax * 100}%"></span>` : ""}
         ${week.days.map(({ day, totals }) => `<span class="week-chart-day">
@@ -556,7 +556,11 @@ function drawDiary() {
   $("#diaryStorageError").hidden = !diaryBlocked;
   const totalMarkup = `<strong>${t("diaryTotal")} · ${diaryDay}</strong><span>${dayRows.length
     ? dayRows.length + " " + t("portionCount") + " · " + diaryMetricLine(totals, "all") : t("dayEmpty")}</span>`;
-  if ($("#diaryTotals").innerHTML !== totalMarkup) $("#diaryTotals").innerHTML = totalMarkup;
+  const metricCards = dayRows.length ? '<div class="diary-metric-grid" aria-hidden="true">' + diaryMetrics.map(([key,label]) =>
+    '<div class="diary-metric-card"><span>' + esc(t(label)) + '</span><strong>' + esc(formatDiaryMetric(totals[key], key === "kcal" ? "diaryKcalUnit" : "massUnit")) + '</strong></div>'
+  ).join('') + '</div>' : '';
+  const totalWithCards = totalMarkup + metricCards;
+  if ($("#diaryTotals").innerHTML !== totalWithCards) $("#diaryTotals").innerHTML = totalWithCards;
   const meals = ["breakfast", "lunch", "dinner", "snack", "none"].map(meal => {
     const rows = dayRows.filter(entry => (entry.meal || "none") === meal);
     if (meal === "none" && !rows.length) return "";
@@ -1594,7 +1598,12 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     const other = nutrients?.groups?.other || {};
     const sodium = nutrients?.groups?.minerals?.sodium;
     const extra = [['fiber', other.fiber], ['sugars', other.sugars], ['water', other.water], ['sodium', sodium]].filter(([, value]) => value);
-    const nutrition = '<div class="product-panel product-nutrition"><h2>' + esc(t('nutrition')) + '</h2><p>' + esc(t('per100g')) + '</p><span class="big">' + esc(displayMetric(f.cal, 0)) + ' ' + esc(t('kcalShort') || 'kcal') + '</span><dl class="nutrient-list"><dt>' + esc(t('proteinShort')) + '</dt><dd>' + esc(displayMetric(f.p, 1)) + ' g</dd><dt>' + esc(t('fatShort')) + '</dt><dd>' + esc(displayMetric(f.fat, 1)) + ' g</dd><dt>' + esc(t('carbsShort')) + '</dt><dd>' + esc(displayMetric(f.carb, 1)) + ' g</dd>' + extra.map(([key, item]) => '<dt>' + esc(nutrientName(key)) + '</dt><dd>' + formatNutrient(item) + '</dd>').join('') + '</dl><p class="product-note">' + esc(t('sourceNote')) + '</p></div>';
+    // Show mass per 100 g, not relative calorie shares; unknown values stay unknown.
+    const macroVisual = '<div class="macro-visual" aria-hidden="true"><small>' + esc(t('per100g')) + '</small>' + [['proteinShort',f.p],['fatShort',f.fat],['carbsShort',f.carb]].map(([key,raw]) => {
+      const known = typeof raw === 'number' && Number.isFinite(raw) && raw >= 0;
+      return '<div class="macro-visual-row"><span>' + esc(t(key)) + '</span><strong>' + esc(displayMetric(raw, 1)) + (known ? ' g' : '') + '</strong>' + (known ? '<span class="macro-track"><span style="--amount:' + Math.min(raw,100) + '%"></span></span>' : '') + '</div>';
+    }).join('') + '</div>';
+    const nutrition = '<div class="product-panel product-nutrition"><h2>' + esc(t('nutrition')) + '</h2><p>' + esc(t('per100g')) + '</p><span class="big">' + esc(displayMetric(f.cal, 0)) + ' ' + esc(t('kcalShort') || 'kcal') + '</span>' + macroVisual + '<dl class="nutrient-list"><dt>' + esc(t('proteinShort')) + '</dt><dd>' + esc(displayMetric(f.p, 1)) + ' g</dd><dt>' + esc(t('fatShort')) + '</dt><dd>' + esc(displayMetric(f.fat, 1)) + ' g</dd><dt>' + esc(t('carbsShort')) + '</dt><dd>' + esc(displayMetric(f.carb, 1)) + ' g</dd>' + extra.map(([key, item]) => '<dt>' + esc(nutrientName(key)) + '</dt><dd>' + formatNutrient(item) + '</dd>').join('') + '</dl><p class="product-note">' + esc(t('sourceNote')) + '</p></div>';
     const source = nutrients?.source;
     const sourceField = key => (labels.fields && labels.fields[key]) || key;
     const sourceValue = (key, value) => '<dt>' + esc(sourceField(key)) + '</dt><dd>' + esc(value) + '</dd>';

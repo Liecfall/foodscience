@@ -1,0 +1,148 @@
+/* MELORA / visual modernization. Layered over existing workspace tokens. */
+body .overview-page { padding-top: clamp(18px, 3vw, 36px); }
+body .overview-welcome {
+  display:grid; grid-template-columns:minmax(0, 1.6fr) minmax(0, 1fr);
+  align-items:center; position:relative; isolation:isolate;
+  background:var(--green); color:#fff; border-radius:20px; overflow:hidden;
+  padding:clamp(22px, 3.2vw, 48px); gap:16px; margin-bottom:28px;
+}
+body .overview-welcome-copy { min-width:0; position:relative; z-index:1; }
+body .overview-welcome h1 { font-size:clamp(2rem,4vw,3.55rem); line-height:1.04; letter-spacing:-.045em; color:#fff; max-width:15ch; margin-bottom:16px; }
+body .overview-welcome h1:focus-visible { outline-color:#fff!important; }
+body .overview-welcome .overview-intro { color:#e4ede6; max-width:49ch; margin-bottom:18px; font-size:1rem; line-height:1.6; }
+body .overview-welcome .overview-intro a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+body .overview-welcome .overview-intro a:focus-visible { outline-color:#fff!important; }
+body .overview-welcome .overview-search { margin:22px 0 0; min-height:56px; box-shadow:none; border-color:#c3d2c8; }
+body .overview-welcome-art { display:flex; align-items:center; justify-content:center; min-width:0; }
+body .overview-welcome-art img { display:block; width:100%; height:auto; object-fit:contain; filter:drop-shadow(0 10px 12px #112c2140); }
+body .product-video-action-row { margin:0 0 12px; }
+body .overview-heading { font-size:1.25rem; letter-spacing:-.025em; }
+body .overview-quick { gap:14px; }
+body .overview-card { min-height:124px; display:grid; grid-template-columns:1fr auto; grid-template-areas:"icon arrow" "copy copy"; align-content:start; align-items:center; gap:12px; padding:16px; border-radius:14px; }
+body .overview-card-icon { grid-area:icon; width:42px; height:42px; border-radius:11px; }
+body .overview-card-body { grid-area:copy; gap:4px; }
+body .overview-card-body strong { font-size:1rem; }
+body .overview-card-body small { font-size:.8rem; }
+body .overview-card-arrow { grid-area:arrow; align-self:start; justify-self:end; }
+body .overview-card[data-nav="products"] { background:#edf3e9; border-color:#d4e0d1; }
+body .overview-card[data-nav="products"] .overview-card-icon { background:#d7e5d5; }
+body .overview-card[data-nav="diary"] .overview-card-icon { background:#e1ecef; color:#315f69; }
+body .overview-card[data-nav="diary"] .overview-card-icon i { color:#315f69; }
+body .overview-card[data-nav="recipes"] .overview-card-icon { background:#f3e8d9; }
+body .overview-card[data-nav="recipes"] .overview-card-icon i { color:#76520f; }
+body .overview-card[data-nav="calculator"] .overview-card-icon { background:#e8e9f2; }
+body .overview-card[data-nav="calculator"] .overview-card-icon i { color:#4e5677; }
+body .overview-card:hover { border-color:var(--green); background:var(--sage); }
+body .overview-knowledge { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:20px; }
+body .overview-knowledge-item { display:grid; grid-template-columns:40px minmax(0,1fr) 18px; align-items:center; gap:12px; padding:16px; background:var(--paper); border:1px solid var(--line); border-radius:14px; color:var(--ink); text-decoration:none; min-height:80px; }
+body .overview-knowledge-item > i:first-child { color:var(--green); font-size:1.3rem; background:var(--sage); display:grid; place-items:center; width:40px; height:40px; border-radius:10px; }
+body .overview-knowledge-item > i:last-child { color:var(--green); }
+body .overview-knowledge-item span { display:grid; gap:4px; }
+body .overview-knowledge-item small { color:var(--muted); line-height:1.35; font-size:.8rem; }
+body .overview-knowledge-item:hover { border-color:var(--green); }
+body .overview-panel { padding:20px; border-radius:16px; }
+body .overview-panel .overview-empty { background:var(--bg); border:0; flex:1 1 200px; padding:14px; line-height:1.5; }
+body .overview-panel .overview-mini { align-items:center; }
+body .overview-panel .overview-mini > .btn { flex:0 1 auto; }
+body .overview-panel .overview-section-head { padding-bottom:12px; border-bottom:1px solid var(--line); margin-bottom:12px; }
+
+/* Navigation: grouped, quieter sidebar with a clear active route. */
+@media(min-width:900px) {
+  #workspaceSidebar { background:#fdfefc; border-inline-end:1px solid var(--line); }
+  #workspaceSidebar .workspace-brand { padding-block:12px 16px; }
+  #workspaceSidebar .workspace-nav { gap:3px; }
+  #workspaceSidebar .workspace-group-label { color:var(--muted); letter-spacing:.045em; }
+  #workspaceSidebar :is(.workspace-link,.workspace-collapse) { position:relative; border-radius:8px; min-height:36px; }
+  #workspaceSidebar .workspace-link:is(.active,[aria-current]:not([aria-current=false])) { background:#e4eee6; color:var(--green2); border-color:transparent; }
+  #workspaceSidebar .workspace-link:is(.active,[aria-current]:not([aria-current=false]))::before { content:""; position:absolute; inset-block:8px; inset-inline-start:0; width:3px; border-radius:3px; background:var(--green); }
+  body.workspace-collapsed #workspaceSidebar .workspace-brand { padding-inline:0; }
+}
+body .mobile-journal-nav [aria-current="page"] { background:#e0ede2; }
+
+/* Catalog: an editorial heading and clearer nutrient hierarchy. */
+body #catalog .catalog-heading { padding:clamp(16px,2.4vw,28px); background:#e8efe7; border-radius:16px; border:1px solid #d6e2d6; margin-bottom:20px; }
+body #catalog .catalog-heading h2 { color:var(--green2); letter-spacing:-.035em; }
+body #catalog .product { border-radius:15px; }
+body #catalog .product:hover { border-color:#9daf9f; }
+body #catalog .prod-top .emoji { background:#e9efe7; border-radius:10px; }
+body #catalog .product .macros { background:#f3f6f1; border-radius:9px; }
+body #catalog .product .macro strong { font-variant-numeric:tabular-nums; color:var(--green2); }
+body #catalog .product .macro:nth-child(4) strong { color:var(--green2); font-weight:750; }
+body .product-hero { border-radius:18px; }
+body .product-hero-art { background:#e6eee2; }
+body .product-panel { border-radius:15px; }
+body .product-nutrition .big { font-size:clamp(2rem,4vw,2.8rem); color:var(--green2); letter-spacing:-.04em; }
+body .product-nutrition .nutrient-list { margin-top:16px; padding:12px 0; border-top:1px solid var(--line); }
+body .macro-visual { display:grid; gap:12px; margin-top:20px; }
+body .macro-visual-row { display:grid; grid-template-columns:minmax(0,1fr) auto; align-items:center; gap:5px 12px; color:var(--muted); font-size:.82rem; }
+body .macro-visual-row strong { color:var(--ink); font-variant-numeric:tabular-nums; }
+body .macro-track { grid-column:1/-1; height:8px; border-radius:6px; background:var(--sage); overflow:hidden; }
+body .macro-track > span { display:block; height:100%; width:var(--amount); background:var(--green); border-radius:6px; }
+body .macro-visual-row:nth-of-type(3) .macro-track > span { background:#927039; }
+body .macro-visual-row:nth-of-type(4) .macro-track > span { background:#577c83; }
+body .macro-visual > small { color:var(--muted); font-size:.75rem; }
+
+/* Diary and scientific calculators: focus on real data and results. */
+body #diaryPage .diary-date-tools { background:#e9f0e8; border-color:#d8e4d8; }
+body #diaryPage .week-chart { background:var(--paper); border:1px solid var(--line); border-radius:12px; padding:14px 12px 50px; }
+body #diaryPage .week-chart-plot { height:clamp(110px,17vw,160px); }
+body #diaryPage .week-chart-date { font-size:.68rem; }
+body #sciencePage .science-card { border-radius:14px; border-color:#d9e3da; }
+body #sciencePage .lab-card { border-inline-start:4px solid #a6bda8; }
+body #sciencePage .lab-card h3 { font-size:1.12rem; }
+body #sciencePage .lab-card:hover { border-color:var(--green); }
+body #sciencePage .lab-formula { background:#eaf1e9; border-color:#d1dfd2; }
+body #sciencePage .lab-form { padding:clamp(12px,2vw,24px); background:var(--paper); border:1px solid var(--line); border-radius:16px; }
+body #sciencePage .lab-field :is(input,select) { min-height:44px; }
+body #sciencePage .lab-result.lab-success { background:#e8f1e8; border:1px solid #afc7b1; border-inline-start:4px solid var(--green); }
+body #sciencePage .lab-result-row strong { font-size:1.1rem; font-variant-numeric:tabular-nums; }
+body #compareDialog th,body #compareDialog td { overflow-wrap:normal; }
+body #compareDialog button { overflow-wrap:normal; hyphens:auto; }
+@media(prefers-reduced-motion:no-preference) {
+  body .overview-card,body .overview-knowledge-item { transition:border-color 150ms ease,background-color 150ms ease,transform 150ms ease; }
+  body .overview-card:active,body .overview-knowledge-item:active { transform:translateY(1px); }
+}
+@media(max-width:900px) {
+  body .overview-welcome { grid-template-columns:minmax(0,1fr) minmax(0,.65fr); }
+  body .overview-welcome h1 { font-size:clamp(1.9rem,5vw,3rem); }
+}
+@media(max-width:600px) {
+  body .overview-welcome { grid-template-columns:minmax(0,1fr); padding:22px 16px 18px; gap:0; border-radius:16px; margin-bottom:20px; }
+  body .overview-welcome-art { display:none; }
+  body .overview-welcome h1 { font-size:clamp(1.9rem,7.2vw,2.6rem); }
+  body .overview-welcome .overview-intro { font-size:.89rem; margin-bottom:12px; }
+  body .overview-welcome .overview-search { margin-top:14px; padding-inline-start:9px; min-height:52px; }
+  body .overview-card { min-height:106px; padding:12px; gap:8px; }
+  body .overview-card-body strong { font-size:.92rem; }
+  body .overview-card-icon { width:34px; height:34px; }
+  body .overview-knowledge { grid-template-columns:1fr; gap:8px; }
+  body .overview-knowledge-item { min-height:64px; padding:12px; }
+  body .overview-panel { padding:14px; }
+  body #catalog .catalog-heading { padding:16px 12px; margin-bottom:14px; }
+}
+@media(max-width:359px) {
+  body .overview-card { grid-template-columns:34px minmax(0,1fr) auto; grid-template-areas:"icon copy arrow"; align-items:center; min-height:62px; gap:8px; }
+  body .overview-card-arrow { align-self:center; }
+}
+@media(forced-colors:active) {
+  body .overview-welcome { border:1px solid CanvasText; }
+  body .macro-track { border:1px solid CanvasText; }
+  body .macro-track > span { background:Highlight; }
+}
+html[lang="ru"] .overview-de, html[lang="de"] .overview-ru { display:none!important; }
+body .overview-knowledge-item small span { display:inline; }
+body .macro-visual-row:nth-of-type(2) .macro-track > span { background:#927039; }
+body .macro-visual-row:nth-of-type(3) .macro-track > span { background:#577c83; }
+body #diaryPage .diary-metric-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:12px; }
+body #diaryPage .diary-metric-card { padding:12px; background:var(--paper); border:1px solid var(--line); border-radius:10px; min-width:0; display:grid; gap:4px; }
+body #diaryPage .diary-metric-card > span { color:var(--muted); font-size:.76rem; overflow-wrap:break-word; }
+body #diaryPage .diary-metric-card > strong { color:var(--green2); font-size:clamp(.85rem,2.1vw,1.3rem); font-variant-numeric:tabular-nums; overflow-wrap:break-word; }
+body #diaryPage .diary-metric-card:first-child { border-color:#b9cbb9; background:#e9f1e7; }
+@media(max-width:600px) { body #diaryPage .diary-metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+body #compareDialog .compare-metric-track { display:block; height:5px; background:var(--sage); border-radius:4px; overflow:hidden; margin-top:5px; }
+body #compareDialog .compare-metric-track > span { display:block; height:100%; width:var(--amount); background:var(--green); border-radius:4px; }
+body #compareDialog tbody tr:nth-child(even) { background:#f7f9f6; }
+body #compareDialog td { font-variant-numeric:tabular-nums; }
+@media(forced-colors:active) { body #compareDialog .compare-metric-track { border:1px solid CanvasText; } body #compareDialog .compare-metric-track > span { background:Highlight; } }
+body #compareDialog .compare-scale-note { display:block; margin-top:4px; color:var(--muted); font-size:.75rem; line-height:1.35; }
+body #diaryPage .diary-totals { margin-bottom:12px; }

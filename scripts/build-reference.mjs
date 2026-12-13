@@ -28,7 +28,7 @@ const page = (lang,sub,title,description,body) => {
 const record = new Map();
 const checking = process.argv.includes('--check');
 const output = (file, content) => {
-  if (checking) { if (!fs.existsSync(file) || fs.readFileSync(file,'utf8') !== content) throw new Error('Outdated generated file: '+path.relative(root,file)); }
+  if (checking) { if (!fs.existsSync(file) || fs.readFileSync(file,'utf8').replace(/\r\n/g, '\n') !== content) throw new Error('Outdated generated file: '+path.relative(root,file)); }
   else { fs.mkdirSync(path.dirname(file),{recursive:true}); fs.writeFileSync(file,content); }
 };
 const add = (lang,sub,title,description,body) => {

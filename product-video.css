@@ -93,3 +93,22 @@ html:has(.product-video-dialog[open]) {
   margin: var(--space-2) 0 0;
   color: var(--rust);
 }
+
+/* A flexible inline row preserves readable headings in both locales. */
+.product-video-action-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+  gap: 4px 12px;
+}
+.product-video-action-row .overview-heading {
+  width: auto;
+  max-width: none;
+  flex: 1 1 0;
+  min-width: 0;
+}
+.product-video-action-row .product-video-open {
+  position: static;
+  max-width: 52%; flex: 0 1 auto;
+}

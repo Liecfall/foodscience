@@ -65,9 +65,11 @@ function createComparison({products, nameOf, art, escape, language, calculate}) 
     hint.textContent = text("На узком экране листай таблицу вбок.", "Auf schmalen Bildschirmen lässt sich die Tabelle seitlich verschieben.");
     const headings = foods.map(food => `<th scope="col">${art(food)}${escape(nameOf(food))}</th>`);
     const rows = buildRows(foods).map(({ field, values, largest }) => {
+      const rowMax = Math.max(0, ...values.filter(Number.isFinite)) || 1;
       const cells = values.map((value, index) => {
         const marker = largest[index] ? `<small>↑ ${text("больше", "höher")}</small>` : "";
-        return `<td>${value === null ? "—" : number.format(value)}${marker}</td>`;
+        const bar = Number.isFinite(value) && value >= 0 ? '<span class="compare-metric-track" aria-hidden="true"><span style="--amount:' + Math.min(100, value / rowMax * 100) + '%"></span></span>' : "";
+        return `<td>${value === null ? "—" : number.format(value)}${marker}${bar}</td>`;
       });
       return `<tr><th scope="row">${captions[field]}</th>${cells.join("")}</tr>`;
     });
@@ -76,7 +78,7 @@ function createComparison({products, nameOf, art, escape, language, calculate}) 
       <button type="button" data-portion="${escape(food.id)}">${text("Рассчитать порцию", "Portion berechnen")}</button>
     </td>`);
     dialog.querySelector(".compare-scroll").innerHTML = `<table class="compare-${foods.length}">
-      <caption>${text("Значения на 100 г, справочные.", "Richtwerte pro 100 g.")}</caption>
+      <caption>${text("Значения на 100 г, справочные.", "Richtwerte pro 100 g.")}<small class="compare-scale-note">${text("Полосы сравнивают значения внутри каждой строки.", "Die Balken vergleichen die Werte innerhalb jeder Zeile.")}</small></caption>
       <thead><tr><th scope="col">${text("Показатель", "Nährwert")}</th>${headings.join("")}</tr></thead>
       <tbody>${rows.join("")}<tr><th scope="row">${text("Действия", "Aktionen")}</th>${actions.join("")}</tr></tbody>
     </table>`;
