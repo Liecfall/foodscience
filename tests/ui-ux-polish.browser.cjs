@@ -119,3 +119,21 @@ test("daily diary metric cards preserve unknown values and existing totals",asyn
   assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
  });
 });
+
+for(const lang of ["ru","de"]){
+ test("initial overview and reload do not focus the title, keyboard skip still does: "+lang,async()=>{
+  await browse(lang,1440,async page=>{
+   const title=page.locator("#overviewTitle");
+   await title.waitFor();
+   assert.equal(await title.evaluate(e=>document.activeElement===e),false);
+   await page.goto(origin+"/#home");
+   await page.reload({waitUntil:"domcontentloaded"});
+   await title.waitFor();
+   assert.equal(await title.evaluate(e=>e.matches(":focus-visible")),false);
+   await page.keyboard.press("Tab");
+   assert.equal(await page.locator(".catalog-skip-link").evaluate(e=>document.activeElement===e),true);
+   await page.keyboard.press("Enter");
+   assert.equal(await title.evaluate(e=>document.activeElement===e&&e.matches(":focus-visible")),true);
+  });
+ });
+}

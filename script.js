@@ -1506,7 +1506,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     renderOverview();
     window.scrollTo({ top: 0, behavior: 'instant' });
     if (!options.keepHash) setRoute('#home');
-    $('overviewTitle').focus({ preventScroll: true });
+    if (options.focusTitle !== false) $('overviewTitle').focus({ preventScroll: true });
   }
   function overviewSearchSubmit(event) {
     event.preventDefault();
@@ -1698,7 +1698,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     });
     $('productBack').addEventListener('click', closeProductPage);
   }
-  function routeFromHash() {
+  function routeFromHash(options = {}) {
     const hash = location.hash || '';
     if (routeSection(hash) === 'science' || routeSection(hash) === 'lab') { showKnowledge(hash); return; }
     if (hash.startsWith('#product/')) {
@@ -1720,7 +1720,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     }
     const knownRoute = hash === '#catalog' || hash === '#label' || hash === '#about' || hash === '#diary' || hash === '#recipes' || hash === '#tea' || hash === '#home' || hash === '';
     if (!knownRoute) {
-      if ([main, overviewPage, productPage, recipesPage, diaryPage, teaPage, sciencePage].every(page => !page || page.hidden)) showOverview({ keepHash: true });
+      if ([main, overviewPage, productPage, recipesPage, diaryPage, teaPage, sciencePage].every(page => !page || page.hidden)) showOverview({ keepHash: true, focusTitle: !options.initial });
       return;
     }
     announceRoute(hash);
@@ -1733,7 +1733,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     if (hash === '#diary') { if (diaryPage.hidden) openDiary(); return; }
     if (hash === '#recipes') { if (recipesPage.hidden) showRecipes(); return; }
     if (hash === '#tea') { if (teaPage.hidden) openTea(); return; }
-    if (!hash || hash === '#home') { if (overviewPage && overviewPage.hidden) showOverview({ keepHash: true }); }
+    if (!hash || hash === '#home') { if (overviewPage && overviewPage.hidden) showOverview({ keepHash: true, focusTitle: !options.initial }); }
   }
   window.addEventListener('hashchange', routeFromHash);
   window.MeloraProductPage = { open: openProductPage, close: closeProductPage, route: routeFromHash };
@@ -1803,7 +1803,7 @@ dishUI = window.MeloralabDishUI.mount({
   drawer: $("#nutritionDrawer")
 });
 window.addEventListener("meloralab:account-language", dishUI.localize);
-window.MeloraProductPage?.route();
+window.MeloraProductPage?.route({ initial: true });
 window.addEventListener("meloralab:account-data-loaded", () => {
   if (!dishUI.onScopeChange() || !calculatorProduct?.dishPer100) return;
   calculatorProduct = null;
