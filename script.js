@@ -133,7 +133,14 @@ const foodIconGroups=[
  ["sushi.png",["🍣"]],["pancakes.png",["🥞"]],["ice-cream.png",["🍨"]],["prepared.png",["🍫","🍪","🍬"]]
 ];
 const emojiIllustrations=Object.fromEntries(foodIconGroups.flatMap(([file,emojis])=>emojis.map(emoji=>[emoji,file])));
-function productArt(f){const soft=window.MeloraImages?.product(f.id);const legacy=productIllustrations[f.id]||emojiIllustrations[f.emoji];const src=soft||(legacy?`assets/meloralab-watercolor/icons/${legacy}`:"");if(!src)return `<span class="product-icon-fallback">${esc(f.emoji||"📦")}</span>`;return `<img class="product-art${soft?" product-art--soft":""}" src="${src}" alt="" width="256" height="256" loading="lazy" decoding="async">`}
+function productArt(f, priority = false) {
+  const soft = window.MeloraImages?.product(f.id);
+  const legacy = productIllustrations[f.id] || emojiIllustrations[f.emoji];
+  const src = soft || (legacy ? `assets/meloralab-watercolor/icons/${legacy}` : "");
+  if (!src) return `<span class="product-icon-fallback">${esc(f.emoji || "📦")}</span>`;
+  const loading = priority ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
+  return `<img class="product-art${soft ? " product-art--soft" : ""}" src="${src}" alt="" width="256" height="256" ${loading} decoding="${priority ? "sync" : "async"}">`;
+}
 function renderCatalogControls(query, count) {
   const categoryActive = activeCat !== "all";
   const allCategories = $("#catalogAllCategories");
@@ -204,11 +211,22 @@ function render(){
    const nutrientNames = ((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).names || {};
    window.MeloraNutrientExplorer.refresh({ data, lang, nameOf: key => nutrientNames[key] || key });
  }
-  const cards=catalogView==="grid" ? products.map(f=>{
+  const cards=catalogView==="grid" ? products.map((f,index)=>{
   const key=f._favoriteKey||favoriteKey(f),name=lang==="ru"?(f.ru||f.de):(f.de||f.ru);
-   return `<article class="product" data-id="${esc(f.id)}" data-product-key="${esc(key)}" data-food-category="${esc(f.cat || "other")}"><div class="prod-top"><span class="emoji">${productArt(f)}</span><span class="prod-tools">${favoriteButton(f)}${comparison.compactButton(f)}</span></div><span class="tag">${esc(t(catKey[f.cat]||"catOther"))}</span><h3><button type="button" class="product-open" data-open-product><span class="product-open-text">${esc(name)}</span></button></h3>${f.brand?`<div class="sub">${esc(f.brand)}</div>`:""}${window.MELORA_NUTRIENTS && window.MELORA_NUTRIENTS[f.id] ? '<span class="extended-badge">' + esc(((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).extended || "Расширенные данные") + '</span>' : ""}<div class="macros"><div class="macro"><strong>${displayMetric(f.p,1)} g</strong><span>${t("proteinShort")}</span></div><div class="macro"><strong>${displayMetric(f.fat,1)} g</strong><span>${t("fatShort")}</span></div><div class="macro"><strong>${displayMetric(f.carb,1)} g</strong><span>${t("carbsShort")}</span></div><div class="macro"><strong>${displayMetric(f.cal,0)}</strong><span>kcal</span></div></div></article>`;
+   return `<article class="product" data-id="${esc(f.id)}" data-product-key="${esc(key)}" data-food-category="${esc(f.cat || "other")}"><div class="prod-top"><span class="emoji">${productArt(f, index < 2)}</span><span class="prod-tools">${favoriteButton(f)}${comparison.compactButton(f)}</span></div><span class="tag">${esc(t(catKey[f.cat]||"catOther"))}</span><h3><button type="button" class="product-open" data-open-product><span class="product-open-text">${esc(name)}</span></button></h3>${f.brand?`<div class="sub">${esc(f.brand)}</div>`:""}${window.MELORA_NUTRIENTS && window.MELORA_NUTRIENTS[f.id] ? '<span class="extended-badge">' + esc(((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).extended || "Расширенные данные") + '</span>' : ""}<div class="macros"><div class="macro"><strong>${displayMetric(f.p,1)} g</strong><span>${t("proteinShort")}</span></div><div class="macro"><strong>${displayMetric(f.fat,1)} g</strong><span>${t("fatShort")}</span></div><div class="macro"><strong>${displayMetric(f.carb,1)} g</strong><span>${t("carbsShort")}</span></div><div class="macro"><strong>${displayMetric(f.cal,0)}</strong><span>kcal</span></div></div></article>`;
  }).join("") : "";
-  $("#products").innerHTML=cards;
+  const grid = $("#products");
+  if (document.documentElement.classList.contains("catalog-start")) {
+    // Reconcile the small static row with the current data, keeping loaded images in place.
+    const template = document.createElement("template");
+    template.innerHTML = cards;
+    for (const card of Array.from(grid.children)) {
+      if (card.isEqualNode(template.content.firstElementChild)) template.content.firstElementChild.remove();
+      else card.remove();
+    }
+    grid.append(template.content);
+    document.documentElement.classList.remove("catalog-start");
+  } else grid.innerHTML=cards;
   $("#products").hidden=catalogView!=="grid";
   $("#productsTableWrap").innerHTML=catalogView==="table"?catalogTable(products):"";
   $("#productsTableWrap").hidden=catalogView!=="table";
@@ -252,7 +270,19 @@ function closeProduct() {
   document.body.classList.remove("product-modal-open");
 }
 function categoryCards(){let cats=[["dairy","dairy.png","catDairy"],["meat","poultry.png","catMeat"],["fish","fish-seafood.png","catFish"],["grain","grains.png","catGrain"],["fruit","vegetables.png","catFruit"],["legumes","legumes.png","legumes"],["oils","olive-oil.png","oils"],["drinks","juice.png","drinks"],["snacks","ice-cream.png","snacks"],["prepared","prepared.png","prepared"],["other","honey.png","catOther"]];$("#categoryGrid").setAttribute("aria-label",lang==="ru"?"Категории продуктов":"Produktkategorien");$("#categoryGrid").innerHTML=cats.map(([c,icon,k])=>`<button type="button" class="category${activeCat===c?" active":""}" data-jump="${c}" aria-pressed="${activeCat===c}"><span class="category-art" aria-hidden="true"><img src="assets/meloralab-watercolor/icons/${icon}" alt="" loading="lazy"></span><strong><span class="catalog-check" aria-hidden="true">✓</span>${t(k)}</strong><span>${data.filter(f=>f.cat===c).length} ${t("products")}</span></button>`).join("")}
-function setLang(n){lang=n;try{storage.setItem("foodlab-lang",n)}catch{}document.documentElement.lang=n;$("#accountBtn").setAttribute("aria-label",t("accountAccess"));$("#accountBtn").setAttribute("title",t("accountAccess"));document.querySelectorAll("[data-t]").forEach(e=>e.textContent=t(e.dataset.t));document.querySelectorAll("[data-html]").forEach(e=>e.innerHTML=t(e.dataset.html));document.querySelectorAll("[data-aria-label-"+n+"]").forEach(e=>e.setAttribute("aria-label",e.dataset["ariaLabel"+n[0].toUpperCase()+n.slice(1)]));$("#search").placeholder=t("searchPlaceholder");$("#freeNotes").placeholder=lang==="ru"?$("#freeNotes").dataset.placeholderRu:$("#freeNotes").dataset.placeholderDe;$("#langBtn").textContent=n==="ru"?"DE / RU":"RU / DE";document.title=t("homePageTitle");categoryCards();render();renderSelect();localizeDiarySelects();drawDiary();window.dispatchEvent(new Event("meloralab:account-language"));if($("#modal").classList.contains("show")&&openProductKey)openProduct(openProductKey)}
+const defaultDescription = document.querySelector('meta[name="description"]').content;
+function localizeMetadata() {
+  const title = t("homePageTitle");
+  const description = lang === "de"
+    ? "MELORA (MeloraLab) – Lebensmittellexikon auf Deutsch und Russisch mit Nährwerten, Allergenen, Zusatzstoffen, Lebensmitteltechnologien und Rezepturen."
+    : defaultDescription;
+  document.title = title;
+  document.querySelector('meta[name="description"]').content = description;
+  document.querySelector('meta[property="og:title"]').content = title;
+  document.querySelector('meta[property="og:description"]').content = description;
+  document.querySelector('meta[property="og:locale"]').content = lang === "de" ? "de_DE" : "ru_RU";
+}
+function setLang(n){lang=n;try{storage.setItem("foodlab-lang",n)}catch{}document.documentElement.lang=n;$("#accountBtn").setAttribute("aria-label",t("accountAccess"));$("#accountBtn").setAttribute("title",t("accountAccess"));document.querySelectorAll("[data-t]").forEach(e=>{const value=t(e.dataset.t);if(e.textContent!==value)e.textContent=value});document.querySelectorAll("[data-html]").forEach(e=>e.innerHTML=t(e.dataset.html));document.querySelectorAll("[data-aria-label-"+n+"]").forEach(e=>e.setAttribute("aria-label",e.dataset["ariaLabel"+n[0].toUpperCase()+n.slice(1)]));$("#search").placeholder=t("searchPlaceholder");$("#freeNotes").placeholder=lang==="ru"?$("#freeNotes").dataset.placeholderRu:$("#freeNotes").dataset.placeholderDe;$("#langBtn").textContent=n==="ru"?"DE / RU":"RU / DE";localizeMetadata();categoryCards();render();renderSelect();localizeDiarySelects();drawDiary();window.dispatchEvent(new Event("meloralab:account-language"));if($("#modal").classList.contains("show")&&openProductKey)openProduct(openProductKey)}
 function setCatalogFilters(category, favoriteFilter) {
   activeCat = category;
   favoritesOnly = favoriteFilter;
@@ -1318,7 +1348,17 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       if (main.hidden || nutrition.classList.contains('open')) return;
       const card = [...document.querySelectorAll('[data-product-key]')].find(item => item.dataset.productKey === state.cardKey);
       window.scrollTo({ top: state.scrollY, behavior: 'instant' });
-      if (card) requestAnimationFrame(() => (card.querySelector('[data-open-product]') || card.querySelector('.product-open'))?.focus({ preventScroll: true }));
+      if (card) requestAnimationFrame(() => {
+        if (main.hidden || nutrition.classList.contains('open')) return;
+        const button = card.querySelector('[data-open-product], .product-open');
+        if (!button) return;
+        button.focus({ preventScroll: true });
+        // A rebuilt grid may use estimated heights for rows above the saved product.
+        const bounds = button.getBoundingClientRect();
+        if (bounds.top < 72 || bounds.bottom > window.innerHeight - 72) {
+          button.scrollIntoView({ block: 'center', behavior: 'instant' });
+        }
+      });
     });
     return true;
   }
@@ -1518,6 +1558,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     showProducts();
   }
   if (overviewPage) {
+    $('overviewSearchForm').removeAttribute('inert');
     $('overviewSearchForm').addEventListener('submit', overviewSearchSubmit);
     $('overviewClearRecent').addEventListener('click', () => { try { sessionStorage.removeItem(RECENT_KEY); } catch {} renderOverview(); if ($('overviewHistory').hidden) $('overviewSearch').focus({ preventScroll: true }); });
     $('overviewAllFavorites').dataset.nav = 'favorites';
@@ -1733,7 +1774,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     if (hash === '#diary') { if (diaryPage.hidden) openDiary(); return; }
     if (hash === '#recipes') { if (recipesPage.hidden) showRecipes(); return; }
     if (hash === '#tea') { if (teaPage.hidden) openTea(); return; }
-    if (!hash || hash === '#home') { if (overviewPage && overviewPage.hidden) showOverview({ keepHash: true, focusTitle: !options.initial }); }
+    if (!hash || hash === '#home') { if (overviewPage && (options.initial || overviewPage.hidden)) showOverview({ keepHash: true, focusTitle: !options.initial }); }
   }
   window.addEventListener('hashchange', routeFromHash);
   window.MeloraProductPage = { open: openProductPage, close: closeProductPage, route: routeFromHash };
@@ -1803,6 +1844,23 @@ dishUI = window.MeloralabDishUI.mount({
   drawer: $("#nutritionDrawer")
 });
 window.addEventListener("meloralab:account-language", dishUI.localize);
+document.getElementById("catalog").inert = false;
+document.getElementById("firstExplorer")?.remove();
+document.getElementById("catalogRow")?.remove();
+const initialGrid = document.getElementById("products");
+if (location.hash === "#catalog" && document.documentElement.classList.contains("catalog-start")) {
+  for (const card of Array.from(initialGrid.children)) {
+    if (card.lang !== lang) card.remove();
+    else card.removeAttribute("lang");
+  }
+} else {
+  initialGrid.replaceChildren();
+  document.documentElement.classList.remove("catalog-start");
+}
+if (document.documentElement.classList.contains("pending-route")) {
+  document.getElementById("overviewPage").hidden = true;
+  document.documentElement.classList.remove("pending-route");
+}
 window.MeloraProductPage?.route({ initial: true });
 window.addEventListener("meloralab:account-data-loaded", () => {
   if (!dishUI.onScopeChange() || !calculatorProduct?.dishPer100) return;

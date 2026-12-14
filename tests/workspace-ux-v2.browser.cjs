@@ -442,3 +442,127 @@ test("homepage title and brand introduction survive localization and science nav
     assert.equal(await page.locator('#overviewPage [data-t="overviewIntro"]').innerText(), "MELORA — Lexikon für Lebensmittel und Lebensmittelwissenschaft auf Deutsch und Russisch.");
   });
 });
+
+test("localized metadata follows the saved language without creating another canonical URL", async () => {
+  await browse({ viewport: { width: 1280, height: 900 } }, async page => {
+    const description = page.locator('meta[name="description"]');
+    const ru = await description.getAttribute("content");
+    const toggle = page.locator('#workspaceSidebar [data-workspace="language"]');
+    await toggle.click();
+    await page.reload();
+    assert.equal(await page.locator("html").getAttribute("lang"), "de");
+    assert.match(await description.getAttribute("content"), /Nährwerte/);
+    assert.equal(await page.locator('meta[property="og:locale"]').getAttribute("content"), "de_DE");
+    assert.equal(await page.locator('meta[property="og:title"]').getAttribute("content"), await page.title());
+    assert.equal(await page.locator('link[rel="canonical"]').getAttribute("href"), "https://meloralab.de/");
+    await toggle.click();
+    assert.equal(await description.getAttribute("content"), ru);
+  });
+});
+
+test("deep catalog navigation restores a visible product after offscreen cards are laid out", async () => {
+  await browse({ viewport: { width: 390, height: 844 } }, async page => {
+    await go(page, "/#catalog");
+    await page.evaluate(async () => {
+      for (let i = 0; i < 42; i++) {
+        window.scrollBy({ top: 680, behavior: "instant" });
+        await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      }
+    });
+    const key = await page.locator("#products .product-open").evaluateAll(buttons =>
+      buttons.find(button => {
+        const top = button.getBoundingClientRect().top;
+        return top > 150 && top < 690;
+      })?.closest("[data-product-key]").dataset.productKey
+    );
+    assert.ok(key);
+    const button = page.locator('#products [data-product-key="' + key + '"] .product-open');
+    await button.click();
+    await page.locator("[data-modal-details]").click();
+    await page.waitForSelector("#productDetailPage:visible");
+    await page.goBack();
+    await page.waitForSelector("#products .product-open:focus");
+    const box = await button.boundingBox();
+    assert.ok(box.y > 60 && box.y + box.height < 775, "returned product must be in view");
+    assert.ok(await button.evaluate(node => node === document.activeElement));
+  });
+});
+
+test("catalog prioritizes the first grid image without preloading stale results", async () => {
+  await browse({ viewport: { width: 390, height: 844 } }, async page => {
+    const hints = page.locator('link[rel="preload"][as="image"]');
+    const requests = [];
+    page.on("request", request => {
+      if (/\/(chicken|egg)\.svg$/.test(request.url())) requests.push(request.url());
+    });
+    await page.reload();
+    assert.equal(await hints.count(), 0);
+    assert.deepEqual(requests, []);
+    await page.goto(origin + "/#catalog");
+    await page.reload({ waitUntil: "domcontentloaded" });
+    const images = page.locator("#products .product-art");
+    const first = images.first();
+    assert.equal(await images.count(), 304);
+    assert.equal(await first.getAttribute("loading"), "eager");
+    assert.equal(await first.getAttribute("fetchpriority"), "high");
+    assert.equal(await hints.first().getAttribute("href"), await first.getAttribute("src"));
+    assert.equal(await images.last().getAttribute("loading"), "lazy");
+    await page.locator("#search").fill("Apfel");
+    requests.length = 0;
+    await page.reload();
+    assert.equal(await hints.count(), 0);
+    assert.deepEqual(requests, []);
+    assert.equal(await page.locator("#search").inputValue(), "Apfel");
+    assert.equal(await first.getAttribute("fetchpriority"), "high");
+    await page.locator("#search").fill("");
+    await page.locator("#catalogOptions summary").click();
+    await page.locator("#catalogViewTable").click();
+    await page.reload({ waitUntil: "domcontentloaded" });
+    assert.equal(await hints.count(), 0);
+    assert.ok(await page.locator("#productsTableWrap").isVisible());
+    await page.evaluate(() => {
+      localStorage.removeItem("melora-catalog-view-v1");
+      localStorage.setItem("foodlab-user:test:foodlab-favorites-v1", "{}");
+    });
+    await page.reload();
+    assert.equal(await hints.count(), 0);
+    assert.equal(await images.count(), 304);
+  });
+});
+
+test("the localized catalog row survives startup and matches the live renderer", async () => {
+  await browse({ viewport: { width: 390, height: 844 } }, async page => {
+    await page.goto(origin + "/#catalog");
+    for (const lang of ["ru", "de"]) {
+      await page.evaluate(lang => localStorage.setItem("foodlab-lang", lang), lang);
+      let resume;
+      const gate = new Promise(resolve => { resume = resolve; });
+      await page.route("**/script.js*", async route => {
+        await gate;
+        await route.fallback();
+      }, { times: 1 });
+      await page.reload({ waitUntil: "commit" });
+      try {
+        await page.waitForSelector("#firstExplorer");
+        await page.waitForSelector("#mobileCatalogNav");
+        assert.equal(await page.locator("#products .product:visible").count(), 4);
+        assert.equal(await page.locator("#products .product:visible").first().getAttribute("lang"), lang);
+        await page.evaluate(() => {
+          window.starter = [...document.querySelectorAll("#products .product")].filter(card => card.lang === document.documentElement.lang);
+          window.labels = () => ["#catalogTitle", "#count", "#favoritesToggle", ".mobile-journal-nav", "#langBtn"]
+            .map(selector => document.querySelector(selector).innerText).concat(document.querySelector("#search").placeholder);
+          window.before = window.labels();
+        });
+      } finally {
+        resume();
+      }
+      await page.waitForLoadState("domcontentloaded");
+      assert.equal(await page.locator("#products .product").count(), 304);
+      assert.equal(await page.locator("#firstExplorer, #catalog[inert]").count(), 0);
+      assert.ok(await page.evaluate(() => window.starter.every((card, i) => card === document.querySelector("#products").children[i])));
+      assert.deepEqual(await page.evaluate(() => window.labels()), await page.evaluate(() => window.before));
+      await page.locator("#products .product-open").first().click();
+      await page.waitForSelector("[data-modal-details]:visible");
+    }
+  });
+});

@@ -13,7 +13,7 @@ const S = {
   specific: { title: "Regulation (EC) No 853/2004 — specific hygiene rules", url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32004R0853", publisher: "EUR-Lex, European Union" },
   codex: { title: "Codex Alimentarius — General Principles of Food Hygiene (CXC 1-1969)", url: "https://www.fao.org/fao-who-codexalimentarius/codex-texts/codes-of-practice/en/", publisher: "FAO/WHO Codex Alimentarius" },
   faoMilk: { title: "FAO — Milk and dairy products in human nutrition", url: "https://www.fao.org/3/i3396e/i3396e.pdf", publisher: "FAO" },
-  fdaPmo: { title: "FDA — Grade A Pasteurized Milk Ordinance", url: "https://www.fda.gov/food/milk-guidance-documents-regulatory-information/grade-pasteurized-milk-ordinance-pmo", publisher: "U.S. Food and Drug Administration" },
+  fdaPmo: { title: "FDA — Grade A Pasteurized Milk Ordinance", url: "https://www.fda.gov/food/milk-guidance-documents-regulatory-information/national-conference-interstate-milk-shipments-ncims-model-documents", publisher: "U.S. Food and Drug Administration" },
   faoFruit: { title: "FAO — Fruit and vegetable processing", url: "https://www.fao.org/3/v5030e/v5030e00.htm", publisher: "FAO" },
   efsaAcrylamide: { title: "EFSA — Acrylamide", url: "https://www.efsa.europa.eu/en/topics/topic/acrylamide", publisher: "European Food Safety Authority" },
   codexLowAcid: { title: "Codex Alimentarius — Code of Hygienic Practice for Low-Acid and Acidified Low-Acid Canned Foods (CXC 23-1979)", url: "https://www.fao.org/fao-who-codexalimentarius/codex-texts/codes-of-practice/en/", publisher: "FAO/WHO Codex Alimentarius" }

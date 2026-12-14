@@ -9,7 +9,7 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const base = 'https://meloralab.de';
 const languages = ['ru', 'de'];
 const ctx = { window: {} };
-const inputs = ['food-data.js', 'science/science-data.js', 'science/allergens/allergen-data.js', 'science/technology/technology-data.js', 'science/technology/glossary-data.js'];
+const inputs = ['food-data.js', 'science/science-data.js', 'science/allergens/allergen-data.js', 'science/allergens/allergen-exceptions.js', 'science/technology/technology-data.js', 'science/technology/glossary-data.js'];
 for (const input of inputs) vm.runInNewContext(fs.readFileSync(path.join(root,input), 'utf8'), ctx);
 const w = ctx.window;
 const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -50,7 +50,11 @@ for(const l of languages){
     {label:tr(l,'Глоссарий','Glossar'),dir:'glossary',rows:w.MELORA_GLOSSARY.map(x=>[x.id,x[l]])}
   ];
   const directories=groups.map(g=>section(g.label+' ('+g.rows.length+')','<ul class="directory">'+g.rows.map(([id,name])=>'<li><a href="'+g.dir+'/'+valid(id)+'/">'+esc(name)+'</a></li>').join('')+'</ul>')).join('');
-  add(l,'',tr(l,'Энциклопедия продуктов и пищевой науки','Lebensmittellexikon und Lebensmittelwissenschaft'),tr(l,'Справочные данные о продуктах, добавках, аллергенах и пищевых технологиях.','Informationen zu Lebensmitteln, Zusatzstoffen, Allergenen und Lebensmitteltechnologien.'),directories);
+  const guidance=section(tr(l,'Как читать справочник','Hinweise zu den Daten'),para(tr(l,
+    'Таблицы показывают ориентировочные значения на 100 г. Состав зависит от сорта, рецептуры и обработки. Сверяйте данные о конкретном продукте и аллергенах с этикеткой. Источники расширенных данных о нутриентах указаны в карточках продуктов в MELORA.',
+    'Die Tabellen zeigen Richtwerte pro 100 g. Je nach Sorte, Rezeptur und Verarbeitung können die Werte abweichen. Prüfen Sie die Zutaten und Allergene auf der Verpackung. Die Quellen der erweiterten Nährstoffdaten finden Sie in den Produktdetails in MELORA.'
+  )));
+  add(l,'',tr(l,'Энциклопедия продуктов и пищевой науки','Lebensmittellexikon und Lebensmittelwissenschaft'),tr(l,'Справочные данные о продуктах, добавках, аллергенах и пищевых технологиях.','Informationen zu Lebensmitteln, Zusatzstoffen, Allergenen und Lebensmitteltechnologien.'),guidance+directories);
   for(const f of w.MELORALAB_FOODS){
     const id=valid(f[0]), sub='foods/'+id+'/', title=f[n], desc=f[d];
     const image='assets/melora-soft-vector/products/'+id+'.svg';
@@ -67,7 +71,9 @@ for(const l of languages){
   }
   for(const a of w.MELORA_ALLERGENS){
     const sub='allergens/'+valid(a.id)+'/';
-    add(l,sub,a.names[l],a.description[l],para(a.description[l])+section(tr(l,'Примеры','Beispiele'),para(a.examples[l]))+section(tr(l,'Маркировка','Kennzeichnung'),para(a.labeling[l]))+sourceList(l,Object.values(w.MELORA_ALLERGEN_SOURCE))+back(l,sub,'#science/allergens/'+a.id));
+    const exceptions=section(tr(l,'Исключения и пороги маркировки','Ausnahmen und Schwellenwerte'),
+      para(w.MELORA_ALLERGEN_EXCEPTIONS[a.id][l])+para(w.MELORA_ALLERGEN_EXCEPTION_NOTE[l]));
+    add(l,sub,a.names[l],a.description[l],para(a.description[l])+section(tr(l,'Примеры','Beispiele'),para(a.examples[l]))+section(tr(l,'Маркировка','Kennzeichnung'),para(a.labeling[l]))+exceptions+sourceList(l,Object.values(w.MELORA_ALLERGEN_SOURCE))+back(l,sub,'#science/allergens/'+a.id));
   }
   for(const t of w.MELORA_TECHNOLOGIES){
     const sub='technology/'+valid(t.id)+'/';
@@ -76,7 +82,13 @@ for(const l of languages){
   }
   for(const g of w.MELORA_GLOSSARY){
     const sub='glossary/'+valid(g.id)+'/';
-    add(l,sub,g[l],g.definition[l],para(g.definition[l])+back(l,sub,'#science/glossary'));
+    const related=g.related.map(id=>{
+      const technology=w.MELORA_TECHNOLOGIES.find(item=>item.id===id);
+      if(!technology) throw new Error('Unknown related technology: '+id);
+      return '<li><a href="../../technology/'+valid(id)+'/">'+esc(technology.names[l])+'</a></li>';
+    });
+    const details=section(tr(l,'Связанные технологии','Verwandte Verfahren'),'<ul>'+related.join('')+'</ul>');
+    add(l,sub,g[l]+tr(l,' — определение',' – Definition'),g.definition[l],para(g.definition[l])+details+back(l,sub,'#science/glossary'));
   }
 }
 for(const [url,html] of record){

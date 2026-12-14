@@ -10,7 +10,10 @@ window.MELORA_ALLERGEN_EXCEPTIONS = {
   milk: { ru: "Исключения: молочная сыворотка, используемая для производства дистиллятов или этилового спирта; лактитол.", de: "Ausnahmen: Molke zur Herstellung von Destillaten oder Ethylalkohol; Lactitol." },
   nuts: { ru: "Исключение: орехи, используемые для производства дистиллятов и этилового спирта сельскохозяйственного происхождения для спиртных напитков.", de: "Ausnahme: Schalenfrüchte zur Herstellung von Destillaten und Ethylalkohol landwirtschaftlichen Ursprungs für Spirituosen." },
   celery: { ru: "Исключений из обязательной маркировки не предусмотрено.", de: "Keine Ausnahmen von der Kennzeichnungspflicht vorgesehen." },
-  mustard: { ru: "Исключений из обязательной маркировки не предусмотрено.", de: "Keine Ausnahmen von der Kennzeichnungspflicht vorgesehen." },
+  mustard: {
+    ru: "Исключение касается бегеновой кислоты из семян горчицы чистотой не менее 85 %, полученной в две стадии дистилляции и используемой для производства эмульгаторов E 470a, E 471 и E 477.",
+    de: "Ausgenommen ist Behensäure aus Senfsamen mit einem Reinheitsgrad von mindestens 85 %, die in zwei Destillationsschritten gewonnen und zur Herstellung der Emulgatoren E 470a, E 471 und E 477 verwendet wird."
+  },
   sesame: { ru: "Исключений из обязательной маркировки не предусмотрено.", de: "Keine Ausnahmen von der Kennzeichnungspflicht vorgesehen." },
   sulphites: { ru: "Порог обязательной маркировки: более 10 мг/кг или 10 мг/л в пересчёте на SO₂; ниже порога обязательная маркировка не требуется.", de: "Kennzeichnungsschwelle: mehr als 10 mg/kg oder 10 mg/l, ausgedrückt als SO₂; unterhalb der Schwelle besteht keine Kennzeichnungspflicht." },
   lupin: { ru: "Исключений из обязательной маркировки не предусмотрено.", de: "Keine Ausnahmen von der Kennzeichnungspflicht vorgesehen." },
