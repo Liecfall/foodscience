@@ -40,3 +40,23 @@ test("homepage and bilingual reference links remain crawlable", () => {
   assert.ok(html.includes('href="reference/ru/"'));
   assert.ok(html.includes('href="reference/de/"'));
 });
+
+test("homepage exposes its introduction before startup and has a social preview", () => {
+  assert.doesNotMatch(html.match(/<section id="overviewPage"[^>]+>/)[0], /\bhidden\b/);
+  assert.match(html, /name="twitter:card" content="summary_large_image"/);
+  assert.match(html, /property="og:locale" content="ru_RU"/);
+});
+
+test("the bundled icon subset covers app and science classes", () => {
+  const css = read("assets/vendor/bootstrap-icons/font/melora-icons.css");
+  const files = ["index.html", ...fs.readdirSync(root).filter(name => name.endsWith(".js")),
+    ...fs.readdirSync(path.join(root, "science"), { recursive: true })
+      .filter(name => name.endsWith(".js")).map(name => path.join("science", name))];
+  for (const file of files) {
+    for (const icon of read(file).match(/\bbi-[a-z0-9-]+/g) || []) {
+      assert.ok(css.includes("." + icon + "::before"), icon + " missing, run scripts/build-icons.py");
+    }
+  }
+  assert.ok(html.includes("melora-icons.css"));
+  assert.ok(fs.existsSync(path.join(root, "assets/vendor/bootstrap-icons/font/fonts/melora-icons.woff2")));
+});

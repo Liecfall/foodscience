@@ -1,4 +1,7 @@
 /* MELORA / visual modernization. Layered over existing workspace tokens. */
+.pending-route #overviewPage { display:none; }
+html.catalog-start #home[hidden] { display:block!important; }
+html.catalog-start[lang="ru"] #catalog [lang="de"], html.catalog-start[lang="de"] #catalog [lang="ru"] { display:none!important; }
 body .overview-page { padding-top: clamp(18px, 3vw, 36px); }
 body .overview-welcome {
   display:grid; grid-template-columns:minmax(0, 1.6fr) minmax(0, 1fr);
@@ -10,14 +13,20 @@ body .overview-welcome-copy { min-width:0; position:relative; z-index:1; }
 body .overview-welcome h1 { font-size:clamp(2rem,4vw,3.55rem); line-height:1.04; letter-spacing:-.045em; color:#fff; max-width:15ch; margin-bottom:16px; }
 body .overview-welcome h1:focus-visible { outline-color:#fff!important; }
 body .overview-welcome .overview-intro { color:#e4ede6; max-width:49ch; margin-bottom:18px; font-size:1rem; line-height:1.6; }
-body .overview-welcome .overview-intro a { color:#fff; text-decoration:underline; text-underline-offset:3px; }
+body .overview-welcome .overview-intro + .overview-intro { display:flex; flex-wrap:wrap; align-items:center; column-gap:.3em; margin-top:-8px; }
+body .overview-welcome .overview-intro a { display:inline-flex; align-items:center; min-height:44px; color:#fff; text-decoration:underline; text-underline-offset:3px; }
 body .overview-welcome .overview-intro a:focus-visible { outline-color:#fff!important; }
-body .overview-welcome .overview-search { margin:22px 0 0; min-height:56px; box-shadow:none; border-color:#c3d2c8; }
+body .overview-welcome .overview-search { margin:14px 0 0; min-height:56px; box-shadow:none; border-color:#c3d2c8; }
 body .overview-welcome-art { display:flex; align-items:center; justify-content:center; min-width:0; }
 body .overview-welcome-art img { display:block; width:100%; height:auto; object-fit:contain; filter:drop-shadow(0 10px 12px #112c2140); }
 body .product-video-action-row { margin:0 0 12px; }
 body .overview-heading { font-size:1.25rem; letter-spacing:-.025em; }
 body .overview-quick { gap:14px; }
+/* Reserve the quick actions while the dashboard initializes. */
+body .overview-quick:empty { min-height:124px; }
+@media(max-width:900px) { body .overview-quick:empty { min-height:262px; } }
+@media(max-width:600px) { body .overview-quick:empty { min-height:226px; } }
+@media(max-width:359px) { body .overview-quick:empty { min-height:290px; } }
 body .overview-card { min-height:124px; display:grid; grid-template-columns:1fr auto; grid-template-areas:"icon arrow" "copy copy"; align-content:start; align-items:center; gap:12px; padding:16px; border-radius:14px; }
 body .overview-card-icon { grid-area:icon; width:42px; height:42px; border-radius:11px; }
 body .overview-card-body { grid-area:copy; gap:4px; }
@@ -63,6 +72,8 @@ body .mobile-journal-nav [aria-current="page"] { background:#e0ede2; }
 body #catalog .catalog-heading { padding:clamp(16px,2.4vw,28px); background:#e8efe7; border-radius:16px; border:1px solid #d6e2d6; margin-bottom:20px; }
 body #catalog .catalog-heading h2 { color:var(--green2); letter-spacing:-.035em; }
 body #catalog .product { border-radius:15px; }
+/* Keep every result in the DOM, but lay out distant cards on approach. */
+body #products .product { content-visibility:auto; contain-intrinsic-block-size:auto 320px; }
 body #catalog .product:hover { border-color:#9daf9f; }
 body #catalog .prod-top .emoji { background:#e9efe7; border-radius:10px; }
 body #catalog .product .macros { background:#f3f6f1; border-radius:9px; }
@@ -111,7 +122,8 @@ body #compareDialog button { overflow-wrap:normal; hyphens:auto; }
   body .overview-welcome-art { display:none; }
   body .overview-welcome h1 { font-size:clamp(1.9rem,7.2vw,2.6rem); }
   body .overview-welcome .overview-intro { font-size:.89rem; margin-bottom:12px; }
-  body .overview-welcome .overview-search { margin-top:14px; padding-inline-start:9px; min-height:52px; }
+  body .overview-welcome .overview-intro + .overview-intro { margin-bottom:6px; }
+  body .overview-welcome .overview-search { margin-top:6px; padding-inline-start:9px; min-height:52px; }
   body .overview-card { min-height:106px; padding:12px; gap:8px; }
   body .overview-card-body strong { font-size:.92rem; }
   body .overview-card-icon { width:34px; height:34px; }

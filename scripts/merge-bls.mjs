@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 /* Merge BLS extract into food-nutrients.js (BLS overrides USDA for the same product id). */
 import fs from "node:fs";
+import { serializeNutrients } from "./serialize-nutrients.mjs";
 import path from "node:path";
 import vm from "node:vm";
 import { fileURLToPath } from "node:url";
@@ -21,5 +22,5 @@ const header = `/* Generated data. Do not edit by hand.
    Sources: USDA FoodData Central (SR Legacy, public domain CC0) and
    Bundeslebensmittelschlüssel BLS 4.0 (Max Rubner-Institut, CC BY 4.0,
    DOI 10.25826/Data20251217-134202-0). Values per 100 g; missing nutrients omitted. */\n`;
-fs.writeFileSync(path.join(root, "food-nutrients.js"), header + "window.MELORA_NUTRIENTS = " + JSON.stringify(nutrients, null, 2) + ";\n", "utf8");
+fs.writeFileSync(path.join(root, "food-nutrients.js"), header + "window.MELORA_NUTRIENTS = " + serializeNutrients(nutrients) + ";\n", "utf8");
 console.log(JSON.stringify({ total: Object.keys(nutrients).length, bls: merged }, null, 1));

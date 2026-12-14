@@ -29,6 +29,10 @@ for(const lang of ["ru","de"]){
   await browse(lang,320,async page=>{
    const cards=page.locator(".overview-card");
    await cards.first().waitFor();
+   const links=await page.locator(".overview-intro a").evaluateAll(els=>els.map(el=>el.getBoundingClientRect().toJSON()));
+   assert.equal(links.length,2);
+   assert.ok(links.every(link=>link.height>=44&&link.width>=44&&link.right<=320));
+   assert.ok(links[0].right<=links[1].left||links[0].bottom<=links[1].top);
    const boxes=await cards.evaluateAll(els=>els.map(el=>{const r=el.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width}}));
    assert.ok(boxes.length>=4);
    assert.ok(boxes.every(b=>b.x===boxes[0].x&&b.w===boxes[0].w));

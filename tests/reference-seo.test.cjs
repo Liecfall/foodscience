@@ -57,3 +57,18 @@ test('Generated output is reproducible and has no stale indexed pages',()=>{
   const files=fs.readdirSync(path.join(root,'reference'),{recursive:true}).filter(x=>x.endsWith('index.html'));
   assert.equal(files.length,urls.length-1);
 });
+
+test('Reference pages expose localized guidance and distinguish terms from technologies',()=>{
+  for (const lang of ['ru','de']) {
+    const read=sub=>fs.readFileSync(path.join(root,'reference',lang,sub,'index.html'),'utf8');
+    const mustard=read('allergens/mustard');
+    assert.match(mustard,/85\s*%/);
+    assert.match(mustard,/E 470a.*E 471.*E 477/);
+    assert.match(mustard,/2025-04-01/);
+    assert.doesNotMatch(read('allergens/gluten'),/в любой форме|in jeglicher Form/);
+    assert.match(read('technology/pasteurisation'),/ncims-model-documents/);
+    assert.match(read('glossary/pasteurisation'),/href="\.\.\/\.\.\/technology\/pasteurisation\/"/);
+    const title=sub=>read(sub).match(/<title>(.*?)<\/title>/)[1];
+    assert.notEqual(title('glossary/pasteurisation'),title('technology/pasteurisation'));
+  }
+});

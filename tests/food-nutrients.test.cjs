@@ -126,3 +126,10 @@ test("USDA vitamin K1 and folate fields are present in generated data", () => {
   assert.equal(bls.some(entry => entry.groups.vitamins && entry.groups.vitamins.vitaminK1), false, "BLS must not use USDA vitamin K1");
   assert.ok(fs.readFileSync(path.join(root, "nutrient-labels.js"), "utf8").includes("vitaminKTotal"), "vitaminKTotal label missing");
 });
+
+test("compact nutrient serialization round trips all source fields", async () => {
+  const { serializeNutrients } = await import("../scripts/serialize-nutrients.mjs");
+  const compact = serializeNutrients(nutrients);
+  assert.deepEqual(JSON.parse(compact), JSON.parse(JSON.stringify(nutrients)));
+  assert.ok(source.replace(/\r\n/g, "\n").includes(compact));
+});

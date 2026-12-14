@@ -5,8 +5,8 @@ window.MELORA_ALLERGENS = [
     names: { ru: "Злаки, содержащие глютен", de: "Glutenhaltiges Getreide" },
     synonyms: { ru: ["пшеница", "рожь", "ячмень", "овёс", "спельта", "камут"], de: ["Weizen", "Roggen", "Gerste", "Hafer", "Dinkel", "Kamut"] },
     description: {
-      ru: "Пшеница, рожь, ячмень, овёс, спельта, камут и их гибриды. Указание обязательно, если аллерген присутствует в продукте в любой форме.",
-      de: "Weizen, Roggen, Gerste, Hafer, Dinkel, Kamut und deren Hybridformen. Die Angabe ist verpflichtend, wenn das Allergen in jeglicher Form im Lebensmittel enthalten ist."
+      ru: "Пшеница, рожь, ячмень, овёс, спельта, камут и их гибриды. Для некоторых производных в приложении II предусмотрены исключения из обязательной маркировки.",
+      de: "Weizen, Roggen, Gerste, Hafer, Dinkel, Kamut und deren Hybridformen. Für bestimmte daraus gewonnene Erzeugnisse sieht Anhang II Ausnahmen von der Kennzeichnungspflicht vor."
     },
     examples: { ru: "Хлеб, макароны, пиво, солод, панировка, соусы.", de: "Brot, Teigwaren, Bier, Malz, Panade, Saucen." },
     labeling: { ru: "В составе выделяется: «пшеничная мука», «рожь», «ячмень».", de: "In der Zutatenliste hervorgehoben: „Weizenmehl“, „Roggen“, „Gerste“." }
@@ -118,6 +118,6 @@ window.MELORA_ALLERGENS = [
 ];
 
 window.MELORA_ALLERGEN_SOURCE = {
-  regulation: { title: "Regulation (EU) No 1169/2011, Annex II", url: "https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32011R1169", publisher: "EUR-Lex, European Union" },
+  regulation: { title: "Regulation (EU) No 1169/2011, Annex II", url: "https://eur-lex.europa.eu/eli/reg/2011/1169/2025-04-01/eng", publisher: "EUR-Lex, European Union" },
   guidance: { title: "European Commission — Food allergens (labelling guidance)", url: "https://food.ec.europa.eu/food-safety/labelling-and-nutrition/food-information-consumers-legislation/food-allergens_en", publisher: "European Commission" }
 };

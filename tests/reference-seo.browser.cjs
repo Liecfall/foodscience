@@ -18,7 +18,10 @@ test('Public HTML is readable without JavaScript and supports local links, mobil
       if(!p.startsWith(root+path.sep)||!await fs.stat(p).then(s=>s.isFile(),()=>false))return r.fulfill({status:404});
       return r.fulfill({path:p});
     });
-    let r=await page.goto(origin+'/reference/ru/',{waitUntil:'load'});
+    await page.goto(origin+'/',{waitUntil:'load'});
+    assert.ok(await page.locator('#overviewTitle').isVisible());
+    await page.locator('a[href="reference/ru/"]').click();
+    const r=await page.reload({waitUntil:'load'});
     assert.equal(r.status(),200);
     await page.getByRole('link',{name:'Яблоко',exact:true}).click();
     assert.match(await page.locator('h1').innerText(),/Яблоко/);
