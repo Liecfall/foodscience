@@ -17,12 +17,12 @@ window.MELORA_LAB_CATEGORIES = [
 ];
 
 window.MELORA_LAB_EXAMPLES = {
-  scaling: { baseMass: "10", baseUnit: "kg", targetMass: "50", targetUnit: "kg", ingredients: [{ name: "Вода", mass: "6", unit: "kg" }, { name: "Соль", mass: "200", unit: "g" }, { name: "Мука", mass: "3.8", unit: "kg" }] },
+  scaling: { baseMass: "10", baseUnit: "kg", targetMass: "50", targetUnit: "kg", ingredients: [{ name: { ru: "Вода", de: "Wasser" }, mass: "6", unit: "kg" }, { name: { ru: "Соль", de: "Salz" }, mass: "200", unit: "g" }, { name: { ru: "Мука", de: "Mehl" }, mass: "3,8", unit: "kg" }] },
   "mass-fraction": { componentMass: "200", componentUnit: "g", totalMass: "10", totalUnit: "kg", targetPercent: "" },
   dilution: { solutionMass: "10", solutionUnit: "kg", initialPercent: "20", addedWater: "10", addedWaterUnit: "kg", solution2Mass: "", solution2Unit: "kg", secondPercent: "", targetPercent: "" },
   "dry-matter": { productMass: "100", productUnit: "kg", moisture: "80", targetMoisture: "" },
   "material-balance": { inputs: "100", inputsUnit: "kg", additional: "0", additionalUnit: "kg", product: "85", productUnit: "kg", waste: "10", wasteUnit: "kg", residual: "3", residualUnit: "kg" },
   yield: { inputMass: "100", inputUnit: "kg", outputMass: "85", outputUnit: "kg", addedMass: "0", addedUnit: "kg" },
   "raw-material": { targetOutput: "85", targetUnit: "kg", yieldPercent: "85" },
-  cost: { ingredients: [{ name: "Мука", mass: "2", unit: "kg", price: "5" }, { name: "Масло", mass: "3", unit: "kg", price: "2" }], additionalCost: "4", outputMass: "4", outputUnit: "kg", unitCount: "20" }
+  cost: { ingredients: [{ name: { ru: "Мука", de: "Mehl" }, mass: "2", unit: "kg", price: "5" }, { name: { ru: "Масло", de: "Öl" }, mass: "3", unit: "kg", price: "2" }], additionalCost: "4", outputMass: "4", outputUnit: "kg", unitCount: "20" }
 };

@@ -192,3 +192,46 @@ body #catalog .product:hover { border-color:#9bb39e; box-shadow:0 3px 12px #244b
   body #catalog .product .prod-top .emoji .product-art--soft { filter:none; }
   body #catalog .product > .tag { color:CanvasText; background:Canvas; }
 }
+
+
+/* Stabilisation: navigation, long German/Russian words, one page-title scale, product panels. */
+:root { --page-title: clamp(1.6rem, 3vw, 2.4rem); }
+#workspaceSidebar .workspace-nav { overflow-x:hidden; }
+#workspaceSidebar .workspace-link { min-width:0; }
+#workspaceSidebar .workspace-link > span { min-width:0; overflow-wrap:anywhere; hyphens:manual; }
+body :is(#catalog .catalog-heading h2,.science-wrap h1,.product-hero-copy h1,.tea-hero h1,.diary-page-heading h1,.recipes-head h1,.section-head h2) { font-size:var(--page-title); font-weight:600; line-height:1.15; letter-spacing:-.02em; }
+body :is(h1,h2,h3,.science-card a,.science-cat) { overflow-wrap:break-word; hyphens:auto; min-width:0; }
+.science-cats { grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr)); }
+.science-grid,.glossary-grid { grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr)); }
+.science-card h3 a { display:inline-block; padding-block:3px; }
+.tech-compare-controls label { flex:1 1 220px; min-width:0; }
+.tech-compare-controls select { width:100%; max-width:100%; }
+body #catalog .product > .tag { white-space:normal; overflow:visible; text-overflow:clip; height:auto; }
+body .product-panels { grid-template-columns:minmax(0,1fr); }
+body .product-panels-inner:not([hidden]) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr)); gap:var(--space-3); align-items:start; }
+body .product-panel { min-width:0; overflow-wrap:anywhere; }
+body .product-panel p { max-width:80ch; }
+body .source-list { grid-template-columns:minmax(0,14rem) minmax(0,1fr); }
+body .source-list dd { text-align:start; white-space:normal; }
+@media (max-width:600px) { body .source-list { grid-template-columns:minmax(0,1fr); gap:2px; } body .source-list dd { margin-bottom:8px; } }
+@media (min-width:1000px) {
+  body #ppanel-overview .product-panel { columns:2; column-gap:var(--space-6); }
+  body #ppanel-overview .product-panel h2 { break-after:avoid; }
+  body #ppanel-overview .product-panel p { break-inside:avoid; }
+  body .product-panels-inner > .product-panel:only-child .nutrient-list:not(.source-list) { grid-template-columns:repeat(2,minmax(0,1fr) auto); }
+  body .product-panels-inner > .product-panel:only-child .nutrient-list:not(.source-list) dd:nth-of-type(odd) { padding-inline-end:var(--space-6); }
+}
+/* At 375px the Russian header is 1px too wide: show the calculator as an icon, as German already does. */
+@media (max-width:380px) {
+  body > header .nav .calculator-nav { position:relative; width:44px; min-width:44px; }
+  body > header .nav .calculator-nav > span { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
+}
+/* After a click or tap, scripted focus on a heading shows no ring; any key brings it back. */
+html[data-pointer] body :is(h1,h2,#productPageTitle):focus { outline:none!important; }
+/* iOS Safari zooms the page when a focused field is under 16px; many id-scoped rules need !important. */
+@media (max-width:899px), (pointer:coarse) { body :is(input,select,textarea) { font-size:16px!important; } }
+body .modal-actions { display:flex; flex-wrap:wrap; gap:var(--space-2); }
+/* Layout stability: nothing below the first screen appears before it, and late content has its space. */
+html.booting :is(.footer,.legal-links) { display:none!important; }
+.product-video-action-row { min-height:44px; }
+#overviewQuick:empty { min-height:246px; }

@@ -44,6 +44,7 @@ const section=(title,content)=>'<section><h2>'+esc(title)+'</h2>'+content+'</sec
 const sourceList=(l,sources)=>sources?.length?section(tr(l,'Источники','Quellen'),'<ul>'+sources.map(s=>'<li><a href="'+esc(s.url)+'" rel="noopener noreferrer">'+esc(s.title)+'</a></li>').join('')+'</ul>'):'';
 const back=(l,sub,route)=>'<p class="actions"><a href="'+('../'.repeat(2+sub.split('/').filter(Boolean).length))+'reference/'+l+'/">'+tr(l,'Все материалы','Alle Einträge')+'</a><a class="primary" href="'+('../'.repeat(2+sub.split('/').filter(Boolean).length))+route+'">'+tr(l,'Открыть в MELORA','In MELORA öffnen')+'</a></p>';
 // Longer text for the pages that need more than their one-line definition.
+const day = iso => String(iso).split('-').reverse().join('.');
 const article = (l,key) => (w.MELORA_ARTICLES[key]?.[l]||[]).map(([title,text])=>section(title,para(text))).join('');
 for(const l of languages){
   const ru=l==='ru', n=ru?3:4, d=ru?5:6;
@@ -71,7 +72,7 @@ for(const l of languages){
   }
   for(const a of w.MELORA_ADDITIVES){
     const sub='additives/'+valid(a.id)+'/', title=a.eNumber+' · '+a.names[l];
-    const body=para(a.description[l])+section(tr(l,'Функция','Funktion'),para(a.function[l]))+section(tr(l,'Применение','Verwendung'),para(a.uses[l]))+section(tr(l,'Механизм','Wirkweise'),para(a.mechanism[l]))+section(tr(l,'Примечания','Hinweise'),para(a.notes[l]))+sourceList(l,a.sources)+para(tr(l,'Дата проверки: ','Prüfdatum: ')+a.checkedAt)+back(l,sub,'#science/additives/'+a.eNumber.replace(/\s/g,''));
+    const body=para(a.description[l])+section(tr(l,'Функция','Funktion'),para(a.function[l]))+section(tr(l,'Применение','Verwendung'),para(a.uses[l]))+section(tr(l,'Механизм','Wirkweise'),para(a.mechanism[l]))+section(tr(l,'Примечания','Hinweise'),para(a.notes[l]))+sourceList(l,a.sources)+para(tr(l,'Дата проверки: ','Prüfdatum: ')+day(a.checkedAt))+back(l,sub,'#science/additives/'+a.eNumber.replace(/\s/g,''));
     add(l,sub,title,a.description[l],body);
   }
   for(const a of w.MELORA_ALLERGENS){
@@ -84,7 +85,7 @@ for(const l of languages){
     const sub='technology/'+valid(t.id)+'/';
     const fields=[['professional','Профессиональное описание','Fachbeschreibung'],['principle','Принцип','Prinzip'],['purpose','Цель','Ziel'],['applications','Применение','Anwendung'],['advantages','Преимущества','Vorteile'],['limitations','Ограничения','Grenzen']];
     const key='technology/'+t.id, extra=w.MELORA_ARTICLES[key];
-    add(l,sub,t.names[l],t.simple[l],para(t.simple[l])+article(l,key)+fields.map(([key,rus,deu])=>section(tr(l,rus,deu),para(t[key][l]))).join('')+sourceList(l,[...(extra?.sources||[]),...t.sources])+para(tr(l,'Дата проверки: ','Prüfdatum: ')+t.checkedAt)+back(l,sub,'#science/technology/'+t.id));
+    add(l,sub,t.names[l],t.simple[l],para(t.simple[l])+article(l,key)+fields.map(([key,rus,deu])=>section(tr(l,rus,deu),para(t[key][l]))).join('')+sourceList(l,[...(extra?.sources||[]),...t.sources])+para(tr(l,'Дата проверки: ','Prüfdatum: ')+day(t.checkedAt))+back(l,sub,'#science/technology/'+t.id));
   }
   for(const g of w.MELORA_GLOSSARY){
     const sub='glossary/'+valid(g.id)+'/';
@@ -95,7 +96,7 @@ for(const l of languages){
     });
     const details=section(tr(l,'Связанные технологии','Verwandte Verfahren'),'<ul>'+related.join('')+'</ul>');
     const key='glossary/'+g.id, extra=w.MELORA_ARTICLES[key];
-    const more=extra?article(l,key)+sourceList(l,extra.sources)+para(tr(l,'Дата проверки: ','Prüfdatum: ')+extra.checkedAt):'';
+    const more=extra?article(l,key)+sourceList(l,extra.sources)+para(tr(l,'Дата проверки: ','Prüfdatum: ')+day(extra.checkedAt)):'';
     add(l,sub,g[l]+tr(l,' — определение',' – Definition'),g.definition[l],para(g.definition[l])+more+details+back(l,sub,'#science/glossary'));
   }
 }

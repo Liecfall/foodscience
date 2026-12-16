@@ -53,7 +53,7 @@
       "<h2>" + esc(tr("Пример маркировки", "Beispiel der Kennzeichnung")) + "</h2><p>" + esc(item.labeling[lang()]) + "</p>" +
       (window.MELORA_ALLERGEN_EXCEPTIONS && window.MELORA_ALLERGEN_EXCEPTIONS[item.id] ? "<h2>" + esc(tr("Исключения из маркировки", "Ausnahmen von der Kennzeichnung")) + "</h2><p>" + esc(window.MELORA_ALLERGEN_EXCEPTIONS[item.id][lang()]) + '</p><p class="product-note">' + esc(window.MELORA_ALLERGEN_EXCEPTION_NOTE[lang()]) + "</p>" : "") +
       "<h2>" + esc(tr("Источники", "Quellen")) + '</h2><ul class="science-sources">' + sources + "</ul>" +
-      '<p class="science-source">' + esc(tr("Дата проверки", "Prüfdatum")) + ": 2026-12-01 · " + esc(tr("статус", "Status")) + ": checked</p>" +
+      '<p class="science-source">' + esc(tr("Дата проверки", "Prüfdatum")) + ": 01.12.2026 · " + esc(tr("статус", "Status")) + ": " + esc(tr("проверено", "geprüft")) + "</p>" +
       '<p><a class="btn ghost" href="#science/allergens">' + esc(tr("Назад к списку", "Zurück zur Liste")) + "</a></p></div>";
   }
 
