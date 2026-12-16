@@ -48,7 +48,9 @@
 
   function buildRecipe(draft) {
     const fieldErrors = {};
-    const ru = text(draft.ru), de = text(draft.de);
+    const de = text(draft.de);
+    // ru stays the stored required name (schema, sync, export): a German-only name fills both.
+    const ru = text(draft.ru) || de;
     if (!validName(ru)) fieldErrors.ru = "nameError";
     if (de.length > 80) fieldErrors.de = "nameError";
     const ingredients = Array.isArray(draft.ingredients) ? draft.ingredients : [];

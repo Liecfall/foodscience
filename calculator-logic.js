@@ -4,7 +4,7 @@
   const meals = ["breakfast", "lunch", "dinner", "snack"];
   const resultLimit = 6;
 
-  const { normalize } = typeof module === "object" && module.exports
+  const { normalize, matches: has, near } = typeof module === "object" && module.exports
     ? require("./text-search.js") : root.MeloralabTextSearch;
 
   function matchScore(name, query, words) {
@@ -20,7 +20,7 @@
     if (!query) return String(text ?? "").trim() ? [] : products.slice(0, resultLimit);
     const words = query.split(" ");
     const otherLanguage = language === "de" ? "ru" : "de";
-    return products.map(product => ({
+    const exact = products.map(product => ({
       product,
       score: Math.max(
         matchScore(normalize(product[language]), query, words) * 2,
@@ -29,6 +29,11 @@
     })).filter(match => match.score > 0)
       .sort((left, right) => right.score - left.score)
       .slice(0, resultLimit).map(match => match.product);
+    if (exact.length) return exact;
+    return products.filter(product => {
+      const name = normalize([product.ru, product.de].join(" "));
+      return words.every(word => has(name, word) || near(name, word));
+    }).slice(0, resultLimit);
   }
 
   function massValue(value) {

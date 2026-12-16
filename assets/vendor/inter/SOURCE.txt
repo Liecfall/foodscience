@@ -1,0 +1,1 @@
+Inter: SIL Open Font License 1.1, https://github.com/rsms/inter (files from fonts.gstatic.com, v21)

@@ -84,7 +84,7 @@ function setup() {
   source = source.replace("  ensureUI();", "  // Headless UI.");
   assert.ok(source.includes("  initialize();"));
   source = source.replace("  initialize();",
-    "  globalThis.api = { syncNow, clearUserCache, onAuthChange, logout, exportSnapshot, readValues, canRemoveCache, getState, writeValue, resolveConflict, retryState: () => ({ retryAttempt, retryTimer }), bind(){ client = clientMock; user = { id: 'a', email: 'a@example.test' }; } }; api.bind();");
+    "  globalThis.api = { importGuest, syncNow, clearUserCache, onAuthChange, logout, exportSnapshot, readValues, canRemoveCache, getState, writeValue, resolveConflict, retryState: () => ({ retryAttempt, retryTimer }), bind(){ client = clientMock; user = { id: 'a', email: 'a@example.test' }; } }; api.bind();");
   vm.runInContext(source, context);
   const run = code => vm.runInContext(code, context);
   run("localStorage.setItem('melora-dishes-sync-v1','1')");
@@ -375,4 +375,14 @@ test("local choice for a duplicated dish conflict keeps one recipe and clears th
   assert.equal(await run("api.syncNow()"), true);
   assert.equal(run("api.getState().conflicts.length"), 0);
   assert.equal(getDishes(run).items.length, 1);
+});
+
+test("guest dishes reach the account even while dish sync is off", async () => {
+  const { run } = setup();
+  run("localStorage.removeItem('melora-dishes-sync-v1')");
+  run(`localStorage.setItem('foodlab-dishes-v1', ${JSON.stringify(JSON.stringify({ version: 1, items: [recipe("dish:guest", "Суп")], undo: null }))})`);
+  run("ui.accountContent = {}; ui.accountDialog = { querySelector: () => null }");
+  await run("api.importGuest().catch(() => {})");
+  assert.deepEqual(getDishes(run).items.map(item => item.id), ["dish:guest"]);
+  assert.equal(run("db.user_dishes.length"), 0, "sync stays off: the copy is local only");
 });

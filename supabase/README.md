@@ -19,8 +19,8 @@ These values are visible to visitors by design. Database access is protected by 
 
 ## 3. Configure Auth
 In Authentication → URL Configuration:
-- Site URL: `https://liecfall.github.io/foodscience/`
-- Add Redirect URL: `https://liecfall.github.io/foodscience/`
+- Site URL: `https://meloralab.de/`
+- Add Redirect URL: `https://meloralab.de/`
 - Keep the same path when testing the production GitHub Pages site.
 
 Enable Email provider and email confirmations. The app redirects confirmation and recovery links to the existing repository page; it does not require a separate route that GitHub Pages might return as 404.
@@ -76,7 +76,7 @@ Commit `supabase-config.js` with only the public URL and publishable key. GitHub
 ## Удаление аккаунта
 
 1. **Выполняет владелец.** Выбери отдельный тестовый проект Supabase. Если CLI ещё не настроен для этого проекта, выполни `supabase init` в тестовой рабочей копии. Проверь, что у функции включена проверка JWT на шлюзе.
-2. **Выполняет владелец.** Проверь доступность встроенных переменных `SUPABASE_URL`, `SUPABASE_ANON_KEY` и `SUPABASE_SERVICE_ROLE_KEY` в среде Edge Functions. Ключ с правами `service_role` хранится в этой среде. Установи `MELORA_SITE_ORIGIN` в origin отдельной тестовой страницы, включая схему и порт, если он задан, без пути. Для страницы GitHub Pages достаточно значения по умолчанию `https://liecfall.github.io`.
+2. **Выполняет владелец.** Проверь доступность встроенных переменных `SUPABASE_URL`, `SUPABASE_ANON_KEY` и `SUPABASE_SERVICE_ROLE_KEY` в среде Edge Functions. Ключ с правами `service_role` хранится в этой среде. Установи `MELORA_SITE_ORIGIN` в origin отдельной тестовой страницы, включая схему и порт, если он задан, без пути. Для страницы GitHub Pages достаточно значения по умолчанию `https://meloralab.de`.
 3. **Выполняет владелец.** Из рабочей копии с файлом `supabase/functions/delete-account/index.ts` выполни `supabase functions deploy delete-account --project-ref <test-project-ref>`. Направь тестовую веб-копию только на этот проект с публичным ключом.
 4. **Выполняет владелец.** Создай два тестовых аккаунта. В первом добавь дневник, избранное, блокнот и цель. Проверь экспорт, отказ без подтверждения и в офлайне, затем подтверди удаление. Сверь исчезновение пользователя Auth и всех четырёх наборов в тестовом проекте, сохранность данных второго аккаунта и невозможность повторного входа в удалённый аккаунт.
 5. **Выполняет владелец.** Повтори на новом тестовом аккаунте с отмеченной очисткой браузера. Проверь, что ключи выбранного аккаунта исчезли, а гостевые записи и данные других аккаунтов остались. Если галочка снята, данные остаются в браузере, но прежний аккаунт больше недоступен. Экспорт до удаления даёт читаемую копию.

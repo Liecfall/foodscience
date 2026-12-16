@@ -35,7 +35,7 @@ async function browse(browseTest, { width = 1280, height = 850, signedIn = false
     const page = await browser.newPage({ viewport: { width, height } });
     await page.route("**/*", async route => {
       const url = new URL(route.request().url());
-      if (url.hostname === "cdn.jsdelivr.net" && url.pathname.includes("@supabase/supabase-js")) {
+      if (url.pathname.startsWith("/assets/vendor/supabase/")) {
         return route.fulfill({ contentType: "text/javascript", body: mockClient(signedIn) });
       }
       if (url.origin !== origin) return route.abort();

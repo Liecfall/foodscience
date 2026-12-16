@@ -12,7 +12,7 @@
     ingredientsCount: ["ингредиентов", "Zutaten"],
     perPortionShort: ["на порцию", "pro Portion"],
     noEnergy: ["нет данных", "keine Angaben"],
-    ru: ["Название (RU)", "Name (RU)"],
+    ru: ["Название (RU)", "Name (RU, optional)"],
     de: ["Название (DE, необязательно)", "Name (DE, optional)"],
     ingredients: ["Ингредиенты", "Zutaten"],
     catalog: ["Найти продукт…", "Lebensmittel suchen …"],
@@ -363,11 +363,13 @@
       for (const key of ["ru", "de", "cookedMass", "portionMode", "portions", "portionMass"]) {
         if (recipe?.[key] != null) form.elements[key].value = recipe[key];
       }
+      // A one-language dish stores the same name twice: keep only the field the user can edit.
+      if (recipe && recipe.ru === recipe.de && getLanguage() === "de") form.elements.ru.value = "";
       for (const ingredient of recipe?.ingredients || [{}]) makeRow(ingredient, ingredient.productId === null);
       listView.hidden = true;
       builder.hidden = false;
       updatePreview();
-      requestAnimationFrame(() => { if (!builder.hidden) form.elements.ru.focus(); });
+      requestAnimationFrame(() => { if (!builder.hidden) form.elements[getLanguage() === "de" ? "de" : "ru"].focus(); });
     }
 
     function close(restoreFocus = false) {

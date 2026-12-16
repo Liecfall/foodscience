@@ -74,7 +74,7 @@ Object.assign(T.de, {
   productVideoError: "Das Video konnte nicht geladen werden."
 });
 
-let lang="ru";try{lang=storage.getItem("foodlab-lang")==="de"?"de":"ru"}catch{}
+let lang=window.MeloraLang==="de"?"de":"ru";
 const FILTERS_KEY="foodlab-filters-v1";
 let savedFilters={};try{savedFilters=JSON.parse(storage.getItem(FILTERS_KEY)||"{}")||{}}catch{}
 function saveFilters(patch){savedFilters={...savedFilters,...patch};try{storage.setItem(FILTERS_KEY,JSON.stringify(savedFilters))}catch{}}
@@ -357,13 +357,20 @@ window.addEventListener("meloralab:account-data-loaded", () => {
   const scope = window.MeloralabAccountSync?.getState()?.scope ?? null;
   refreshFreeNotes(scope !== notesScope);
   notesScope = scope;
+  reloadFavorites();
+});
+window.addEventListener("storage", event => {
+  if (event.key === null || event.key.endsWith(FREE_NOTE_KEY)) refreshFreeNotes();
+  if (event.key === null || event.key.endsWith(FAVORITES_KEY)) reloadFavorites();
+});
+function reloadFavorites() {
   const nextFavorites = readFavorites();
   if (JSON.stringify(nextFavorites) !== JSON.stringify(favoriteItems)) {
     favoriteItems = nextFavorites;
     render();
     if ($("#modal").classList.contains("show") && openProductKey) openProduct(openProductKey);
   }
-});
+}
 $("#clearFreeNotes").addEventListener("click",()=>{
  if(!freeNotes.value)return;
  if(confirm(lang==="ru"?"Очистить весь текст блокнота?":"Den gesamten Notiztext löschen?")){freeNotes.value="";saveFreeNotes();freeNotes.focus()}
@@ -1247,7 +1254,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
  function render(){
   const selected=category.value==='all'?'all':cats[Number(category.value)];
   const list=findTea(search.value,selected);
-  grid.innerHTML=list.map(x=>`<article class="tea-card"><div class="tea-card-top"><div><div class="tea-group">${ru()?x[0]:x[1]}</div><h3>${ru()?x[2]:x[3]}</h3><div class="tea-de" lang="${ru()?"de":"ru"}">${ru()?x[3]:x[2]}</div></div>${teaArt(x)}</div><p lang="ru">${x[4]}</p><div class="tea-rec"><b>${tr('Рекомендация:','Empfehlung:')}</b> <span lang="ru">${x[5]}</span></div></article>`).join('');
+  grid.innerHTML=list.map(x=>`<article class="tea-card"><div class="tea-card-top"><div><div class="tea-group">${ru()?x[0]:x[1]}</div><h3>${ru()?x[2]:x[3]}</h3><div class="tea-de" lang="${ru()?"de":"ru"}">${ru()?x[3]:x[2]}</div></div>${teaArt(x)}</div><p>${ru()?x[4]:x[6]}</p><div class="tea-rec"><b>${tr('Рекомендация:','Empfehlung:')}</b> <span>${ru()?x[5]:x[7]}</span></div></article>`).join('');
   $id('teaCount').textContent=tr(list.length+' из '+TEAS.length+' чаёв',list.length+' von '+TEAS.length+' Tees');
   $id('teaEmpty').hidden=!!list.length;
  }

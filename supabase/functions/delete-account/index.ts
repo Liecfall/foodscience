@@ -5,7 +5,7 @@ const url = Deno.env.get("SUPABASE_URL");
 const publishableKey = Deno.env.get("SUPABASE_ANON_KEY");
 const serviceRole = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY");
 const siteOrigin = Deno.env.get("MELORA_SITE_ORIGIN") ??
-  "https://liecfall.github.io";
+  "https://meloralab.de";
 if (!url || !publishableKey || !serviceRole) {
   throw new Error("Missing Auth configuration");
 }

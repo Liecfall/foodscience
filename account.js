@@ -845,13 +845,12 @@
         const extra=g[name].filter(x=>!known.has(x.id));
         if(extra.length) window.MeloralabStore.setItem(keys[name],JSON.stringify(name==="diary"?{version:2,entries:[...rows,...extra]}:{version:1,items:[...rows,...extra]}));
       }
-      if (dishesEnabled() && g.dishes.length) {
-        const known = new Set([...(local.dishes||[]), ...(remote.values.dishes||[])].map(x=>x.id));
+      if (g.dishes.length) {
+        const current = window.MeloraDishSync.parse(localStorage.getItem(prefix(id)+dishesKey));
+        const mine = local.dishes || current.items;
+        const known = new Set([...mine, ...(remote.values.dishes||[])].map(x=>x.id));
         const extra = g.dishes.filter(x=>!known.has(x.id));
-        if (extra.length) {
-          const current = window.MeloraDishSync.parse(localStorage.getItem(prefix(id)+dishesKey));
-          window.MeloralabStore.setItem(dishesKey, window.MeloraDishSync.serialize([...(local.dishes||[]), ...extra], current.undo));
-        }
+        if (extra.length) window.MeloralabStore.setItem(dishesKey, window.MeloraDishSync.serialize([...mine, ...extra], current.undo));
       }
       if (!Object.prototype.hasOwnProperty.call(local,"notes") && !Object.prototype.hasOwnProperty.call(remote.values,"notes") && g.notes) window.MeloralabStore.setItem(keys.notes,g.notes);
       if (!Object.prototype.hasOwnProperty.call(local,"settings") && !Object.prototype.hasOwnProperty.call(remote.values,"settings") && g.settings) window.MeloralabStore.setItem(keys.settings,JSON.stringify(g.settings));
