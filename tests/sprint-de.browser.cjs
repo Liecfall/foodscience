@@ -98,3 +98,17 @@ test("a German user saves a dish with a German name only", async () => {
     await page.locator("#dishListView").getByText("Haferbrei").waitFor();
   });
 });
+
+test("longer science texts open in the app, in the glossary and on the technology page", async () => {
+  await browse({ locale: "de-DE", viewport: { width: 390, height: 844 } }, async context => {
+    const page = await context.newPage();
+    await page.goto(origin + "/#science/glossary");
+    await page.locator("#glossarySearch").fill("Viskosität");
+    const card = page.locator(".glossary-card").first();
+    await card.locator("summary").click();
+    await card.getByRole("heading", { name: "In Küche und Produktion" }).waitFor();
+    await page.goto(origin + "/#science/technology/freezing");
+    await page.getByRole("heading", { name: "Ungefähre Lagerdauer" }).waitFor();
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth > innerWidth), false);
+  });
+});

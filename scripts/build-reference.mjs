@@ -9,7 +9,7 @@ const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const base = 'https://meloralab.de';
 const languages = ['ru', 'de'];
 const ctx = { window: {} };
-const inputs = ['food-data.js', 'science/science-data.js', 'science/allergens/allergen-data.js', 'science/allergens/allergen-exceptions.js', 'science/technology/technology-data.js', 'science/technology/glossary-data.js'];
+const inputs = ['food-data.js', 'science/science-data.js', 'science/reference-articles.js', 'science/allergens/allergen-data.js', 'science/allergens/allergen-exceptions.js', 'science/technology/technology-data.js', 'science/technology/glossary-data.js'];
 for (const input of inputs) vm.runInNewContext(fs.readFileSync(path.join(root,input), 'utf8'), ctx);
 const w = ctx.window;
 const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -43,6 +43,8 @@ const para = s=>'<p>'+esc(s)+'</p>';
 const section=(title,content)=>'<section><h2>'+esc(title)+'</h2>'+content+'</section>';
 const sourceList=(l,sources)=>sources?.length?section(tr(l,'Источники','Quellen'),'<ul>'+sources.map(s=>'<li><a href="'+esc(s.url)+'" rel="noopener noreferrer">'+esc(s.title)+'</a></li>').join('')+'</ul>'):'';
 const back=(l,sub,route)=>'<p class="actions"><a href="'+('../'.repeat(2+sub.split('/').filter(Boolean).length))+'reference/'+l+'/">'+tr(l,'Все материалы','Alle Einträge')+'</a><a class="primary" href="'+('../'.repeat(2+sub.split('/').filter(Boolean).length))+route+'">'+tr(l,'Открыть в MELORA','In MELORA öffnen')+'</a></p>';
+// Longer text for the pages that need more than their one-line definition.
+const article = (l,key) => (w.MELORA_ARTICLES[key]?.[l]||[]).map(([title,text])=>section(title,para(text))).join('');
 for(const l of languages){
   const ru=l==='ru', n=ru?3:4, d=ru?5:6;
   const groups = [
@@ -81,7 +83,8 @@ for(const l of languages){
   for(const t of w.MELORA_TECHNOLOGIES){
     const sub='technology/'+valid(t.id)+'/';
     const fields=[['professional','Профессиональное описание','Fachbeschreibung'],['principle','Принцип','Prinzip'],['purpose','Цель','Ziel'],['applications','Применение','Anwendung'],['advantages','Преимущества','Vorteile'],['limitations','Ограничения','Grenzen']];
-    add(l,sub,t.names[l],t.simple[l],para(t.simple[l])+fields.map(([key,rus,deu])=>section(tr(l,rus,deu),para(t[key][l]))).join('')+sourceList(l,t.sources)+para(tr(l,'Дата проверки: ','Prüfdatum: ')+t.checkedAt)+back(l,sub,'#science/technology/'+t.id));
+    const key='technology/'+t.id, extra=w.MELORA_ARTICLES[key];
+    add(l,sub,t.names[l],t.simple[l],para(t.simple[l])+article(l,key)+fields.map(([key,rus,deu])=>section(tr(l,rus,deu),para(t[key][l]))).join('')+sourceList(l,[...(extra?.sources||[]),...t.sources])+para(tr(l,'Дата проверки: ','Prüfdatum: ')+t.checkedAt)+back(l,sub,'#science/technology/'+t.id));
   }
   for(const g of w.MELORA_GLOSSARY){
     const sub='glossary/'+valid(g.id)+'/';
@@ -91,7 +94,9 @@ for(const l of languages){
       return '<li><a href="../../technology/'+valid(id)+'/">'+esc(technology.names[l])+'</a></li>';
     });
     const details=section(tr(l,'Связанные технологии','Verwandte Verfahren'),'<ul>'+related.join('')+'</ul>');
-    add(l,sub,g[l]+tr(l,' — определение',' – Definition'),g.definition[l],para(g.definition[l])+details+back(l,sub,'#science/glossary'));
+    const key='glossary/'+g.id, extra=w.MELORA_ARTICLES[key];
+    const more=extra?article(l,key)+sourceList(l,extra.sources)+para(tr(l,'Дата проверки: ','Prüfdatum: ')+extra.checkedAt):'';
+    add(l,sub,g[l]+tr(l,' — определение',' – Definition'),g.definition[l],para(g.definition[l])+more+details+back(l,sub,'#science/glossary'));
   }
 }
 for(const [url,html] of record){
