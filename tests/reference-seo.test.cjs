@@ -88,3 +88,17 @@ test('Reference pages expose localized guidance and distinguish terms from techn
     assert.notEqual(title('glossary/pasteurisation'),title('technology/pasteurisation'));
   }
 });
+
+test('Longer articles reach their pages in both languages with sources',()=>{
+  const articles={window:{}};
+  vm.runInNewContext(fs.readFileSync(path.join(root,'science/reference-articles.js'),'utf8'),articles);
+  for(const [key,article] of Object.entries(articles.window.MELORA_ARTICLES)){
+    assert.ok(article.sources.length&&article.sources.every(s=>s.url.startsWith('https://')),key);
+    for(const lang of ['ru','de']){
+      const page=fs.readFileSync(path.join(root,'reference',lang,key,'index.html'),'utf8');
+      for(const [title] of article[lang]) assert.equal(page.split('<h2>'+title+'</h2>').length,2,lang+' '+key+' '+title);
+      assert.ok(article[lang].map(part=>part[1]).join(' ').split(/\s+/).length>=150,lang+' '+key);
+      assert.ok(article.sources.every(s=>page.includes(s.url)),key);
+    }
+  }
+});

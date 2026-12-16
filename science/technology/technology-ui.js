@@ -5,6 +5,7 @@
   var TECH = LOGIC.technologies || [];
   var GLOSSARY = LOGIC.glossary || [];
   var CATS = window.MELORA_TECH_CATEGORIES || [];
+  var ARTICLES = window.MELORA_ARTICLES || {};
   var KEY = "melora-science-tech-v1";
   var state = { q: "", category: "all", compareA: "pasteurisation", compareB: "sterilisation", glossaryQ: "" };
   try { Object.assign(state, JSON.parse(sessionStorage.getItem(KEY) || "{}")); } catch (error) { /* ignore */ }
@@ -27,6 +28,23 @@
       var item = byId(id);
       return item ? '<a class="tech-related-link" href="#science/technology/' + esc(item.id) + '">' + esc(item.names[lang()]) + "</a>" : "";
     }).join("");
+  }
+
+  function sourceItems(sources) {
+    return sources.map(function (source) {
+      return '<li><a href="' + esc(source.url) + '" target="_blank" rel="noopener noreferrer">' + esc(source.title) + "</a>" + (source.publisher ? "<br><small>" + esc(source.publisher) + "</small>" : "") + "</li>";
+    }).join("");
+  }
+  function articleText(article, tag) {
+    return (article ? article[lang()] : []).map(function (part) {
+      return "<" + tag + ">" + esc(part[0]) + "</" + tag + "><p>" + esc(part[1]) + "</p>";
+    }).join("");
+  }
+  function glossaryCard(term) {
+    var article = ARTICLES["glossary/" + term.id];
+    var more = article ? '<details class="glossary-more"><summary>' + esc(tr("Подробнее", "Mehr dazu")) + "</summary>" + articleText(article, "h4") +
+      "<h4>" + esc(tr("Источники", "Quellen")) + '</h4><ul class="science-sources">' + sourceItems(article.sources) + "</ul></details>" : "";
+    return '<article class="science-card glossary-card"><h3>' + esc(term[lang()]) + "</h3><p>" + esc(term.definition[lang()]) + "</p>" + more + '<p class="tech-related">' + relatedLinks(term.related) + "</p></article>";
   }
 
   /* Original SVG diagram per process, built from its own stages. */
@@ -79,16 +97,15 @@
   }
 
   function pageDetail(item) {
-    var sources = item.sources.map(function (source) {
-      return '<li><a href="' + esc(source.url) + '" target="_blank" rel="noopener noreferrer">' + esc(source.title) + "</a><br><small>" + esc(source.publisher) + "</small></li>";
-    }).join("");
+    var article = ARTICLES["technology/" + item.id] || ARTICLES["glossary/" + item.id];
+    var sources = sourceItems((article ? article.sources : []).concat(item.sources));
     var list = function (value) {
       return Array.isArray(value) ? "<ul>" + value.map(function (row) { return "<li>" + esc(row[lang()]) + "</li>"; }).join("") + "</ul>" : "<p>" + esc(value[lang()]) + "</p>";
     };
     var stages = "<ol class=\"tech-stages\">" + item.stages.map(function (stage) { return "<li>" + esc(stage[lang()]) + "</li>"; }).join("") + "</ol>";
     return '<div class="science-wrap science-detail tech-detail"><p><a href="#science/technology">← ' + esc(tr("К списку технологий", "Zur Verfahrensliste")) + "</a></p>" +
       '<div class="science-detail-head"><p class="science-e">' + esc(catName(item.category)) + '</p><h1 id="scienceTitle">' + esc(item.names[lang()]) + "</h1></div>" +
-      "<h2>" + esc(tr("Простое объяснение", "Einfach erklärt")) + "</h2><p>" + esc(item.simple[lang()]) + "</p>" +
+      "<h2>" + esc(tr("Простое объяснение", "Einfach erklärt")) + "</h2><p>" + esc(item.simple[lang()]) + "</p>" + articleText(article, "h2") +
       "<h2>" + esc(tr("Принцип работы", "Funktionsprinzip")) + "</h2><p>" + esc(item.principle[lang()]) + "</p>" +
       "<h2>" + esc(tr("Схема процесса", "Prozessschema")) + "</h2>" + diagram(item) +
       "<h2>" + esc(tr("Основные стадии", "Prozessschritte")) + "</h2>" + stages +
@@ -128,9 +145,7 @@
       '<p class="science-lead">' + esc(tr("30 профессиональных терминов с определениями и ссылками на статьи.", "30 Fachbegriffe mit Definitionen und Verweisen auf Artikel.")) + "</p>" +
       '<div class="science-filters"><label>' + esc(tr("Поиск термина", "Begriff suchen")) + '<input id="glossarySearch" data-glossary-search type="search" value="' + esc(state.glossaryQ) + '" placeholder="' + esc(tr("эмульсия, Viskosität", "Emulsion, Viskosität")) + '"></label></div>' +
       '<p class="science-count">' + esc(tr("Найдено", "Gefunden")) + ": " + list.length + "</p>" +
-      '<div class="science-results glossary-grid">' + list.map(function (term) {
-        return '<article class="science-card glossary-card"><h3>' + esc(term[lang()]) + "</h3><p>" + esc(term.definition[lang()]) + "</p><p class=\"tech-related\">" + relatedLinks(term.related) + "</p></article>";
-      }).join("") + "</div></div>";
+      '<div class="science-results glossary-grid">' + list.map(glossaryCard).join("") + "</div></div>";
   }
 
   function pageNotFound() {
@@ -202,9 +217,7 @@
         var count = page.querySelector(".science-count");
         if (count) count.textContent = tr("Найдено", "Gefunden") + ": " + list.length;
         var results = page.querySelector(".glossary-grid");
-        if (results) results.innerHTML = list.map(function (term) {
-          return '<article class="science-card glossary-card"><h3>' + esc(term[lang()]) + "</h3><p>" + esc(term.definition[lang()]) + "</p><p class=\"tech-related\">" + relatedLinks(term.related) + "</p></article>";
-        }).join("");
+        if (results) results.innerHTML = list.map(glossaryCard).join("");
       }
     }
   });
