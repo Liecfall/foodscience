@@ -23,11 +23,8 @@
   <url><loc>https://meloralab.de/reference/ru/foods/almond/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/sugar/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/butter/</loc></url>
-  <url><loc>https://meloralab.de/reference/ru/foods/gouda/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/cucumber/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/beans/</loc></url>
-  <url><loc>https://meloralab.de/reference/ru/foods/coffee/</loc></url>
-  <url><loc>https://meloralab.de/reference/ru/foods/orange-reference/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/pear/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/strawberry/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/blueberry/</loc></url>
@@ -39,9 +36,6 @@
   <url><loc>https://meloralab.de/reference/ru/foods/lemon/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/avocado/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/pineapple/</loc></url>
-  <url><loc>https://meloralab.de/reference/ru/foods/tomato-alias/</loc></url>
-  <url><loc>https://meloralab.de/reference/ru/foods/carrot-reference/</loc></url>
-  <url><loc>https://meloralab.de/reference/ru/foods/broccoli-reference/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/potato-raw/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/onion/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/bellpepper/</loc></url>
@@ -73,15 +67,12 @@
   <url><loc>https://meloralab.de/reference/ru/foods/rye_bread/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/bagel/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/flour/</loc></url>
-  <url><loc>https://meloralab.de/reference/ru/foods/lentils-legumes/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/chickpeas/</loc></url>
-  <url><loc>https://meloralab.de/reference/ru/foods/almonds/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/walnuts/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/peanuts/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/chia/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/pumpkin_seeds/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/sunflower_seeds/</loc></url>
-  <url><loc>https://meloralab.de/reference/ru/foods/olive_oil/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/rapeseed_oil/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/mayonnaise/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/ketchup/</loc></url>
@@ -270,7 +261,6 @@
   <url><loc>https://meloralab.de/reference/ru/foods/usda-172408/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/usda-173687/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/usda-175180/</loc></url>
-  <url><loc>https://meloralab.de/reference/ru/foods/usda-172336/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/usda-171025/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/usda-171412/</loc></url>
   <url><loc>https://meloralab.de/reference/ru/foods/usda-171016/</loc></url>
@@ -404,11 +394,8 @@
   <url><loc>https://meloralab.de/reference/de/foods/almond/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/sugar/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/butter/</loc></url>
-  <url><loc>https://meloralab.de/reference/de/foods/gouda/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/cucumber/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/beans/</loc></url>
-  <url><loc>https://meloralab.de/reference/de/foods/coffee/</loc></url>
-  <url><loc>https://meloralab.de/reference/de/foods/orange-reference/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/pear/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/strawberry/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/blueberry/</loc></url>
@@ -420,9 +407,6 @@
   <url><loc>https://meloralab.de/reference/de/foods/lemon/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/avocado/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/pineapple/</loc></url>
-  <url><loc>https://meloralab.de/reference/de/foods/tomato-alias/</loc></url>
-  <url><loc>https://meloralab.de/reference/de/foods/carrot-reference/</loc></url>
-  <url><loc>https://meloralab.de/reference/de/foods/broccoli-reference/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/potato-raw/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/onion/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/bellpepper/</loc></url>
@@ -454,15 +438,12 @@
   <url><loc>https://meloralab.de/reference/de/foods/rye_bread/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/bagel/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/flour/</loc></url>
-  <url><loc>https://meloralab.de/reference/de/foods/lentils-legumes/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/chickpeas/</loc></url>
-  <url><loc>https://meloralab.de/reference/de/foods/almonds/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/walnuts/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/peanuts/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/chia/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/pumpkin_seeds/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/sunflower_seeds/</loc></url>
-  <url><loc>https://meloralab.de/reference/de/foods/olive_oil/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/rapeseed_oil/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/mayonnaise/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/ketchup/</loc></url>
@@ -651,7 +632,6 @@
   <url><loc>https://meloralab.de/reference/de/foods/usda-172408/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/usda-173687/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/usda-175180/</loc></url>
-  <url><loc>https://meloralab.de/reference/de/foods/usda-172336/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/usda-171025/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/usda-171412/</loc></url>
   <url><loc>https://meloralab.de/reference/de/foods/usda-171016/</loc></url>

@@ -10,8 +10,9 @@ const urls=[...sitemap.matchAll(/<loc>(.*?)<\/loc>/g)].map(m=>m[1]);
 const context={window:{}};
 for(const file of ['food-data.js','science/science-data.js','science/allergens/allergen-data.js','science/technology/technology-data.js','science/technology/glossary-data.js'])vm.runInNewContext(fs.readFileSync(path.join(root,file),'utf8'),context);
 const groups=['MELORALAB_FOODS','MELORA_ADDITIVES','MELORA_ALLERGENS','MELORA_TECHNOLOGIES','MELORA_GLOSSARY'];
-test('Sitemap lists every generated reference page once using the production host',()=>{
-  assert.equal(urls.length,3+2*groups.reduce((sum,key)=>sum+context.window[key].length,0));
+const duplicates=10; // second catalog IDs of the same food, canonicalised to the main one
+test('Sitemap lists every main reference page once using the production host',()=>{
+  assert.equal(urls.length,3+2*(groups.reduce((sum,key)=>sum+context.window[key].length,0)-duplicates));
   assert.equal(new Set(urls).size,urls.length);
   assert.ok(urls.every(u=>u.startsWith(base+'/')&&!u.includes('#')));
   assert.ok(fs.readFileSync(path.join(root,'robots.txt'),'utf8').includes('Sitemap: '+base+'/sitemap.xml'));
@@ -55,7 +56,22 @@ test('Every product page contains the catalog food name and a 100 g nutrition ta
 test('Generated output is reproducible and has no stale indexed pages',()=>{
   require('node:child_process').execFileSync(process.execPath,[path.join(root,'scripts/build-reference.mjs'),'--check']);
   const files=fs.readdirSync(path.join(root,'reference'),{recursive:true}).filter(x=>x.endsWith('index.html'));
-  assert.equal(files.length,urls.length-1);
+  assert.equal(files.length,urls.length-1+2*duplicates);
+});
+
+test('Indexed pages have unique titles and duplicate pages point to an indexed one',()=>{
+  const read=file=>fs.readFileSync(file,'utf8');
+  const titles=urls.slice(1).map(url=>read(path.join(root,new URL(url).pathname,'index.html')).match(/<title>(.*?)<\/title>/)[1]);
+  assert.equal(new Set(titles).size,titles.length);
+  let found=0;
+  for(const lang of ['ru','de']) for(const food of context.window.MELORALAB_FOODS){
+    const url=base+'/reference/'+lang+'/foods/'+food[0]+'/';
+    if(urls.includes(url)) continue;
+    const canonical=read(path.join(root,'reference',lang,'foods',food[0],'index.html')).match(/rel="canonical" href="(.*?)"/)[1];
+    assert.ok(canonical!==url&&urls.includes(canonical),url);
+    found++;
+  }
+  assert.equal(found,2*duplicates);
 });
 
 test('Reference pages expose localized guidance and distinguish terms from technologies',()=>{
