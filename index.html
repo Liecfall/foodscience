@@ -26,11 +26,15 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" type="image/png" sizes="96x96" href="assets/meloralab-favicon.png">
 <script>
-// Avoid showing the Russian overview before a direct route or saved German session.
-if (location.hash && location.hash !== "#home") document.documentElement.classList.add("pending-route");
+// Saved choice first, otherwise German for German browsers.
+window.MeloraLang = /^de/i.test(navigator.language) ? "de" : "ru";
 try {
-  if (localStorage.getItem("foodlab-lang") === "de") document.documentElement.classList.add("pending-route");
+  const saved = localStorage.getItem("foodlab-lang");
+  if (saved === "de" || saved === "ru") window.MeloraLang = saved;
 } catch {}
+// Avoid showing the Russian overview before a direct route or German session.
+if (location.hash && location.hash !== "#home") document.documentElement.classList.add("pending-route");
+if (window.MeloraLang === "de") document.documentElement.classList.add("pending-route");
 // Paint the real first row while the application modules load. Never guess saved results.
 if (location.hash === "#catalog") {
   try {
@@ -50,18 +54,16 @@ if (location.hash === "#catalog") {
         link.fetchPriority = "high";
         document.head.append(link);
       }
-      document.documentElement.lang = localStorage.getItem("foodlab-lang") === "de" ? "de" : "ru";
+      document.documentElement.lang = window.MeloraLang;
       document.documentElement.classList.add("catalog-start");
     }
   } catch { /* Storage is optional. */ }
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link rel="stylesheet" href="assets/vendor/inter/inter.css">
 <link rel="stylesheet" href="assets/vendor/bootstrap-icons/font/melora-icons.css?v=1">
 <link rel="stylesheet" href="tokens.css?v=1">
-<link rel="stylesheet" href="style.css?v=melora-uiux-2">
+<link rel="stylesheet" href="style.css?v=melora-uiux-3">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="account.css?v=3">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="dish.css?v=2">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="science/science.css?v=3">
@@ -483,37 +485,37 @@ if (location.hash === "#catalog") {
 </dialog>
 <section id="sciencePage" role="main" hidden aria-label="MELORA"></section>
 <footer class="footer" hidden><div class="wrap footer-inner"><div><div class="brand"><img class="mark melora-logo" src="assets/meloralab-favicon.png" alt="" width="38" height="38" aria-hidden="true"> MELORA</div><p data-t="footer">Знай, что ты ешь. Энциклопедия продуктов на русском и немецком.</p></div><div class="footlinks"><a href="#about" data-t="aboutLink">О проекте</a><a href="#label" data-t="labelLink">Этикетки</a><span>© <span id="year"></span> MELORA</span></div></div></footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.120.0" defer></script>
+<script src="assets/vendor/supabase/supabase-2.120.0.js" defer></script>
 <script src="supabase-config.js" defer></script>
 <script src="sync-engine.js?v=2" defer></script>
-<script src="account.js?v=7" defer></script>
+<script src="account.js?v=8" defer></script>
 <script src="dish-sync.js?v=3" defer></script>
 <script src="food-data.js?v=meloralab-1" defer></script>
-<script src="tea-data.js?v=meloralab-1" defer></script>
+<script src="tea-data.js?v=meloralab-2" defer></script>
 <script src="tea-logic.js?v=1" defer></script>
 <script type="module" src="motion.js?v=2"></script>
 <script src="catalog-return-state.js?v=melora-2" defer></script>
 <script src="compare-logic.js?v=1" defer></script>
 <script src="compare-ui.js?v=6" defer></script>
-<script src="text-search.js?v=1" defer></script>
-<script src="catalog-logic.js?v=4" defer></script>
-<script src="calculator-logic.js?v=4" defer></script>
+<script src="text-search.js?v=2" defer></script>
+<script src="catalog-logic.js?v=5" defer></script>
+<script src="calculator-logic.js?v=5" defer></script>
 <script src="diary-undo.js?v=2" defer></script>
 <script src="diary-storage.js?v=1" defer></script>
 <script src="diary-manual.js?v=1" defer></script>
 <script src="diary-week-logic.js?v=1" defer></script>
 <script src="account-sync-ui.js?v=4" defer></script>
 <script src="modal-focus.js?v=1" defer></script>
-<script src="dish-logic.js?v=1" defer></script>
+<script src="dish-logic.js?v=2" defer></script>
 <script src="recipe-intelligence.js?v=1" defer></script>
 <script src="recipe-intelligence-ui.js?v=2" defer></script>
-<script src="dish-ui.js?v=8" defer></script>
+<script src="dish-ui.js?v=9" defer></script>
 <script src="melora-images.js?v=1" defer></script>
 <script src="product-key.js?v=2" defer></script>
 <script src="food-nutrients.js?v=2" defer></script>
 <script src="nutrient-labels.js?v=1" defer></script>
 <script src="nutrient-explorer.js?v=3" defer></script>
-<script src="script.js?v=368" defer></script>
+<script src="script.js?v=369" defer></script>
 <script src="workspace-shell.js?v=10" defer></script>
 <script src="product-video.js?v=1" defer></script>
 <nav class="mobile-journal-nav" aria-label="Быстрая навигация" data-aria-label-ru="Быстрая навигация" data-aria-label-de="Schnellnavigation"><button type="button" data-nav="overview"><span aria-hidden="true">⌂</span><small data-t="navOverview">Обзор</small></button><a href="#catalog" id="mobileCatalogNav"><span aria-hidden="true">⌕</span><small data-t="mobileCatalog">Каталог</small></a><button type="button" data-open-diary><span aria-hidden="true">▤</span><small data-t="diaryShort">Дневник</small></button><button type="button" data-open-nutrition><span aria-hidden="true">⚖</span><small data-t="mobileCalc">КБЖУ</small></button><button type="button" id="mobileMoreBtn" aria-expanded="false" aria-haspopup="dialog" aria-controls="mobileMoreMenu"><span aria-hidden="true">•••</span><small data-t="more">Ещё</small></button></nav>

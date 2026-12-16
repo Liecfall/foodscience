@@ -33,7 +33,7 @@
     return language === "de" ? product.de || product.ru || "" : product.ru || product.de || "";
   }
 
-  const { normalize } = typeof module === "object" && module.exports
+  const { normalize, matches: has, near } = typeof module === "object" && module.exports
     ? require("./text-search.js") : root.MeloralabTextSearch;
 
   function listProducts(products, { query, category, sortMode, language, categoryLabels = {} }) {
@@ -51,8 +51,14 @@
         normalize(categoryLabels[product.cat]),
         normalize([product.descRu, product.descDe].join(" "))
       ];
-      const ranks = words.map(word => fields.findIndex(field => field.includes(word)));
+      const ranks = words.map(word => fields.findIndex(field => has(field, word)));
       if (!ranks.includes(-1)) matches.push({ product, score: Math.max(...ranks) });
+    }
+    // Only when nothing matches exactly, so correct queries stay precise.
+    if (words.length && !matches.length) for (const product of products) {
+      if (category !== "all" && product.cat !== category) continue;
+      const name = normalize([product.ru, product.de].join(" "));
+      if (words.every(word => has(name, word) || near(name, word))) matches.push({ product, score: 0 });
     }
     if (mode === "all" && words.length) matches.sort((a, b) => a.score - b.score);
     const filtered = matches.map(match => match.product);

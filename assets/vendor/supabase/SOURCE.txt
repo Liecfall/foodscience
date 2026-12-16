@@ -1,0 +1,1 @@
+@supabase/supabase-js 2.120.0: MIT, https://github.com/supabase/supabase-js (dist/umd/supabase.js via cdn.jsdelivr.net)
