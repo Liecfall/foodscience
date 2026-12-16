@@ -1447,9 +1447,9 @@ body .diary-page #diaryList .btn { font-family: var(--workspace-font); box-shado
 body .diary-page #diaryList .btn { border-color: var(--green); }
 body .diary-page #diaryList .btn:active { background: var(--green2); }
 @media (max-width: 700px) {
-  body .diary-date-tools { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  body .diary-date-tools :is(#diaryPrev,#diaryDate,#diaryToday,#diaryNext) { grid-column: auto; width: 100%; }
-  body .diary-date-tools :is(#diaryPrev,#diaryNext,#diaryToday) { padding-inline: var(--space-1); }
+  body .diary-date-tools { grid-template-columns: repeat(3,minmax(0,1fr)); }
+  body .diary-date-tools #diaryDate { grid-column: 1/-1; width: 100%; }
+  body .diary-date-tools :is(#diaryPrev,#diaryNext,#diaryToday) { grid-column: auto; width: 100%; padding-inline: var(--space-1); white-space: normal; }
 }
 @media (max-width: 370px) {
   body > header .nav { gap: var(--space-1); width: calc(100% - 16px); }

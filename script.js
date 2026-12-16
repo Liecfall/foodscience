@@ -599,6 +599,8 @@ function drawDiary() {
   ).join('') + '</div>' : '';
   const totalWithCards = totalMarkup + metricCards;
   if ($("#diaryTotals").innerHTML !== totalWithCards) $("#diaryTotals").innerHTML = totalWithCards;
+  // The list below already says the day is empty; keep this one for screen readers only.
+  $("#diaryTotals").classList.toggle("visually-hidden", !dayRows.length);
   const meals = ["breakfast", "lunch", "dinner", "snack", "none"].map(meal => {
     const rows = dayRows.filter(entry => (entry.meal || "none") === meal);
     if (meal === "none" && !rows.length) return "";
