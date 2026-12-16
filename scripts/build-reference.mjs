@@ -18,9 +18,12 @@ const tr = (l,ru,de) => l === 'ru' ? ru : de;
 const valid = id => { if (!/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(id)) throw new Error('Invalid public identifier: '+id); return id; };
 const loc = (lang,sub='') => '/reference/'+lang+'/'+sub;
 const other = l => l==='ru'?'de':'ru';
+// The catalog keeps both IDs of a food; only the main one is indexed and listed.
+const duplicates = {almonds:'almond',coffee:'black_coffee','broccoli-reference':'broccoli','carrot-reference':'carrot',gouda:'cheese_gouda','lentils-legumes':'lentils',olive_oil:'oliveoil','orange-reference':'orange','usda-172336':'rapeseed_oil','tomato-alias':'tomato'};
+const mainSub = sub => sub.replace(/^foods\/([^/]+)\//,(match,id)=>duplicates[id]?'foods/'+duplicates[id]+'/':match);
 const page = (lang,sub,title,description,body) => {
-  const absolute = base+loc(lang,sub);
-  const links = languages.map(code => '<link rel="alternate" hreflang="'+code+'" href="'+base+loc(code,sub)+'">').join('');
+  const main = mainSub(sub), absolute = base+loc(lang,main);
+  const links = main!==sub ? '' : languages.map(code => '<link rel="alternate" hreflang="'+code+'" href="'+base+loc(code,sub)+'">').join('');
   const rel = '../'.repeat(2+sub.split('/').filter(Boolean).length);
   const label = tr(lang,'Справочник','Lexikon');
   return '<!doctype html>\n<html lang="'+lang+'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#244B3C"><title>'+esc(title)+' · MELORA</title><meta name="description" content="'+esc(description)+'"><link rel="canonical" href="'+absolute+'">'+links+'<meta property="og:type" content="website"><meta property="og:site_name" content="MELORA"><meta property="og:title" content="'+esc(title)+' · MELORA"><meta property="og:description" content="'+esc(description)+'"><meta property="og:url" content="'+absolute+'"><meta property="og:image" content="'+base+'/assets/meloralab-watercolor/hero-produce.png"><meta property="og:locale" content="'+tr(lang,'ru_RU','de_DE')+'"><link rel="icon" href="'+rel+'assets/meloralab-favicon.svg"><link rel="stylesheet" href="'+rel+'reference/reference.css"><script type="application/ld+json">'+json({'@context':'https://schema.org','@type':'WebPage',name:title,description,url:absolute,inLanguage:lang,isPartOf:{'@type':'WebSite',name:'MELORA',url:base+'/'}})+'</script></head><body><header><nav aria-label="'+esc(tr(lang,'Навигация','Navigation'))+'"><a class="brand" href="'+rel+'">MELORA</a><a href="'+rel+'reference/'+lang+'/">'+label+'</a><a lang="'+other(lang)+'" hreflang="'+other(lang)+'" href="'+rel+'reference/'+other(lang)+'/'+sub+'">'+other(lang).toUpperCase()+'</a></nav></header><main><p class="eyebrow">'+label+'</p><h1>'+esc(title)+'</h1>'+body+'</main><footer><a href="'+rel+'">'+esc(tr(lang,'Открыть MELORA','MELORA öffnen'))+'</a> · '+esc(tr(lang,'Образовательный справочник','Bildungslexikon'))+' · <a href="'+rel+'impressum/">Impressum</a> · <a href="'+rel+'datenschutz/">Datenschutz</a></footer></body></html>\n';
@@ -43,7 +46,7 @@ const back=(l,sub,route)=>'<p class="actions"><a href="'+('../'.repeat(2+sub.spl
 for(const l of languages){
   const ru=l==='ru', n=ru?3:4, d=ru?5:6;
   const groups = [
-    {label:tr(l,'Продукты','Lebensmittel'), dir:'foods', rows:w.MELORALAB_FOODS.map(f=>[f[0],f[n]])},
+    {label:tr(l,'Продукты','Lebensmittel'), dir:'foods', rows:w.MELORALAB_FOODS.filter(f=>!duplicates[f[0]]).map(f=>[f[0],f[n]])},
     {label:tr(l,'Пищевые добавки','Zusatzstoffe'),dir:'additives',rows:w.MELORA_ADDITIVES.map(x=>[x.id,x.eNumber+' · '+x.names[l]])},
     {label:tr(l,'Аллергены','Allergene'),dir:'allergens',rows:w.MELORA_ALLERGENS.map(x=>[x.id,x.names[l]])},
     {label:tr(l,'Пищевые технологии','Lebensmitteltechnologien'),dir:'technology',rows:w.MELORA_TECHNOLOGIES.map(x=>[x.id,x.names[l]])},
@@ -95,7 +98,7 @@ for(const [url,html] of record){
   const file=path.join(root,url.slice(1),'index.html');
   output(file,html);
 }
-const all=['/',...record.keys()];
+const all=['/',...[...record.keys()].filter(url=>!Object.keys(duplicates).some(id=>url.endsWith('/foods/'+id+'/')))];
 const sitemap='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+all.map(url=>'  <url><loc>'+base+url+'</loc></url>').join('\n')+'\n</urlset>\n';
 output(path.join(root,'sitemap.xml'),sitemap);
 output(path.join(root,'robots.txt'),'User-agent: *\nAllow: /\nSitemap: '+base+'/sitemap.xml\n');
