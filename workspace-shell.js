@@ -18,6 +18,10 @@
     document.body.classList.toggle("workspace-collapsed", localStorage.getItem("melora-workspace-collapsed") === "true");
   } catch { /* The menu still works when storage is unavailable. */ }
 
+  // Mouse and touch navigation should not leave a focus ring on the page heading; keys bring it back.
+  addEventListener("pointerdown", () => { document.documentElement.dataset.pointer = ""; }, true);
+  addEventListener("keydown", event => { if (!event.ctrlKey && !event.metaKey && !event.altKey) delete document.documentElement.dataset.pointer; }, true);
+
   function localize() {
     const language = document.documentElement.lang === "de" ? "de" : "ru";
     for (const link of links) {
@@ -27,7 +31,8 @@
         link.title = label.textContent;
       }
     }
-    sidebar.setAttribute("aria-label", language === "de" ? "MELORA-Bereiche" : "Разделы MELORA");
+    for (const element of [sidebar, sidebar.querySelector(".workspace-nav")]) element.setAttribute("aria-label", language === "de" ? "MELORA-Bereiche" : "Разделы MELORA");
+    document.querySelector(".product-crumbs")?.setAttribute("aria-label", language === "de" ? "Navigationspfad" : "Навигация");
     for (const group of sidebar.querySelectorAll("[data-workspace-label-ru]")) {
       group.textContent = group.dataset[language === "de" ? "workspaceLabelDe" : "workspaceLabelRu"];
     }

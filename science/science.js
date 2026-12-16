@@ -12,6 +12,12 @@
     state.sort = saved.sort || "asc";
   } catch (error) { /* storage unavailable */ }
 
+  function day(iso) { return String(iso).split("-").reverse().join("."); }
+  function additives(count) {
+    var forms = lang() === "de" ? { one: "Zusatzstoff", other: "Zusatzstoffe" } : { one: "добавка", few: "добавки", many: "добавок" };
+    return count + " " + (forms[new Intl.PluralRules(lang()).select(count)] || forms.other);
+  }
+
   function save() {
     try { sessionStorage.setItem(KEY, JSON.stringify(state)); } catch (error) { /* ignore */ }
   }
@@ -59,7 +65,7 @@
   function pageHome() {
     var cards = CATS.map(function (cat) {
       var count = DATA.filter(function (item) { return item.category === cat.key; }).length;
-      return '<a class="science-cat" href="#science/additives" data-science-category="' + esc(cat.key) + '"><h3>' + esc(cat[lang()]) + '</h3><p>' + count + ' ' + esc(tr('добавок', 'Zusatzstoffe')) + '</p></a>';
+      return '<a class="science-cat" href="#science/additives" data-science-category="' + esc(cat.key) + '"><h3>' + esc(cat[lang()]) + '</h3><p>' + esc(additives(count)) + '</p></a>';
     }).join("");
     var planned = [["chemistry", "Пищевая химия", "Lebensmittelchemie"], ["microbiology", "Микробиология", "Mikrobiologie"], ["articles", "Научные статьи", "Wissenschaftliche Artikel"], ["nutrients", "Нутриенты", "Nährstoffe"]]
       .map(function (row) { return '<li><span>' + esc(row[lang() === "de" ? 2 : 1]) + '</span><small>' + esc(tr("в разработке", "in Vorbereitung")) + "</small></li>"; }).join("");
@@ -67,7 +73,7 @@
       '<div class="science-hero"><p class="kicker">MELORA SCIENCE</p><h1 id="scienceTitle">' + esc(tr("Наука о пище", "Lebensmittelwissenschaft")) + "</h1><p>" + esc(tr("Справочные материалы о составе, аллергенах и технологиях пищевых продуктов.", "Nachschlagewerke zu Zusammensetzung, Allergenen und Technologie von Lebensmitteln.")) + "</p>" +
       '<nav class="science-destinations" aria-label="' + esc(tr("Разделы науки о пище", "Bereiche der Lebensmittelwissenschaft")) + '">' +
       [["#science/additives", "Добавки", "Zusatzstoffe"], ["#science/allergens", "Аллергены", "Allergene"], ["#science/technology", "Технологии", "Technologien"], ["#science/glossary", "Глоссарий", "Glossar"]].map(function (item) { return '<a href="' + item[0] + '"' + (item[0] === '#science/additives' ? ' data-science-category="all"' : '') + '>' + esc(item[lang() === "de" ? 2 : 1]) + ' <span aria-hidden="true">→</span></a>'; }).join("") + '</nav>' +
-      '<form class="science-search" data-science-search><label for="scienceHomeSearch">' + esc(tr("Поиск добавок по названию или E-номеру", "Zusatzstoffe nach Name oder E-Nummer suchen")) + '</label><input id="scienceHomeSearch" name="q" type="search" placeholder="E330, лимонная кислота, Citronensäure" value="' + esc(state.q) + '"><button type="submit">' + esc(tr("Найти", "Suchen")) + "</button></form></div>" +
+      '<form class="science-search" data-science-search><label for="scienceHomeSearch">' + esc(tr("Поиск добавок по названию или E-номеру", "Zusatzstoffe nach Name oder E-Nummer suchen")) + '</label><input id="scienceHomeSearch" name="q" type="search" placeholder="' + esc(tr("E330, лимонная кислота", "E330, Citronensäure")) + '" value="' + esc(state.q) + '"><button type="submit">' + esc(tr("Найти", "Suchen")) + "</button></form></div>" +
       '<section aria-labelledby="scienceCatsTitle"><h2 id="scienceCatsTitle">' + esc(tr("Категории материалов", "Materialkategorien")) + '</h2><div class="science-cats">' + cards + "</div></section>" +
       '<section class="science-feature" aria-labelledby="scienceDirTitle"><div><h2 id="scienceDirTitle">' + esc(tr("Справочник пищевых добавок", "Verzeichnis der Lebensmittelzusatzstoffe")) + "</h2><p>" + DATA.length + " " + esc(tr("проверенных записей с источниками и датой проверки.", "geprüfte Einträge mit Quellen und Prüfdatum.")) + '</p></div><a class="btn" href="#science/additives" data-science-category="all">' + esc(tr("Открыть справочник", "Verzeichnis öffnen")) + "</a></section>" +
       '<section class="science-feature"><div><h2>' + esc(tr("Пищевые технологии", "Lebensmitteltechnologie")) + "</h2><p>" + ((window.MELORA_TECHNOLOGIES || []).length) + " " + esc(tr("проверенных материалов о промышленных процессах.", "geprüfte Materialien zu industriellen Verfahren.")) + '</p></div><a class="btn" href="#science/technology">' + esc(tr("Открыть раздел", "Bereich öffnen")) + '</a></section>' +
@@ -81,7 +87,7 @@
   }
 
   function card(item) {
-    return '<article class="science-card"><p class="science-e">' + esc(item.eNumber) + '</p><h3><a href="#science/additives/' + esc(item.eNumber.replace(/\s/g, "")) + '">' + esc(item.names[lang()]) + "</a></h3><p class=\"science-cat-label\">" + esc(catName(item.category)) + "</p><p>" + esc(item.description[lang()]) + "</p><p class=\"science-source\">" + esc(tr("Проверено", "Geprüft")) + ": " + esc(item.checkedAt) + "</p></article>";
+    return '<article class="science-card"><p class="science-e">' + esc(item.eNumber) + '</p><h3><a href="#science/additives/' + esc(item.eNumber.replace(/\s/g, "")) + '">' + esc(item.names[lang()]) + "</a></h3><p class=\"science-cat-label\">" + esc(catName(item.category)) + "</p><p>" + esc(item.description[lang()]) + "</p><p class=\"science-source\">" + esc(tr("Проверено", "Geprüft")) + ": " + esc(day(item.checkedAt)) + "</p></article>";
   }
 
   function resultsHtml(list) {
@@ -120,7 +126,7 @@
       "<h2>" + esc(tr("Регуляторная информация", "Regulatorische Informationen")) + "</h2><p>" + esc(tr(item.regulatory.statusRu, item.regulatory.statusDe)) + "</p>" +
       "<h2>" + esc(tr("Синонимы", "Synonyme")) + "</h2><p>" + esc((item.synonyms[lang()] || []).join(", ")) + "</p>" +
       "<h2>" + esc(tr("Источники", "Quellen")) + "</h2><ul class=\"science-sources\">" + sources + "</ul>" +
-      '<p class="science-source">' + esc(tr("Дата проверки", "Prüfdatum")) + ": " + esc(item.checkedAt) + " · " + esc(tr("статус", "Status")) + ": " + esc(item.editorialStatus) + '</p><p><a class="btn ghost" href="#science/additives" data-science-back>' + esc(tr("Назад к списку", "Zurück zur Liste")) + "</a></p></div>";
+      '<p class="science-source">' + esc(tr("Дата проверки", "Prüfdatum")) + ": " + esc(day(item.checkedAt)) + " · " + esc(tr("статус", "Status")) + ": " + esc(item.editorialStatus === "checked" ? tr("проверено", "geprüft") : item.editorialStatus) + '</p><p><a class="btn ghost" href="#science/additives" data-science-back>' + esc(tr("Назад к списку", "Zurück zur Liste")) + "</a></p></div>";
   }
 
   function route() {

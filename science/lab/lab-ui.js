@@ -441,7 +441,7 @@
         box.innerHTML = "";
         var kind = box.getAttribute("data-rows");
         data.ingredients.forEach(function (row) {
-          box.insertAdjacentHTML("beforeend", '<div class="lab-row" data-row><label class="lab-field"><span>' + esc(ui("name")) + '</span><input data-field="name" value="' + esc(row.name || "") + '"></label><label class="lab-field"><span>' + esc(ui("mass")) + '</span><span class="lab-inline"><input data-field="mass" inputmode="decimal" value="' + esc(row.mass || "") + '">' + unitSelect("unit", row.unit || "kg") + '</span></label>' + (kind === "cost" ? '<label class="lab-field"><span>' + esc(ui("price")) + '</span><input data-field="price" inputmode="decimal" value="' + esc(row.price || "") + '"></label>' : "") + '<button type="button" class="lab-row-remove" data-lab-action="remove-row" aria-label="' + esc(ui("remove")) + '">×</button></div>');
+          box.insertAdjacentHTML("beforeend", '<div class="lab-row" data-row><label class="lab-field"><span>' + esc(ui("name")) + '</span><input data-field="name" value="' + esc(row.name?.[lang()] ?? (row.name || "")) + '"></label><label class="lab-field"><span>' + esc(ui("mass")) + '</span><span class="lab-inline"><input data-field="mass" inputmode="decimal" value="' + esc(row.mass || "") + '">' + unitSelect("unit", row.unit || "kg") + '</span></label>' + (kind === "cost" ? '<label class="lab-field"><span>' + esc(ui("price")) + '</span><input data-field="price" inputmode="decimal" value="' + esc(row.price || "") + '"></label>' : "") + '<button type="button" class="lab-row-remove" data-lab-action="remove-row" aria-label="' + esc(ui("remove")) + '">×</button></div>');
         });
       }
     }

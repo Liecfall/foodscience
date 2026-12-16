@@ -145,7 +145,7 @@
 
   function format(value, unit) {
     if (value === null || value === undefined) return "";
-    var text = Number(value).toLocaleString(undefined, { maximumFractionDigits: 4 });
+    var text = Number(value).toLocaleString(document.documentElement.lang || "ru", { maximumFractionDigits: 4 });
     return text + " " + unit;
   }
 

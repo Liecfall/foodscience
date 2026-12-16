@@ -30,6 +30,8 @@
     }).join("");
   }
 
+  function day(iso) { return String(iso).split("-").reverse().join("."); }
+  function statusText(value) { return value === "checked" ? tr("проверено", "geprüft") : value; }
   function sourceItems(sources) {
     return sources.map(function (source) {
       return '<li><a href="' + esc(source.url) + '" target="_blank" rel="noopener noreferrer">' + esc(source.title) + "</a>" + (source.publisher ? "<br><small>" + esc(source.publisher) + "</small>" : "") + "</li>";
@@ -75,7 +77,7 @@
   }
 
   function card(item) {
-    return '<article class="science-card tech-card"><p class="science-e">' + esc(catName(item.category)) + '</p><h3><a href="#science/technology/' + esc(item.id) + '">' + esc(item.names[lang()]) + "</a></h3><p>" + esc(item.simple[lang()]) + "</p><p class=\"science-source\">" + esc(item.checkedAt) + "</p></article>";
+    return '<article class="science-card tech-card"><p class="science-e">' + esc(catName(item.category)) + '</p><h3><a href="#science/technology/' + esc(item.id) + '">' + esc(item.names[lang()]) + "</a></h3><p>" + esc(item.simple[lang()]) + "</p><p class=\"science-source\">" + esc(day(item.checkedAt)) + "</p></article>";
   }
 
   function pageHome() {
@@ -120,7 +122,7 @@
       "<h2>" + esc(tr("Профессиональное описание", "Fachliche Beschreibung")) + "</h2><p>" + esc(item.professional[lang()]) + "</p>" +
       "<h2>" + esc(tr("Связанные технологии", "Verwandte Verfahren")) + '</h2><p class="tech-related">' + relatedLinks(item.related) + "</p>" +
       "<h2>" + esc(tr("Источники", "Quellen")) + '</h2><ul class="science-sources">' + sources + "</ul>" +
-      '<p class="science-source">' + esc(tr("Дата проверки", "Prüfdatum")) + ": " + esc(item.checkedAt) + " · " + esc(tr("статус", "Status")) + ": " + esc(item.editorialStatus) + "</p></div>";
+      '<p class="science-source">' + esc(tr("Дата проверки", "Prüfdatum")) + ": " + esc(day(item.checkedAt)) + " · " + esc(tr("статус", "Status")) + ": " + esc(statusText(item.editorialStatus)) + "</p></div>";
   }
 
   function pageCompare() {
