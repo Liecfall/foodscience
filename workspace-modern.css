@@ -235,3 +235,17 @@ body .modal-actions { display:flex; flex-wrap:wrap; gap:var(--space-2); }
 html.booting :is(.footer,.legal-links) { display:none!important; }
 .product-video-action-row { min-height:44px; }
 #overviewQuick:empty { min-height:246px; }
+
+/* Polish: the illustration fills its tile instead of the 74–112px list-card cap. */
+body .product-hero-art .product-art { max-height:none; padding:6%; }
+/* One plain toolbar for the diary day, without a box inside a box. */
+body #diaryPage .diary-date-tools { background:none; border:0; padding:0; box-shadow:none; margin:0; }
+body .diary-page #clearDiary { margin-inline-start:auto; background:none; border-color:transparent; }
+@media (max-width:700px) {
+  body .diary-page .diary-date-tools { display:grid; gap:var(--space-2); }
+  body .diary-page .diary-date-tools #clearDiary { grid-column:1/-1; justify-self:end; margin:0; }
+}
+/* Portion energy in the same typeface as the rest of the workspace. */
+body .drawer-result .energy { font-family:inherit; font-variant-numeric:tabular-nums; }
+
+@media (max-width:380px) { body .diary-page .diary-date-tools :is(#diaryPrev,#diaryNext,#diaryToday) { padding-inline:1px; } }
