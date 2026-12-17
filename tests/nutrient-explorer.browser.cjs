@@ -123,7 +123,7 @@ test("search finds a product outside the top-12", async () => {
     await page.waitForTimeout(300);
     const rows = await page.locator("#neRanking .ne-row").count();
     assert.ok(rows >= 1, "search result expected");
-    assert.match(await page.locator("#neRanking .ne-row").first().innerText(), /Курин/);
+    assert.match(await page.locator("#neRanking .ne-row").first().innerText(), /курин/i);
     await page.locator(".ne-compare-toggle").first().check();
     assert.equal(await page.locator(".ne-compare-toggle:checked").count(), 1);
   });

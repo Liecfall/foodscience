@@ -61,7 +61,7 @@ test("product routes accept plain, canonical and broken ids", async () => {
   });
 });
 
-test("every one of the 304 product ids opens in quick and full detail views, aliases included", async () => {
+test("every one of the 345 product ids opens in quick and full detail views, aliases included", async () => {
   await browse({ viewport: { width: 1280, height: 900 } }, async page => {
     const failures = await page.evaluate(() => {
       const failures = [];
@@ -258,7 +258,7 @@ test("table view favourite, sidebar compare and history work", async () => {
     if (!await page.locator("#catalogOptions").evaluate(node => node.open)) await page.locator("#catalogOptions summary").click();
     await page.locator("#catalogViewTable").click();
     await page.waitForTimeout(500);
-    assert.equal(await page.locator("#productsTableWrap tbody tr").count(), 294);
+    assert.equal(await page.locator("#productsTableWrap tbody tr").count(), 335);
     await page.locator("#productsTableWrap .favorite-btn").first().click();
     await page.waitForTimeout(300);
     assert.equal(await page.locator("#productsTableWrap .favorite-btn").first().getAttribute("aria-pressed"), "true");
@@ -502,7 +502,7 @@ test("catalog prioritizes the first grid image without preloading stale results"
     await page.reload({ waitUntil: "domcontentloaded" });
     const images = page.locator("#products .product-art");
     const first = images.first();
-    assert.equal(await images.count(), 294);
+    assert.equal(await images.count(), 335);
     assert.equal(await first.getAttribute("loading"), "eager");
     assert.equal(await first.getAttribute("fetchpriority"), "high");
     assert.equal(await hints.first().getAttribute("href"), await first.getAttribute("src"));
@@ -526,7 +526,7 @@ test("catalog prioritizes the first grid image without preloading stale results"
     });
     await page.reload();
     assert.equal(await hints.count(), 0);
-    assert.equal(await images.count(), 294);
+    assert.equal(await images.count(), 335);
   });
 });
 
@@ -557,7 +557,7 @@ test("the localized catalog row survives startup and matches the live renderer",
         resume();
       }
       await page.waitForLoadState("domcontentloaded");
-      assert.equal(await page.locator("#products .product").count(), 294);
+      assert.equal(await page.locator("#products .product").count(), 335);
       assert.equal(await page.locator("#firstExplorer, #catalog[inert]").count(), 0);
       assert.ok(await page.evaluate(() => window.starter.every((card, i) => card === document.querySelector("#products").children[i])));
       assert.deepEqual(await page.evaluate(() => window.labels()), await page.evaluate(() => window.before));

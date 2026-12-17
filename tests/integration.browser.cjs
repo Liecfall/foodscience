@@ -345,8 +345,8 @@ test("About section lists the data sources with real counts and the EU reference
     const card = page.locator("#methodologyCard");
     await card.scrollIntoViewIfNeeded();
     const text = await card.innerText();
-    assert.match(text, /Alle 304 Lebensmittel/);
-    assert.match(text, /103 davon haben ein erweitertes Profil.*59 aus USDA FoodData Central.*44 aus dem Bundeslebensmittelschlüssel/);
+    assert.match(text, /Alle 345 Lebensmittel/);
+    assert.match(text, /144 davon haben ein erweitertes Profil.*100 aus USDA FoodData Central.*44 aus dem Bundeslebensmittelschlüssel/);
     assert.equal(await card.locator('a[href^="https://doi.org/"]').count(), 1);
     await card.locator("summary").click();
     assert.ok(await card.locator("dl dt").count() >= 20);
@@ -367,5 +367,22 @@ test("catalog lists a food once, old ids still open, and everyday words find pro
   await browse(desktop, "#product/almonds", async page => {
     assert.ok(await page.locator("#productPageTitle").count() === 1);
     assert.match(await page.evaluate(() => location.hash), /almonds$/);
+  });
+});
+
+test("foods people looked for and did not find are in the catalog, with an illustration", async () => {
+  await browse(desktop, "#catalog", async page => {
+    for (const [query, id] of [["колбаса", "usda-173856"], ["сметана", "usda-171257"], ["пиво", "usda-168746"], ["баранина", "usda-174370"],
+      ["мандарин", "usda-169105"], ["Bier", "usda-168746"], ["Wurst", "usda-173856"], ["Lamm", "usda-174370"]]) {
+      await page.fill("#search", query);
+      await page.waitForTimeout(250);
+      const cards = await page.evaluate(() => [...document.querySelectorAll("#products .product")].map(card => card.dataset.id));
+      assert.ok(cards.includes(id), query + " should find " + id + ", got " + cards.slice(0, 8).join(","));
+    }
+    await page.fill("#search", "пиво");
+    await page.waitForTimeout(250);
+    const src = await page.locator('#products .product[data-id="usda-168746"] img.product-art--soft').getAttribute("src");
+    assert.match(src, /usda-168746\.svg$/);
+    assert.equal(await page.evaluate(url => fetch(url).then(response => response.status), src), 200);
   });
 });

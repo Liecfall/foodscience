@@ -37,9 +37,12 @@ test("the catalogue's listed energy matches protein, fat and carbohydrate within
   assert.ok(foods.length >= 300);
   // Carbohydrate "by difference" includes dietary fibre (spices, cocoa, dried tomato); USDA energy uses specific factors there.
   const FIBRE_RICH = new Set(["usda-167749", "usda-168567", "usda-169593", "usda-171329", "usda-170931", "usda-171320", "usda-170923"]);
+  // Beer and wine: ethanol supplies energy that protein, fat and carbohydrate do not show. Must stay above that sum.
+  const ALCOHOL = new Set(["usda-168746", "usda-173190", "usda-173200"]);
   const off = [];
   for (const row of foods) {
     if (FIBRE_RICH.has(row[0])) continue;
+    if (ALCOHOL.has(row[0])) { assert.ok(row[10] > row[7] * 4 + row[8] * 9 + row[9] * 4, row[0]); continue; }
     const food = { id: row[0], p: row[7], fat: row[8], carb: row[9], cal: row[10] };
     const result = energy.fromFood(food);
     assert.ok(result, food.id);
