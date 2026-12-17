@@ -10,8 +10,8 @@ Object.assign(T.ru,{recentProducts:"Недавно добавленные",repea
 Object.assign(T.ru,{more:"Ещё",moreTitle:"Ещё разделы",moreScience:"Наука о пище",moreTools:"Знания и инструменты",moreOther:"Дополнительно",moreTea:"Чайный уголок",moreNotebook:"Блокнот",moreAccount:"Аккаунт",moreHelp:"Как читать этикетку",moreAbout:"О проекте",portionCalculate:"Рассчитать порцию",portionHint:"Выбери массу — значения пересчитаются автоматически.",openDiary:"Открыть дневник",diaryIntro:"Записи за день, итоги и планирование питания в одном месте.",diaryFoot:"Расчёт ориентировочный. Для точных значений сверяйся с упаковкой продукта.",syncTitle:"Синхронизация",syncLocal:"Личные данные хранятся на этом устройстве.",syncAccount:"Войди в аккаунт, чтобы проверить статус синхронизации.",syncAccountConnected:"Аккаунт подключён.",syncWorking:"Синхронизация…",syncComplete:"Новые записи синхронизированы.",syncError:"Облачное сохранение не подтверждено.",noteSaved:"Сохранено на этом устройстве"});
 Object.assign(T.ru,{overviewTitle:"Твой мир продуктов.",homePageTitle:"MELORA (MeloraLab) — энциклопедия продуктов и пищевой науки",overviewIntro:"MELORA — энциклопедия продуктов и пищевой науки на русском и немецком.",overviewSearch:"Найти продукт…",quickAccess:"Быстрый доступ",recentTitle:"Недавно просмотренные",clearHistory:"Очистить историю",allLink:"Все",allRecipes:"Все рецептуры",recentEmpty:"Открой продукт, чтобы увидеть его здесь.",favoritesEmpty:"Добавь продукт в избранное — он появится здесь.",dishesEmpty:"Сохранённых блюд пока нет.",quickProducts:"Каталог продуктов",dishes:"Мои блюда",quickRecipesTitle:"Мои блюда",quickCalculatorTitle:"Калькулятор",quickDiary:"Открыть дневник",quickRecipes:"Создать или открыть",quickCalculator:"Рассчитать порцию",productsSuffix:"продуктов"});
 Object.assign(T.de,{overviewTitle:"Deine Welt der Lebensmittel.",homePageTitle:"MELORA (MeloraLab) — Lebensmittellexikon",overviewIntro:"MELORA — Lexikon für Lebensmittel und Lebensmittelwissenschaft auf Deutsch und Russisch.",overviewSearch:"Lebensmittel suchen…",quickAccess:"Schnellzugriff",recentTitle:"Zuletzt angesehen",clearHistory:"Verlauf löschen",allLink:"Alle",allRecipes:"Alle Rezepte",recentEmpty:"Öffne ein Produkt, um es hier zu sehen.",favoritesEmpty:"Füge ein Produkt zu den Favoriten hinzu.",dishesEmpty:"Noch keine gespeicherten Gerichte.",quickProducts:"Lebensmittelkatalog",dishes:"Meine Gerichte",quickRecipesTitle:"Meine Gerichte",quickCalculatorTitle:"Rechner",quickDiary:"Tagebuch öffnen",quickRecipes:"Erstellen oder öffnen",quickCalculator:"Portion berechnen",productsSuffix:"Produkte"});
-Object.assign(T.ru,{createDish:"Создать блюдо",backToCatalog:"Назад к каталогу",tabOverview:"Обзор",tabComposition:"Состав",tabTechnology:"Технология",tabStorage:"Хранение",tabSources:"Источники",aboutProduct:"О продукте",nutrition:"Пищевая ценность",kcalShort:"ккал",noExtraNutrients:"Дополнительных нутриентов в данных пока нет.",noData:"Нет данных",noExtraSources:"Подробные источники пока не указаны.",productNotFound:"Продукт не найден",productNotFoundHint:"Проверьте ссылку или вернитесь в каталог.",details:"Подробнее",tabsLabel:"Разделы продукта"});
-Object.assign(T.de,{createDish:"Gericht erstellen",backToCatalog:"Zurück zum Katalog",tabOverview:"Übersicht",tabComposition:"Zusammensetzung",tabTechnology:"Technologie",tabStorage:"Lagerung",tabSources:"Quellen",aboutProduct:"Über das Produkt",nutrition:"Nährwerte",kcalShort:"kcal",noExtraNutrients:"Weitere Nährstoffe liegen derzeit nicht vor.",noData:"Keine Angaben",noExtraSources:"Detaillierte Quellen sind noch nicht angegeben.",productNotFound:"Produkt nicht gefunden",productNotFoundHint:"Prüfe den Link oder kehre zum Katalog zurück.",details:"Details",tabsLabel:"Produktbereiche"});
+Object.assign(T.ru,{panelOpened:"Открыт продукт: {name}",createDish:"Создать блюдо",backToCatalog:"Назад к каталогу",tabOverview:"Обзор",tabComposition:"Состав",tabTechnology:"Технология",tabStorage:"Хранение",tabSources:"Источники",aboutProduct:"О продукте",nutrition:"Пищевая ценность",kcalShort:"ккал",noExtraNutrients:"Дополнительных нутриентов в данных пока нет.",noData:"Нет данных",noExtraSources:"Подробные источники пока не указаны.",productNotFound:"Продукт не найден",productNotFoundHint:"Проверьте ссылку или вернитесь в каталог.",details:"Подробнее",tabsLabel:"Разделы продукта"});
+Object.assign(T.de,{panelOpened:"Produkt geöffnet: {name}",createDish:"Gericht erstellen",backToCatalog:"Zurück zum Katalog",tabOverview:"Übersicht",tabComposition:"Zusammensetzung",tabTechnology:"Technologie",tabStorage:"Lagerung",tabSources:"Quellen",aboutProduct:"Über das Produkt",nutrition:"Nährwerte",kcalShort:"kcal",noExtraNutrients:"Weitere Nährstoffe liegen derzeit nicht vor.",noData:"Keine Angaben",noExtraSources:"Detaillierte Quellen sind noch nicht angegeben.",productNotFound:"Produkt nicht gefunden",productNotFoundHint:"Prüfe den Link oder kehre zum Katalog zurück.",details:"Details",tabsLabel:"Produktbereiche"});
 Object.assign(T.ru,{tableComposition:"Состав",riNote:"Проценты: доля референсной суточной нормы ЕС для взрослых (Регламент 1169/2011). Это ориентир для этикеток, не личная потребность.",riTitle:"Доля референсной нормы ЕС",viewGrid:"Сетка",viewTable:"Таблица",catalogTableCaption:"Каталог продуктов MELORA — значения на 100 г",tableProduct:"Продукт",tableCategory:"Категория",tableEnergy:"Энергия, ккал",tableActions:"Действия",per100g:"на 100 г"});
 Object.assign(T.de,{tableComposition:"Aufbau",riNote:"Prozentwerte: Anteil an der EU-Referenzmenge für Erwachsene (Verordnung 1169/2011). Das ist ein Richtwert für Etiketten, kein persönlicher Bedarf.",riTitle:"Anteil der EU-Referenzmenge",viewGrid:"Raster",viewTable:"Tabelle",catalogTableCaption:"MELORA-Lebensmittelkatalog — Werte pro 100 g",tableProduct:"Lebensmittel",tableCategory:"Kategorie",tableEnergy:"Energie, kcal",tableActions:"Aktionen",per100g:"pro 100 g"});
 Object.assign(T.ru,{navScience:"Наука о пище",navLab:"Lab · расчёты",navOverview:"Обзор",moreFavorites:"Избранное",moreCompare:"Сравнение",moreRecipes:"Мои блюда",moreLanguage:"Язык"});
@@ -240,17 +240,37 @@ function renderSelect(){let s=$("#foodSelect"),old=s.value;s.innerHTML=listed.ma
 function calc(){let f=data.find(x=>x.id===$("#foodSelect").value)||data[0],g=Math.max(0,Math.min(5000,Number($("#grams").value)||0)),m=g/100;$("#result").innerHTML=`<small>${t("portionResult")} · ${g} g</small><strong>${scaledMetric(f.cal,m,0)} kcal</strong><small>${scaledMetric(f.cal,m*4.184,0)} ${t("kJ")}</small><div class="macros"><div class="macro"><strong>${scaledMetric(f.p,m)} g</strong><span>${t("protein")}</span></div><div class="macro"><strong>${scaledMetric(f.fat,m)} g</strong><span>${t("fat")}</span></div><div class="macro"><strong>${scaledMetric(f.carb,m)} g</strong><span>${t("carbs")}</span></div></div>`}
 let openProductKey="",openProductRecord=null;
 const modalFocus = window.MeloralabModalFocus;
-function openProduct(key, trigger = document.activeElement){let f=findProductByKey(key)||(openProductRecord&&openProductKey===key?openProductRecord:null),ru=lang==="ru";if(!f)return;openProductKey=key;openProductRecord=f;$("#modalContent").innerHTML=`<div class="kicker">${t(catKey[f.cat]||"catOther")}</div><div class="workspace-modal-art">${productArt(f)}</div><div class="modal-title-row"><h2 class="modal-title" id="modalTitle">${esc(ru?(f.ru||f.de):(f.de||f.ru))}</h2>${favoriteButton(f,"modal-favorite")}</div><div class="modal-sub">${esc(ru?(f.de||f.ru):(f.ru||f.de))}</div><div class="modal-cols"><div><h4>${t("description")}</h4><p>${esc(ru?(f.descRu||""):(f.descDe||""))}</p><h4>${t("allergens")}</h4><p>${esc(ru?(f.allRu||""):(f.allDe||""))}</p><h4>${t("storage")}</h4><p>${esc(ru?(f.storeRu||""):(f.storeDe||""))}</p></div><div><h4>${t("energy")} · 100 g</h4><table class="nutri-table"><tr><td>${t("energy")}</td><td>${displayMetric(f.cal,0)} kcal</td></tr><tr><td>${t("protein")}</td><td>${displayMetric(f.p,1)} g</td></tr><tr><td>${t("fat")}</td><td>${displayMetric(f.fat,1)} g</td></tr><tr><td>${t("carbs")}</td><td>${displayMetric(f.carb,1)} g</td></tr></table><h4 style="margin-top:18px">${t("production")}</h4><p>${esc(ru?(f.procRu||""):(f.procDe||""))}</p></div></div><div class="disclaimer">${esc(t("sourceNote"))}</div><div class="modal-actions">${comparison.cardButton(f)}<button type="button" class="btn" data-modal-portion>${t("portionCalculate")}</button><button type="button" class="btn ghost" data-modal-details>${t("details") || "Подробнее"}</button></div>`;
-  const modal = $("#modal");
-  if (modal.classList.contains("show")) return;
+function openProduct(key, trigger = document.activeElement){let f=findProductByKey(key)||(openProductRecord&&openProductKey===key?openProductRecord:null),ru=lang==="ru";if(!f)return;const switched=openProductKey!==key;openProductKey=key;openProductRecord=f;$("#modalContent").innerHTML=`<div class="kicker">${t(catKey[f.cat]||"catOther")}</div><div class="workspace-modal-art">${productArt(f)}</div><div class="modal-title-row"><h2 class="modal-title" id="modalTitle">${esc(ru?(f.ru||f.de):(f.de||f.ru))}</h2>${favoriteButton(f,"modal-favorite")}</div><div class="modal-sub">${esc(ru?(f.de||f.ru):(f.ru||f.de))}</div><div class="modal-cols"><div><h4>${t("description")}</h4><p>${esc(ru?(f.descRu||""):(f.descDe||""))}</p><h4>${t("allergens")}</h4><p>${esc(ru?(f.allRu||""):(f.allDe||""))}</p><h4>${t("storage")}</h4><p>${esc(ru?(f.storeRu||""):(f.storeDe||""))}</p></div><div><h4>${t("energy")} · 100 g</h4><table class="nutri-table"><tr><td>${t("energy")}</td><td>${displayMetric(f.cal,0)} kcal</td></tr><tr><td>${t("protein")}</td><td>${displayMetric(f.p,1)} g</td></tr><tr><td>${t("fat")}</td><td>${displayMetric(f.fat,1)} g</td></tr><tr><td>${t("carbs")}</td><td>${displayMetric(f.carb,1)} g</td></tr></table><h4 style="margin-top:18px">${t("production")}</h4><p>${esc(ru?(f.procRu||""):(f.procDe||""))}</p></div></div><div class="disclaimer">${esc(t("sourceNote"))}</div><div class="modal-actions">${comparison.cardButton(f)}<button type="button" class="btn" data-modal-portion>${t("portionCalculate")}</button><button type="button" class="btn ghost" data-modal-details>${t("details") || "Подробнее"}</button></div>`;
+  const modal = $("#modal"), wasOpen = modal.classList.contains("show");
+  document.querySelectorAll("[data-product-key]").forEach(card => card.classList.toggle("workspace-selected", card.dataset.productKey === key));
+  window.MeloraOverview?.remember(key);
+  if (wasOpen) {
+    // Desktop: another card replaces the content in place. Focus stays where the user is; a screen reader hears the new name.
+    if (switched) {
+      modal.querySelector(".modal-box").scrollTop = 0;
+      $("#productPanelStatus").textContent = t("panelOpened").replace("{name}", f[lang] || f.ru || f.de);
+    }
+    return;
+  }
+  panelTrigger = trigger;
   modal.removeAttribute("aria-hidden");
   modal.classList.add("show");
-  document.querySelectorAll("[data-product-key]").forEach(card => card.classList.toggle("workspace-selected", card.dataset.productKey === key));
-  document.body.classList.add("product-modal-open");
-  window.MeloraOverview?.remember(key);
-  modalFocus.open(modal, trigger);
+  setPanelMode();
   $("#closeModal").focus();
 }
+// At 1024 px and wider the panel is a side column next to a working catalog (region); below that it stays a modal dialog.
+const panelDesktop = window.matchMedia("(min-width: 1024px)");
+let panelTrigger = null;
+function setPanelMode() {
+  const modal = $("#modal"), desktop = panelDesktop.matches;
+  modal.setAttribute("role", desktop ? "region" : "dialog");
+  if (desktop) modal.removeAttribute("aria-modal"); else modal.setAttribute("aria-modal", "true");
+  if (!modal.classList.contains("show")) return;
+  document.body.classList.toggle("product-modal-open", !desktop);
+  if (desktop) modalFocus.release(modal); else modalFocus.open(modal, panelTrigger);
+}
+panelDesktop.addEventListener("change", setPanelMode);
+setPanelMode();
 $("#modalContent").addEventListener("click", event => {
   const compare = event.target.closest("[data-compare-id]");
   if (compare) { comparison.change(compare.dataset.compareId); return; }
@@ -262,12 +282,15 @@ $("#modalContent").addEventListener("click", event => {
   closeProduct();
   if (id) window.MeloralabNavigation.openCalculator({ productId: id, grams: 100, trigger: portion });
 });
-function closeProduct() {
+function closeProduct({ restoreFocus = true } = {}) {
   const modal = $("#modal");
   if (!modal.classList.contains("show")) return;
-  const trigger = modalFocus.release(modal);
-  const card = [...document.querySelectorAll("[data-product-key]")].find(item => item.dataset.productKey === openProductKey);
-  modalFocus.focus(trigger, card?.querySelector("[data-open-product]"), $("#favoritesToggle"));
+  const trigger = modalFocus.release(modal) || panelTrigger;
+  panelTrigger = null;
+  const card = [...document.querySelectorAll("[data-product-key]")].find(item => item.dataset.productKey === openProductKey)?.querySelector("[data-open-product]");
+  // The desktop panel can switch products, so focus goes back to the card that is open now, not the first one.
+  if (restoreFocus) modalFocus.focus(...(panelDesktop.matches ? [card, trigger] : [trigger, card]), $("#favoritesToggle"));
+  $("#productPanelStatus").textContent = "";
   modal.classList.remove("show");
   document.querySelectorAll(".workspace-selected").forEach(card => card.classList.remove("workspace-selected"));
   modal.setAttribute("aria-hidden", "true");
@@ -1319,6 +1342,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
 
   function setDrawer(open, trigger) {
     if (open) {
+      closeProduct({ restoreFocus: false });
       nutrition.classList.add('open');
       nutritionBackdrop.classList.add('show');
       nutrition.removeAttribute('aria-hidden');
@@ -1414,6 +1438,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   let screenShown = false;
   function activateScreen(screen, hasFooter = false) {
     const changed = screen && screen.hidden;
+    if (changed) closeProduct({ restoreFocus: false });
     for (const page of [main, overviewPage, productPage, recipesPage, diaryPage, teaPage, sciencePage]) {
       if (page) page.hidden = page !== screen;
     }
