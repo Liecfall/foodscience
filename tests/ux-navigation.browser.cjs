@@ -116,7 +116,7 @@ test("catalog starts with compact explorer, real rows are reachable, bilingual s
     assert.equal(await page.locator("#products .product").count(), 0, "hidden catalog is not rendered on startup");
     await page.locator("#mobileCatalogNav").click();
     await assertScreen(page, "#home");
-    assert.equal(await page.locator("#products .product").count(), 304);
+    assert.equal(await page.locator("#products .product").count(), 294);
     assert.equal(await page.locator("#products .product").first().evaluate(node => node.getBoundingClientRect().top < document.querySelector(".mobile-journal-nav").getBoundingClientRect().top), true);
     assert.equal(await page.locator("#nutrientExplorer").evaluate(node => node.open), false);
     await page.locator("#nutrientExplorer summary").click();

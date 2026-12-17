@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import vm from 'node:vm';
 import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
 const root = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const base = 'https://meloralab.de';
 const languages = ['ru', 'de'];
@@ -19,7 +20,7 @@ const valid = id => { if (!/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(id)) throw new E
 const loc = (lang,sub='') => '/reference/'+lang+'/'+sub;
 const other = l => l==='ru'?'de':'ru';
 // The catalog keeps both IDs of a food; only the main one is indexed and listed.
-const duplicates = {almonds:'almond',coffee:'black_coffee','broccoli-reference':'broccoli','carrot-reference':'carrot',gouda:'cheese_gouda','lentils-legumes':'lentils',olive_oil:'oliveoil','orange-reference':'orange','usda-172336':'rapeseed_oil','tomato-alias':'tomato'};
+const duplicates = createRequire(import.meta.url)('../product-aliases.js').aliases;
 const mainSub = sub => sub.replace(/^foods\/([^/]+)\//,(match,id)=>duplicates[id]?'foods/'+duplicates[id]+'/':match);
 const page = (lang,sub,title,description,body) => {
   const main = mainSub(sub), absolute = base+loc(lang,main);

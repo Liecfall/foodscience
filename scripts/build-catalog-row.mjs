@@ -36,8 +36,11 @@ async function build(page, html) {
   const marker = /<!-- catalog-row:start -->[\s\S]*?<!-- catalog-row:end -->/;
   const count = /<p class="count" id="count" role="status">.*?<\/p>/;
   if (!marker.test(html) || !count.test(html)) throw new Error("Missing catalog markup");
+  // The energy builder sits inside the markers but is static markup: keep it as written.
+  const energy = html.match(/<details class="nutrient-explorer energy-builder" id="energyBuilder">[\s\S]*?<\/details>/)?.[0];
   const block = [
     '<!-- catalog-row:start -->',
+    ...(energy ? ['  ' + energy] : []),
     '  <details class="nutrient-explorer" id="firstExplorer">' + summary + '</details>',
     '  <template id="catalogRow">',
     ...rows.map(card => "   " + card),

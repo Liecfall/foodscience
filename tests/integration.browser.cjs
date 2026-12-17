@@ -353,3 +353,19 @@ test("About section lists the data sources with real counts and the EU reference
     assert.match(await card.locator("dl").innerText(), /Calcium\s*800 mg/);
   });
 });
+
+test("catalog lists a food once, old ids still open, and everyday words find products", async () => {
+  await browse(desktop, "#catalog", async page => {
+    const ids = await page.evaluate(() => [...document.querySelectorAll("#products .product")].map(card => card.dataset.id));
+    assert.equal(new Set(ids).size, ids.length);
+    assert.ok(ids.includes("almond") && !ids.includes("almonds") && !ids.includes("tomato-alias"));
+    await page.fill("#search", "картошка");
+    await page.waitForTimeout(300);
+    const found = await page.evaluate(() => [...document.querySelectorAll("#products .product")].map(card => card.dataset.id + ":" + card.innerText));
+    assert.ok(found.some(item => item.startsWith("potato:")) && found.length < 20, found.length + " results");
+  });
+  await browse(desktop, "#product/almonds", async page => {
+    assert.ok(await page.locator("#productPageTitle").count() === 1);
+    assert.match(await page.evaluate(() => location.hash), /almonds$/);
+  });
+});

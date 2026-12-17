@@ -91,6 +91,8 @@ function setCatalogSort(mode) {
 
 function fobj(a){return{id:a[0],cat:a[1],emoji:a[2],ru:a[3],de:a[4],descRu:a[5],descDe:a[6],p:a[7],fat:a[8],carb:a[9],cal:a[10],allRu:a[11],allDe:a[12],storeRu:a[13],storeDe:a[14],procRu:a[15],procDe:a[16]}}
 const data=(window.MELORALAB_FOODS||[]).map(fobj),catKey={dairy:"dairy",meat:"meat",fish:"fish",grain:"grain",fruit:"fruit",other:"other",legumes:"legumes",oils:"oils",drinks:"drinks",snacks:"snacks",prepared:"prepared"};
+// Lists and pickers skip the second id of a food kept twice; lookups by id still use `data`.
+const listed = data.filter(food => !window.MeloraAliases.isAlias(food.id));
 const categoryNames = { ...catKey, dairy: "catDairy", meat: "catMeat", fish: "catFish", grain: "catGrain", fruit: "catFruit", other: "catOther" };
 
 const searchCategoryLabels = Object.fromEntries(Object.entries(categoryNames).map(([id, key]) =>
@@ -204,14 +206,14 @@ function render(){
  if ($("#home").hidden) { catalogDirty = true; return; }
  catalogDirty = false;
  const query = $("#search").value.trim();
- const products = listProducts(favoritesOnly ? favoriteProducts() : data, {
+ const products = listProducts(favoritesOnly ? favoriteProducts() : listed, {
    query, category: activeCat, sortMode: catalogSortMode, language: lang, categoryLabels: searchCategoryLabels
  });
  renderCatalogControls(query, products.length);
  renderLateBlocks();
  if (window.MeloraNutrientExplorer) {
    const nutrientNames = ((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).names || {};
-   window.MeloraNutrientExplorer.refresh({ data, lang, nameOf: key => nutrientNames[key] || key });
+   window.MeloraNutrientExplorer.refresh({ data: listed, lang, nameOf: key => nutrientNames[key] || key });
  }
   const cards=catalogView==="grid" ? products.map((f,index)=>{
   const key=f._favoriteKey||favoriteKey(f),name=lang==="ru"?(f.ru||f.de):(f.de||f.ru);
@@ -234,7 +236,7 @@ function render(){
   $("#productsTableWrap").hidden=catalogView!=="table";
   syncCatalogView();
  }
-function renderSelect(){let s=$("#foodSelect"),old=s.value;s.innerHTML=data.map(f=>`<option value="${f.id}">${esc(lang==="ru"?f.ru:f.de)}</option>`).join("");if(data.some(f=>f.id===old))s.value=old;calc();localizeCalculator()}
+function renderSelect(){let s=$("#foodSelect"),old=s.value;s.innerHTML=listed.map(f=>`<option value="${f.id}">${esc(lang==="ru"?f.ru:f.de)}</option>`).join("");if(data.some(f=>f.id===old))s.value=old;calc();localizeCalculator()}
 function calc(){let f=data.find(x=>x.id===$("#foodSelect").value)||data[0],g=Math.max(0,Math.min(5000,Number($("#grams").value)||0)),m=g/100;$("#result").innerHTML=`<small>${t("portionResult")} · ${g} g</small><strong>${scaledMetric(f.cal,m,0)} kcal</strong><small>${scaledMetric(f.cal,m*4.184,0)} ${t("kJ")}</small><div class="macros"><div class="macro"><strong>${scaledMetric(f.p,m)} g</strong><span>${t("protein")}</span></div><div class="macro"><strong>${scaledMetric(f.fat,m)} g</strong><span>${t("fat")}</span></div><div class="macro"><strong>${scaledMetric(f.carb,m)} g</strong><span>${t("carbs")}</span></div></div>`}
 let openProductKey="",openProductRecord=null;
 const modalFocus = window.MeloralabModalFocus;
@@ -616,7 +618,7 @@ function drawDiary() {
     + (undated.length ? `<section class="diary-meal"><h4>${t("undated")}</h4>${undated.map(entryMarkup).join("")}</section>` : "");
   renderDiaryWeek(entries);
   window.MeloralabNeedsUI?.render($("#diaryNeeds"), lang);
-  window.MeloralabDiaryGap?.render($("#diaryGap"), totals, dayRows.length > 0, diaryGoal, data, lang, window.MeloralabNeedsUI?.proteinTarget());
+  window.MeloralabDiaryGap?.render($("#diaryGap"), totals, dayRows.length > 0, diaryGoal, listed, lang, window.MeloralabNeedsUI?.proteinTarget());
   const recent = recentRows(entries);
   $("#diaryRecent").innerHTML = recent.length ? recent.map(entry => `<button class="recent-product" type="button"
     data-recent="${esc(entry._key)}">${esc(entry.name)} · ${diaryEntryAmount(entry)}</button>`).join("")
@@ -865,7 +867,7 @@ function setCalculatorActiveOption(index) {
 }
 
 function renderCalculatorOptions() {
-  calculatorMatches = calculatorSearchOpen ? searchProducts(calculatorProducts(), calculatorFood.value, lang) : [];
+  calculatorMatches = calculatorSearchOpen ? searchProducts(calculatorProducts().filter(product => !window.MeloraAliases.isAlias(product.id)), calculatorFood.value, lang) : [];
   const expanded = calculatorSearchOpen && calculatorMatches.length > 0;
   calculatorFood.removeAttribute("aria-activedescendant");
   calculatorOptions.innerHTML = calculatorMatches.map((product, index) => {
@@ -1571,7 +1573,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       + overviewQuickCard('recipes', t('quickRecipesTitle'), t('quickRecipes'), '')
       + overviewQuickCard('calculator', t('quickCalculatorTitle'), t('quickCalculator'), '');
     const dailyNode = $('overviewDaily');
-    if (dailyNode && window.MeloralabRasterUI) dailyNode.innerHTML = window.MeloralabRasterUI.daily(data, window.MELORA_NUTRIENTS || {}, lang, Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5));
+    if (dailyNode && window.MeloralabRasterUI) dailyNode.innerHTML = window.MeloralabRasterUI.daily(listed, window.MELORA_NUTRIENTS || {}, lang, Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5));
     const recent = readRecent().slice(0, 6);
     $('overviewRecent').innerHTML = recent.length
       ? recent.map(key => { const f = findProductByKey(key); if (!f) return ''; const name = lang === 'ru' ? (f.ru || f.de) : (f.de || f.ru);
@@ -1727,7 +1729,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     return '<div class="product-hero"><div class="product-hero-art">' + productArt(f) + '</div><div class="product-hero-copy"><div class="kicker">' + esc(category) + '</div><h1 tabindex="-1" id="productPageTitle">' + esc(name) + '</h1>' + (alt ? '<div class="product-alt" lang="' + (isRu ? 'de' : 'ru') + '">' + esc(alt) + '</div>' : '') + '<p>' + esc(desc) + '</p><div class="product-actions">' + favoriteButton(f) + comparison.cardButton(f) + '<button type="button" class="btn" data-product-portion>' + esc(t('portionCalculate')) + '</button></div></div>' + (window.MeloralabRasterUI ? window.MeloralabRasterUI.render(f, nutrients, lang) : '') + '</div>'
       + '<div class="product-tabs" role="tablist" aria-label="' + esc(t('tabsLabel') || (isRu ? 'Разделы' : 'Bereiche')) + '">' + tabs.map(([id, label], index) => '<button type="button" class="product-tab" role="tab" id="ptab-' + id + '" aria-controls="ppanel-' + id + '" aria-selected="' + (index === 0) + '" tabindex="' + (index === 0 ? 0 : -1) + '" data-tab="' + id + '">' + esc(label) + '</button>').join('') + '</div>'
       + '<div class="product-panels">' + tabs.map(([id], index) => '<div class="product-panels-inner" role="tabpanel" id="ppanel-' + id + '" aria-labelledby="ptab-' + id + '" data-panel="' + id + '"' + (index === 0 ? '' : ' hidden') + '>' + panels[id] + '</div>').join('') + '</div>'
-      + (window.MeloralabSwapUI ? window.MeloralabSwapUI.render(f, data, lang) : '');
+      + (window.MeloralabSwapUI ? window.MeloralabSwapUI.render(f, listed.filter(food => food.id !== window.MeloraAliases.canonical(f.id)), lang) : '');
   }
   function selectProductTab(id) {
     for (const tab of productPage.querySelectorAll('.product-tab')) {
