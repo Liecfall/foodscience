@@ -307,7 +307,6 @@ $("#categoryGrid").addEventListener("click", event => {
   const button = event.target.closest("[data-jump]");
   if (!button) return;
   setCatalogFilters(button.dataset.jump, favoritesOnly);
-  window.MeloralabMotion?.selectCategory(button);
 });
 $("#catalog").addEventListener("click", event => {
   const action = event.target.closest("[data-catalog-action]")?.dataset.catalogAction;
