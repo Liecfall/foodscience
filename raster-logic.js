@@ -40,7 +40,14 @@
     return result;
   }
 
-  const api = { PARTS, composition, cells, counts };
+  // One food per day for the overview: only foods with a measured water value, so the field is complete.
+  // dayNumber = whole days since 1970 (local time); the same day always gives the same food.
+  function featured(foods, nutrients, dayNumber) {
+    const pool = foods.filter(food => composition(food, nutrients?.[food.id])?.waterKnown);
+    return pool.length ? pool[((dayNumber % pool.length) + pool.length) % pool.length] : null;
+  }
+
+  const api = { PARTS, composition, cells, counts, featured };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.MeloralabRaster = api;
 })(globalThis);

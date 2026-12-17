@@ -195,3 +195,41 @@ test("diary gap stays hidden for an empty day and when protein is incomplete", a
     assert.equal(await page.locator("#diaryGap").isHidden(), true);
   });
 });
+
+test("overview shows the food of the day with a complete field and no duplicate ids", async () => {
+  await browse(desktop, "#home", async page => {
+    assert.equal(await page.locator(".overview-daily .raster-cell").count(), 100);
+    assert.match(await page.locator(".overview-daily .raster").getAttribute("aria-label"), /Wasser/);
+    await page.locator(".overview-daily a.btn").click();
+    await page.waitForTimeout(400);
+    assert.match(decodeURIComponent(page.url()), /#product\/catalog:/);
+    const duplicates = await page.evaluate(() => {
+      const seen = new Map();
+      for (const el of document.querySelectorAll("[id]")) seen.set(el.id, (seen.get(el.id) || 0) + 1);
+      return [...seen].filter(([, count]) => count > 1).map(([id]) => id);
+    });
+    assert.deepEqual(duplicates, []);
+  });
+});
+
+test("screens do not overflow sideways at 320, 390, 430 and 768 px", async () => {
+  for (const width of [320, 390, 430, 768]) {
+    for (const hash of ["#home", "#catalog", "#diary", "#product/apple"]) {
+      await browse({ viewport: { width, height: 844 }, hasTouch: true, isMobile: width < 768 }, hash, async page => {
+        const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+        assert.ok(extra <= 0, hash + " overflows by " + extra + " at " + width);
+      });
+    }
+  }
+});
+
+test("with reduced motion the raster cells and screens do not animate", async () => {
+  await browse({ ...desktop, reducedMotion: "reduce" }, "#product/chicken", async page => {
+    const names = await page.evaluate(() => [...document.querySelectorAll(".raster-card .raster-cell")].slice(0, 5).map(el => getComputedStyle(el).animationName));
+    assert.ok(names.every(name => name === "none"), names.join());
+  });
+  await browse(desktop, "#product/chicken", async page => {
+    const names = await page.evaluate(() => getComputedStyle(document.querySelector(".raster-card .raster-cell")).animationName);
+    assert.equal(names, "raster-in");
+  });
+});

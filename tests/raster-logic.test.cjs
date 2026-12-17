@@ -1,6 +1,6 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { PARTS, composition, cells, counts } = require("../raster-logic.js");
+const { PARTS, composition, cells, counts, featured } = require("../raster-logic.js");
 
 const sum = grams => PARTS.reduce((total, key) => total + grams[key], 0);
 
@@ -45,4 +45,14 @@ test("largest remainder goes to the biggest fraction", () => {
   assert.equal(result.protein + result.fat + result.carb + result.rest, 100);
   assert.equal(result.protein, 11);
   assert.equal(result.fat, 10);
+});
+
+test("featured food is stable per day, cycles through foods with measured water, and may be absent", () => {
+  const foods = [{ id: "a", p: 1, fat: 1, carb: 1 }, { id: "b", p: 1, fat: 1, carb: 1 }, { id: "c", p: 1, fat: 1, carb: 1 }];
+  const water = { groups: { other: { water: { value: 90 } } } };
+  const nutrients = { a: water, c: water };
+  assert.equal(featured(foods, nutrients, 10).id, featured(foods, nutrients, 10).id);
+  assert.deepEqual([0, 1, 2].map(day => featured(foods, nutrients, day).id), ["a", "c", "a"]);
+  assert.equal(featured(foods, {}, 5), null);
+  assert.equal(featured(foods, nutrients, -1).id, "c");
 });

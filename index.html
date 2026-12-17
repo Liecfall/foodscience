@@ -74,9 +74,9 @@ if (location.hash === "#catalog") {
 <link rel="stylesheet" media="print" onload="this.media='all'" href="recipe-intelligence.css?v=1">
 <link rel="stylesheet" href="product-video.css?v=2">
 <link rel="stylesheet" href="workspace-modern.css?v=10">
-<link rel="stylesheet" href="raster.css?v=2">
+<link rel="stylesheet" href="raster.css?v=5">
 <link rel="stylesheet" href="swap.css?v=2">
-<link rel="stylesheet" href="command-palette.css?v=1">
+<link rel="stylesheet" href="command-palette.css?v=2">
 <link rel="stylesheet" href="screen-motion.css?v=1">
 </head><body>
 <a class="catalog-skip-link" href="#home" data-t="skipToCatalog">Перейти к содержимому</a>
@@ -136,6 +136,7 @@ if (location.hash === "#catalog") {
    </button>
   </div>
   <div class="overview-quick" id="overviewQuick"></div>
+  <div id="overviewDaily"></div>
   <div id="overviewHistory" hidden>
    <div class="overview-section-head"><h2 class="overview-heading" data-t="recentTitle">Недавно просмотренные</h2><button type="button" class="overview-link" id="overviewClearRecent" data-t="clearHistory">Очистить историю</button></div>
    <div class="overview-recent" id="overviewRecent"></div>
@@ -526,11 +527,11 @@ if (location.hash === "#catalog") {
 <script src="food-nutrients.js?v=2" defer></script>
 <script src="nutrient-labels.js?v=1" defer></script>
 <script src="nutrient-explorer.js?v=4" defer></script>
-<script src="raster-logic.js?v=1" defer></script>
-<script src="raster-ui.js?v=2" defer></script>
+<script src="raster-logic.js?v=2" defer></script>
+<script src="raster-ui.js?v=3" defer></script>
 <script src="swap-logic.js?v=1" defer></script>
 <script src="swap-ui.js?v=1" defer></script>
-<script src="script.js?v=376" defer></script>
+<script src="script.js?v=378" defer></script>
 <script src="workspace-shell.js?v=11" defer></script>
 <script src="product-video.js?v=1" defer></script>
 <script src="command-palette.js?v=2" defer></script>
@@ -555,6 +556,7 @@ if (document.documentElement.classList.contains("catalog-start")) {
 <div class="mobile-more-menu" id="mobileMoreMenu" role="dialog" aria-modal="true" aria-labelledby="mobileMoreTitle" hidden>
  <div class="mobile-more-header">
   <h2 id="mobileMoreTitle" data-t="moreTitle">Ещё разделы</h2>
+  <button type="button" class="mobile-more-search" data-palette-open aria-label="Быстрый поиск" data-aria-label-ru="Быстрый поиск" data-aria-label-de="Schnellsuche"><i class="bi bi-search" aria-hidden="true"></i></button>
   <button type="button" class="mobile-more-close" id="mobileMoreClose" aria-label="Закрыть меню" data-aria-label-ru="Закрыть меню" data-aria-label-de="Menü schließen"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
  </div>
  <div class="mobile-more-group" role="group" aria-labelledby="mobileMoreTools">
@@ -562,7 +564,6 @@ if (document.documentElement.classList.contains("catalog-start")) {
   <div class="mobile-more-grid">
    <button type="button" class="mobile-more-entry" data-workspace="science" id="mobileScienceLink"><i class="bi bi-book" aria-hidden="true"></i><span data-t="moreScience">Наука о пище</span></button>
    <button type="button" class="mobile-more-entry" data-workspace="lab" id="mobileLabLink"><i class="bi bi-calculator" aria-hidden="true"></i><span data-t="navLab">Lab · расчёты</span></button>
-   <button type="button" class="mobile-more-entry" data-palette-open><i class="bi bi-search" aria-hidden="true"></i><span data-t="moreSearch">Быстрый поиск</span></button>
    <button type="button" class="mobile-more-entry" data-nav="compare"><i class="bi bi-columns-gap" aria-hidden="true"></i><span data-t="moreCompare">Сравнение</span></button>
    <button type="button" class="mobile-more-entry" data-open-diary data-open-notebook><i class="bi bi-journal-text" aria-hidden="true"></i><span data-t="moreNotebook">Блокнот</span></button>
   </div>

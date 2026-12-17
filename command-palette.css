@@ -19,3 +19,8 @@
   .palette[open] { animation: palette-in .16s ease; }
   @keyframes palette-in { from { opacity: 0; transform: translateY(-6px); } }
 }
+
+/* Search button in the mobile More menu header, same look as its close button. */
+body .mobile-more-menu .mobile-more-search { width: 44px; min-width: 44px; height: 44px; flex: 0 0 44px; margin-inline-start: auto; padding: 0; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; color: var(--green); background: var(--bg); cursor: pointer; }
+body .mobile-more-menu .mobile-more-search:hover { background: var(--sage); border-color: var(--outline); }
+body .mobile-more-menu .mobile-more-search:focus-visible { outline: 2px solid var(--green2); outline-offset: 2px; }

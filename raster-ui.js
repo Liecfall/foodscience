@@ -52,13 +52,31 @@
   }
 
   // Full card for the product page.
-  function render(food, nutrients, lang) {
+  function render(food, nutrients, lang, titleId) {
+    titleId = titleId || "rasterTitle";
     const info = build(food, nutrients, lang);
     if (!info) return "";
-    return '<section class="raster-card" aria-labelledby="rasterTitle"><h2 class="raster-title" id="rasterTitle">' + esc(info.text.title) + '</h2>'
+    return '<section class="raster-card" aria-labelledby="' + titleId + '"><h2 class="raster-title" id="' + titleId + '">' + esc(info.text.title) + '</h2>'
       + '<div class="raster" role="img" aria-label="' + esc(summary(info)) + '">' + cellsMarkup(info.list) + "</div>"
       + legendMarkup(info)
       + '<p class="raster-note">' + esc(info.text.note(info.composed.waterKnown)) + "</p></section>";
+  }
+
+  const DAILY = {
+    de: { title: "Lebensmittel des Tages", open: "Zum Produkt", per: "pro 100 g" },
+    ru: { title: "Продукт дня", open: "Открыть продукт", per: "на 100 г" }
+  };
+
+  // Overview card: today's food with its field. foods: catalogue, nutrients: MELORA_NUTRIENTS.
+  function daily(foods, nutrients, lang, dayNumber) {
+    lang = lang === "ru" ? "ru" : "de";
+    const food = logic.featured(foods, nutrients, dayNumber);
+    if (!food) return "";
+    const text = DAILY[lang], name = lang === "ru" ? food.ru : food.de;
+    return '<section class="overview-daily" aria-labelledby="overviewDailyTitle"><div class="overview-daily-copy"><h2 class="overview-heading" id="overviewDailyTitle">' + esc(text.title) + "</h2>"
+      + '<p class="overview-daily-name">' + esc(name) + '</p><p class="overview-daily-kcal">' + esc(new Intl.NumberFormat(lang === "ru" ? "ru-RU" : "de-DE").format(food.cal) + " kcal " + text.per) + "</p>"
+      + '<a class="btn" href="#product/' + encodeURIComponent("catalog:" + food.id) + '">' + esc(text.open) + "</a></div>"
+      + render(food, nutrients[food.id], lang, "overviewRasterTitle") + "</section>";
   }
 
   // Small field without legend, for tables (comparison).
@@ -102,7 +120,7 @@
     });
   }
 
-  const api = { render, mini, keyLine };
+  const api = { render, mini, keyLine, daily };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.MeloralabRasterUI = api;
 })(globalThis);

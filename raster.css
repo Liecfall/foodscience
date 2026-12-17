@@ -9,7 +9,7 @@
 .raster-mini { width: 76px; gap: 1px; margin-inline: auto; }
 .raster-mini .raster-cell { border-radius: 1px; }
 
-.raster-card { display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
+.raster-card { padding: 0; display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
 .raster-card .raster { max-width: 200px; }
 body .raster-title { margin: 0; font-size: .95rem; font-weight: 600; color: var(--ink); }
 .raster-legend { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; max-width: 260px; }
@@ -64,3 +64,16 @@ body .product-hero:has(.raster-card) { grid-template-columns: 320px minmax(0, 1f
 .raster-key-line { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .8rem; }
 .raster-key-line li { display: inline-flex; align-items: center; gap: 6px; }
 .raster-key-line .raster-swatch { width: 12px; height: 12px; }
+
+/* Overview: food of the day with its field. */
+.overview-daily { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 460px); gap: var(--space-5); align-items: center; margin-block: var(--space-5); padding: var(--space-5); background: var(--paper); border: 1px solid var(--line); border-radius: var(--card-radius); }
+.overview-daily-copy { display: grid; gap: var(--space-2); justify-items: start; }
+.overview-daily-name { margin: 0; font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 600; line-height: 1.15; }
+.overview-daily-kcal { margin: 0 0 var(--space-2); color: var(--muted); font-variant-numeric: tabular-nums; }
+.overview-daily .btn { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+/* Field left, legend right: keeps the card compact. */
+.overview-daily .raster-card { grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); align-items: start; column-gap: var(--space-4); }
+.overview-daily .raster-card .raster-title, .overview-daily .raster-card .raster-note { grid-column: 1 / -1; }
+.overview-daily .raster-legend, .overview-daily .raster-note { max-width: none; }
+@media (max-width: 700px) { .overview-daily { grid-template-columns: 1fr; padding: var(--space-4); gap: var(--space-4); } }
+@media (max-width: 380px) { .overview-daily .raster-card { grid-template-columns: 100px minmax(0, 1fr); column-gap: var(--space-2); } }
