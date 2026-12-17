@@ -140,3 +140,24 @@ body .energy-label { color: var(--muted); font-size: .8rem; }
 body .energy-big { font-size: 2rem; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.1; }
 body .energy-big small { font-size: .9rem; font-weight: 500; color: var(--muted); }
 body .energy-result .composition-strip { height: 14px; }
+
+/* Product panel: the energy block uses the same substance colours as the card chips (bar = true colour, number = darker ink).
+   The label stays next to every number, so colour is never the only cue. */
+body #modalContent .nutri-table tr[data-part="energy"] { --part: var(--green); --part-ink: var(--green2); }
+body #modalContent .nutri-table tr[data-part="protein"] { --part: var(--sub-protein); --part-ink: var(--sub-protein); }
+body #modalContent .nutri-table tr[data-part="fat"] { --part: var(--sub-fat); --part-ink: var(--sub-fat-ink); }
+body #modalContent .nutri-table tr[data-part="carb"] { --part: var(--sub-carb); --part-ink: var(--sub-carb-ink); }
+body #modalContent .nutri-table td:last-child { color: var(--part-ink, var(--ink)); font-weight: 700; }
+body #modalContent .nutri-table td:first-child { box-shadow: inset 3px 0 0 var(--part, transparent); padding-inline-start: var(--space-2); }
+@media (min-width: 1024px) {
+  body #modalContent .nutri-table tr { background: #f3f6f1; box-shadow: inset 0 3px 0 var(--part, transparent); }
+  body #modalContent .nutri-table tr[data-part="energy"] { background: #e5eee3; }
+  body #modalContent .nutri-table td:first-child { box-shadow: none; padding-inline-start: 0; }
+  body #modalContent .nutri-table td:last-child { font-size: 1.0625rem; }
+}
+@media (forced-colors: active) {
+  body #modalContent .nutri-table td:first-child { box-shadow: none; border-inline-start: 3px solid CanvasText; }
+  body #modalContent .nutri-table tr { box-shadow: inset 0 3px 0 CanvasText; }
+  body #modalContent .nutri-table td:last-child { color: CanvasText; }
+}
+
