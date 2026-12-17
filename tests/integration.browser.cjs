@@ -259,3 +259,24 @@ test("vitamin and mineral rows show the share of the EU reference intake, fat ro
     assert.equal(await page.locator(".product-panel:visible .nutrient-ri").count(), 0);
   });
 });
+
+test("catalog table view shows a composition strip per row on desktop and hides it on phones", async () => {
+  await browse(desktop, "#catalog", async page => {
+    await openTableView(page);
+    const rows = await page.locator("#productsTableWrap tbody tr").count();
+    assert.ok(rows > 10);
+    assert.equal(await page.locator("#productsTableWrap .composition-strip").count(), rows);
+    assert.ok(await page.locator("#productsTableWrap .composition-strip").first().isVisible());
+    const widths = await page.evaluate(() => [...document.querySelectorAll("#productsTableWrap .composition-strip > i")].slice(0, 5).map(el => el.getBoundingClientRect().width));
+    assert.ok(widths.every(width => width > 0));
+  });
+  await browse({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true }, "#catalog", async page => {
+    await openTableView(page);
+    assert.equal(await page.locator("#productsTableWrap .composition-strip").first().isVisible(), false);
+  });
+});
+
+async function openTableView(page) {
+  if (!await page.locator("#catalogOptions").evaluate(node => node.open)) await page.locator("#catalogOptions summary").click();
+  await page.locator("#catalogViewTable").click();
+}

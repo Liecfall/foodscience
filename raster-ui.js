@@ -86,6 +86,14 @@
     return '<div class="raster raster-mini"' + (decorative ? ' aria-hidden="true"' : ' role="img" aria-label="' + esc(summary(info)) + '"') + ">" + cellsMarkup(info.list) + "</div>";
   }
 
+  // Composition squeezed into one line for dense lists (catalog table). Decorative: the numbers sit in the same row.
+  function strip(food, nutrients) {
+    const comp = logic.composition(food, nutrients);
+    if (!comp) return "";
+    return '<span class="composition-strip" aria-hidden="true">' + logic.PARTS.filter(part => comp.grams[part] >= 0.8)
+      .map(part => '<i data-part="' + part + '" style="flex-grow:' + comp.grams[part].toFixed(1) + '"></i>').join("") + "</span>";
+  }
+
   // One-line colour key for tables that show several mini fields.
   function keyLine(lang) {
     const text = TEXT[lang === "ru" ? "ru" : "de"];
@@ -120,7 +128,7 @@
     });
   }
 
-  const api = { render, mini, keyLine, daily };
+  const api = { render, mini, strip, keyLine, daily };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.MeloralabRasterUI = api;
 })(globalThis);

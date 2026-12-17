@@ -96,3 +96,27 @@ body #catalog .product .macro:nth-child(3) strong { color: var(--sub-carb-ink); 
 /* Share of the EU reference intake next to a nutrient value. */
 body .nutrient-list dd .nutrient-ri { display: inline-block; min-width: 3.2em; margin-inline-start: 8px; padding: 1px 6px; border-radius: 6px; background: var(--sage); color: var(--green); font-size: .75rem; font-weight: 650; text-align: center; font-variant-numeric: tabular-nums; }
 body .nutrient-ri-note { margin-top: 12px; }
+
+/* Composition strip in the catalog table: one line, same colours as the raster. */
+body .catalog-table .table-strip { width: 120px; min-width: 96px; }
+body .composition-strip { display: flex; gap: 2px; height: 10px; width: 100%; }
+body .composition-strip > i { flex-basis: 0; min-width: 2px; border-radius: 1px; }
+body .composition-strip > i[data-part="protein"] { background: var(--sub-protein); }
+body .composition-strip > i[data-part="fat"] { background: var(--sub-fat); }
+body .composition-strip > i[data-part="carb"] { background: var(--sub-carb); }
+body .composition-strip > i[data-part="water"] { background: var(--sub-water); }
+body .composition-strip > i[data-part="rest"] { background: var(--sub-rest); }
+@media (max-width: 1179px) { body .catalog-table .table-strip { display: none; } }
+@media (forced-colors: active) { body .composition-strip > i { background: CanvasText; } }
+
+/* Composition strip in the catalog table: one line, same colours as the raster. */
+body .catalog-table .table-strip { width: 120px; min-width: 96px; }
+body .composition-strip { display: flex; gap: 2px; height: 10px; width: 100%; }
+body .composition-strip > i { flex-basis: 0; min-width: 2px; border-radius: 1px; }
+body .composition-strip > i[data-part="protein"] { background: var(--sub-protein); }
+body .composition-strip > i[data-part="fat"] { background: var(--sub-fat); }
+body .composition-strip > i[data-part="carb"] { background: var(--sub-carb); }
+body .composition-strip > i[data-part="water"] { background: var(--sub-water); }
+body .composition-strip > i[data-part="rest"] { background: var(--sub-rest); }
+@media (max-width: 1179px) { body .catalog-table .table-strip { display: none; } }
+@media (forced-colors: active) { body .composition-strip > i { background: CanvasText; } }
