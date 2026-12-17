@@ -1,0 +1,24 @@
+/* Similar foods and swaps on the product page. */
+.swap-section { display: grid; gap: var(--space-3); margin-top: var(--space-5); padding: var(--space-5); background: var(--paper); border: 1px solid var(--line); border-radius: var(--card-radius); }
+body .swap-section h2 { margin: 0; font-size: 1.1rem; }
+.swap-lead { margin: 0; color: var(--muted); font-size: .9rem; }
+.swap-goals { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.swap-goal { min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--outline); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-size: .88rem; cursor: pointer; }
+.swap-goal:hover { background: var(--sage); }
+.swap-goal[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.swap-goal:focus-visible, .swap-item:focus-visible { outline: 2px solid var(--green2); outline-offset: 2px; }
+.swap-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.swap-item { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: var(--space-3); min-height: 44px; height: 100%; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--control-radius); color: var(--ink); text-decoration: none; transition: border-color .15s ease, background-color .15s ease; }
+.swap-item:hover { border-color: var(--green); background: var(--bg); }
+.swap-copy { display: grid; gap: 2px; min-width: 0; }
+.swap-copy strong { overflow-wrap: anywhere; }
+.swap-copy small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.swap-delta { grid-column: 2; justify-self: start; padding: 2px var(--space-2); border-radius: 6px; background: var(--sage); color: var(--success); font-size: .82rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.swap-empty { color: var(--muted); grid-column: 1 / -1; }
+@media (max-width: 520px) {
+  .swap-section { padding: var(--space-4); }
+  .swap-list { grid-template-columns: 1fr; }
+  .swap-goals { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+  .swap-goal { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { .swap-item { transition: none; } }
