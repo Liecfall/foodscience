@@ -92,3 +92,7 @@ body #catalog .product .macro:nth-child(3) strong { color: var(--sub-carb-ink); 
   body .product .macros .macro:nth-child(-n+3) { box-shadow: inset 0 3px 0 CanvasText; }
   body .product .macro strong { color: CanvasText; }
 }
+
+/* Share of the EU reference intake next to a nutrient value. */
+body .nutrient-list dd .nutrient-ri { display: inline-block; min-width: 3.2em; margin-inline-start: 8px; padding: 1px 6px; border-radius: 6px; background: var(--sage); color: var(--green); font-size: .75rem; font-weight: 650; text-align: center; font-variant-numeric: tabular-nums; }
+body .nutrient-ri-note { margin-top: 12px; }

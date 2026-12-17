@@ -247,3 +247,15 @@ test("catalog macro chips use the substance colours and keep readable contrast",
     assert.equal(new Set(chips.parts).size, 3);
   });
 });
+
+test("vitamin and mineral rows show the share of the EU reference intake, fat rows do not", async () => {
+  await browse(desktop, "#product/chicken", async page => {
+    await page.locator('.product-tab[data-tab="micronutrients"]').click();
+    const shares = page.locator(".product-panel .nutrient-ri");
+    assert.ok(await shares.count() > 5);
+    assert.match(await shares.first().innerText(), /^(<1|\d+) %$/);
+    assert.match(await page.locator(".nutrient-ri-note").first().innerText(), /Referenzmenge/);
+    await page.locator('.product-tab[data-tab="fattyAcids"]').click();
+    assert.equal(await page.locator(".product-panel:visible .nutrient-ri").count(), 0);
+  });
+});
