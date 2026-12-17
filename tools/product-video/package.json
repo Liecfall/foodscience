@@ -14,10 +14,10 @@
   "scripts": {
     "capture": "node scripts/capture/interface.cjs --record",
     "prepareAssets": "node scripts/prepare.cjs",
-    "narrate": "python scripts/narration/voice.py && python scripts/narration/music.py && node scripts/mix.cjs",
+    "narrate": "python scripts/narration/make_timeline.py && python scripts/narration/voice.py && python scripts/narration/timing.py && python scripts/narration/music.py && python scripts/narration/sfx.py && node scripts/mix.cjs",
     "studio": "remotion studio src/index.jsx",
     "smoke": "remotion render src/test.jsx Test tmp/test.mp4",
-    "poster": "remotion still src/index.jsx Poster tmp/poster.png --frame=115 && ffmpeg -y -v error -i tmp/poster.png -c:v libwebp -quality 88 ../../assets/video/melora-poster.webp",
+    "poster": "remotion still src/index.jsx Poster tmp/poster.png --frame=0 && ffmpeg -y -v error -i tmp/poster.png -c:v libwebp -quality 88 ../../assets/video/melora-poster.webp",
     "verify": "node scripts/verify.cjs",
     "qa": "node scripts/qa.cjs",
     "format": "prettier --check src scripts package.json",

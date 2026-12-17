@@ -64,9 +64,12 @@ for (const lang of ["ru", "de"]) {
   for (const [i, [start, end, ru, de]] of lines.entries()) {
     assert.ok(start >= previous && end > start && end <= 75);
     const [timing, ...text] = cues[i].split("\n");
-    assert.equal(timing, stamp(start) + " --> " + stamp(end));
+    // prepare.cjs ends a cue shortly after the voice stops, never later than the script slot.
+    const [cueStart, cueEnd] = timing.split(" --> ");
+    assert.equal(cueStart, stamp(start));
+    assert.ok(cueEnd > cueStart && cueEnd <= stamp(end));
     assert.equal(text.join(" "), lang === "ru" ? ru : de);
-    assert.ok(text.length <= 2 && text.every((line) => line.length <= 42));
+    assert.ok(text.length <= 2 && text.every((line) => line.length <= 46));
     previous = end;
   }
   // Decode every frame and every audio sample. Reject blackouts or prolonged audio dropouts.

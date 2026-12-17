@@ -1,8 +1,8 @@
 [
   {
     "name": "melora-intro-ru.mp4",
-    "bytes": 9466737,
-    "sha256": "a081c2bea476aebfc3fb287236f65de3af0cfdb5561d5f49a8b2db746ee80152",
+    "bytes": 6875907,
+    "sha256": "464cc01ca48b78f8b21c0fd7dde6cef80f5e7e8c1885c28c25cd02fe297bc41d",
     "duration": 75,
     "video": "h264",
     "width": 1920,
@@ -12,15 +12,15 @@
     "frames": 2250,
     "audio": "aac",
     "loudness": -16.1,
-    "peak": -1.5,
-    "cues": 17,
+    "peak": -1.4,
+    "cues": 21,
     "fastStart": true,
     "fullDecode": true
   },
   {
     "name": "melora-intro-de.mp4",
-    "bytes": 9659881,
-    "sha256": "de2ed0cd0f53256eca91f115e3f57adeb380264e8e53ce9cb4402c59868d4e69",
+    "bytes": 6851809,
+    "sha256": "428248b0e967aff5b46762898143baf49d0f48c8a09005b67f8370b68bd3a0f8",
     "duration": 75,
     "video": "h264",
     "width": 1920,
@@ -29,9 +29,9 @@
     "fps": "30/1",
     "frames": 2250,
     "audio": "aac",
-    "loudness": -15.8,
-    "peak": -1.6,
-    "cues": 17,
+    "loudness": -15.6,
+    "peak": -1.4,
+    "cues": 21,
     "fastStart": true,
     "fullDecode": true
   }
