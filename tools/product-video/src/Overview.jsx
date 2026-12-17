@@ -586,7 +586,11 @@ function Hook({ t }) {
                 lineHeight: 1.5,
                 color: "#7b857d",
                 whiteSpace: "nowrap",
-                opacity: prog(f, B.label + 0.2 + k * 0.12, B.label + 0.5 + k * 0.12),
+                opacity: prog(
+                  f,
+                  B.label + 0.2 + k * 0.12,
+                  B.label + 0.5 + k * 0.12,
+                ),
               }}
             >
               {l}
@@ -641,8 +645,16 @@ function Hook({ t }) {
 /* ───────────── scene 1: MELORA + search ───────────── */
 
 const RING = [
-  "apple", "broccoli", "cheese_gouda", "strawberry", "salmon",
-  "avocado", "carrot", "butter", "orange", "mushrooms",
+  "apple",
+  "broccoli",
+  "cheese_gouda",
+  "strawberry",
+  "salmon",
+  "avocado",
+  "carrot",
+  "butter",
+  "orange",
+  "mushrooms",
 ];
 
 function Intro({ t }) {
@@ -706,7 +718,12 @@ function Intro({ t }) {
         >
           <Img
             src={staticFile("meloralab-logo.png")}
-            style={{ width: 210, height: 210, borderRadius: 52, boxShadow: shadow }}
+            style={{
+              width: 210,
+              height: 210,
+              borderRadius: 52,
+              boxShadow: shadow,
+            }}
           />
         </div>
         <div
@@ -764,10 +781,27 @@ function Intro({ t }) {
         }}
       >
         <svg width="46" height="46" viewBox="0 0 24 24" fill="none">
-          <circle cx="10.5" cy="10.5" r="6.5" stroke={C.green} strokeWidth="2.4" />
-          <path d="M15.5 15.5L21 21" stroke={C.green} strokeWidth="2.4" strokeLinecap="round" />
+          <circle
+            cx="10.5"
+            cy="10.5"
+            r="6.5"
+            stroke={C.green}
+            strokeWidth="2.4"
+          />
+          <path
+            d="M15.5 15.5L21 21"
+            stroke={C.green}
+            strokeWidth="2.4"
+            strokeLinecap="round"
+          />
         </svg>
-        <div style={{ fontSize: 52, fontWeight: 560, color: text ? C.text : "#9aa39b" }}>
+        <div
+          style={{
+            fontSize: 52,
+            fontWeight: 560,
+            color: text ? C.text : "#9aa39b",
+          }}
+        >
           {text || t.searchHint}
           {text && caret && (
             <span style={{ color: C.bronze, fontWeight: 300 }}>|</span>
@@ -794,7 +828,14 @@ function Intro({ t }) {
       >
         <Food name="apple" size={140} style={{ marginLeft: -6 }} />
         <div>
-          <div style={{ fontSize: 56, fontWeight: 760, color: C.ink, letterSpacing: -1.5 }}>
+          <div
+            style={{
+              fontSize: 56,
+              fontWeight: 760,
+              color: C.ink,
+              letterSpacing: -1.5,
+            }}
+          >
             {t.apple}
           </div>
           <div style={{ fontSize: 32, color: C.muted, marginTop: 6 }}>
@@ -813,7 +854,9 @@ function Calories({ t }) {
   const a = FOOD.apple;
   const ap = pop(f, B.apple, { damping: 11, stiffness: 110 });
   const ring = prog(f, B.donut, B.donut + 2.2, inOut);
-  const k = Math.round(a.kcal * prog(f, B.kcal, B.kcal + 2.0, Easing.out(Easing.cubic)));
+  const k = Math.round(
+    a.kcal * prog(f, B.kcal, B.kcal + 2.0, Easing.out(Easing.cubic)),
+  );
   const rows = [
     [t.protein, a.p, C.protein, B.macro1],
     [t.fat, a.f, C.fat, B.macro2],
@@ -843,7 +886,11 @@ function Calories({ t }) {
         y={-160}
         from={0.3}
         config={{ damping: 9, stiffness: 100 }}
-        style={{ left: 40 + 130, top: 330, transform: `rotate(${Math.sin(f / 50) * 2}deg)` }}
+        style={{
+          left: 40 + 130,
+          top: 330,
+          transform: `rotate(${Math.sin(f / 50) * 2}deg)`,
+        }}
       >
         <Food name="apple" size={560} />
       </Pop>
@@ -895,7 +942,14 @@ function Calories({ t }) {
         >
           {k}
         </div>
-        <div style={{ fontSize: 38, fontWeight: 700, color: C.bronze, marginTop: 6 }}>
+        <div
+          style={{
+            fontSize: 38,
+            fontWeight: 700,
+            color: C.bronze,
+            marginTop: 6,
+          }}
+        >
           {t.kcal}
         </div>
         <div style={{ fontSize: 26, color: C.muted }}>{t.per100}</div>
@@ -928,7 +982,7 @@ function Calories({ t }) {
               ...abs,
               left: 960,
               top: 690 + r * 96,
-              width: 780,
+              width: 860,
               height: 70,
               display: "flex",
               alignItems: "center",
@@ -937,12 +991,41 @@ function Calories({ t }) {
               transform: `translateX(${(1 - p) * 60}px)`,
             }}
           >
-            <div style={{ width: 22, height: 22, borderRadius: 7, background: color }} />
-            <div style={{ width: 300, fontSize: 36, fontWeight: 620, color: C.text, whiteSpace: "nowrap" }}>
+            <div
+              style={{
+                width: 22,
+                height: 22,
+                borderRadius: 7,
+                background: color,
+              }}
+            />
+            <div
+              style={{
+                width: 300,
+                fontSize: 36,
+                fontWeight: 620,
+                color: C.text,
+                whiteSpace: "nowrap",
+              }}
+            >
               {name}
             </div>
-            <div style={{ width: 290, height: 24, borderRadius: 12, background: C.sage }}>
-              <div style={{ width: w, height: 24, borderRadius: 12, background: color }} />
+            <div
+              style={{
+                width: 290,
+                height: 24,
+                borderRadius: 12,
+                background: C.sage,
+              }}
+            >
+              <div
+                style={{
+                  width: w,
+                  height: 24,
+                  borderRadius: 12,
+                  background: color,
+                }}
+              />
             </div>
             <div
               style={{
@@ -950,6 +1033,8 @@ function Calories({ t }) {
                 fontWeight: 760,
                 color: C.ink,
                 fontVariantNumeric: "tabular-nums",
+                whiteSpace: "nowrap",
+                flexShrink: 0,
               }}
             >
               {fmt(v, 1)} {t.unit}
@@ -994,7 +1079,13 @@ function Portion({ t }) {
           transform: `scale(${0.92 + stage * 0.08})`,
         }}
       />
-      <Pop f={f} at={B.stage} y={-100} from={0.4} style={{ left: 175, top: 345 }}>
+      <Pop
+        f={f}
+        at={B.stage}
+        y={-100}
+        from={0.4}
+        style={{ left: 175, top: 345 }}
+      >
         <Food name="apple" size={380} />
       </Pop>
       <div
@@ -1023,7 +1114,12 @@ function Portion({ t }) {
         }}
       >
         <div
-          style={{ width: tx - x0, height: 14, borderRadius: 7, background: C.green }}
+          style={{
+            width: tx - x0,
+            height: 14,
+            borderRadius: 7,
+            background: C.green,
+          }}
         />
       </div>
       {[100, 150, 200].map((v, k) => (
@@ -1090,10 +1186,25 @@ function Portion({ t }) {
           boxSizing: "border-box",
         }}
       >
-        <div style={{ fontSize: 30, fontWeight: 700, color: C.muted, letterSpacing: 2, textTransform: "uppercase" }}>
+        <div
+          style={{
+            fontSize: 30,
+            fontWeight: 700,
+            color: C.muted,
+            letterSpacing: 2,
+            textTransform: "uppercase",
+          }}
+        >
           {t.energy}
         </div>
-        <div style={{ display: "flex", alignItems: "baseline", gap: 18, marginTop: 6 }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "baseline",
+            gap: 18,
+            marginTop: 6,
+          }}
+        >
           <div
             style={{
               fontSize: 196,
@@ -1108,7 +1219,9 @@ function Portion({ t }) {
           >
             {kcal}
           </div>
-          <div style={{ fontSize: 54, fontWeight: 700, color: C.bronze }}>{t.kcal}</div>
+          <div style={{ fontSize: 54, fontWeight: 700, color: C.bronze }}>
+            {t.kcal}
+          </div>
         </div>
         <div style={{ height: 3, background: C.sage, margin: "26px 0 30px" }} />
         <div style={{ display: "flex", gap: 22 }}>
@@ -1118,11 +1231,28 @@ function Portion({ t }) {
             [t.carb, a.c, C.carb],
           ].map(([name, v, color]) => (
             <div key={name} style={{ flex: 1 }}>
-              <div style={{ width: 46, height: 8, borderRadius: 4, background: color }} />
-              <div style={{ fontSize: 40, fontWeight: 760, color: C.ink, marginTop: 12, fontVariantNumeric: "tabular-nums" }}>
+              <div
+                style={{
+                  width: 46,
+                  height: 8,
+                  borderRadius: 4,
+                  background: color,
+                }}
+              />
+              <div
+                style={{
+                  fontSize: 40,
+                  fontWeight: 760,
+                  color: C.ink,
+                  marginTop: 12,
+                  fontVariantNumeric: "tabular-nums",
+                }}
+              >
                 {fmt((v * g) / 100, 1)} {t.unit}
               </div>
-              <div style={{ fontSize: 25, color: C.muted, marginTop: 2 }}>{name}</div>
+              <div style={{ fontSize: 25, color: C.muted, marginTop: 2 }}>
+                {name}
+              </div>
             </div>
           ))}
         </div>
@@ -1157,11 +1287,29 @@ function Compare({ t }) {
         [t.banana, "banana", 1280, 360, B.cards + 0.3, C.banana],
       ].map(([name, id, x, size, at, color]) => (
         <React.Fragment key={id}>
-          <Pop f={f} at={at} y={-120} from={0.4} config={{ damping: 9, stiffness: 110 }} style={{ left: x - size / 2, top: 300 }}>
+          <Pop
+            f={f}
+            at={at}
+            y={-120}
+            from={0.4}
+            config={{ damping: 9, stiffness: 110 }}
+            style={{ left: x - size / 2, top: 300 }}
+          >
             <Food name={id} size={size} />
           </Pop>
-          <Pop f={f} at={at + 0.25} style={{ left: x - 160, top: 622, width: 320, textAlign: "center" }}>
-            <div style={{ fontSize: 46, fontWeight: 770, color: C.ink, letterSpacing: -1 }}>
+          <Pop
+            f={f}
+            at={at + 0.25}
+            style={{ left: x - 160, top: 622, width: 320, textAlign: "center" }}
+          >
+            <div
+              style={{
+                fontSize: 46,
+                fontWeight: 770,
+                color: C.ink,
+                letterSpacing: -1,
+              }}
+            >
               <span
                 style={{
                   display: "inline-block",
@@ -1239,45 +1387,45 @@ function Compare({ t }) {
               />
             ))}
             <div style={{ opacity: o }}>
-            {[
-              [va, -1, C.apple],
-              [vb, 1, C.banana],
-            ].map(([v, dir, color]) => {
-              const w = Math.max(14, (v / max) * BAR) * p;
-              return (
-                <div key={dir}>
-                  <div
-                    style={{
-                      ...abs,
-                      top: y + 8,
-                      height: 44,
-                      borderRadius: 22,
-                      background: color,
-                      width: w,
-                      left: dir < 0 ? 960 - 180 - w : 960 + 180,
-                    }}
-                  />
-                  <div
-                    style={{
-                      ...abs,
-                      top: y,
-                      height: 60,
-                      lineHeight: "60px",
-                      fontSize: 38,
-                      fontWeight: 770,
-                      color: C.ink,
-                      fontVariantNumeric: "tabular-nums",
-                      whiteSpace: "nowrap",
-                      ...(dir < 0
-                        ? { right: 960 + 180 + w + 18 }
-                        : { left: 960 + 180 + w + 18 }),
-                    }}
-                  >
-                    {fmt(v * p, d)}
+              {[
+                [va, -1, C.apple],
+                [vb, 1, C.banana],
+              ].map(([v, dir, color]) => {
+                const w = Math.max(14, (v / max) * BAR) * p;
+                return (
+                  <div key={dir}>
+                    <div
+                      style={{
+                        ...abs,
+                        top: y + 8,
+                        height: 44,
+                        borderRadius: 22,
+                        background: color,
+                        width: w,
+                        left: dir < 0 ? 960 - 180 - w : 960 + 180,
+                      }}
+                    />
+                    <div
+                      style={{
+                        ...abs,
+                        top: y,
+                        height: 60,
+                        lineHeight: "60px",
+                        fontSize: 38,
+                        fontWeight: 770,
+                        color: C.ink,
+                        fontVariantNumeric: "tabular-nums",
+                        whiteSpace: "nowrap",
+                        ...(dir < 0
+                          ? { right: 960 + 180 + w + 18 }
+                          : { left: 960 + 180 + w + 18 }),
+                      }}
+                    >
+                      {fmt(v * p, d)}
+                    </div>
                   </div>
-                </div>
-              );
-            })}
+                );
+              })}
             </div>
           </div>
         );
@@ -1344,7 +1492,14 @@ function Dish({ t }) {
           opacity: plate,
         }}
       >
-        <div style={{ ...abs, inset: 44, borderRadius: "50%", border: `3px solid ${C.sage}` }} />
+        <div
+          style={{
+            ...abs,
+            inset: 44,
+            borderRadius: "50%",
+            border: `3px solid ${C.sage}`,
+          }}
+        />
       </div>
       <div
         style={{
@@ -1361,7 +1516,8 @@ function Dish({ t }) {
           fontWeight: 300,
           display: "grid",
           placeItems: "center",
-          opacity: prog(f, B.bowl + 0.3, B.bowl + 0.8) * (1 - pop(f, parts[0].at)),
+          opacity:
+            prog(f, B.bowl + 0.3, B.bowl + 0.8) * (1 - pop(f, parts[0].at)),
           transform: `scale(${1 + Math.sin(f / 9) * 0.03})`,
         }}
       >
@@ -1394,7 +1550,15 @@ function Dish({ t }) {
           opacity: prog(f, B.bowl + 0.2, B.bowl + 0.7, Easing.linear),
         }}
       >
-        <div style={{ fontSize: 40, fontWeight: 770, color: C.ink, letterSpacing: -1, marginBottom: 14 }}>
+        <div
+          style={{
+            fontSize: 40,
+            fontWeight: 770,
+            color: C.ink,
+            letterSpacing: -1,
+            marginBottom: 14,
+          }}
+        >
           {t.dish}
         </div>
         {parts.map((x, k) => (
@@ -1438,10 +1602,25 @@ function Dish({ t }) {
               }}
             >
               <Food name={x.id} size={72} style={{ filter: "none" }} />
-              <div style={{ flex: 1, fontSize: 38, fontWeight: 620, color: C.text }}>
+              <div
+                style={{
+                  flex: 1,
+                  fontSize: 38,
+                  fontWeight: 620,
+                  color: C.text,
+                }}
+              >
                 {t.ingredients[k]}
               </div>
-              <div style={{ width: 120, fontSize: 36, color: C.muted, textAlign: "right", whiteSpace: "nowrap" }}>
+              <div
+                style={{
+                  width: 120,
+                  fontSize: 36,
+                  color: C.muted,
+                  textAlign: "right",
+                  whiteSpace: "nowrap",
+                }}
+              >
                 {x.g} {t.unit}
               </div>
               <div
@@ -1460,7 +1639,14 @@ function Dish({ t }) {
             </div>
           );
         })}
-        <div style={{ display: "flex", alignItems: "baseline", gap: 18, marginTop: 24 }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "baseline",
+            gap: 18,
+            marginTop: 24,
+          }}
+        >
           <div
             style={{
               fontSize: 150,
@@ -1474,8 +1660,26 @@ function Dish({ t }) {
           >
             {Math.round(total.kcal * tp)}
           </div>
-          <div style={{ fontSize: 48, fontWeight: 700, color: C.bronze, opacity: prog(f, B.total, B.total + 0.3, Easing.linear) }}>{t.kcal}</div>
-          <div style={{ fontSize: 28, color: C.muted, marginLeft: 8, opacity: prog(f, B.total, B.total + 0.3, Easing.linear) }}>{t.perPortion}</div>
+          <div
+            style={{
+              fontSize: 48,
+              fontWeight: 700,
+              color: C.bronze,
+              opacity: prog(f, B.total, B.total + 0.3, Easing.linear),
+            }}
+          >
+            {t.kcal}
+          </div>
+          <div
+            style={{
+              fontSize: 28,
+              color: C.muted,
+              marginLeft: 8,
+              opacity: prog(f, B.total, B.total + 0.3, Easing.linear),
+            }}
+          >
+            {t.perPortion}
+          </div>
         </div>
         <div
           style={{
@@ -1492,7 +1696,13 @@ function Dish({ t }) {
             [total.f, C.fat],
             [total.c, C.carb],
           ].map(([v, color], k) => (
-            <div key={k} style={{ width: `${(v / share) * 100 * bar}%`, background: color }} />
+            <div
+              key={k}
+              style={{
+                width: `${(v / share) * 100 * bar}%`,
+                background: color,
+              }}
+            />
           ))}
         </div>
         <div style={{ display: "flex", gap: 34, marginTop: 14, opacity: bar }}>
@@ -1501,8 +1711,24 @@ function Dish({ t }) {
             [t.fat, total.f, C.fat],
             [t.carb, total.c, C.carb],
           ].map(([name, v, color]) => (
-            <div key={name} style={{ fontSize: 28, color: C.muted, display: "flex", alignItems: "center", gap: 10 }}>
-              <span style={{ width: 16, height: 16, borderRadius: 5, background: color }} />
+            <div
+              key={name}
+              style={{
+                fontSize: 28,
+                color: C.muted,
+                display: "flex",
+                alignItems: "center",
+                gap: 10,
+              }}
+            >
+              <span
+                style={{
+                  width: 16,
+                  height: 16,
+                  borderRadius: 5,
+                  background: color,
+                }}
+              />
               {name}{" "}
               <b style={{ color: C.ink }}>
                 {fmt(v, 1)} {t.unit}
@@ -1547,7 +1773,15 @@ function Additive({ t }) {
             boxShadow: shadow,
           }}
         >
-          <div style={{ fontSize: 24, fontWeight: 800, letterSpacing: 3.5, color: C.green, marginBottom: 18 }}>
+          <div
+            style={{
+              fontSize: 24,
+              fontWeight: 800,
+              letterSpacing: 3.5,
+              color: C.green,
+              marginBottom: 18,
+            }}
+          >
             {t.ing}
           </div>
           {t.ingLines.map((l, k) => {
@@ -1556,10 +1790,24 @@ function Additive({ t }) {
               ? [l.slice(0, l.indexOf("E330")), l.slice(l.indexOf("E330"))]
               : [l, ""];
             return (
-              <div key={k} style={{ fontSize: 28, lineHeight: 1.7, color: "#6f7a72", whiteSpace: "nowrap" }}>
+              <div
+                key={k}
+                style={{
+                  fontSize: 28,
+                  lineHeight: 1.7,
+                  color: "#6f7a72",
+                  whiteSpace: "nowrap",
+                }}
+              >
                 {pre}
                 {hit && (
-                  <span style={{ position: "relative", color: C.text, fontWeight: 800 }}>
+                  <span
+                    style={{
+                      position: "relative",
+                      color: C.text,
+                      fontWeight: 800,
+                    }}
+                  >
                     <span
                       style={{
                         position: "absolute",
@@ -1574,13 +1822,17 @@ function Additive({ t }) {
                         zIndex: 0,
                       }}
                     />
-                    <span style={{ position: "relative", zIndex: 1 }}>{post}</span>
+                    <span style={{ position: "relative", zIndex: 1 }}>
+                      {post}
+                    </span>
                   </span>
                 )}
               </div>
             );
           })}
-          <div style={{ fontSize: 22, color: "#9aa39b", marginTop: 20 }}>{t.sample}</div>
+          <div style={{ fontSize: 22, color: "#9aa39b", marginTop: 20 }}>
+            {t.sample}
+          </div>
         </div>
       </Pop>
       <svg width="1920" height="1080" style={abs}>
@@ -1623,7 +1875,15 @@ function Additive({ t }) {
             E330
           </div>
         </div>
-        <div style={{ fontSize: 58, fontWeight: 780, letterSpacing: -2, color: C.ink, marginTop: 14 }}>
+        <div
+          style={{
+            fontSize: 58,
+            fontWeight: 780,
+            letterSpacing: -2,
+            color: C.ink,
+            marginTop: 14,
+          }}
+        >
           {t.additive}
         </div>
         <div
@@ -1640,7 +1900,14 @@ function Additive({ t }) {
         >
           {t.additiveTag}
         </div>
-        <div style={{ fontSize: 33, lineHeight: 1.4, color: C.muted, marginTop: 24 }}>
+        <div
+          style={{
+            fontSize: 33,
+            lineHeight: 1.4,
+            color: C.muted,
+            marginTop: 24,
+          }}
+        >
           {t.additiveText}
         </div>
       </Card>
@@ -1660,7 +1927,10 @@ function Additive({ t }) {
             opacity: plain,
           }}
         >
-          <Img src={staticFile("meloralab-logo.png")} style={{ width: 50, height: 50, borderRadius: 13 }} />
+          <Img
+            src={staticFile("meloralab-logo.png")}
+            style={{ width: 50, height: 50, borderRadius: 13 }}
+          />
           {t.plain}
         </div>
       </Pop>
@@ -1670,7 +1940,14 @@ function Additive({ t }) {
 
 /* ───────────── scene 7: finale ───────────── */
 
-const ICONS = [["apple"], ["apple", "banana"], ["egg"], ["oats"], ["lemon"], ["almonds"]];
+const ICONS = [
+  ["apple"],
+  ["apple", "banana"],
+  ["egg"],
+  ["oats"],
+  ["lemon"],
+  ["almonds"],
+];
 
 function Finale({ t, lang }) {
   const f = useCurrentFrame();
@@ -1759,7 +2036,15 @@ function Finale({ t, lang }) {
             }}
           >
             {["#e56b5d", "#e5b85d", "#7cbf6a"].map((c) => (
-              <div key={c} style={{ width: 13, height: 13, borderRadius: "50%", background: c }} />
+              <div
+                key={c}
+                style={{
+                  width: 13,
+                  height: 13,
+                  borderRadius: "50%",
+                  background: c,
+                }}
+              />
             ))}
             <div
               style={{
@@ -1774,31 +2059,36 @@ function Finale({ t, lang }) {
               meloralab.de
             </div>
           </div>
-          <Img src={staticFile(lang + "/home.png")} style={{ width: 1000, display: "block" }} />
+          <Img
+            src={staticFile(lang + "/home.png")}
+            style={{ width: 1000, display: "block" }}
+          />
         </div>
       </div>
       {/* lockup */}
       <div style={{ opacity: lock }}>
-        {RING.concat(["bread", "tomato", "egg", "lemon"]).map((name, k, all) => {
-          const a = (k / all.length) * Math.PI * 2 - Math.PI / 2 + f / 600;
-          const x = 960 + Math.cos(a) * 820;
-          const y = 540 + Math.sin(a) * 440;
-          const p = pop(f, B.lockup + 0.1 + k * 0.05, { damping: 14 });
-          return (
-            <div
-              key={name}
-              style={{
-                ...abs,
-                left: x - 80,
-                top: y - 80 + Math.sin(f / 32 + k) * 6,
-                opacity: p * 0.95,
-                transform: `scale(${p})`,
-              }}
-            >
-              <Food name={name} size={160} />
-            </div>
-          );
-        })}
+        {RING.concat(["bread", "tomato", "egg", "lemon"]).map(
+          (name, k, all) => {
+            const a = (k / all.length) * Math.PI * 2 - Math.PI / 2 + f / 600;
+            const x = 960 + Math.cos(a) * 820;
+            const y = 540 + Math.sin(a) * 440;
+            const p = pop(f, B.lockup + 0.1 + k * 0.05, { damping: 14 });
+            return (
+              <div
+                key={name}
+                style={{
+                  ...abs,
+                  left: x - 80,
+                  top: y - 80 + Math.sin(f / 32 + k) * 6,
+                  opacity: p * 0.95,
+                  transform: `scale(${p})`,
+                }}
+              >
+                <Food name={name} size={160} />
+              </div>
+            );
+          },
+        )}
         <div
           style={{
             ...abs,
@@ -1807,7 +2097,15 @@ function Finale({ t, lang }) {
             transform: `scale(${logo})`,
           }}
         >
-          <Img src={staticFile("meloralab-logo.png")} style={{ width: 200, height: 200, borderRadius: 50, boxShadow: "0 30px 70px rgba(0,0,0,.35)" }} />
+          <Img
+            src={staticFile("meloralab-logo.png")}
+            style={{
+              width: 200,
+              height: 200,
+              borderRadius: 50,
+              boxShadow: "0 30px 70px rgba(0,0,0,.35)",
+            }}
+          />
         </div>
         <div
           style={{
@@ -1907,7 +2205,22 @@ export function Overview({ lang }) {
 // Language-neutral poster for the player (assets/video/melora-poster.webp).
 export function Poster() {
   const f = useCurrentFrame();
-  const ring = ["apple", "broccoli", "cheese_gouda", "strawberry", "salmon", "avocado", "carrot", "butter", "orange", "mushrooms", "bread", "tomato", "egg", "lemon"];
+  const ring = [
+    "apple",
+    "broccoli",
+    "cheese_gouda",
+    "strawberry",
+    "salmon",
+    "avocado",
+    "carrot",
+    "butter",
+    "orange",
+    "mushrooms",
+    "bread",
+    "tomato",
+    "egg",
+    "lemon",
+  ];
   return (
     <AbsoluteFill style={{ fontFamily: "Inter Variable, Inter, sans-serif" }}>
       <Bg f={f} />
@@ -1927,7 +2240,15 @@ export function Poster() {
         );
       })}
       <div style={{ ...abs, left: 960 - 105, top: 230 }}>
-        <Img src={staticFile("meloralab-logo.png")} style={{ width: 210, height: 210, borderRadius: 52, boxShadow: shadow }} />
+        <Img
+          src={staticFile("meloralab-logo.png")}
+          style={{
+            width: 210,
+            height: 210,
+            borderRadius: 52,
+            boxShadow: shadow,
+          }}
+        />
       </div>
       <div
         style={{

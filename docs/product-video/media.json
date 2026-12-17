@@ -1,8 +1,8 @@
 [
   {
     "name": "melora-intro-ru.mp4",
-    "bytes": 6875907,
-    "sha256": "464cc01ca48b78f8b21c0fd7dde6cef80f5e7e8c1885c28c25cd02fe297bc41d",
+    "bytes": 6878769,
+    "sha256": "f2e3cfb695b8b9597f725fd0649b5008231d0c1d94a004255cd0598bcddc6ba0",
     "duration": 75,
     "video": "h264",
     "width": 1920,
@@ -19,8 +19,8 @@
   },
   {
     "name": "melora-intro-de.mp4",
-    "bytes": 6851809,
-    "sha256": "428248b0e967aff5b46762898143baf49d0f48c8a09005b67f8370b68bd3a0f8",
+    "bytes": 6849734,
+    "sha256": "dae21d4259244b3b719d2a7877d9db8a90b0a664a271fd1c5c15a27e451d9231",
     "duration": 75,
     "video": "h264",
     "width": 1920,
