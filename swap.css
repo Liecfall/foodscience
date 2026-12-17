@@ -1,0 +1,50 @@
+/* Similar foods and swaps on the product page. */
+.swap-section { display: grid; gap: var(--space-3); margin-top: var(--space-5); padding: var(--space-5); background: var(--paper); border: 1px solid var(--line); border-radius: var(--card-radius); }
+body .swap-section h2 { margin: 0; font-size: 1.1rem; }
+.swap-lead { margin: 0; color: var(--muted); font-size: .9rem; }
+.swap-goals { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.swap-goal { min-height: 44px; padding: 0 var(--space-4); border: 1px solid var(--outline); border-radius: 999px; background: var(--paper); color: var(--ink); font: inherit; font-size: .88rem; cursor: pointer; }
+.swap-goal:hover { background: var(--sage); }
+.swap-goal[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; }
+.swap-goal:focus-visible, .swap-item:focus-visible { outline: 2px solid var(--green2); outline-offset: 2px; }
+.swap-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: var(--space-3); margin: 0; padding: 0; list-style: none; }
+.swap-item { display: grid; grid-template-columns: 76px minmax(0, 1fr); align-items: center; gap: var(--space-3); min-height: 44px; height: 100%; padding: var(--space-3); border: 1px solid var(--line); border-radius: var(--control-radius); color: var(--ink); text-decoration: none; transition: border-color .15s ease, background-color .15s ease; }
+.swap-item:hover { border-color: var(--green); background: var(--bg); }
+.swap-copy { display: grid; gap: 2px; min-width: 0; }
+.swap-copy strong { overflow-wrap: anywhere; }
+.swap-copy small { color: var(--muted); font-variant-numeric: tabular-nums; }
+.swap-delta { grid-column: 2; justify-self: start; padding: 2px var(--space-2); border-radius: 6px; background: var(--sage); color: var(--success); font-size: .82rem; font-weight: 600; font-variant-numeric: tabular-nums; }
+.swap-empty { color: var(--muted); grid-column: 1 / -1; }
+@media (max-width: 520px) {
+  .swap-section { padding: var(--space-4); }
+  .swap-list { grid-template-columns: 1fr; }
+  .swap-goals { flex-wrap: nowrap; overflow-x: auto; padding-bottom: 4px; scrollbar-width: thin; }
+  .swap-goal { flex: none; }
+}
+@media (prefers-reduced-motion: reduce) { .swap-item { transition: none; } }
+
+/* Diary: what is missing today. */
+.diary-gap-body { display: grid; gap: var(--space-3); padding-top: var(--space-3); }
+.diary-gap-body p { margin: 0; }
+.diary-gap-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.diary-gap-list a { display: grid; gap: 2px; min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--control-radius); color: var(--ink); text-decoration: none; }
+.diary-gap-list a:hover { border-color: var(--green); background: var(--bg); }
+.diary-gap-list a:focus-visible { outline: 2px solid var(--green2); outline-offset: 2px; }
+.diary-gap-list small, .diary-gap-note { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+
+/* Diary: goal from body data (Mifflin-St Jeor). */
+.diary-needs-body { display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4); }
+.diary-needs-body p { margin: 0; }
+.needs-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-3); align-items: end; }
+.needs-field { display: grid; gap: 4px; min-width: 0; }
+.needs-field label { font-size: .8rem; font-weight: 650; color: var(--muted); }
+.needs-field :is(input, select) { min-height: 44px; width: 100%; max-width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--paper); color: var(--ink); font: inherit; }
+.needs-field :is(input, select)[aria-invalid="true"] { border-color: #a3392b; }
+.needs-field :is(input, select):focus-visible { outline: 2px solid var(--green2); outline-offset: 2px; }
+.needs-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.needs-actions button, .needs-apply { min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--paper); color: var(--ink); font: inherit; font-weight: 650; cursor: pointer; }
+.needs-actions button[type="submit"], .needs-apply { background: var(--green); border-color: var(--green); color: #fff; }
+.needs-apply { justify-self: start; }
+.needs-error { color: #a3392b; font-weight: 650; }
+.needs-note { color: var(--muted); font-size: .8rem; }
+.needs-result { display: grid; gap: var(--space-2); }

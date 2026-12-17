@@ -65,7 +65,7 @@ if (location.hash === "#catalog") {
 </script>
 <link rel="stylesheet" href="assets/vendor/inter/inter.css">
 <link rel="stylesheet" href="assets/vendor/bootstrap-icons/font/melora-icons.css?v=1">
-<link rel="stylesheet" href="tokens.css?v=1">
+<link rel="stylesheet" href="tokens.css?v=3">
 <link rel="stylesheet" href="style.css?v=melora-uiux-5">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="account.css?v=3">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="dish.css?v=2">
@@ -74,6 +74,8 @@ if (location.hash === "#catalog") {
 <link rel="stylesheet" media="print" onload="this.media='all'" href="recipe-intelligence.css?v=1">
 <link rel="stylesheet" href="product-video.css?v=2">
 <link rel="stylesheet" href="workspace-modern.css?v=10">
+<link rel="stylesheet" href="raster.css?v=10">
+<link rel="stylesheet" media="print" onload="this.media='all'" href="screen-motion.css?v=1">
 </head><body>
 <a class="catalog-skip-link" href="#home" data-t="skipToCatalog">Перейти к содержимому</a>
 <aside class="workspace-sidebar" id="workspaceSidebar" aria-label="Разделы MELORA">
@@ -132,6 +134,7 @@ if (location.hash === "#catalog") {
    </button>
   </div>
   <div class="overview-quick" id="overviewQuick"></div>
+  <div id="overviewDaily"></div>
   <div id="overviewHistory" hidden>
    <div class="overview-section-head"><h2 class="overview-heading" data-t="recentTitle">Недавно просмотренные</h2><button type="button" class="overview-link" id="overviewClearRecent" data-t="clearHistory">Очистить историю</button></div>
    <div class="overview-recent" id="overviewRecent"></div>
@@ -237,6 +240,7 @@ if (location.hash === "#catalog") {
   </div>
   <p id="compareStartHint" tabindex="-1" hidden class="compare-start-hint" data-t="compareStartHint">Выбери 2–3 продукта кнопкой сравнения на карточках или в таблице.</p><section id="comparePanel" hidden><span role="status"></span><button type="button" data-compare-open></button><button type="button" data-compare-clear></button></section>
   <!-- catalog-row:start -->
+  <details class="nutrient-explorer energy-builder" id="energyBuilder"><summary class="ne-summary"><svg class="ne-summary-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><path d="M13 2 4 14h6l-1 8 9-12h-6z"></path></svg><span class="energy-builder-title">Энергия: собери свои 100 г</span><svg class="ne-summary-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary><div class="energy-builder-body"></div></details>
   <details class="nutrient-explorer" id="firstExplorer"><summary class="ne-summary"><svg class="ne-summary-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false"><rect x="3" y="10" width="5" height="11" rx="2"></rect><rect x="9.5" y="3" width="5" height="18" rx="2"></rect><rect x="16" y="7" width="5" height="14" rx="2"></rect></svg><span id="nutrientExplorerTitle">Nutrient Explorer</span><svg class="ne-summary-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="m6 9 6 6 6-6"></path></svg></summary></details>
   <template id="catalogRow">
    <article class="product" data-id="chicken" data-product-key="catalog:chicken" data-food-category="meat" lang="ru"><div class="prod-top"><span class="emoji"><img class="product-art product-art--soft" src="assets/melora-soft-vector/products/chicken.svg" alt="" width="256" height="256" loading="eager" fetchpriority="high" decoding="sync"></span><span class="prod-tools"><button type="button" class="favorite-btn " data-favorite-key="catalog:chicken" aria-pressed="false" aria-label="Добавить Куриная грудка в избранное" title="Добавить Куриная грудка в избранное"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.2 4.9a5.1 5.1 0 0 0-7.2 0L12 5.9l-1-1a5.1 5.1 0 0 0-7.2 7.2l1 1L12 21l7.2-7.9 1-1a5.1 5.1 0 0 0 0-7.2Z" fill="none"></path></svg></button><button type="button" class="compare-mini" data-compare-id="chicken" data-compare-compact="" aria-label="Сравнить · Куриная грудка" title="Сравнить" aria-pressed="false"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="3" y="4" width="7" height="16" rx="1.6"></rect><rect x="14" y="4" width="7" height="16" rx="1.6"></rect></svg></button></span></div><span class="tag">Мясо и птица</span><h3><button type="button" class="product-open" data-open-product=""><span class="product-open-text">Куриная грудка</span></button></h3><span class="extended-badge">Расширенные данные</span><div class="macros"><div class="macro"><strong>23,1 g</strong><span>Белки</span></div><div class="macro"><strong>1,2 g</strong><span>Жиры</span></div><div class="macro"><strong>0,0 g</strong><span>Углеводы</span></div><div class="macro"><strong>110</strong><span>kcal</span></div></div></article>
@@ -263,7 +267,7 @@ if (location.hash === "#catalog") {
 </div></section>
 <section id="label"><div class="callout"><div><div class="kicker" data-t="labelKicker">ПОЛЕЗНЫЙ НАВЫК</div><h2 data-t="labelTitle">Читай этикетку увереннее.</h2><p data-t="labelDesc">Три пункта, которые помогут понять упаковку и сравнить похожие продукты.</p></div><div class="label-steps"><div class="label-step"><b>01</b><strong data-t="label1">Список ингредиентов</strong><span data-t="label1d">Ингредиенты обычно перечислены по убыванию массы на момент использования при производстве.</span></div><div class="label-step"><b>02</b><strong data-t="label2">Аллергены</strong><span data-t="label2d">Проверь выделенные аллергены и предупреждения. Не полагайся только на один фрагмент упаковки.</span></div><div class="label-step"><b>03</b><strong data-t="label3">Пищевая ценность</strong><span data-t="label3d">Для сравнения смотри значения на 100 г или 100 мл, а не только на порцию.</span></div></div></div></section>
 <div hidden aria-hidden="true"><select id="foodSelect"></select><input id="grams" type="number" value="150"><div id="result"></div></div>
-<section id="about"><div class="section-head"><div><div class="kicker">04 / ABOUT MELORA</div><h2 data-t="aboutTitle">Знания о еде без лишнего шума.</h2></div><p data-t="aboutDesc">MELORA — независимый образовательный проект о пищевых продуктах. Мы объясняем термины и помогаем ориентироваться в маркировке.</p></div><div class="detail-grid"><article class="info-card"><h3 data-t="trustTitle">Как мы работаем с данными</h3><ul><li data-t="trust1">Справочные значения обозначаются как ориентировочные.</li><li data-t="trust2">Данные конкретного бренда нужно сверять с его упаковкой.</li><li data-t="trust3">Информация о безопасности не заменяет официальные рекомендации и требования.</li></ul></article><article class="info-card"><h3 data-t="scopeTitle">Что будет дальше</h3><p data-t="scopeDesc">Будущие обновления расширят список продуктов, справочники и учебные материалы.</p></article></div></section>
+<section id="about"><div class="section-head"><div><div class="kicker">04 / ABOUT MELORA</div><h2 data-t="aboutTitle">Знания о еде без лишнего шума.</h2></div><p data-t="aboutDesc">MELORA — независимый образовательный проект о пищевых продуктах. Мы объясняем термины и помогаем ориентироваться в маркировке.</p></div><div class="detail-grid"><article class="info-card"><h3 data-t="trustTitle">Как мы работаем с данными</h3><ul><li data-t="trust1">Справочные значения обозначаются как ориентировочные.</li><li data-t="trust2">Данные конкретного бренда нужно сверять с его упаковкой.</li><li data-t="trust3">Информация о безопасности не заменяет официальные рекомендации и требования.</li></ul></article><article class="info-card" id="methodologyCard"></article><article class="info-card"><h3 data-t="scopeTitle">Что будет дальше</h3><p data-t="scopeDesc">Будущие обновления расширят список продуктов, справочники и учебные материалы.</p></article></div></section>
 </div></main>
 <section id="recipesPage" role="main" class="recipes-page" hidden aria-labelledby="recipesPageTitle">
  <div class="wrap recipes-page-wrap">
@@ -453,6 +457,8 @@ if (location.hash === "#catalog") {
   <div id="diaryList" class="diary-list"></div>
   <div id="diaryUndoNotice" class="diary-undo-notice" hidden><p id="diaryUndoText" role="status" aria-live="polite"></p><button id="diaryUndoButton" type="button" class="btn ghost" data-t="diaryUndoAction">Отменить</button></div>
   <section class="diary-goal"><h2 data-t="goalTitle">Цель калорий (необязательно)</h2><small data-t="goalNote">Цель — общая настройка и не применяется задним числом.</small><label for="diaryGoal" data-t="goalLabel">ккал в день</label><input id="diaryGoal" type="number" min="1" max="100000"><div class="diary-goal-actions"><button id="diaryGoalSave" type="button" data-t="goalSave">Сохранить цель</button><button id="diaryGoalClear" type="button" data-t="goalClear">Убрать цель</button></div><div id="diaryGoalStatus"></div></section>
+  <details class="diary-collapsible diary-needs" id="diaryNeeds"><summary>Рассчитать цель по параметрам</summary><div class="diary-needs-body"></div></details>
+  <details class="diary-collapsible diary-gap" id="diaryGap" hidden><summary>Чего не хватает сегодня?</summary><div class="diary-gap-body" aria-live="polite"></div></details>
   <details class="diary-collapsible"><summary data-t="diaryWeek">Неделя</summary><p id="diaryWeekAnnouncement" class="visually-hidden" role="status"></p><div id="diaryWeek"></div></details>
   <section class="diary-recent-panel"><h2 data-t="recentProducts">Недавно добавленные</h2><div id="diaryRecent" class="diary-recent"></div></section>
 
@@ -500,7 +506,7 @@ if (location.hash === "#catalog") {
 <script type="module" src="motion.js?v=2"></script>
 <script src="catalog-return-state.js?v=melora-2" defer></script>
 <script src="compare-logic.js?v=1" defer></script>
-<script src="compare-ui.js?v=6" defer></script>
+<script src="compare-ui.js?v=7" defer></script>
 <script src="text-search.js?v=2" defer></script>
 <script src="catalog-logic.js?v=5" defer></script>
 <script src="calculator-logic.js?v=5" defer></script>
@@ -519,7 +525,10 @@ if (location.hash === "#catalog") {
 <script src="food-nutrients.js?v=2" defer></script>
 <script src="nutrient-labels.js?v=1" defer></script>
 <script src="nutrient-explorer.js?v=4" defer></script>
-<script src="script.js?v=371" defer></script>
+<script src="reference-intake.js?v=1" defer></script>
+<script src="raster-logic.js?v=2" defer></script>
+<script src="raster-ui.js?v=4" defer></script>
+<script src="script.js?v=386" defer></script>
 <script src="workspace-shell.js?v=11" defer></script>
 <script src="product-video.js?v=1" defer></script>
 <nav class="mobile-journal-nav" aria-label="Быстрая навигация" data-aria-label-ru="Быстрая навигация" data-aria-label-de="Schnellnavigation"><button type="button" data-nav="overview"><span aria-hidden="true"><i class="bi bi-house"></i></span><small data-t="navOverview">Обзор</small></button><a href="#catalog" id="mobileCatalogNav"><span aria-hidden="true"><i class="bi bi-apple"></i></span><small data-t="mobileCatalog">Каталог</small></a><button type="button" data-open-diary><span aria-hidden="true"><i class="bi bi-journal-text"></i></span><small data-t="diaryShort">Дневник</small></button><button type="button" data-open-nutrition><span aria-hidden="true"><i class="bi bi-calculator"></i></span><small data-t="mobileCalc">КБЖУ</small></button><button type="button" id="mobileMoreBtn" aria-expanded="false" aria-haspopup="dialog" aria-controls="mobileMoreMenu"><span aria-hidden="true"><i class="bi bi-grid"></i></span><small data-t="more">Ещё</small></button></nav>
@@ -543,6 +552,7 @@ if (document.documentElement.classList.contains("catalog-start")) {
 <div class="mobile-more-menu" id="mobileMoreMenu" role="dialog" aria-modal="true" aria-labelledby="mobileMoreTitle" hidden>
  <div class="mobile-more-header">
   <h2 id="mobileMoreTitle" data-t="moreTitle">Ещё разделы</h2>
+  <button type="button" class="mobile-more-search" data-palette-open aria-label="Быстрый поиск" data-aria-label-ru="Быстрый поиск" data-aria-label-de="Schnellsuche"><i class="bi bi-search" aria-hidden="true"></i></button>
   <button type="button" class="mobile-more-close" id="mobileMoreClose" aria-label="Закрыть меню" data-aria-label-ru="Закрыть меню" data-aria-label-de="Menü schließen"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
  </div>
  <div class="mobile-more-group" role="group" aria-labelledby="mobileMoreTools">

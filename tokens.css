@@ -22,6 +22,12 @@
   --shadow: 0 2px 6px #2027230c;
   --panel-shadow: 0 16px 48px #2027231f;
   --journal-blue: #5C9DB5;
+  /* Substance colours: the same hue means the same substance on every screen. */
+  --sub-protein: #244b3c;
+  --sub-fat: #927039;
+  --sub-carb: #577c83;
+  --sub-water: #8fbccb;
+  --sub-rest: #d9ded6;
   --paper-shadow: 2px 3px 7px #735b4614;
   --workspace-font: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
   --space-1: 4px;
@@ -37,4 +43,9 @@
   --panel-radius: 16px;
   --workspace-sidebar: 232px;
   --workspace-context: 360px;
+}
+:root {
+  /* Darker text versions of the substance colours: 5.5:1+ on the light chip background. */
+  --sub-fat-ink: #7a5c2b;
+  --sub-carb-ink: #3f666d;
 }

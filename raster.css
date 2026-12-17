@@ -1,0 +1,142 @@
+/* 100 g raster: one cell = one gram. Substance colours come from tokens.css. */
+.raster { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; aspect-ratio: 1; width: 100%; }
+.raster-cell, .raster-swatch { display: block; border-radius: 2px; background: var(--sub-rest); }
+.raster-cell { aspect-ratio: 1; transition: opacity .2s ease, transform .25s ease; }
+:is(.raster-cell, .raster-swatch)[data-part="protein"] { background: var(--sub-protein); }
+:is(.raster-cell, .raster-swatch)[data-part="fat"] { background: var(--sub-fat); }
+:is(.raster-cell, .raster-swatch)[data-part="carb"] { background: var(--sub-carb); }
+:is(.raster-cell, .raster-swatch)[data-part="water"] { background: var(--sub-water); }
+.raster-mini { width: 76px; gap: 1px; margin-inline: auto; }
+.raster-mini .raster-cell { border-radius: 1px; }
+
+.raster-card { padding: 0; display: grid; gap: var(--space-3); align-content: start; min-width: 0; }
+.raster-card .raster { max-width: 200px; }
+body .raster-title { margin: 0; font-size: .95rem; font-weight: 600; color: var(--ink); }
+.raster-legend { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; max-width: 260px; }
+.raster-key { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); width: 100%; min-height: 32px; padding: 2px var(--space-2); border: 0; border-radius: var(--control-radius); background: none; color: var(--muted); font: inherit; font-size: .85rem; text-align: left; cursor: pointer; }
+.raster-key strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.raster-key .raster-swatch { width: 14px; height: 14px; }
+.raster-key:hover, .raster-key[aria-pressed="true"] { background: var(--sage); }
+.raster-key:focus-visible { outline: 2px solid var(--green2); outline-offset: 2px; }
+.raster-note { margin: 0; max-width: 260px; color: var(--muted); font-size: .75rem; line-height: 1.4; }
+
+/* Highlight one substance, dim the others. */
+.raster-card[data-focus] .raster-cell { opacity: .18; transform: scale(.72); }
+.raster-card[data-focus="protein"] .raster-cell[data-part="protein"],
+.raster-card[data-focus="fat"] .raster-cell[data-part="fat"],
+.raster-card[data-focus="carb"] .raster-cell[data-part="carb"],
+.raster-card[data-focus="water"] .raster-cell[data-part="water"],
+.raster-card[data-focus="rest"] .raster-cell[data-part="rest"] { opacity: 1; transform: none; }
+
+/* Product page: raster as a third column of the hero, below the text on narrower screens. */
+body .product-hero:has(.raster-card) { grid-template-columns: 320px minmax(0, 1fr) 240px; }
+@media (max-width: 1180px) {
+  body .product-hero:has(.raster-card) { grid-template-columns: 240px minmax(0, 1fr); }
+  body .product-hero:has(.raster-card) .raster-card { grid-column: 1 / -1; grid-template-columns: minmax(150px, 220px) minmax(0, 1fr); align-items: start; column-gap: var(--space-5); }
+  body .product-hero:has(.raster-card) .raster-card .raster-title,
+  body .product-hero:has(.raster-card) .raster-card .raster-note { grid-column: 1 / -1; }
+}
+@media (max-width: 899px) { body .product-hero:has(.raster-card) { grid-template-columns: 1fr; } }
+@media (max-width: 520px) {
+  body .product-hero:has(.raster-card) .raster-card { grid-template-columns: minmax(104px, 132px) minmax(0, 1fr); column-gap: var(--space-3); }
+  .raster-legend, .raster-note { max-width: none; }
+}
+
+@media (max-width: 380px) {
+  body .product-hero:has(.raster-card) .raster-card { grid-template-columns: 100px minmax(0, 1fr); column-gap: var(--space-2); }
+  .raster-key { gap: 6px; padding-inline: 4px; font-size: .8rem; }
+}
+
+/* Cells fill from the bottom once, when the card appears. */
+@media (prefers-reduced-motion: no-preference) {
+  .raster-card .raster-cell { animation: raster-in .38s ease backwards; animation-delay: calc(var(--i) * 4ms); }
+  @keyframes raster-in { from { opacity: 0; transform: scale(.4); } }
+}
+@media (forced-colors: active) {
+  .raster-cell, .raster-swatch { border: 1px solid CanvasText; background: Canvas; }
+  :is(.raster-cell, .raster-swatch)[data-part="protein"] { background: Highlight; }
+  :is(.raster-cell, .raster-swatch)[data-part="fat"] { background: LinkText; }
+  :is(.raster-cell, .raster-swatch)[data-part="carb"] { background: VisitedText; }
+}
+
+/* Comparison table: mini fields and one colour key under the table. */
+.compare-raster-row td { padding-block: var(--space-3); }
+.raster-key-line { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0 0; padding: 0; list-style: none; color: var(--muted); font-size: .8rem; }
+.raster-key-line li { display: inline-flex; align-items: center; gap: 6px; }
+.raster-key-line .raster-swatch { width: 12px; height: 12px; }
+
+/* Overview: food of the day with its field. */
+.overview-daily { display: grid; grid-template-columns: minmax(0, 1fr) minmax(300px, 460px); gap: var(--space-5); align-items: center; margin-block: var(--space-5); padding: var(--space-5); background: var(--paper); border: 1px solid var(--line); border-radius: var(--card-radius); }
+.overview-daily-copy { display: grid; gap: var(--space-2); justify-items: start; }
+.overview-daily-name { margin: 0; font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 600; line-height: 1.15; }
+.overview-daily-kcal { margin: 0 0 var(--space-2); color: var(--muted); font-variant-numeric: tabular-nums; }
+.overview-daily .btn { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
+/* Field left, legend right: keeps the card compact. */
+.overview-daily .raster-card { grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); align-items: start; column-gap: var(--space-4); }
+.overview-daily .raster-card .raster-title, .overview-daily .raster-card .raster-note { grid-column: 1 / -1; }
+.overview-daily .raster-legend, .overview-daily .raster-note { max-width: none; }
+@media (max-width: 700px) { .overview-daily { grid-template-columns: 1fr; padding: var(--space-4); gap: var(--space-4); } }
+@media (max-width: 380px) { .overview-daily .raster-card { grid-template-columns: 100px minmax(0, 1fr); column-gap: var(--space-2); } }
+
+/* Macro chips on product cards use the same substance colours as the raster: bar = true colour, number = darker ink version. */
+body .product .macros .macro:nth-child(1) { box-shadow: inset 0 3px 0 var(--sub-protein); }
+body .product .macros .macro:nth-child(2) { box-shadow: inset 0 3px 0 var(--sub-fat); }
+body .product .macros .macro:nth-child(3) { box-shadow: inset 0 3px 0 var(--sub-carb); }
+body .product .macros .macro:nth-child(1) strong,
+body #catalog .product .macro:nth-child(1) strong { color: var(--sub-protein); }
+body .product .macros .macro:nth-child(2) strong,
+body #catalog .product .macro:nth-child(2) strong { color: var(--sub-fat-ink); }
+body .product .macros .macro:nth-child(3) strong,
+body #catalog .product .macro:nth-child(3) strong { color: var(--sub-carb-ink); }
+@media (forced-colors: active) {
+  body .product .macros .macro:nth-child(-n+3) { box-shadow: inset 0 3px 0 CanvasText; }
+  body .product .macro strong { color: CanvasText; }
+}
+
+/* Share of the EU reference intake next to a nutrient value. */
+body .nutrient-list dd .nutrient-ri { display: inline-block; min-width: 3.2em; margin-inline-start: 8px; padding: 1px 6px; border-radius: 6px; background: var(--sage); color: var(--green); font-size: .75rem; font-weight: 650; text-align: center; font-variant-numeric: tabular-nums; }
+body .nutrient-ri-note { margin-top: 12px; }
+
+/* Composition strip in the catalog table: one line, same colours as the raster. */
+body .catalog-table .table-strip { width: 120px; min-width: 96px; }
+body .composition-strip { display: flex; gap: 2px; height: 10px; width: 100%; }
+body .composition-strip > i { flex-basis: 0; min-width: 2px; border-radius: 1px; }
+body .composition-strip > i[data-part="protein"] { background: var(--sub-protein); }
+body .composition-strip > i[data-part="fat"] { background: var(--sub-fat); }
+body .composition-strip > i[data-part="carb"] { background: var(--sub-carb); }
+body .composition-strip > i[data-part="water"] { background: var(--sub-water); }
+body .composition-strip > i[data-part="rest"] { background: var(--sub-rest); }
+@media (max-width: 1179px) { body .catalog-table .table-strip { display: none; } }
+@media (forced-colors: active) { body .composition-strip > i { background: CanvasText; } }
+
+/* Composition strip in the catalog table: one line, same colours as the raster. */
+body .catalog-table .table-strip { width: 120px; min-width: 96px; }
+body .composition-strip { display: flex; gap: 2px; height: 10px; width: 100%; }
+body .composition-strip > i { flex-basis: 0; min-width: 2px; border-radius: 1px; }
+body .composition-strip > i[data-part="protein"] { background: var(--sub-protein); }
+body .composition-strip > i[data-part="fat"] { background: var(--sub-fat); }
+body .composition-strip > i[data-part="carb"] { background: var(--sub-carb); }
+body .composition-strip > i[data-part="water"] { background: var(--sub-water); }
+body .composition-strip > i[data-part="rest"] { background: var(--sub-rest); }
+@media (max-width: 1179px) { body .catalog-table .table-strip { display: none; } }
+@media (forced-colors: active) { body .composition-strip > i { background: CanvasText; } }
+
+/* Energy sources on the product page and the energy builder in the catalog. */
+body .energy-sources { display: grid; gap: var(--space-2); margin-top: var(--space-4); }
+body .energy-sources h3 { margin: 0; font-size: .95rem; }
+body .energy-sources ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+body .energy-sources li { display: flex; align-items: center; gap: 8px; font-size: .85rem; }
+body .energy-sources li > span { margin-inline-start: auto; font-variant-numeric: tabular-nums; font-weight: 600; }
+body .energy-note { margin: 0; color: var(--muted); font-size: .8rem; }
+body .energy-builder-body { display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4); }
+body .energy-builder-body p { margin: 0; }
+body .energy-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-3) var(--space-5); }
+body .energy-slider { display: grid; gap: 6px; }
+body .energy-slider label { display: flex; align-items: center; gap: 8px; font-size: .85rem; }
+body .energy-slider label b { margin-inline-start: auto; font-variant-numeric: tabular-nums; font-weight: 600; }
+body .energy-slider input[type="range"] { width: 100%; min-height: 32px; accent-color: var(--green); }
+body .energy-result { display: grid; gap: var(--space-2); }
+body .energy-label { color: var(--muted); font-size: .8rem; }
+body .energy-big { font-size: 2rem; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.1; }
+body .energy-big small { font-size: .9rem; font-weight: 500; color: var(--muted); }
+body .energy-result .composition-strip { height: 14px; }

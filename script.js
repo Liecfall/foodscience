@@ -12,8 +12,8 @@ Object.assign(T.ru,{overviewTitle:"Твой мир продуктов.",homePage
 Object.assign(T.de,{overviewTitle:"Deine Welt der Lebensmittel.",homePageTitle:"MELORA (MeloraLab) — Lebensmittellexikon",overviewIntro:"MELORA — Lexikon für Lebensmittel und Lebensmittelwissenschaft auf Deutsch und Russisch.",overviewSearch:"Lebensmittel suchen…",quickAccess:"Schnellzugriff",recentTitle:"Zuletzt angesehen",clearHistory:"Verlauf löschen",allLink:"Alle",allRecipes:"Alle Rezepte",recentEmpty:"Öffne ein Produkt, um es hier zu sehen.",favoritesEmpty:"Füge ein Produkt zu den Favoriten hinzu.",dishesEmpty:"Noch keine gespeicherten Gerichte.",quickProducts:"Lebensmittelkatalog",dishes:"Meine Gerichte",quickRecipesTitle:"Meine Gerichte",quickCalculatorTitle:"Rechner",quickDiary:"Tagebuch öffnen",quickRecipes:"Erstellen oder öffnen",quickCalculator:"Portion berechnen",productsSuffix:"Produkte"});
 Object.assign(T.ru,{createDish:"Создать блюдо",backToCatalog:"Назад к каталогу",tabOverview:"Обзор",tabComposition:"Состав",tabTechnology:"Технология",tabStorage:"Хранение",tabSources:"Источники",aboutProduct:"О продукте",nutrition:"Пищевая ценность",kcalShort:"ккал",noExtraNutrients:"Дополнительных нутриентов в данных пока нет.",noData:"Нет данных",noExtraSources:"Подробные источники пока не указаны.",productNotFound:"Продукт не найден",productNotFoundHint:"Проверьте ссылку или вернитесь в каталог.",details:"Подробнее",tabsLabel:"Разделы продукта"});
 Object.assign(T.de,{createDish:"Gericht erstellen",backToCatalog:"Zurück zum Katalog",tabOverview:"Übersicht",tabComposition:"Zusammensetzung",tabTechnology:"Technologie",tabStorage:"Lagerung",tabSources:"Quellen",aboutProduct:"Über das Produkt",nutrition:"Nährwerte",kcalShort:"kcal",noExtraNutrients:"Weitere Nährstoffe liegen derzeit nicht vor.",noData:"Keine Angaben",noExtraSources:"Detaillierte Quellen sind noch nicht angegeben.",productNotFound:"Produkt nicht gefunden",productNotFoundHint:"Prüfe den Link oder kehre zum Katalog zurück.",details:"Details",tabsLabel:"Produktbereiche"});
-Object.assign(T.ru,{viewGrid:"Сетка",viewTable:"Таблица",catalogTableCaption:"Каталог продуктов MELORA — значения на 100 г",tableProduct:"Продукт",tableCategory:"Категория",tableEnergy:"Энергия, ккал",tableActions:"Действия",per100g:"на 100 г"});
-Object.assign(T.de,{viewGrid:"Raster",viewTable:"Tabelle",catalogTableCaption:"MELORA-Lebensmittelkatalog — Werte pro 100 g",tableProduct:"Lebensmittel",tableCategory:"Kategorie",tableEnergy:"Energie, kcal",tableActions:"Aktionen",per100g:"pro 100 g"});
+Object.assign(T.ru,{tableComposition:"Состав",riNote:"Проценты: доля референсной суточной нормы ЕС для взрослых (Регламент 1169/2011). Это ориентир для этикеток, не личная потребность.",riTitle:"Доля референсной нормы ЕС",viewGrid:"Сетка",viewTable:"Таблица",catalogTableCaption:"Каталог продуктов MELORA — значения на 100 г",tableProduct:"Продукт",tableCategory:"Категория",tableEnergy:"Энергия, ккал",tableActions:"Действия",per100g:"на 100 г"});
+Object.assign(T.de,{tableComposition:"Aufbau",riNote:"Prozentwerte: Anteil an der EU-Referenzmenge für Erwachsene (Verordnung 1169/2011). Das ist ein Richtwert für Etiketten, kein persönlicher Bedarf.",riTitle:"Anteil der EU-Referenzmenge",viewGrid:"Raster",viewTable:"Tabelle",catalogTableCaption:"MELORA-Lebensmittelkatalog — Werte pro 100 g",tableProduct:"Lebensmittel",tableCategory:"Kategorie",tableEnergy:"Energie, kcal",tableActions:"Aktionen",per100g:"pro 100 g"});
 Object.assign(T.ru,{navScience:"Наука о пище",navLab:"Lab · расчёты",navOverview:"Обзор",moreFavorites:"Избранное",moreCompare:"Сравнение",moreRecipes:"Мои блюда",moreLanguage:"Язык"});
 Object.assign(T.de,{navScience:"Lebensmittelkunde",navLab:"Lab · Rechner",navOverview:"Übersicht",moreFavorites:"Favoriten",moreCompare:"Vergleich",moreRecipes:"Meine Gerichte",moreLanguage:"Sprache"});
 Object.assign(T.ru,{proteinShort:"Белки",fatShort:"Жиры",carbsShort:"Углеводы"});
@@ -192,8 +192,8 @@ const CATALOG_VIEW_KEY="melora-catalog-view-v1";
  let catalogView=readCatalogView();
  function catalogTable(products){
   const rows=products.map(f=>{const key=f._favoriteKey||favoriteKey(f),name=lang==="ru"?(f.ru||f.de):(f.de||f.ru),cat=t(catKey[f.cat]||"catOther");
-   return '<tr data-product-key="'+esc(key)+'"><th scope="row"><button type="button" class="table-open" data-open-product><span class="table-art">'+productArt(f)+'</span><span class="table-name">'+esc(name)+'</span></button></th><td>'+esc(cat)+'</td><td>'+esc(displayMetric(f.cal,0))+'</td><td>'+esc(displayMetric(f.p,1))+'</td><td>'+esc(displayMetric(f.fat,1))+'</td><td>'+esc(displayMetric(f.carb,1))+'</td><td class="table-actions">'+favoriteButton(f)+comparison.compactButton(f)+'</td></tr>';}).join("");
-  return '<table class="catalog-table"><caption>'+esc(t("catalogTableCaption"))+'</caption><thead><tr><th scope="col">'+esc(t("tableProduct"))+'</th><th scope="col">'+esc(t("tableCategory"))+'</th><th scope="col">'+esc(t("tableEnergy"))+' <small>'+esc(t("per100g"))+'</small></th><th scope="col">'+esc(t("proteinShort"))+'</th><th scope="col">'+esc(t("fatShort"))+'</th><th scope="col">'+esc(t("carbsShort"))+'</th><th scope="col"><span class="visually-hidden">'+esc(t("tableActions"))+'</span></th></tr></thead><tbody>'+rows+'</tbody></table>';
+   return '<tr data-product-key="'+esc(key)+'"><th scope="row"><button type="button" class="table-open" data-open-product><span class="table-art">'+productArt(f)+'</span><span class="table-name">'+esc(name)+'</span></button></th><td>'+esc(cat)+'</td><td>'+esc(displayMetric(f.cal,0))+'</td><td>'+esc(displayMetric(f.p,1))+'</td><td>'+esc(displayMetric(f.fat,1))+'</td><td>'+esc(displayMetric(f.carb,1))+'</td><td class="table-strip">'+(window.MeloralabRasterUI?window.MeloralabRasterUI.strip(f,window.MELORA_NUTRIENTS?.[f.id]):"")+'</td><td class="table-actions">'+favoriteButton(f)+comparison.compactButton(f)+'</td></tr>';}).join("");
+  return '<table class="catalog-table"><caption>'+esc(t("catalogTableCaption"))+'</caption><thead><tr><th scope="col">'+esc(t("tableProduct"))+'</th><th scope="col">'+esc(t("tableCategory"))+'</th><th scope="col">'+esc(t("tableEnergy"))+' <small>'+esc(t("per100g"))+'</small></th><th scope="col">'+esc(t("proteinShort"))+'</th><th scope="col">'+esc(t("fatShort"))+'</th><th scope="col">'+esc(t("carbsShort"))+'</th><th scope="col" class="table-strip">'+esc(t("tableComposition"))+'</th><th scope="col"><span class="visually-hidden">'+esc(t("tableActions"))+'</span></th></tr></thead><tbody>'+rows+'</tbody></table>'+(window.MeloralabRasterUI?window.MeloralabRasterUI.keyLine(lang):'');
  }
  function syncCatalogView(){const grid=$("#catalogViewGrid"),table=$("#catalogViewTable");if(grid)grid.setAttribute("aria-pressed",String(catalogView!=="table"));if(table)table.setAttribute("aria-pressed",String(catalogView==="table"));}
  function setCatalogView(mode){catalogView=mode==="table"?"table":"grid";try{localStorage.setItem(CATALOG_VIEW_KEY,catalogView)}catch{}syncCatalogView();render();}
@@ -208,6 +208,7 @@ function render(){
    query, category: activeCat, sortMode: catalogSortMode, language: lang, categoryLabels: searchCategoryLabels
  });
  renderCatalogControls(query, products.length);
+ renderLateBlocks();
  if (window.MeloraNutrientExplorer) {
    const nutrientNames = ((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).names || {};
    window.MeloraNutrientExplorer.refresh({ data, lang, nameOf: key => nutrientNames[key] || key });
@@ -615,6 +616,8 @@ function drawDiary() {
   $("#diaryList").innerHTML = (dayRows.length ? meals + add : `<div class="diary-empty"><p>${t("dayEmpty")}</p>${add}</div>`)
     + (undated.length ? `<section class="diary-meal"><h4>${t("undated")}</h4>${undated.map(entryMarkup).join("")}</section>` : "");
   renderDiaryWeek(entries);
+  window.MeloralabNeedsUI?.render($("#diaryNeeds"), lang);
+  window.MeloralabDiaryGap?.render($("#diaryGap"), totals, dayRows.length > 0, diaryGoal, data, lang, window.MeloralabNeedsUI?.proteinTarget());
   const recent = recentRows(entries);
   $("#diaryRecent").innerHTML = recent.length ? recent.map(entry => `<button class="recent-product" type="button"
     data-recent="${esc(entry._key)}">${esc(entry.name)} · ${diaryEntryAmount(entry)}</button>`).join("")
@@ -1162,6 +1165,33 @@ $("#diaryGoalSave").addEventListener("click", () => {
   saveDiaryGoal(goal);
 });
 $("#diaryGoalClear").addEventListener("click", () => saveDiaryGoal(null));
+function renderLateBlocks() {
+  window.MeloralabEnergyUI?.renderBuilder(document.getElementById('energyBuilder'), lang);
+  window.MeloralabMethodology?.render(document.getElementById('methodologyCard'), lang, data.length, window.MELORA_NUTRIENTS, ((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).names);
+}
+// Modules the first screen does not need load after it, so they do not compete with it for bandwidth. Order matters: logic before ui.
+(function loadLateModules() {
+  const styles = ['swap.css?v=3', 'command-palette.css?v=2'];
+  const scripts = ['energy-logic.js?v=1', 'energy-ui.js?v=1', 'methodology-ui.js?v=1', 'needs-logic.js?v=1', 'needs-ui.js?v=2', 'diary-gap-logic.js?v=1', 'diary-gap-ui.js?v=1', 'swap-logic.js?v=1', 'swap-ui.js?v=1', 'command-palette.js?v=2'];
+  let pending = scripts.length;
+  const finish = () => {
+    if (--pending) return;
+    window.MeloralabNeedsUI?.init($("#diaryNeeds"), { onApply: saveDiaryGoal, refresh: drawDiary, lang: () => lang });
+    renderLateBlocks();
+    drawDiary();
+    window.MeloralabLateReady = true;
+    window.dispatchEvent(new Event('melora:late-ready'));
+  };
+  const start = () => {
+    styles.forEach(href => document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href })));
+    scripts.forEach(src => {
+      const node = Object.assign(document.createElement('script'), { src, async: false });
+      node.onload = node.onerror = finish;
+      document.head.appendChild(node);
+    });
+  };
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
+})();
 weekContainer.closest("details").addEventListener("toggle", () => renderDiaryWeek(readDiary()));
 weekContainer.addEventListener("click", event => {
   const button = event.target.closest("button");
@@ -1380,10 +1410,20 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   function announceRoute(hash) { window.dispatchEvent(new CustomEvent('meloralab:route', { detail: routeSection(hash) })); }
   function setRoute(hash){ if (location.hash !== hash) { try { history.pushState(null, "", hash); } catch { location.hash = hash; } } announceRoute(hash); }
   // One owner for route visibility: every screen (including Science/Lab) is exclusive.
+  let screenShown = false;
   function activateScreen(screen, hasFooter = false) {
+    const changed = screen && screen.hidden;
     for (const page of [main, overviewPage, productPage, recipesPage, diaryPage, teaPage, sciencePage]) {
       if (page) page.hidden = page !== screen;
     }
+    // Soft fade for the screen that appears (CSS runs it only without reduced motion); not on first load.
+    if (screen && changed && screenShown) {
+      screen.classList.remove('screen-enter');
+      void screen.offsetWidth;
+      screen.classList.add('screen-enter');
+      screen.onanimationend = event => { if (event.target === screen) screen.classList.remove('screen-enter'); };
+    }
+    screenShown = true;
     footer.hidden = !hasFooter;
     document.body.classList.toggle('science-mode', screen === sciencePage);
     if (screen !== sciencePage) document.title = t('homePageTitle');
@@ -1531,6 +1571,8 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       + overviewQuickCard('diary', t('diaryShort'), t('quickDiary'), '')
       + overviewQuickCard('recipes', t('quickRecipesTitle'), t('quickRecipes'), '')
       + overviewQuickCard('calculator', t('quickCalculatorTitle'), t('quickCalculator'), '');
+    const dailyNode = $('overviewDaily');
+    if (dailyNode && window.MeloralabRasterUI) dailyNode.innerHTML = window.MeloralabRasterUI.daily(data, window.MELORA_NUTRIENTS || {}, lang, Math.floor((Date.now() - new Date().getTimezoneOffset() * 60000) / 864e5));
     const recent = readRecent().slice(0, 6);
     $('overviewRecent').innerHTML = recent.length
       ? recent.map(key => { const f = findProductByKey(key); if (!f) return ''; const name = lang === 'ru' ? (f.ru || f.de) : (f.de || f.ru);
@@ -1613,6 +1655,9 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
 
   const productPage = $('productDetailPage');
   let productPageKey = '';
+  let productLateMissing = false;
+  // A product opened before the late modules arrived is drawn once more, keeping its tab, without moving focus.
+  window.addEventListener('melora:late-ready', () => { if (productLateMissing && productPageKey && productPage && !productPage.hidden) renderProductPage(productPageKey, { focusTitle: false }); });
 
   function scrollToSection(id) {
     const f = findProductByKey(productPageKey);
@@ -1636,7 +1681,10 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     const groupPanel = (group, title) => {
       const rows = nutrients?.groups?.[group];
       if (!rows || !Object.keys(rows).length) return '<div class="product-panel"><h2>' + esc(title) + '</h2><p class="product-note">' + esc(labels.missing || t('noData')) + '</p></div>';
-      return '<div class="product-panel"><h2>' + esc(title) + '</h2><p class="product-note">' + esc(t('per100g')) + '</p><dl class="nutrient-list">' + Object.entries(rows).map(([key, item]) => '<dt>' + esc(nutrientName(key)) + '</dt><dd>' + formatNutrient(item) + '</dd>').join('') + '</dl></div>';
+      const share = item => { const text = window.MeloralabRI ? window.MeloralabRI.label(window.MeloralabRI.percent(rowKey, item.value, item.unit), isRu ? 'ru-RU' : 'de-DE') : ''; return text ? ' <span class="nutrient-ri" title="' + esc(t('riTitle')) + '">' + esc(text) + '</span>' : ''; };
+      let rowKey = '', anyShare = false;
+      const list = Object.entries(rows).map(([key, item]) => { rowKey = key; const part = share(item); anyShare = anyShare || !!part; return '<dt>' + esc(nutrientName(key)) + '</dt><dd>' + formatNutrient(item) + part + '</dd>'; }).join('');
+      return '<div class="product-panel"><h2>' + esc(title) + '</h2><p class="product-note">' + esc(t('per100g')) + '</p><dl class="nutrient-list">' + list + '</dl>' + (anyShare ? '<p class="product-note nutrient-ri-note">' + esc(t('riNote')) + '</p>' : '') + '</div>';
     };
     const tabs = [
       ['overview', tabLabel('overview')],
@@ -1654,7 +1702,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       const known = typeof raw === 'number' && Number.isFinite(raw) && raw >= 0;
       return '<div class="macro-visual-row"><span>' + esc(t(key)) + '</span><strong>' + esc(displayMetric(raw, 1)) + (known ? ' g' : '') + '</strong>' + (known ? '<span class="macro-track"><span style="--amount:' + Math.min(raw,100) + '%"></span></span>' : '') + '</div>';
     }).join('') + '</div>';
-    const nutrition = '<div class="product-panel product-nutrition"><h2>' + esc(t('nutrition')) + '</h2><p>' + esc(t('per100g')) + '</p><span class="big">' + esc(displayMetric(f.cal, 0)) + ' ' + esc(t('kcalShort') || 'kcal') + '</span>' + macroVisual + '<dl class="nutrient-list"><dt>' + esc(t('proteinShort')) + '</dt><dd>' + esc(displayMetric(f.p, 1)) + ' g</dd><dt>' + esc(t('fatShort')) + '</dt><dd>' + esc(displayMetric(f.fat, 1)) + ' g</dd><dt>' + esc(t('carbsShort')) + '</dt><dd>' + esc(displayMetric(f.carb, 1)) + ' g</dd>' + extra.map(([key, item]) => '<dt>' + esc(nutrientName(key)) + '</dt><dd>' + formatNutrient(item) + '</dd>').join('') + '</dl><p class="product-note">' + esc(t('sourceNote')) + '</p></div>';
+    const nutrition = '<div class="product-panel product-nutrition"><h2>' + esc(t('nutrition')) + '</h2><p>' + esc(t('per100g')) + '</p><span class="big">' + esc(displayMetric(f.cal, 0)) + ' ' + esc(t('kcalShort') || 'kcal') + '</span>' + macroVisual + (window.MeloralabEnergyUI ? window.MeloralabEnergyUI.sources(f, lang) : '') + '<dl class="nutrient-list"><dt>' + esc(t('proteinShort')) + '</dt><dd>' + esc(displayMetric(f.p, 1)) + ' g</dd><dt>' + esc(t('fatShort')) + '</dt><dd>' + esc(displayMetric(f.fat, 1)) + ' g</dd><dt>' + esc(t('carbsShort')) + '</dt><dd>' + esc(displayMetric(f.carb, 1)) + ' g</dd>' + extra.map(([key, item]) => '<dt>' + esc(nutrientName(key)) + '</dt><dd>' + formatNutrient(item) + '</dd>').join('') + '</dl><p class="product-note">' + esc(t('sourceNote')) + '</p></div>';
     const source = nutrients?.source;
     const sourceField = key => (labels.fields && labels.fields[key]) || key;
     // ISO dates read as DD.MM.YYYY in both German and Russian.
@@ -1677,9 +1725,10 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       fattyAcids: groupPanel('fattyAcids', labels.groups.fattyAcids),
       sources: sourcePanel
     };
-    return '<div class="product-hero"><div class="product-hero-art">' + productArt(f) + '</div><div class="product-hero-copy"><div class="kicker">' + esc(category) + '</div><h1 tabindex="-1" id="productPageTitle">' + esc(name) + '</h1>' + (alt ? '<div class="product-alt" lang="' + (isRu ? 'de' : 'ru') + '">' + esc(alt) + '</div>' : '') + '<p>' + esc(desc) + '</p><div class="product-actions">' + favoriteButton(f) + comparison.cardButton(f) + '<button type="button" class="btn" data-product-portion>' + esc(t('portionCalculate')) + '</button></div></div></div>'
+    return '<div class="product-hero"><div class="product-hero-art">' + productArt(f) + '</div><div class="product-hero-copy"><div class="kicker">' + esc(category) + '</div><h1 tabindex="-1" id="productPageTitle">' + esc(name) + '</h1>' + (alt ? '<div class="product-alt" lang="' + (isRu ? 'de' : 'ru') + '">' + esc(alt) + '</div>' : '') + '<p>' + esc(desc) + '</p><div class="product-actions">' + favoriteButton(f) + comparison.cardButton(f) + '<button type="button" class="btn" data-product-portion>' + esc(t('portionCalculate')) + '</button></div></div>' + (window.MeloralabRasterUI ? window.MeloralabRasterUI.render(f, nutrients, lang) : '') + '</div>'
       + '<div class="product-tabs" role="tablist" aria-label="' + esc(t('tabsLabel') || (isRu ? 'Разделы' : 'Bereiche')) + '">' + tabs.map(([id, label], index) => '<button type="button" class="product-tab" role="tab" id="ptab-' + id + '" aria-controls="ppanel-' + id + '" aria-selected="' + (index === 0) + '" tabindex="' + (index === 0 ? 0 : -1) + '" data-tab="' + id + '">' + esc(label) + '</button>').join('') + '</div>'
-      + '<div class="product-panels">' + tabs.map(([id], index) => '<div class="product-panels-inner" role="tabpanel" id="ppanel-' + id + '" aria-labelledby="ptab-' + id + '" data-panel="' + id + '"' + (index === 0 ? '' : ' hidden') + '>' + panels[id] + '</div>').join('') + '</div>';
+      + '<div class="product-panels">' + tabs.map(([id], index) => '<div class="product-panels-inner" role="tabpanel" id="ppanel-' + id + '" aria-labelledby="ptab-' + id + '" data-panel="' + id + '"' + (index === 0 ? '' : ' hidden') + '>' + panels[id] + '</div>').join('') + '</div>'
+      + (window.MeloralabSwapUI ? window.MeloralabSwapUI.render(f, data, lang) : '');
   }
   function selectProductTab(id) {
     for (const tab of productPage.querySelectorAll('.product-tab')) {
@@ -1702,6 +1751,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     }
     const previousTab = options.tab || productPage.querySelector('.product-tab[aria-selected="true"]')?.dataset.tab || 'overview';
     productPageKey = resolved.key;
+    productLateMissing = !window.MeloralabSwapUI;
     body.innerHTML = productPageMarkup(f);
     if (previousTab !== 'overview') selectProductTab(previousTab);
     if (options.focus) productPage.querySelector(options.focus)?.focus({ preventScroll: true });
