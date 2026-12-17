@@ -44,3 +44,8 @@
   --workspace-sidebar: 232px;
   --workspace-context: 360px;
 }
+:root {
+  /* Darker text versions of the substance colours: 5.5:1+ on the light chip background. */
+  --sub-fat-ink: #7a5c2b;
+  --sub-carb-ink: #3f666d;
+}

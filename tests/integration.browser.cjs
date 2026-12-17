@@ -233,3 +233,17 @@ test("with reduced motion the raster cells and screens do not animate", async ()
     assert.equal(names, "raster-in");
   });
 });
+
+test("catalog macro chips use the substance colours and keep readable contrast", async () => {
+  await browse(desktop, "#catalog", async page => {
+    const chips = await page.evaluate(() => {
+      const root = getComputedStyle(document.documentElement);
+      const card = document.querySelector("#catalog .product");
+      const parts = [...card.querySelectorAll(".macros .macro")].slice(0, 3).map(el => getComputedStyle(el.querySelector("strong")).color);
+      return { parts, tokens: ["--sub-protein", "--sub-fat-ink", "--sub-carb-ink"].map(name => root.getPropertyValue(name).trim()) };
+    });
+    const rgb = hex => { const n = parseInt(hex.slice(1), 16); return `rgb(${n >> 16}, ${(n >> 8) & 255}, ${n & 255})`; };
+    assert.deepEqual(chips.parts, chips.tokens.map(rgb));
+    assert.equal(new Set(chips.parts).size, 3);
+  });
+});

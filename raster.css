@@ -77,3 +77,18 @@ body .product-hero:has(.raster-card) { grid-template-columns: 320px minmax(0, 1f
 .overview-daily .raster-legend, .overview-daily .raster-note { max-width: none; }
 @media (max-width: 700px) { .overview-daily { grid-template-columns: 1fr; padding: var(--space-4); gap: var(--space-4); } }
 @media (max-width: 380px) { .overview-daily .raster-card { grid-template-columns: 100px minmax(0, 1fr); column-gap: var(--space-2); } }
+
+/* Macro chips on product cards use the same substance colours as the raster: bar = true colour, number = darker ink version. */
+body .product .macros .macro:nth-child(1) { box-shadow: inset 0 3px 0 var(--sub-protein); }
+body .product .macros .macro:nth-child(2) { box-shadow: inset 0 3px 0 var(--sub-fat); }
+body .product .macros .macro:nth-child(3) { box-shadow: inset 0 3px 0 var(--sub-carb); }
+body .product .macros .macro:nth-child(1) strong,
+body #catalog .product .macro:nth-child(1) strong { color: var(--sub-protein); }
+body .product .macros .macro:nth-child(2) strong,
+body #catalog .product .macro:nth-child(2) strong { color: var(--sub-fat-ink); }
+body .product .macros .macro:nth-child(3) strong,
+body #catalog .product .macro:nth-child(3) strong { color: var(--sub-carb-ink); }
+@media (forced-colors: active) {
+  body .product .macros .macro:nth-child(-n+3) { box-shadow: inset 0 3px 0 CanvasText; }
+  body .product .macro strong { color: CanvasText; }
+}
