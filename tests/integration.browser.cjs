@@ -339,3 +339,17 @@ test("energy builder keeps the parts inside 100 g and reports kcal and kJ", asyn
     assert.match(await page.locator("[data-eb-kj]").innerText(), /kJ/);
   });
 });
+
+test("About section lists the data sources with real counts and the EU reference intakes", async () => {
+  await browse(desktop, "#about", async page => {
+    const card = page.locator("#methodologyCard");
+    await card.scrollIntoViewIfNeeded();
+    const text = await card.innerText();
+    assert.match(text, /Alle 304 Lebensmittel/);
+    assert.match(text, /103 davon haben ein erweitertes Profil.*59 aus USDA FoodData Central.*44 aus dem Bundeslebensmittelschlüssel/);
+    assert.equal(await card.locator('a[href^="https://doi.org/"]').count(), 1);
+    await card.locator("summary").click();
+    assert.ok(await card.locator("dl dt").count() >= 20);
+    assert.match(await card.locator("dl").innerText(), /Calcium\s*800 mg/);
+  });
+});

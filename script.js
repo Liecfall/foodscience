@@ -209,6 +209,7 @@ function render(){
  });
  renderCatalogControls(query, products.length);
  window.MeloralabEnergyUI?.renderBuilder(document.getElementById('energyBuilder'), lang);
+ window.MeloralabMethodology?.render(document.getElementById('methodologyCard'), lang, data.length, window.MELORA_NUTRIENTS, ((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).names);
  if (window.MeloraNutrientExplorer) {
    const nutrientNames = ((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).names || {};
    window.MeloraNutrientExplorer.refresh({ data, lang, nameOf: key => nutrientNames[key] || key });
