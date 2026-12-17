@@ -13,8 +13,9 @@ const down = read("supabase/rollback/20261217_advisor_hardening_rollback.sql");
 test("advisor migration only narrows access and drops nothing", () => {
   assert.match(up, /revoke execute on function public\.rls_auto_enable\(\) from public, anon, authenticated;/);
   assert.match(up, /alter function public\.foodlab_set_updated_at\(\) set search_path = '';/);
-  assert.doesNotMatch(up.replace(/^--.*$/gm, ""), /\b(drop|delete|truncate|disable row level security)\b/i);
-  assert.doesNotMatch(up.replace(/^--.*$/gm, ""), /service_role/);
+  assert.match(up, /to_regprocedure\('public\.rls_auto_enable\(\)'\) is not null/);
+  assert.doesNotMatch(up.replace(/^\s*--.*$/gm, ""), /\b(drop|delete|truncate|disable row level security)\b/i);
+  assert.doesNotMatch(up.replace(/^\s*--.*$/gm, ""), /service_role/);
 });
 
 test("advisor rollback restores exactly what the migration changed", () => {
