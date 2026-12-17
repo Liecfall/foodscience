@@ -120,3 +120,23 @@ body .composition-strip > i[data-part="water"] { background: var(--sub-water); }
 body .composition-strip > i[data-part="rest"] { background: var(--sub-rest); }
 @media (max-width: 1179px) { body .catalog-table .table-strip { display: none; } }
 @media (forced-colors: active) { body .composition-strip > i { background: CanvasText; } }
+
+/* Energy sources on the product page and the energy builder in the catalog. */
+body .energy-sources { display: grid; gap: var(--space-2); margin-top: var(--space-4); }
+body .energy-sources h3 { margin: 0; font-size: .95rem; }
+body .energy-sources ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
+body .energy-sources li { display: flex; align-items: center; gap: 8px; font-size: .85rem; }
+body .energy-sources li > span { margin-inline-start: auto; font-variant-numeric: tabular-nums; font-weight: 600; }
+body .energy-note { margin: 0; color: var(--muted); font-size: .8rem; }
+body .energy-builder-body { display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4); }
+body .energy-builder-body p { margin: 0; }
+body .energy-sliders { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: var(--space-3) var(--space-5); }
+body .energy-slider { display: grid; gap: 6px; }
+body .energy-slider label { display: flex; align-items: center; gap: 8px; font-size: .85rem; }
+body .energy-slider label b { margin-inline-start: auto; font-variant-numeric: tabular-nums; font-weight: 600; }
+body .energy-slider input[type="range"] { width: 100%; min-height: 32px; accent-color: var(--green); }
+body .energy-result { display: grid; gap: var(--space-2); }
+body .energy-label { color: var(--muted); font-size: .8rem; }
+body .energy-big { font-size: 2rem; font-weight: 750; font-variant-numeric: tabular-nums; line-height: 1.1; }
+body .energy-big small { font-size: .9rem; font-weight: 500; color: var(--muted); }
+body .energy-result .composition-strip { height: 14px; }

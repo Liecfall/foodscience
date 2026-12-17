@@ -208,6 +208,7 @@ function render(){
    query, category: activeCat, sortMode: catalogSortMode, language: lang, categoryLabels: searchCategoryLabels
  });
  renderCatalogControls(query, products.length);
+ window.MeloralabEnergyUI?.renderBuilder(document.getElementById('energyBuilder'), lang);
  if (window.MeloraNutrientExplorer) {
    const nutrientNames = ((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).names || {};
    window.MeloraNutrientExplorer.refresh({ data, lang, nameOf: key => nutrientNames[key] || key });
@@ -1672,7 +1673,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       const known = typeof raw === 'number' && Number.isFinite(raw) && raw >= 0;
       return '<div class="macro-visual-row"><span>' + esc(t(key)) + '</span><strong>' + esc(displayMetric(raw, 1)) + (known ? ' g' : '') + '</strong>' + (known ? '<span class="macro-track"><span style="--amount:' + Math.min(raw,100) + '%"></span></span>' : '') + '</div>';
     }).join('') + '</div>';
-    const nutrition = '<div class="product-panel product-nutrition"><h2>' + esc(t('nutrition')) + '</h2><p>' + esc(t('per100g')) + '</p><span class="big">' + esc(displayMetric(f.cal, 0)) + ' ' + esc(t('kcalShort') || 'kcal') + '</span>' + macroVisual + '<dl class="nutrient-list"><dt>' + esc(t('proteinShort')) + '</dt><dd>' + esc(displayMetric(f.p, 1)) + ' g</dd><dt>' + esc(t('fatShort')) + '</dt><dd>' + esc(displayMetric(f.fat, 1)) + ' g</dd><dt>' + esc(t('carbsShort')) + '</dt><dd>' + esc(displayMetric(f.carb, 1)) + ' g</dd>' + extra.map(([key, item]) => '<dt>' + esc(nutrientName(key)) + '</dt><dd>' + formatNutrient(item) + '</dd>').join('') + '</dl><p class="product-note">' + esc(t('sourceNote')) + '</p></div>';
+    const nutrition = '<div class="product-panel product-nutrition"><h2>' + esc(t('nutrition')) + '</h2><p>' + esc(t('per100g')) + '</p><span class="big">' + esc(displayMetric(f.cal, 0)) + ' ' + esc(t('kcalShort') || 'kcal') + '</span>' + macroVisual + (window.MeloralabEnergyUI ? window.MeloralabEnergyUI.sources(f, lang) : '') + '<dl class="nutrient-list"><dt>' + esc(t('proteinShort')) + '</dt><dd>' + esc(displayMetric(f.p, 1)) + ' g</dd><dt>' + esc(t('fatShort')) + '</dt><dd>' + esc(displayMetric(f.fat, 1)) + ' g</dd><dt>' + esc(t('carbsShort')) + '</dt><dd>' + esc(displayMetric(f.carb, 1)) + ' g</dd>' + extra.map(([key, item]) => '<dt>' + esc(nutrientName(key)) + '</dt><dd>' + formatNutrient(item) + '</dd>').join('') + '</dl><p class="product-note">' + esc(t('sourceNote')) + '</p></div>';
     const source = nutrients?.source;
     const sourceField = key => (labels.fields && labels.fields[key]) || key;
     // ISO dates read as DD.MM.YYYY in both German and Russian.

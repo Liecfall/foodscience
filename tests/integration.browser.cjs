@@ -310,3 +310,32 @@ async function openTableView(page) {
   if (!await page.locator("#catalogOptions").evaluate(node => node.open)) await page.locator("#catalogOptions summary").click();
   await page.locator("#catalogViewTable").click();
 }
+
+test("product page explains where the energy comes from and says when fibre explains the gap", async () => {
+  await browse(desktop, "#product/chicken", async page => {
+    await page.locator('.product-tab[data-tab="nutrition"]').click();
+    const card = page.locator(".energy-sources");
+    assert.equal(await card.count(), 1);
+    assert.match(await card.innerText(), /Berechnet ca\. 103 kcal, im Katalog 110 kcal/);
+    assert.equal(await card.locator("li").count(), 2);
+  });
+  await browse(desktop, "#product/usda-169593", async page => {
+    await page.locator('.product-tab[data-tab="nutrition"]').click();
+    assert.match(await page.locator(".energy-sources").innerText(), /Ballaststoffe/);
+  });
+});
+
+test("energy builder keeps the parts inside 100 g and reports kcal and kJ", async () => {
+  await browse(desktop, "#catalog", async page => {
+    await page.locator("#energyBuilder summary").click();
+    assert.equal(await page.locator("[data-eb-kcal]").innerText(), "216");
+    await page.locator("#eb-carb").fill("100");
+    assert.equal(await page.locator("#eb-carb").inputValue(), "77");
+    assert.match(await page.locator("[data-eb-water]").innerText(), /Die 100 g sind voll/);
+    await page.locator("#eb-fat").fill("0");
+    await page.locator("#eb-protein").fill("0");
+    await page.locator("#eb-fiber").fill("0");
+    assert.equal(await page.locator("[data-eb-kcal]").innerText(), "308");
+    assert.match(await page.locator("[data-eb-kj]").innerText(), /kJ/);
+  });
+});
