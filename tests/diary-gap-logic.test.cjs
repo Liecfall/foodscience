@@ -43,3 +43,17 @@ test("portion shrinks to the remaining energy and tiny portions are dropped", ()
   assert.equal(cheese.protein, 14);
   assert.ok(!suggest(foods, { left: 20, kcalLeft: 100 }, 10).some(item => item.food.id === "cheese"));
 });
+
+test("a personal protein target replaces the EU reference", () => {
+  const totals = { kcal: { value: 1200, partial: false }, p: { value: 40, partial: false } };
+  const reference = gap(totals, 2000);
+  assert.equal(reference.target, 50);
+  assert.equal(reference.personal, false);
+  assert.equal(reference.left, 10);
+  const own = gap(totals, 2000, 72);
+  assert.equal(own.target, 72);
+  assert.equal(own.personal, true);
+  assert.equal(own.left, 32);
+  assert.equal(gap(totals, 2000, 0).target, 50);
+  assert.equal(gap(totals, 2000, NaN).personal, false);
+});

@@ -276,6 +276,36 @@ test("catalog table view shows a composition strip per row on desktop and hides 
   });
 });
 
+test("diary calculator rejects bad input, applies the calorie goal and a personal protein target, and can be reset", async () => {
+  await browse(desktop, "#home", async page => {
+    await seedDiary(page, [{ id: "e1", name: "Brot", grams: 200, kcal: 500, p: 18, fat: 4, carb: 90, day: today(), meal: "lunch" }], null);
+    await page.locator('#workspaceSidebar [data-workspace="diary"]').click();
+    await page.locator("#diaryNeeds summary").click();
+    await page.locator("#diaryNeeds button[type=submit]").click();
+    assert.match(await page.locator(".needs-error").innerText(), /Bitte prüfe/);
+    assert.equal(await page.locator("#needsSex").getAttribute("aria-invalid"), "true");
+    await page.locator("#needsSex").selectOption("f");
+    await page.locator("#needsAge").fill("30");
+    await page.locator("#needsHeight").fill("165");
+    await page.locator("#needsWeight").fill("60");
+    await page.locator("#diaryNeeds button[type=submit]").click();
+    assert.match(await page.locator(".needs-result").innerText(), /Zielwert: 2110 kcal/);
+    await page.locator("[data-needs-apply]").click();
+    assert.equal(await page.locator("#diaryGoal").inputValue(), "2110");
+    await page.locator("#diaryGap summary").click();
+    assert.match(await page.locator("#diaryGap").innerText(), /18 g von 72 g/);
+    assert.match(await page.locator("#diaryGap").innerText(), /aus deiner Berechnung/);
+    await page.reload({ waitUntil: "load" });
+    await page.locator('#workspaceSidebar [data-workspace="diary"]').click();
+    await page.locator("#diaryNeeds summary").click();
+    assert.equal(await page.locator("#needsAge").inputValue(), "30");
+    await page.locator("[data-needs-reset]").click();
+    assert.equal(await page.locator("#needsAge").inputValue(), "");
+    await page.locator("#diaryGap summary").click();
+    assert.match(await page.locator("#diaryGap").innerText(), /18 g von 50 g/);
+  });
+});
+
 async function openTableView(page) {
   if (!await page.locator("#catalogOptions").evaluate(node => node.open)) await page.locator("#catalogOptions summary").click();
   await page.locator("#catalogViewTable").click();

@@ -615,7 +615,8 @@ function drawDiary() {
   $("#diaryList").innerHTML = (dayRows.length ? meals + add : `<div class="diary-empty"><p>${t("dayEmpty")}</p>${add}</div>`)
     + (undated.length ? `<section class="diary-meal"><h4>${t("undated")}</h4>${undated.map(entryMarkup).join("")}</section>` : "");
   renderDiaryWeek(entries);
-  window.MeloralabDiaryGap?.render($("#diaryGap"), totals, dayRows.length > 0, diaryGoal, data, lang);
+  window.MeloralabNeedsUI?.render($("#diaryNeeds"), lang);
+  window.MeloralabDiaryGap?.render($("#diaryGap"), totals, dayRows.length > 0, diaryGoal, data, lang, window.MeloralabNeedsUI?.proteinTarget());
   const recent = recentRows(entries);
   $("#diaryRecent").innerHTML = recent.length ? recent.map(entry => `<button class="recent-product" type="button"
     data-recent="${esc(entry._key)}">${esc(entry.name)} · ${diaryEntryAmount(entry)}</button>`).join("")
@@ -1163,6 +1164,7 @@ $("#diaryGoalSave").addEventListener("click", () => {
   saveDiaryGoal(goal);
 });
 $("#diaryGoalClear").addEventListener("click", () => saveDiaryGoal(null));
+window.MeloralabNeedsUI?.init($("#diaryNeeds"), { onApply: saveDiaryGoal, refresh: drawDiary, lang: () => lang });
 weekContainer.closest("details").addEventListener("toggle", () => renderDiaryWeek(readDiary()));
 weekContainer.addEventListener("click", event => {
   const button = event.target.closest("button");

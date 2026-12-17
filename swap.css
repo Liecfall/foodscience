@@ -31,3 +31,20 @@ body .swap-section h2 { margin: 0; font-size: 1.1rem; }
 .diary-gap-list a:hover { border-color: var(--green); background: var(--bg); }
 .diary-gap-list a:focus-visible { outline: 2px solid var(--green2); outline-offset: 2px; }
 .diary-gap-list small, .diary-gap-note { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }
+
+/* Diary: goal from body data (Mifflin-St Jeor). */
+.diary-needs-body { display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4); }
+.diary-needs-body p { margin: 0; }
+.needs-form { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: var(--space-3); align-items: end; }
+.needs-field { display: grid; gap: 4px; min-width: 0; }
+.needs-field label { font-size: .8rem; font-weight: 650; color: var(--muted); }
+.needs-field :is(input, select) { min-height: 44px; width: 100%; max-width: 100%; padding: 8px 10px; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--paper); color: var(--ink); font: inherit; }
+.needs-field :is(input, select)[aria-invalid="true"] { border-color: #a3392b; }
+.needs-field :is(input, select):focus-visible { outline: 2px solid var(--green2); outline-offset: 2px; }
+.needs-actions { grid-column: 1 / -1; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.needs-actions button, .needs-apply { min-height: 44px; padding: 8px 16px; border: 1px solid var(--line); border-radius: var(--control-radius); background: var(--paper); color: var(--ink); font: inherit; font-weight: 650; cursor: pointer; }
+.needs-actions button[type="submit"], .needs-apply { background: var(--green); border-color: var(--green); color: #fff; }
+.needs-apply { justify-self: start; }
+.needs-error { color: #a3392b; font-weight: 650; }
+.needs-note { color: var(--muted); font-size: .8rem; }
+.needs-result { display: grid; gap: var(--space-2); }

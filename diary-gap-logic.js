@@ -10,14 +10,19 @@
   const MIN_PORTION = 30, MAX_PORTION = 100;
 
   // totals: {kcal:{value,partial}, p:{value,partial}} as weekLogic.totals returns. null when unknown.
-  function gap(totals, goal) {
+  // target: the person's own protein target in g (from the diary calculator) or nothing for the EU reference.
+  function gap(totals, goal, target) {
     const eaten = totals?.p;
     if (!eaten || eaten.partial || !Number.isFinite(eaten.value)) return null;
     const kcal = totals.kcal;
     const kcalKnown = goal && kcal && !kcal.partial && Number.isFinite(kcal.value);
+    const personal = Number.isFinite(target) && target > 0;
+    const aim = personal ? target : PROTEIN_REFERENCE;
     return {
       eaten: eaten.value,
-      left: Math.max(0, PROTEIN_REFERENCE - eaten.value),
+      target: aim,
+      personal,
+      left: Math.max(0, aim - eaten.value),
       kcalLeft: kcalKnown ? Math.max(0, goal - kcal.value) : null
     };
   }
