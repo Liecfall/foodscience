@@ -83,7 +83,21 @@ async function capture(browser, language, record) {
     const card = (id) => get(`#products .product[data-id="${id}"]`);
     await fs.mkdir(out, { recursive: true });
 
-    async function frame(name, focus) {
+    const rects = {};
+    async function union(locators) {
+      const boxes = [];
+      for (const locator of locators) {
+        const box = await locator.boundingBox();
+        if (box) boxes.push(box);
+      }
+      assert.ok(boxes.length, "empty region");
+      const x1 = Math.max(0, Math.min(...boxes.map((b) => b.x)));
+      const y1 = Math.max(0, Math.min(...boxes.map((b) => b.y)));
+      const x2 = Math.min(viewport.width, Math.max(...boxes.map((b) => b.x + b.width)));
+      const y2 = Math.min(viewport.height, Math.max(...boxes.map((b) => b.y + b.height)));
+      return [Math.round(x1), Math.round(y1), Math.round(x2 - x1), Math.round(y2 - y1)];
+    }
+    async function frame(name, focus, region = [focus]) {
       await focus.waitFor();
       await page.evaluate(async () => {
         await document.fonts.ready;
@@ -101,6 +115,7 @@ async function capture(browser, language, record) {
         `${language}/${name}: focus point outside viewport (${x}, ${y})`,
       );
       points[name] = [x, y];
+      rects[name] = await union(region);
       await page.screenshot({
         path: path.join(out, `${name}.png`),
         animations: "disabled",
@@ -123,31 +138,32 @@ async function capture(browser, language, record) {
     assert.equal(await get("html").getAttribute("lang"), language);
     await page.mouse.click(viewport.width - 6, 8);
     const overviewSearch = get("#overviewSearch");
-    await frame("home", overviewSearch);
+    await frame("home", overviewSearch, [get(".overview-welcome")]);
     await overviewSearch.click();
     await overviewSearch.pressSequentially(labels.apple.slice(0, 2), {
       delay: 75,
     });
-    await frame("partial", overviewSearch);
+    await frame("partial", overviewSearch, [get(".overview-welcome")]);
     await overviewSearch.pressSequentially(labels.apple.slice(2), {
       delay: 75,
     });
-    await frame("typing", get("#overviewSearchForm button"));
+    await frame("typing", get("#overviewSearchForm button"), [get(".overview-welcome")]);
     await get("#overviewSearchForm button").click();
     await card("apple").waitFor();
-    await frame("search", card("apple"));
+    await frame("search", card("apple"), [card("apple"), get("#products .product").nth(2)]);
 
     await card("apple").click();
     await get("[data-modal-details]").click();
     assert.equal(await get("#productPageTitle").innerText(), labels.apple);
     await page.mouse.click(viewport.width - 6, 8);
     const compareApple = get('.product-actions [data-compare-id="apple"]');
-    await frame("product", compareApple);
+    await frame("product", compareApple, [get("#productPageTitle"), get(".product-actions")]);
     await get("#ptab-nutrition").click();
     const nutrition = get("#ppanel-nutrition");
     await nutrition.waitFor();
     assert.match(await nutrition.innerText(), /52\s*(?:ккал|kcal)/i);
-    await frame("nutrients", nutrition.locator("h2"));
+    await center(nutrition.locator("h2"));
+    await frame("nutrients", nutrition.locator("h2"), [nutrition]);
     await compareApple.click();
     assert.equal(await compareApple.getAttribute("aria-pressed"), "true");
     await get("#productBack").click();
@@ -160,7 +176,7 @@ async function capture(browser, language, record) {
     assert.match(await comparison.innerText(), new RegExp(labels.apple));
     assert.match(await comparison.innerText(), new RegExp(labels.pear));
     const portion = comparison.locator('[data-portion="apple"]');
-    await frame("compare", portion);
+    await frame("compare", portion, [comparison]);
     await portion.click();
 
     const portion100 = get('#calculatorPresets [data-grams="100"]');
@@ -171,13 +187,13 @@ async function capture(browser, language, record) {
     await get("#nutritionDrawer").evaluate((node) =>
       node.scrollTo({ top: 0, behavior: "instant" }),
     );
-    await frame("portion", portion200);
+    await frame("portion", portion200, [get("#calculatorPresets"), get("#drawerResult")]);
     await portion200.click();
     assert.equal(await get("#drawerGrams").inputValue(), "200");
     assert.match(await get("#drawerResult").innerText(), /104/);
     await get("#calculatorMeal").selectOption("snack");
     await center(get("#drawerResult"));
-    await frame("calc", get("#drawerResult"));
+    await frame("calc", get("#drawerResult"), [get("#calculatorPresets"), get("#drawerResult")]);
     await get("#addDiary").click();
     assert.match(await get("#calculatorConfirmation").innerText(), /200/);
     await get("#calculatorOpenDiary").click();
@@ -186,7 +202,7 @@ async function capture(browser, language, record) {
     assert.match(await diaryEntry.innerText(), new RegExp(labels.apple));
     assert.match(await diaryEntry.innerText(), /200/);
     await center(diaryEntry);
-    await frame("diary", diaryEntry);
+    await frame("diary", diaryEntry, [diaryEntry]);
 
     await workspace("recipes").click();
     await get("#dishCreateInDiary").click();
@@ -210,25 +226,26 @@ async function capture(browser, language, record) {
     await get("#dishPortionCount").fill("2");
     const pearGrams = ingredient(1).locator('[data-dish-field="grams"]');
     await center(pearGrams);
-    await frame("ingredients", pearGrams);
+    await frame("ingredients", pearGrams, [get("#dishIngredients")]);
     await get('#dishForm button[data-dish-t="save"]').click();
     const savedDish = get("#dishList .dish-name");
     assert.equal(await savedDish.innerText(), labels.salad);
-    await frame("recipe", savedDish);
+    await frame("recipe", savedDish, [get("#dishList")]);
 
     await workspace("science").click();
     const allergens = get('.science-destinations a[href="#science/allergens"]');
-    await frame("science", allergens);
+    await frame("science", allergens, [get(".science-hero"), get(".science-destinations")]);
     await allergens.click();
     const allergenCard = get(".allergen-card").first();
-    await frame("allergens", allergenCard.getByRole("link"));
+    await frame("allergens", allergenCard.getByRole("link"), [allergenCard, get(".allergen-card").nth(2)]);
     await workspace("science").click();
     await get('.science-quick a[href="#science/additives/E330" i]')
       .first()
       .click();
     const scienceTitle = get("#scienceTitle");
+    await page.locator("#scienceTitle", { hasText: labels.acid }).waitFor();
     assert.equal(await scienceTitle.innerText(), labels.acid);
-    await frame("additives", scienceTitle);
+    await frame("additives", scienceTitle, [get(".science-detail")]);
 
     await workspace("lab").click();
     await get('a[href="#lab/mass-fraction"]').first().click();
@@ -237,11 +254,15 @@ async function capture(browser, language, record) {
     await calculate.click();
     const labResult = get("#labResult.lab-success");
     assert.match(await labResult.innerText(), /\b2(?:[.,]0+)?\s*%/);
-    await frame("lab", labResult);
+    await frame("lab", labResult, [get("#labForm"), labResult]);
     assert.deepEqual(errors, []);
     await fs.writeFile(
       path.join(out, "points.json"),
       JSON.stringify(points, null, 2) + "\n",
+    );
+    await fs.writeFile(
+      path.join(out, "rects.json"),
+      JSON.stringify(rects, null, 2) + "\n",
     );
 
     if (record) {
