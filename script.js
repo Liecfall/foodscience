@@ -208,8 +208,7 @@ function render(){
    query, category: activeCat, sortMode: catalogSortMode, language: lang, categoryLabels: searchCategoryLabels
  });
  renderCatalogControls(query, products.length);
- window.MeloralabEnergyUI?.renderBuilder(document.getElementById('energyBuilder'), lang);
- window.MeloralabMethodology?.render(document.getElementById('methodologyCard'), lang, data.length, window.MELORA_NUTRIENTS, ((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).names);
+ renderLateBlocks();
  if (window.MeloraNutrientExplorer) {
    const nutrientNames = ((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).names || {};
    window.MeloraNutrientExplorer.refresh({ data, lang, nameOf: key => nutrientNames[key] || key });
@@ -1166,7 +1165,33 @@ $("#diaryGoalSave").addEventListener("click", () => {
   saveDiaryGoal(goal);
 });
 $("#diaryGoalClear").addEventListener("click", () => saveDiaryGoal(null));
-window.MeloralabNeedsUI?.init($("#diaryNeeds"), { onApply: saveDiaryGoal, refresh: drawDiary, lang: () => lang });
+function renderLateBlocks() {
+  window.MeloralabEnergyUI?.renderBuilder(document.getElementById('energyBuilder'), lang);
+  window.MeloralabMethodology?.render(document.getElementById('methodologyCard'), lang, data.length, window.MELORA_NUTRIENTS, ((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).names);
+}
+// Modules the first screen does not need load after it, so they do not compete with it for bandwidth. Order matters: logic before ui.
+(function loadLateModules() {
+  const styles = ['swap.css?v=3', 'command-palette.css?v=2'];
+  const scripts = ['energy-logic.js?v=1', 'energy-ui.js?v=1', 'methodology-ui.js?v=1', 'needs-logic.js?v=1', 'needs-ui.js?v=2', 'diary-gap-logic.js?v=1', 'diary-gap-ui.js?v=1', 'swap-logic.js?v=1', 'swap-ui.js?v=1', 'command-palette.js?v=2'];
+  let pending = scripts.length;
+  const finish = () => {
+    if (--pending) return;
+    window.MeloralabNeedsUI?.init($("#diaryNeeds"), { onApply: saveDiaryGoal, refresh: drawDiary, lang: () => lang });
+    renderLateBlocks();
+    drawDiary();
+    window.MeloralabLateReady = true;
+    window.dispatchEvent(new Event('melora:late-ready'));
+  };
+  const start = () => {
+    styles.forEach(href => document.head.appendChild(Object.assign(document.createElement('link'), { rel: 'stylesheet', href })));
+    scripts.forEach(src => {
+      const node = Object.assign(document.createElement('script'), { src, async: false });
+      node.onload = node.onerror = finish;
+      document.head.appendChild(node);
+    });
+  };
+  if (document.readyState === 'complete') start(); else window.addEventListener('load', start, { once: true });
+})();
 weekContainer.closest("details").addEventListener("toggle", () => renderDiaryWeek(readDiary()));
 weekContainer.addEventListener("click", event => {
   const button = event.target.closest("button");
@@ -1630,6 +1655,9 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
 
   const productPage = $('productDetailPage');
   let productPageKey = '';
+  let productLateMissing = false;
+  // A product opened before the late modules arrived is drawn once more, keeping its tab, without moving focus.
+  window.addEventListener('melora:late-ready', () => { if (productLateMissing && productPageKey && productPage && !productPage.hidden) renderProductPage(productPageKey, { focusTitle: false }); });
 
   function scrollToSection(id) {
     const f = findProductByKey(productPageKey);
@@ -1723,6 +1751,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     }
     const previousTab = options.tab || productPage.querySelector('.product-tab[aria-selected="true"]')?.dataset.tab || 'overview';
     productPageKey = resolved.key;
+    productLateMissing = !window.MeloralabSwapUI;
     body.innerHTML = productPageMarkup(f);
     if (previousTab !== 'overview') selectProductTab(previousTab);
     if (options.focus) productPage.querySelector(options.focus)?.focus({ preventScroll: true });

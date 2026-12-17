@@ -1,0 +1,9 @@
+{"label":"lazy-h1","page":"home","lcp_s":3.04,"cls":0.001,"tbt_ms":150,"kb":488}
+{"label":"lazy-h1","page":"catalog","lcp_s":0.91,"cls":0.027,"tbt_ms":119,"kb":502}
+{"label":"lazy-h1","page":"product","lcp_s":3.32,"cls":0.001,"tbt_ms":124,"kb":489}
+{"label":"lazy-h2-base","page":"home","lcp_s":2.69,"cls":0.018,"tbt_ms":215,"kb":452}
+{"label":"lazy-h2-base","page":"catalog","lcp_s":2.47,"cls":0,"tbt_ms":301,"kb":466}
+{"label":"lazy-h2-base","page":"product","lcp_s":2.81,"cls":0.001,"tbt_ms":156,"kb":453}
+{"label":"lazy-h2-branch","page":"home","lcp_s":2.8,"cls":0,"tbt_ms":285,"kb":488}
+{"label":"lazy-h2-branch","page":"catalog","lcp_s":2.54,"cls":0.028,"tbt_ms":324,"kb":502}
+{"label":"lazy-h2-branch","page":"product","lcp_s":3.04,"cls":0.001,"tbt_ms":217,"kb":489}
