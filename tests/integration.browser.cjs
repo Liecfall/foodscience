@@ -1,0 +1,158 @@
+"use strict";
+
+// Features taken over from the MELORA 100 g experiment: composition raster, swaps,
+// comparison raster row and quick search. Runs on the real pages, offline.
+const assert = require("node:assert/strict");
+const { test } = require("node:test");
+const fs = require("node:fs/promises");
+const path = require("node:path");
+const { chromium } = require("playwright");
+
+const root = path.resolve(__dirname, "..");
+const origin = "http://melora.test";
+
+async function browse(options, hash, callback) {
+  const browser = await chromium.launch(process.env.CHROMIUM_PATH
+    ? { executablePath: process.env.CHROMIUM_PATH } : { channel: "chrome" });
+  try {
+    const page = await browser.newPage({ locale: "de-DE", ...options });
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    page.on("console", message => { if (message.type() === "error") errors.push(message.text()); });
+    await page.route("**/*", async route => {
+      const url = new URL(route.request().url());
+      if (url.origin !== origin) return route.abort();
+      if (url.pathname === "/supabase-config.js") return route.fulfill({ contentType: "text/javascript", body: "" });
+      const file = path.resolve(root, url.pathname === "/" ? "index.html" : "." + url.pathname);
+      if (!file.startsWith(root + path.sep) || !await fs.stat(file).then(value => value.isFile(), () => false)) {
+        return route.fulfill({ status: 404 });
+      }
+      return route.fulfill({ path: file });
+    });
+    await page.goto(origin + "/" + hash, { waitUntil: "load" });
+    await page.waitForTimeout(500);
+    await callback(page);
+    assert.deepEqual(errors, []);
+  } finally {
+    await browser.close();
+  }
+}
+
+const desktop = { viewport: { width: 1366, height: 900 } };
+const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
+
+test("product page shows a 100-cell raster that matches the catalogue values", async () => {
+  await browse(desktop, "#product/chicken", async page => {
+    assert.equal(await page.locator(".raster-card .raster-cell").count(), 100);
+    const label = await page.locator(".raster-card .raster").getAttribute("role");
+    assert.equal(label, "img");
+    const description = await page.locator(".raster-card .raster").getAttribute("aria-label");
+    assert.match(description, /Eiweiß 23,1 g/);
+    assert.match(description, /Fett 1,2 g/);
+    const protein = await page.locator('.raster-card .raster-cell[data-part="protein"]').count();
+    assert.equal(protein, 23);
+  });
+});
+
+test("raster legend highlights one substance and can be switched off again", async () => {
+  await browse(desktop, "#product/chicken", async page => {
+    const key = page.locator('.raster-key[data-raster-key="fat"]');
+    await key.click();
+    assert.equal(await key.getAttribute("aria-pressed"), "true");
+    assert.equal(await page.locator(".raster-card").getAttribute("data-focus"), "fat");
+    await key.click();
+    assert.equal(await key.getAttribute("aria-pressed"), "false");
+    assert.equal(await page.locator(".raster-card").getAttribute("data-focus"), null);
+  });
+});
+
+test("raster follows the interface language", async () => {
+  await browse({ ...desktop, locale: "ru-RU" }, "#product/chicken", async page => {
+    await page.waitForSelector(".raster-card");
+    const title = await page.locator(".raster-title").innerText();
+    assert.ok(title === "100 г наглядно" || title === "100 g auf einen Blick", title);
+  });
+});
+
+test("swap suggestions: similar foods first, goals switch the list", async () => {
+  await browse(desktop, "#product/chicken", async page => {
+    assert.ok(await page.locator(".swap-item").count() >= 3);
+    assert.ok(!(await page.locator(".swap-item", { hasText: /Hähnchenbrust/ }).count()));
+    await page.locator('[data-swap-goal="lessEnergy"]').click();
+    assert.equal(await page.locator('[data-swap-goal="lessEnergy"]').getAttribute("aria-pressed"), "true");
+    for (const delta of await page.locator(".swap-delta").allInnerTexts()) assert.match(delta, /^−/);
+    const link = page.locator(".swap-item").first();
+    const href = await link.getAttribute("href");
+    await link.click();
+    await page.waitForTimeout(400);
+    assert.ok(page.url().includes(decodeURIComponent(href).slice(1).split("/")[0]));
+    assert.notEqual(await page.locator("#productPageTitle").innerText(), "Hähnchenbrust");
+  });
+});
+
+test("no horizontal overflow on the product page at phone widths", async () => {
+  for (const width of [320, 390, 430, 768]) {
+    await browse({ viewport: { width, height: 844 }, hasTouch: true, isMobile: width < 768 }, "#product/chicken", async page => {
+      const extra = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
+      assert.ok(extra <= 0, "overflow " + extra + " at " + width);
+      const small = await page.evaluate(() => [...document.querySelectorAll(".raster-key, .swap-goal")]
+        .filter(el => el.getClientRects().length).map(el => el.getBoundingClientRect()).filter(box => box.height < 32 - 0.5).length);
+      assert.equal(small, 0);
+    });
+  }
+});
+
+test("comparison shows a raster row and a colour key", async () => {
+  await browse(desktop, "#catalog", async page => {
+    const toggles = page.locator("[data-compare-id]");
+    await toggles.nth(0).click();
+    await toggles.nth(1).click();
+    await page.locator("[data-compare-open]").click();
+    assert.equal(await page.locator("#compareDialog .compare-raster-row .raster-mini").count(), 2);
+    assert.equal(await page.locator("#compareDialog .raster-key-line li").count(), 5);
+  });
+});
+
+test("quick search opens with the slash key, finds foods and jumps to the product", async () => {
+  await browse(desktop, "#catalog", async page => {
+    await page.locator("body").press("/");
+    assert.equal(await page.locator("#commandPalette").evaluate(el => el.open), true);
+    await page.locator("#commandPalette input").fill("haehnchen");
+    assert.ok(await page.locator("#commandPalette [role=option]").count() >= 1);
+    await page.keyboard.press("Enter");
+    await page.waitForTimeout(500);
+    assert.match(decodeURIComponent(page.url()), /#product\/catalog:chicken/);
+    assert.equal(await page.locator("#commandPalette").evaluate(el => el.open), false);
+  });
+});
+
+test("quick search: Ctrl+K opens it away from the overview, Escape closes and restores focus", async () => {
+  await browse(desktop, "#catalog", async page => {
+    await page.locator("#search").focus();
+    await page.keyboard.press("Control+k");
+    assert.equal(await page.locator("#commandPalette").evaluate(el => el.open), true);
+    await page.locator("#commandPalette input").fill("apf");
+    await page.keyboard.press("Escape");
+    assert.equal(await page.locator("#commandPalette").evaluate(el => el.open), false);
+    assert.equal(await page.evaluate(() => document.activeElement?.id), "search");
+  });
+});
+
+test("slash does nothing while typing in a field", async () => {
+  await browse(desktop, "#catalog", async page => {
+    await page.locator("#search").focus();
+    await page.keyboard.type("a/b");
+    assert.equal(await page.locator("#commandPalette").evaluate(el => el.open), false);
+    assert.equal(await page.locator("#search").inputValue(), "a/b");
+  });
+});
+
+test("quick search is reachable on a phone through the More menu", async () => {
+  await browse(phone, "#home", async page => {
+    await page.locator("#mobileMoreBtn").click();
+    await page.locator("#mobileMoreMenu [data-palette-open]").click();
+    assert.equal(await page.locator("#commandPalette").evaluate(el => el.open), true);
+    await page.locator("#commandPalette input").fill("apfel");
+    assert.ok(await page.locator("#commandPalette [role=option]").count() >= 1);
+  });
+});

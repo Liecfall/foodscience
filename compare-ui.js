@@ -64,6 +64,8 @@ function createComparison({products, nameOf, art, escape, language, calculate}) 
     hint.hidden = foods.length !== 3;
     hint.textContent = text("На узком экране листай таблицу вбок.", "Auf schmalen Bildschirmen lässt sich die Tabelle seitlich verschieben.");
     const headings = foods.map(food => `<th scope="col">${art(food)}${escape(nameOf(food))}</th>`);
+    const rasterUI = window.MeloralabRasterUI, lang = language() === "de" ? "de" : "ru";
+    const rasterRow = rasterUI ? `<tr class="compare-raster-row"><th scope="row">${text("Состав 100 г", "Zusammensetzung 100 g")}</th>${foods.map(food => `<td>${rasterUI.mini(food, window.MELORA_NUTRIENTS?.[food.id] || null, lang, false)}</td>`).join("")}</tr>` : "";
     const rows = buildRows(foods).map(({ field, values, largest }) => {
       const rowMax = Math.max(0, ...values.filter(Number.isFinite)) || 1;
       const cells = values.map((value, index) => {
@@ -80,8 +82,8 @@ function createComparison({products, nameOf, art, escape, language, calculate}) 
     dialog.querySelector(".compare-scroll").innerHTML = `<table class="compare-${foods.length}">
       <caption>${text("Значения на 100 г, справочные.", "Richtwerte pro 100 g.")}<small class="compare-scale-note">${text("Полосы сравнивают значения внутри каждой строки.", "Die Balken vergleichen die Werte innerhalb jeder Zeile.")}</small></caption>
       <thead><tr><th scope="col">${text("Показатель", "Nährwert")}</th>${headings.join("")}</tr></thead>
-      <tbody>${rows.join("")}<tr><th scope="row">${text("Действия", "Aktionen")}</th>${actions.join("")}</tr></tbody>
-    </table>`;
+      <tbody>${rasterRow}${rows.join("")}<tr><th scope="row">${text("Действия", "Aktionen")}</th>${actions.join("")}</tr></tbody>
+    </table>${rasterUI ? rasterUI.keyLine(lang) : ""}`;
   }
   openButton.onclick = () => {
     table();

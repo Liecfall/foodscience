@@ -68,6 +68,12 @@
     return '<div class="raster raster-mini"' + (decorative ? ' aria-hidden="true"' : ' role="img" aria-label="' + esc(summary(info)) + '"') + ">" + cellsMarkup(info.list) + "</div>";
   }
 
+  // One-line colour key for tables that show several mini fields.
+  function keyLine(lang) {
+    const text = TEXT[lang === "ru" ? "ru" : "de"];
+    return '<ul class="raster-key-line" aria-hidden="true">' + logic.PARTS.map(part => '<li><i class="raster-swatch" data-part="' + part + '"></i>' + esc(text.parts[part]) + "</li>").join("") + "</ul>";
+  }
+
   // Highlight one substance on hover, focus or tap; a tapped key stays selected.
   function focusPart(card, part) { if (part) card.dataset.focus = part; else delete card.dataset.focus; }
   function lockedPart(card) { return card.querySelector('.raster-key[aria-pressed="true"]')?.dataset.rasterKey || ""; }
@@ -96,7 +102,7 @@
     });
   }
 
-  const api = { render, mini };
+  const api = { render, mini, keyLine };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.MeloralabRasterUI = api;
 })(globalThis);
