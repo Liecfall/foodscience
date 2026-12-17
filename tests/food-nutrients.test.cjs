@@ -27,13 +27,15 @@ test("dataset has at least 100 products without duplicate ids", () => {
 });
 
 test("USDA entries keep fdcId, SR Legacy data type and CC0 license", () => {
+  const ADDITIONS = JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data/usda-additions.json"), "utf8"));
+  const added = new Set(ADDITIONS.products.map(item => "usda-" + item.fdcId));
   const usda = Object.entries(nutrients).filter(([, entry]) => entry.source.provider === "USDA FoodData Central");
   assert.ok(usda.length >= 30, "USDA entries expected, got " + usda.length);
   for (const [id, entry] of usda) {
     assert.equal(entry.source.dataType, "SR Legacy", id);
     assert.match(entry.source.license, /CC0|public domain/i, id);
     assert.ok(entry.source.fdcId > 0, id);
-    assert.equal(entry.source.retrievedAt, REPORT.retrievedAt, id);
+    assert.equal(entry.source.retrievedAt, added.has(id) ? ADDITIONS.retrievedAt : REPORT.retrievedAt, id);
   }
 });
 
