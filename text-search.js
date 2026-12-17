@@ -6,9 +6,21 @@
       .replace(/[^\p{L}\p{N}]+/gu, " ").trim();
   }
 
+  // Everyday words for products listed under another name. Keys are normalized (no umlauts),
+  // values are the stem found in the product names. shortcut: a short hand-kept list, extend as
+  // real searches show gaps.
+  const SYNONYMS = {
+    "картошка": "картофел", "картошку": "картофел", "картошки": "картофел",
+    "морковка": "морков", "морковку": "морков", "курица": "курин", "курицу": "курин",
+    "овсянка": "овсян", "грибы": "шампиньон", "mohre": "karott", "mohren": "karott", "truthahn": "pute"
+  };
+
   // Umlauts are already stripped to a/o/u, so "Haehnchen" must also try "hahnchen".
+  // One or two letters ("Ei") only count at the start of a word, or "ei" would hit "Fleisch".
   function matches(field, word) {
-    return field.includes(word) || field.includes(word.replace(/([aou])e/g, "$1"));
+    if (word.length <= 2) return (" " + field).includes(" " + word);
+    return field.includes(word) || field.includes(word.replace(/([aou])e/g, "$1"))
+      || (SYNONYMS[word] !== undefined && field.includes(SYNONYMS[word]));
   }
 
   function oneEdit(a, b) {

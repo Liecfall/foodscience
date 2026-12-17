@@ -87,3 +87,20 @@ test("normalizes bilingual words and ranks names, categories and descriptions", 
   assert.deepEqual(query("зеленый"),["tea"]);
   assert.deepEqual(query("чай сыр"),[]);
 });
+
+test("everyday words find products listed under another name, and two letters only match word starts", () => {
+  const items = [
+    {id:"potato", ru:"Картофель", de:"Kartoffel"},
+    {id:"cinnamon", ru:"Корица молотая", de:"Zimt"},
+    {id:"chicken", ru:"Куриная грудка", de:"Hähnchenbrust"},
+    {id:"carrot", ru:"Морковь", de:"Karotte"},
+    {id:"egg", ru:"Яйцо", de:"Ei"},
+    {id:"meat", ru:"Мясо", de:"Fleisch"}
+  ];
+  const query = text => ids({query:text,sortMode:"all"},items);
+  assert.deepEqual(query("картошка"),["potato"]);
+  assert.deepEqual(query("курица"),["chicken"]);
+  assert.deepEqual(query("морковка"),["carrot"]);
+  assert.deepEqual(query("Möhre"),["carrot"]);
+  assert.deepEqual(query("Ei"),["egg"]);
+});

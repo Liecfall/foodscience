@@ -185,7 +185,7 @@
         row.input.placeholder = t("catalog");
         row.selectedText.textContent = row.selected ? ingredientName(row.selected) : "";
         row.renderOptions = () => {
-          row.options = row.open ? searchProducts(products, row.input.value, getLanguage()) : [];
+          row.options = row.open ? searchProducts(products.filter(product => !window.MeloraAliases?.isAlias(product.id)), row.input.value, getLanguage()) : [];
           row.active = -1;
           options.innerHTML = row.options.map((product, index) =>
             '<li id="' + key + 'option-' + index + '" role="option" aria-selected="false" data-index="' + index + '">'
