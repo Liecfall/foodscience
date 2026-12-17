@@ -1,0 +1,5 @@
+/* A screen that appears fades in softly. Only opacity: no transform, so fixed children stay put. */
+@media (prefers-reduced-motion: no-preference) {
+  .screen-enter { animation: screen-enter .2s ease-out; }
+  @keyframes screen-enter { from { opacity: 0; } }
+}

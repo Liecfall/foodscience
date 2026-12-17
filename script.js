@@ -615,6 +615,7 @@ function drawDiary() {
   $("#diaryList").innerHTML = (dayRows.length ? meals + add : `<div class="diary-empty"><p>${t("dayEmpty")}</p>${add}</div>`)
     + (undated.length ? `<section class="diary-meal"><h4>${t("undated")}</h4>${undated.map(entryMarkup).join("")}</section>` : "");
   renderDiaryWeek(entries);
+  window.MeloralabDiaryGap?.render($("#diaryGap"), totals, dayRows.length > 0, diaryGoal, data, lang);
   const recent = recentRows(entries);
   $("#diaryRecent").innerHTML = recent.length ? recent.map(entry => `<button class="recent-product" type="button"
     data-recent="${esc(entry._key)}">${esc(entry.name)} · ${diaryEntryAmount(entry)}</button>`).join("")
@@ -1380,10 +1381,20 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   function announceRoute(hash) { window.dispatchEvent(new CustomEvent('meloralab:route', { detail: routeSection(hash) })); }
   function setRoute(hash){ if (location.hash !== hash) { try { history.pushState(null, "", hash); } catch { location.hash = hash; } } announceRoute(hash); }
   // One owner for route visibility: every screen (including Science/Lab) is exclusive.
+  let screenShown = false;
   function activateScreen(screen, hasFooter = false) {
+    const changed = screen && screen.hidden;
     for (const page of [main, overviewPage, productPage, recipesPage, diaryPage, teaPage, sciencePage]) {
       if (page) page.hidden = page !== screen;
     }
+    // Soft fade for the screen that appears (CSS runs it only without reduced motion); not on first load.
+    if (screen && changed && screenShown) {
+      screen.classList.remove('screen-enter');
+      void screen.offsetWidth;
+      screen.classList.add('screen-enter');
+      screen.onanimationend = event => { if (event.target === screen) screen.classList.remove('screen-enter'); };
+    }
+    screenShown = true;
     footer.hidden = !hasFooter;
     document.body.classList.toggle('science-mode', screen === sciencePage);
     if (screen !== sciencePage) document.title = t('homePageTitle');

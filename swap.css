@@ -22,3 +22,12 @@ body .swap-section h2 { margin: 0; font-size: 1.1rem; }
   .swap-goal { flex: none; }
 }
 @media (prefers-reduced-motion: reduce) { .swap-item { transition: none; } }
+
+/* Diary: what is missing today. */
+.diary-gap-body { display: grid; gap: var(--space-3); padding-top: var(--space-3); }
+.diary-gap-body p { margin: 0; }
+.diary-gap-list { display: grid; gap: var(--space-2); margin: 0; padding: 0; list-style: none; }
+.diary-gap-list a { display: grid; gap: 2px; min-height: 44px; padding: var(--space-2) var(--space-3); border: 1px solid var(--line); border-radius: var(--control-radius); color: var(--ink); text-decoration: none; }
+.diary-gap-list a:hover { border-color: var(--green); background: var(--bg); }
+.diary-gap-list a:focus-visible { outline: 2px solid var(--green2); outline-offset: 2px; }
+.diary-gap-list small, .diary-gap-note { color: var(--muted); font-size: .8rem; font-variant-numeric: tabular-nums; }

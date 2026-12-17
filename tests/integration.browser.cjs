@@ -156,3 +156,42 @@ test("quick search is reachable on a phone through the More menu", async () => {
     assert.ok(await page.locator("#commandPalette [role=option]").count() >= 1);
   });
 });
+
+async function seedDiary(page, entries, goal) {
+  await page.evaluate(([rows, kcalGoal]) => {
+    localStorage.setItem("foodlab-nutrition-diary-v1", JSON.stringify({ version: 2, entries: rows }));
+    if (kcalGoal) localStorage.setItem("foodlab-diary-settings-v1", JSON.stringify({ goal: kcalGoal }));
+  }, [entries, goal]);
+  await page.reload({ waitUntil: "load" });
+  await page.waitForTimeout(400);
+}
+
+const today = () => { const d = new Date(); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
+
+test("diary shows what is missing today with portions that fit the calorie goal", async () => {
+  await browse(desktop, "#home", async page => {
+    await seedDiary(page, [{ id: "e1", name: "Brot", grams: 200, kcal: 500, p: 18, fat: 4, carb: 90, day: today(), meal: "lunch" }], 2000);
+    await page.locator('#workspaceSidebar [data-workspace="diary"]').click();
+    const gap = page.locator("#diaryGap");
+    assert.equal(await gap.isVisible(), true);
+    await gap.locator("summary").click();
+    const text = await gap.innerText();
+    assert.match(text, /18 g von 50 g/);
+    assert.match(text, /Noch offen: 32 g/);
+    const items = gap.locator(".diary-gap-list a");
+    assert.ok(await items.count() >= 1);
+    for (const kcal of await items.locator("small").allInnerTexts()) {
+      assert.ok(Number(kcal.match(/(\d+) kcal/)[1]) <= 1500, kcal);
+    }
+  });
+});
+
+test("diary gap stays hidden for an empty day and when protein is incomplete", async () => {
+  await browse(desktop, "#home", async page => {
+    await page.locator('#workspaceSidebar [data-workspace="diary"]').click();
+    assert.equal(await page.locator("#diaryGap").isHidden(), true);
+    await seedDiary(page, [{ id: "e2", name: "Unbekannt", grams: 100, kcal: 200, day: today(), meal: "lunch" }], null);
+    await page.locator('#workspaceSidebar [data-workspace="diary"]').click();
+    assert.equal(await page.locator("#diaryGap").isHidden(), true);
+  });
+});
