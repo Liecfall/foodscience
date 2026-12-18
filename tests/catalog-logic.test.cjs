@@ -1,14 +1,22 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
-const { listProducts, normalizeSortMode, readSortMode, saveSortMode } = require("../catalog-logic.js");
+const { listProducts, matchesMacros, normalizeSortMode, readSortMode, saveSortMode } = require("../catalog-logic.js");
 
 const foods = [
-  { id: "yogurt", ru: "Йогурт", de: "Joghurt", cat: "dairy", cal: 65, p: 3 },
-  { id: "apricot", ru: "Абрикос", de: "Aprikose", cat: "fruit", cal: 45, p: null },
-  { id: "cheese", ru: "Сыр", de: "Käse", cat: "dairy", cal: 320, p: 20 },
-  { id: "apple", ru: "Яблоко", de: "Apfel", cat: "fruit", cal: null, p: 0 },
-  { id: "milk", ru: "Молоко", de: "Milch", cat: "dairy", cal: 65, p: 3 }
+  { id: "yogurt", ru: "Йогурт", de: "Joghurt", cat: "dairy", cal: 65, p: 3, fat: 3, carb: 4 },
+  { id: "apricot", ru: "Абрикос", de: "Aprikose", cat: "fruit", cal: 45, p: null, fat: null, carb: 11 },
+  { id: "cheese", ru: "Сыр", de: "Käse", cat: "dairy", cal: 320, p: 20, fat: 26, carb: 1 },
+  { id: "apple", ru: "Яблоко", de: "Apfel", cat: "fruit", cal: null, p: 0, fat: 0, carb: 14 },
+  { id: "milk", ru: "Молоко", de: "Milch", cat: "dairy", cal: 65, p: 3, fat: 3.5, carb: 4.7 }
 ];
+
+test("macro filter keeps products within the limits and hides unknown values", () => {
+  assert.deepEqual(ids({ sortMode: "all", macros: { minProtein: 10 } }), ["cheese"]);
+  assert.deepEqual(ids({ sortMode: "all", macros: { maxFat: 3.5 } }), ["yogurt", "apple", "milk"]);
+  assert.deepEqual(ids({ sortMode: "all", macros: { maxCarb: 4 } }), ["yogurt", "cheese"]);
+  assert.deepEqual(ids({ sortMode: "all", macros: { minProtein: 0, maxFat: null, maxCarb: null } }), foods.map(food => food.id));
+  assert.equal(matchesMacros({ p: 5, fat: 1, carb: 2 }, null), true);
+});
 const settings = { query: "", category: "all", sortMode: "name", language: "ru" };
 const ids = (overrides, source = foods) => listProducts(source, { ...settings, ...overrides }).map(food => food.id);
 

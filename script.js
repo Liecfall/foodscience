@@ -207,7 +207,8 @@ function render(){
  catalogDirty = false;
  const query = $("#search").value.trim();
  const products = listProducts(favoritesOnly ? favoriteProducts() : listed, {
-   query, category: activeCat, sortMode: catalogSortMode, language: lang, categoryLabels: searchCategoryLabels
+   query, category: activeCat, sortMode: catalogSortMode, language: lang, categoryLabels: searchCategoryLabels,
+   macros: macroActive() ? macroState() : null
  });
  renderCatalogControls(query, products.length);
  renderLateBlocks();
@@ -318,6 +319,53 @@ function setCatalogFilters(category, favoriteFilter) {
   render();
 }
 
+Object.assign(T.ru,{macroFilterTitle:"Фильтр по нутриентам (на 100 г)",macroProtein:"Белки, не меньше",macroFat:"Жиры, не больше",macroCarb:"Углеводы, не больше",macroReset:"Сбросить фильтр",macroOff:"выкл."});
+Object.assign(T.de,{macroFilterTitle:"Filter nach Nährstoffen (pro 100 g)",macroProtein:"Eiweiß, mindestens",macroFat:"Fett, höchstens",macroCarb:"Kohlenhydrate, höchstens",macroReset:"Filter zurücksetzen",macroOff:"aus"});
+// Macro filter (per 100 g). Protein is a minimum (0 = off); fat and carbs are maximums (at the slider end = off).
+const macroSliders = { protein: $("#macroProtein"), fat: $("#macroFat"), carb: $("#macroCarb") };
+const macroSaved = savedFilters.macroFilter || {};
+const macroLimit = {
+  protein: Math.min(40, Math.max(0, Math.round(Number(macroSaved.minProtein) || 0))),
+  fat: Number.isFinite(macroSaved.maxFat) ? Math.min(60, Math.max(0, Math.round(macroSaved.maxFat))) : 60,
+  carb: Number.isFinite(macroSaved.maxCarb) ? Math.min(80, Math.max(0, Math.round(macroSaved.maxCarb))) : 80
+};
+macroSliders.protein.value = macroLimit.protein;
+macroSliders.fat.value = macroLimit.fat;
+macroSliders.carb.value = macroLimit.carb;
+function macroState() {
+  return {
+    minProtein: macroLimit.protein,
+    maxFat: macroLimit.fat >= 60 ? null : macroLimit.fat,
+    maxCarb: macroLimit.carb >= 80 ? null : macroLimit.carb
+  };
+}
+function macroActive() {
+  const state = macroState();
+  return state.minProtein > 0 || state.maxFat !== null || state.maxCarb !== null;
+}
+function renderMacroControls() {
+  $("#macroProteinOut").textContent = `${macroLimit.protein} г`;
+  $("#macroFatOut").textContent = macroLimit.fat >= 60 ? t("macroOff") : `${macroLimit.fat} г`;
+  $("#macroCarbOut").textContent = macroLimit.carb >= 80 ? t("macroOff") : `${macroLimit.carb} г`;
+  $("#macroReset").hidden = !macroActive();
+}
+function onMacroInput(key, value) {
+  macroLimit[key] = Math.round(Number(value) || 0);
+  saveFilters({ macroFilter: macroState() });
+  renderMacroControls();
+  render();
+}
+macroSliders.protein.addEventListener("input", event => onMacroInput("protein", event.target.value));
+macroSliders.fat.addEventListener("input", event => onMacroInput("fat", event.target.value));
+macroSliders.carb.addEventListener("input", event => onMacroInput("carb", event.target.value));
+$("#macroReset").addEventListener("click", () => {
+  macroLimit.protein = 0; macroLimit.fat = 60; macroLimit.carb = 80;
+  macroSliders.protein.value = 0; macroSliders.fat.value = 60; macroSliders.carb.value = 80;
+  saveFilters({ macroFilter: macroState() });
+  renderMacroControls();
+  render();
+});
+renderMacroControls();
 $("#langBtn").onclick = () => setLang(lang === "ru" ? "de" : "ru");
 $("#search").addEventListener("input", () => {
   saveFilters({ productQuery: $("#search").value });

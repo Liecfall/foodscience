@@ -36,12 +36,24 @@
   const { normalize, matches: has, near } = typeof module === "object" && module.exports
     ? require("./text-search.js") : root.MeloralabTextSearch;
 
-  function listProducts(products, { query, category, sortMode, language, categoryLabels = {} }) {
+  // Per 100 g. minProtein: grams, 0 means off. maxFat / maxCarb: grams, null means off.
+  // A product without a known value is hidden while its filter is on.
+  function matchesMacros(product, macros) {
+    if (!macros) return true;
+    const { minProtein = 0, maxFat = null, maxCarb = null } = macros;
+    if (minProtein > 0 && !(Number.isFinite(product.p) && product.p >= minProtein)) return false;
+    if (maxFat !== null && !(Number.isFinite(product.fat) && product.fat <= maxFat)) return false;
+    if (maxCarb !== null && !(Number.isFinite(product.carb) && product.carb <= maxCarb)) return false;
+    return true;
+  }
+
+  function listProducts(products, { query, category, sortMode, language, categoryLabels = {}, macros = null }) {
     const words = normalize(query).split(" ").filter(Boolean);
     const mode = normalizeSortMode(sortMode);
     const matches = [];
     for (const product of products) {
       if (category !== "all" && product.cat !== category) continue;
+      if (!matchesMacros(product, macros)) continue;
       if (!words.length) {
         if (!query.trim()) matches.push({ product, score: 0 });
         continue;
@@ -82,7 +94,7 @@
     });
   }
 
-  const api = { listProducts, normalizeSortMode, readSortMode, saveSortMode };
+  const api = { listProducts, matchesMacros, normalizeSortMode, readSortMode, saveSortMode };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.MeloralabCatalogLogic = api;
 })(globalThis);

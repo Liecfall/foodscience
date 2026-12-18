@@ -2277,3 +2277,12 @@ body .week-chart-date { line-height: 1.3; }
   body #nutritionDrawer #addDiary { min-height: 52px; width: 100%; font-size: 1rem; }
   body #nutritionDrawer .calculator-actions .btn { min-height: 48px; }
 }
+
+/* Macro filter (per 100 g) in the catalog */
+.macro-filter{margin:12px 0 0;padding:10px 14px;border:1px solid var(--border,#d8d2c4);border-radius:12px;background:var(--surface-2,#fff)}
+.macro-filter-title{margin:0;font-weight:600;font-size:14px}
+.macro-filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
+.macro-filter-item label{display:flex;justify-content:space-between;gap:8px;font-size:13px}
+.macro-filter-item output{font-weight:600;white-space:nowrap}
+.macro-filter-item input[type=range]{width:100%;min-height:44px;accent-color:#3B6D11}
+.macro-filter #macroReset{margin-top:8px;min-height:44px}
