@@ -2316,3 +2316,8 @@ body .mobile-journal-nav.lg-host :is(a, button) { color: var(--ink); }
   body #nutritionDrawer { height: calc(100dvh - var(--mobile-nav-h)); }
   body.drawer-open .mobile-journal-nav { z-index: 84; }
 }
+
+/* The library takes the drop's corner radius from each tab as it was when the bar was read. Only the current tab had a
+   radius (10px above), so the drop was 10px round on one tab and 14px on the others. All tabs now give the same 14px,
+   concentric with the 18px bar. */
+body .mobile-journal-nav.lg-host > :is(a, button) { border-radius: 14px; }
