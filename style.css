@@ -2299,3 +2299,8 @@ body .melora-disclosure-badge[hidden] { display: none; }
 @media (min-width: 1024px) {
   body #catalog .catalog-options-fields { grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-4); }
 }
+
+/* Liquid Glass prototype: bottom tab bar only (vendor/liquid-glass v1.4.1). Every rule is scoped to .lg-host,
+   so without the script (or when the effect is off) the bar keeps its plain look above. */
+body .mobile-journal-nav.lg-host { --glass-accent: #244B3C; --glass-pill: rgba(36, 75, 60, .14); --glass-solid: #fff; }
+body .mobile-journal-nav.lg-host :is(a, button) { color: var(--ink); }
