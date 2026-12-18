@@ -1431,7 +1431,9 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       nutritionBackdrop.classList.add('show');
       nutrition.removeAttribute('aria-hidden');
       document.body.classList.add('drawer-open');
-      modalFocus.open(nutrition, trigger, [nutritionBackdrop]);
+      // On phones the bottom tab bar stays above the calculator, so it must stay reachable: it is not made inert.
+      const bar = window.matchMedia('(max-width: 560px)').matches ? document.querySelector('.mobile-journal-nav') : null;
+      modalFocus.open(nutrition, trigger, bar ? [nutritionBackdrop, bar] : [nutritionBackdrop]);
       return;
     }
     if (!nutrition.classList.contains('open')) return;
@@ -1964,7 +1966,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       if (anchor) { anchor.setAttribute('tabindex', '-1'); anchor.focus(); anchor.scrollIntoView({ block: 'start' }); }
       return;
     }
-    if (target.closest('#mobileMoreBtn')) { event.preventDefault(); toggleMore(); return; }
+    if (target.closest('#mobileMoreBtn')) { event.preventDefault(); if (nutrition.classList.contains('open')) closeDrawer(); toggleMore(); return; }
     if (target.closest('#mobileMoreClose')) { event.preventDefault(); toggleMore(false); return; }
     if (target.closest('#navFavorites')) { event.preventDefault(); showCatalog(); if (!favoritesOnly) setCatalogFilters(activeCat, true); $('catalog').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); setRoute('#catalog'); return; }
     if (target.closest('.brand[href="#home"]')) { event.preventDefault(); clearCatalogReturnState(); showOverview(); return; }
@@ -1972,7 +1974,13 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     if (target.closest('#calculatorOpenDiary')) { event.preventDefault(); openDiary({ day: savedPortion?.day }); return; }
     if (target.closest('[data-open-diary]')) { event.preventDefault(); openDiary(); return; }
     const calculator = target.closest('[data-open-nutrition]');
-    if (calculator) { event.preventDefault(); openCalculator({ trigger: calculator }); return; }
+    if (calculator) {
+      event.preventDefault();
+      // Tapping the calculator tab while it is open keeps what was entered and returns focus to the dialog.
+      if (nutrition.classList.contains('open')) { $('drawerClose').focus(); return; }
+      openCalculator({ trigger: calculator });
+      return;
+    }
     if (target.closest('#drawerClose') || target === nutritionBackdrop) { event.preventDefault(); closeDrawer(); return; }
     const portion = target.closest('[data-calculate-product]');
     if (portion) { event.preventDefault(); event.stopPropagation(); const key = portion.dataset.calculateProduct, food = findProductByKey(key); if (food) openCalculator({ productId: food.id, cardKey: key, focusMass: true, trigger: portion }); return; }
