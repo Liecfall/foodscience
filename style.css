@@ -2256,3 +2256,24 @@ body .week-chart-date { line-height: 1.3; }
   body #catalog .product { transition: none !important; }
   body #catalog .product:hover { transform: none; }
 }
+
+/* ===== Portion calculator drawer (#nutritionDrawer): wider, readable result, coloured macros (>= 1024 px) =====
+   Below 1024 px sizes and behaviour stay as they were. The drawer stays modal with its backdrop. */
+@media (min-width: 1024px) {
+  body #nutritionDrawer { width: min(100vw, 500px); padding: var(--space-5) var(--space-6) var(--space-6); border-inline-start: 3px solid var(--green); box-shadow: -14px 0 40px #20272326; }
+  body .drawer-head { padding-bottom: var(--space-3); }
+  body .drawer-head .kicker { display: block; margin: 0; color: var(--green); font-size: .75rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+  body .drawer-head h2 { margin: var(--space-1) 0 0; font-size: 1.9rem; line-height: 1.1; font-weight: 650; }
+  /* The result is the main thing: a framed card with a large number. */
+  body #nutritionDrawer #drawerResult { margin: var(--space-4) 0; padding: var(--space-4) var(--space-4) var(--space-3); border: 2px solid var(--green); border-radius: 14px; background: var(--sage); }
+  body #nutritionDrawer #drawerResult .energy { display: flex; align-items: baseline; flex-wrap: wrap; gap: var(--space-2); font-size: 3rem; font-weight: 750; line-height: 1; letter-spacing: -.03em; color: var(--green2); }
+  body #nutritionDrawer #drawerResult .energy small { font-size: .9rem; font-weight: 500; letter-spacing: 0; color: var(--muted); }
+  body #nutritionDrawer .drawer-macros { gap: var(--space-2); margin-top: var(--space-4); }
+  body #nutritionDrawer .drawer-macros > div { padding: var(--space-3) var(--space-2); border-radius: 10px; }
+  body #nutritionDrawer .drawer-macros strong { font-size: 1.375rem; line-height: 1.15; font-variant-numeric: tabular-nums; }
+  body #nutritionDrawer .drawer-macros span { display: block; margin-top: 2px; font-size: .8125rem; }
+  body #nutritionDrawer .calculator-presets { gap: var(--space-2); }
+  body #nutritionDrawer .calculator-presets button { min-height: 48px; font-size: 1rem; }
+  body #nutritionDrawer #addDiary { min-height: 52px; width: 100%; font-size: 1rem; }
+  body #nutritionDrawer .calculator-actions .btn { min-height: 48px; }
+}
