@@ -42,14 +42,23 @@
   if (glass()) { ready.disconnect(); bind(glass()); }
 
   function itemAt(x, y) {
-    return items.find(item => {
+    const hit = items.find(item => {
       const box = item.getBoundingClientRect();
       return x >= box.left && x < box.right && y >= box.top && y < box.bottom;
     });
+    if (hit) return hit;
+    // The glass can change hit testing while it moves. Keep a horizontal
+    // gesture inside the bar mapped to its closest real control.
+    const box = nav.getBoundingClientRect();
+    if (y < box.top - 12 || y > box.bottom + 12 || x < box.left || x > box.right) return null;
+    return items.reduce((best, item) => {
+      const rect = item.getBoundingClientRect(), mid = rect.left + rect.width / 2;
+      return !best || Math.abs(mid - x) < best.distance ? { item, distance: Math.abs(mid - x) } : best;
+    }, null)?.item || null;
   }
 
   nav.addEventListener("pointerdown", event => {
-    const start = event.target.closest("a, button");
+    const start = event.target.closest("a, button") || itemAt(event.clientX, event.clientY);
     if (event.button !== 0 || !event.isPrimary || start?.parentElement !== nav) return;
     gesture = { id: event.pointerId, start, x: event.clientX, y: event.clientY, dragging: false };
   }, { passive: true });
@@ -67,11 +76,13 @@
     if (!gesture || event.pointerId !== gesture.id) return;
     const ended = gesture;
     gesture = null;
-    if (type === "pointerup" && ended.dragging) {
-      const target = itemAt(event.clientX, event.clientY);
+    if (type === "pointerup") {
+      const nativeTarget = event.target.closest?.("a, button");
+      const target = ended.dragging ? itemAt(event.clientX, event.clientY) :
+        nativeTarget?.parentElement === nav ? null : ended.start;
       if (target) {
-        // The browser may emit a second, trusted click after this release.
-        // Ignore that click, while leaving the chosen target's click intact.
+        // A glass layer or a swipe can leave the browser clicking the bar
+        // rather than the control. Activate the real destination once.
         suppress = { id: ended.id, start: ended.start, target, until: performance.now() + 350 };
         target.click();
       }
