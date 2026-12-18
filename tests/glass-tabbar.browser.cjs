@@ -103,22 +103,10 @@ test("glass tab bar: every tap and swipe leaves the drop, the current page and t
       await page.locator(`${nav} ${from[0]}`).tap();
       await page.waitForTimeout(700);
       const a = await middle(page, from[0]), b = await middle(page, to[0]);
-      if (from[1] === "Каталог" && to[1] === "Обзор") await page.evaluate(() => {
-        window.__glassTrace = [];
-        for (const type of ["pointerdown", "pointermove", "pointerup", "click", "hashchange"]) {
-          window.addEventListener(type, event => {
-            const target = event.target.closest?.("a, button");
-            window.__glassTrace.push({ type, target: target?.id || target?.dataset.nav || target?.dataset.openDiary || event.target.tagName,
-              x: Math.round(event.clientX || 0), y: Math.round(event.clientY || 0), hash: location.hash,
-              current: document.querySelector(".mobile-journal-nav > [aria-current]")?.textContent?.trim() });
-          }, true);
-        }
-      });
       await page.mouse.move(a.x, a.y); await page.mouse.down();
       await page.mouse.move(b.x, b.y, { steps: 10 }); await page.mouse.up();
       await page.waitForTimeout(900);
-      const trace = from[1] === "Каталог" && to[1] === "Обзор" ? await page.evaluate(() => window.__glassTrace) : [];
-      assert.deepEqual(await pair(page), { drop: to[1], current: to[1] }, `swipe ${from[1]} -> ${to[1]} ${JSON.stringify(trace)}`);
+      assert.deepEqual(await pair(page), { drop: to[1], current: to[1] }, `swipe ${from[1]} -> ${to[1]}`);
     }
     // the calculator and "more" tabs open panels: tap or swipe, the page stays where it was
     for (const selector of ["[data-open-nutrition]", "#mobileMoreBtn"]) {

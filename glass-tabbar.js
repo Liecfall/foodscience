@@ -41,6 +41,10 @@
   ready.observe(nav, { attributes: true, childList: true });
   if (glass()) { ready.disconnect(); bind(glass()); }
 
+  // Anchors are draggable by default. Native dragstart cancels pointer events
+  // after a few pixels, especially on the Catalog -> Overview swipe.
+  nav.addEventListener("dragstart", event => event.preventDefault());
+
   function itemAt(x, y) {
     const hit = items.find(item => {
       const box = item.getBoundingClientRect();
