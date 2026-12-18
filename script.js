@@ -318,10 +318,13 @@ function localizeMetadata() {
 }
 function setLang(n){lang=n;try{storage.setItem("foodlab-lang",n)}catch{}document.documentElement.lang=n;$("#accountBtn").setAttribute("aria-label",t("accountAccess"));$("#accountBtn").setAttribute("title",t("accountAccess"));document.querySelectorAll("[data-t]").forEach(e=>{const value=t(e.dataset.t);if(e.textContent!==value)e.textContent=value});document.querySelectorAll("[data-html]").forEach(e=>e.innerHTML=t(e.dataset.html));document.querySelectorAll("[data-aria-label-"+n+"]").forEach(e=>e.setAttribute("aria-label",e.dataset["ariaLabel"+n[0].toUpperCase()+n.slice(1)]));$("#search").placeholder=t("searchPlaceholder");$("#freeNotes").placeholder=lang==="ru"?$("#freeNotes").dataset.placeholderRu:$("#freeNotes").dataset.placeholderDe;$("#langBtn").textContent=n==="ru"?"DE / RU":"RU / DE";localizeMetadata();categoryCards();render();renderSelect();localizeDiarySelects();drawDiary();window.dispatchEvent(new Event("meloralab:account-language"));if($("#modal").classList.contains("show")&&openProductKey)openProduct(openProductKey)}
 function setCatalogFilters(category, favoriteFilter) {
+  const same = activeCat === category && favoritesOnly === favoriteFilter;
   activeCat = category;
   favoritesOnly = favoriteFilter;
   saveFilters({ productCategory: activeCat, favoritesOnly });
   setFavoritesStatus();
+  // The tab bar calls this on every tap of "Каталог"; rebuilding ~340 cards that already show this filter only costs time.
+  if (same && !catalogDirty) return;
   render();
 }
 
@@ -1489,12 +1492,16 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     try { state = window.MeloralabCatalogReturnState?.take(window.sessionStorage) || state; } catch { /* Use the in-memory snapshot. */ }
     if (!state) return false;
     catalogReturnMemory = null;
+    const category = validProductCats.includes(state.category) ? state.category : 'all';
+    // Coming back to the same filters, search and sort: the grid on the page is already right, so it is not rebuilt.
+    const same = !catalogDirty && $('search').value === state.query && activeCat === category
+      && favoritesOnly === state.favoritesOnly && (!state.sortMode || state.sortMode === catalogSortMode);
     $('search').value = state.query;
-    activeCat = validProductCats.includes(state.category) ? state.category : 'all';
+    activeCat = category;
     favoritesOnly = state.favoritesOnly;
     saveFilters({ productQuery: state.query, productCategory: activeCat, favoritesOnly });
     if (state.sortMode) setCatalogSort(state.sortMode);
-    render();
+    if (!same) render();
     requestAnimationFrame(() => {
       if (main.hidden || nutrition.classList.contains('open')) return;
       const card = [...document.querySelectorAll('[data-product-key]')].find(item => item.dataset.productKey === state.cardKey);
@@ -1531,9 +1538,9 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     // Soft fade for the screen that appears (CSS runs it only without reduced motion); not on first load.
     if (screen && changed && screenShown) {
       screen.classList.remove('screen-enter');
-      void screen.offsetWidth;
-      screen.classList.add('screen-enter');
       screen.onanimationend = event => { if (event.target === screen) screen.classList.remove('screen-enter'); };
+      // Restart the fade in the next frame: reading offsetWidth here forced a layout of the whole new screen inside the tap.
+      requestAnimationFrame(() => { if (!screen.hidden) screen.classList.add('screen-enter'); });
     }
     screenShown = true;
     footer.hidden = !hasFooter;
