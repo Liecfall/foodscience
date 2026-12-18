@@ -60,6 +60,7 @@
   nav.addEventListener("pointerdown", event => {
     const start = event.target.closest("a, button") || itemAt(event.clientX, event.clientY);
     if (event.button !== 0 || !event.isPrimary || start?.parentElement !== nav) return;
+    suppress = null; // A fresh press is never the trailing click of a prior swipe.
     gesture = { id: event.pointerId, start, x: event.clientX, y: event.clientY, dragging: false };
   }, { passive: true });
 
@@ -84,7 +85,13 @@
         // A glass layer or a swipe can leave the browser clicking the bar
         // rather than the control. Activate the real destination once.
         suppress = { id: ended.id, start: ended.start, target, until: performance.now() + 350 };
-        target.click();
+        // Route page swipes directly. A synthetic click may be followed by a
+        // native click on the tab where the swipe began, undoing navigation.
+        const navigation = window.MeloralabNavigation;
+        if (target.matches('[data-nav="overview"]') && navigation?.showOverview) navigation.showOverview();
+        else if (target.id === "mobileCatalogNav" && navigation?.openCatalog) navigation.openCatalog();
+        else if (target.hasAttribute("data-open-diary") && navigation?.openDiary) navigation.openDiary();
+        else target.click();
       }
     }
     sync();
@@ -92,9 +99,8 @@
 
   nav.addEventListener("click", event => {
     if (!suppress || !event.isTrusted || performance.now() > suppress.until) return;
-    const target = event.target.closest("a, button");
-    const samePointer = typeof event.pointerId === "number" && event.pointerId === suppress.id;
-    if (!samePointer && target !== suppress.start && !(target === suppress.target && performance.now() < suppress.until - 230)) return;
+    // The next real tap starts with pointerdown and clears suppress above.
+    // This click belongs to the swipe that was already handled on pointerup.
     event.preventDefault();
     event.stopImmediatePropagation();
     suppress = null;
