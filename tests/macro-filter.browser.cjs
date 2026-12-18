@@ -108,10 +108,12 @@ test("an active filter shows the badge, the filtered count and a reset that keep
     assert.equal(await page.locator("#catalogOptionsBadge").isVisible(), false, "badge hidden without a filter");
     await openPanel(page);
     assert.equal(await page.locator("#macroReset").isVisible(), false);
-    const slider = (await page.locator("#macroProtein").boundingBox()).y;
+    // Measured inside the block: the count line above may wrap differently with other fonts, which is not the filter moving.
+    const offset = async () => (await page.locator("#macroProtein").boundingBox()).y - (await page.locator("#macroFilter").boundingBox()).y;
+    const slider = await offset();
     await setSlider(page, "#macroProtein", 20);
     await setSlider(page, "#macroCarb", 10);
-    assert.equal((await page.locator("#macroProtein").boundingBox()).y, slider, "the grid does not move");
+    assert.equal(await offset(), slider, "the grid does not move");
     assert.equal(await page.locator("#macroReset").isVisible(), true);
     assert.equal((await page.locator("#catalogOptionsBadge > [aria-hidden]").innerText()).trim(), "2");
     assert.equal(await page.locator("#catalogOptionsBadge .visually-hidden").textContent(), "Активных фильтров: 2");
