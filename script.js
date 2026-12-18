@@ -858,7 +858,7 @@ function renderCalculatorSummary() {
   $("#calculatorSummaryContext").textContent = calculatorDateText(calculatorDay.value) + " · " + meal;
   for (const button of massPresets) {
     button.textContent = formatMass(Number(button.dataset.grams));
-    button.setAttribute("aria-pressed", String(button.dataset.grams === calculatorPreset));
+    button.setAttribute("aria-pressed", String(grams === Number(button.dataset.grams)));
   }
   for (const [name, [input, message]] of Object.entries(calculatorFields)) {
     const error = calculatorErrors[name];
@@ -886,7 +886,7 @@ function calcDrawer() {
   result.innerHTML = `<span class="energy">${displayMetric(portion.kcal, 0)}
     <small>kcal · ${scaledMetric(product.cal, grams / 100 * 4.184, 0)} ${t("kJ")}</small></span>
     <div class="drawer-macros">${macros.map(([key, value]) =>
-      `<div><strong>${displayMetric(value)} ${t("massUnit")}</strong><span>${t(key)}</span></div>`
+      `<div data-part="${key === "carbs" ? "carb" : key}"><strong>${displayMetric(value)} ${t("massUnit")}</strong><span>${t(key)}</span></div>`
     ).join("")}</div>`;
 }
 

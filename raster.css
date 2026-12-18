@@ -161,3 +161,16 @@ body #modalContent .nutri-table td:first-child { box-shadow: inset 3px 0 0 var(-
   body #modalContent .nutri-table td:last-child { color: CanvasText; }
 }
 
+/* Portion calculator: macro tiles and mass buttons use the substance colours of the catalog card chips. */
+body #drawerResult .drawer-macros > div[data-part="protein"] { --part: var(--sub-protein); --part-ink: var(--sub-protein); }
+body #drawerResult .drawer-macros > div[data-part="fat"] { --part: var(--sub-fat); --part-ink: var(--sub-fat-ink); }
+body #drawerResult .drawer-macros > div[data-part="carb"] { --part: var(--sub-carb); --part-ink: var(--sub-carb-ink); }
+body #drawerResult .drawer-macros > div { background: #fff; box-shadow: inset 0 3px 0 var(--part, transparent); }
+body #drawerResult .drawer-macros > div strong { color: var(--part-ink, var(--ink)); }
+body #drawerResult .drawer-macros > div span { color: var(--muted); }
+/* The chosen mass is a filled button, not just a tinted one. */
+body #nutritionDrawer .calculator-presets button[aria-pressed="true"] { background: var(--green); border-color: var(--green); color: #fff; font-weight: 700; }
+@media (forced-colors: active) {
+  body #drawerResult .drawer-macros > div { box-shadow: inset 0 3px 0 CanvasText; }
+  body #drawerResult .drawer-macros > div strong { color: CanvasText; }
+}
