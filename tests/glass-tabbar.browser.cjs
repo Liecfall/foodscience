@@ -138,6 +138,41 @@ test("glass tab bar: rapid taps and action panels return to the current page pro
   });
 });
 
+test("glass tab bar: a slightly moving finger still taps the intended tab", async () => {
+  await open({ hasTouch: true, isMobile: true }, async (page, problems) => {
+    const target = await middle(page, "[data-open-diary]");
+    await page.mouse.move(target.x, target.y);
+    await page.mouse.down();
+    await page.mouse.move(target.x + 8, target.y + 2, { steps: 3 });
+    await page.mouse.up();
+    await page.waitForFunction(() => location.hash === "#diary");
+    await page.waitForTimeout(500);
+    assert.deepEqual(await pair(page), { drop: "Дневник", current: "Дневник" });
+    assert.deepEqual(problems, []);
+  });
+});
+
+test("glass tab bar: the lens follows the visible page after rapid changes", async () => {
+  await open({ hasTouch: true, isMobile: true }, async (page, problems) => {
+    for (const [selector, label, hash] of [
+      ['[data-nav="overview"]', "Обзор", "#home"],
+      ['#mobileCatalogNav', "Каталог", "#catalog"],
+      ['[data-open-diary]', "Дневник", "#diary"],
+      ['[data-nav="overview"]', "Обзор", "#home"]
+    ]) {
+      await page.locator(`${nav} ${selector}`).tap();
+      await page.waitForFunction(expected => location.hash === expected, hash);
+      await page.waitForTimeout(480);
+      assert.deepEqual(await pair(page), { drop: label, current: label });
+    }
+    await page.locator(`${nav} #mobileMoreBtn`).tap();
+    await page.waitForTimeout(480);
+    assert.equal(await page.locator("#mobileMoreMenu").isVisible(), true);
+    assert.deepEqual(await pair(page), { drop: "Обзор", current: "Обзор" });
+    assert.deepEqual(problems, []);
+  });
+});
+
 test("glass tab bar: the drop comes back to the current page when the end of a gesture is lost", async () => {
   await open({}, async page => {
     const a = await middle(page, "#mobileCatalogNav"), b = await middle(page, "[data-open-diary]");
