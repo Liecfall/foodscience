@@ -121,6 +121,23 @@ test("glass tab bar: every tap and swipe leaves the drop, the current page and t
   });
 });
 
+test("glass tab bar: rapid taps and action panels return to the current page promptly", async () => {
+  await open({ hasTouch: true, isMobile: true }, async (page, problems) => {
+    for (const [selector] of [pageTabs[0], pageTabs[2], pageTabs[1], pageTabs[0]]) {
+      await page.locator(`${nav} ${selector}`).tap();
+    }
+    await page.waitForTimeout(380);
+    assert.deepEqual(await pair(page), { drop: "Обзор", current: "Обзор" });
+    for (const action of ["[data-open-nutrition]", "#mobileMoreBtn"]) {
+      await page.locator(`${nav} ${action}`).tap();
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(380);
+      assert.deepEqual(await pair(page), { drop: "Обзор", current: "Обзор" });
+    }
+    assert.deepEqual(problems, []);
+  });
+});
+
 test("glass tab bar: the drop comes back to the current page when the end of a gesture is lost", async () => {
   await open({}, async page => {
     const a = await middle(page, "#mobileCatalogNav"), b = await middle(page, "[data-open-diary]");
@@ -145,7 +162,7 @@ test("glass tab bar: all tabs give the drop the same radius; it is rounder only 
     const a = await middle(page, "#mobileCatalogNav");
     await page.mouse.move(a.x, a.y); await page.mouse.down();
     await page.waitForTimeout(200);
-    assert.equal(await radius(), 20, "held");
+    assert.equal(await radius(), 14, "held (no extra lens generation)");
     await page.mouse.up();
     await page.waitForTimeout(900);
     assert.equal(await radius(), 14, "back at rest");
