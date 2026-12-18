@@ -144,7 +144,7 @@ function productArt(f, priority = false) {
   const loading = priority ? 'loading="eager" fetchpriority="high"' : 'loading="lazy"';
   return `<img class="product-art${soft ? " product-art--soft" : ""}" src="${src}" alt="" width="256" height="256" ${loading} decoding="${priority ? "sync" : "async"}">`;
 }
-function renderCatalogControls(query, count) {
+function renderCatalogControls(query, count, filteredOf = null) {
   const categoryActive = activeCat !== "all";
   const allCategories = $("#catalogAllCategories");
   allCategories.classList.toggle("active", !categoryActive);
@@ -174,7 +174,9 @@ function renderCatalogControls(query, count) {
 
   const plural = new Intl.PluralRules(lang).select(count);
   const key = plural === "one" ? "catalogFoundOne" : plural === "few" ? "catalogFoundFew" : "catalogFoundMany";
-  const countText = t(key).replace("{count}", count.toLocaleString(lang));
+  let countText = t(key).replace("{count}", count.toLocaleString(lang));
+  // With a nutrient filter on: how many of the products that match the search and category it kept.
+  if (filteredOf !== null) countText += " · " + t("macroCountFiltered").replace("{count}", count.toLocaleString(lang)).replace("{total}", filteredOf.toLocaleString(lang));
   if ($("#count").textContent !== countText) $("#count").textContent = countText;
   $("#catalogEmpty").hidden = count !== 0;
   if (count) return;
@@ -210,7 +212,11 @@ function render(){
    query, category: activeCat, sortMode: catalogSortMode, language: lang, categoryLabels: searchCategoryLabels,
    macros: macroActive() ? macroState() : null
  });
- renderCatalogControls(query, products.length);
+ renderMacroControls();
+ const withoutMacros = macroActive() ? listProducts(favoritesOnly ? favoriteProducts() : listed, {
+   query, category: activeCat, sortMode: "all", language: lang, categoryLabels: searchCategoryLabels, macros: null
+ }).length : null;
+ renderCatalogControls(query, products.length, withoutMacros);
  renderLateBlocks();
  if (window.MeloraNutrientExplorer) {
    const nutrientNames = ((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).names || {};
@@ -319,8 +325,8 @@ function setCatalogFilters(category, favoriteFilter) {
   render();
 }
 
-Object.assign(T.ru,{macroFilterTitle:"Фильтр по нутриентам (на 100 г)",macroProtein:"Белки, не меньше",macroFat:"Жиры, не больше",macroCarb:"Углеводы, не больше",macroReset:"Сбросить фильтр",macroOff:"выкл."});
-Object.assign(T.de,{macroFilterTitle:"Filter nach Nährstoffen (pro 100 g)",macroProtein:"Eiweiß, mindestens",macroFat:"Fett, höchstens",macroCarb:"Kohlenhydrate, höchstens",macroReset:"Filter zurücksetzen",macroOff:"aus"});
+Object.assign(T.ru,{macroFilterTitle:"Фильтр по нутриентам (на 100 г)",macroProtein:"Белки, не меньше",macroFat:"Жиры, не больше",macroCarb:"Углеводы, не больше",macroReset:"Сбросить фильтр",macroOff:"Любые",macroCountFiltered:"по фильтру: {count} из {total}",macroActiveCount:"Активных фильтров: {count}"});
+Object.assign(T.de,{macroFilterTitle:"Filter nach Nährstoffen (pro 100 g)",macroProtein:"Eiweiß, mindestens",macroFat:"Fett, höchstens",macroCarb:"Kohlenhydrate, höchstens",macroReset:"Filter zurücksetzen",macroOff:"Alle",macroCountFiltered:"nach Filter: {count} von {total}",macroActiveCount:"Aktive Filter: {count}"});
 // Macro filter (per 100 g). Protein is a minimum (0 = off); fat and carbs are maximums (at the slider end = off).
 const macroSliders = { protein: $("#macroProtein"), fat: $("#macroFat"), carb: $("#macroCarb") };
 const macroSaved = savedFilters.macroFilter || {};
@@ -343,11 +349,28 @@ function macroActive() {
   const state = macroState();
   return state.minProtein > 0 || state.maxFat !== null || state.maxCarb !== null;
 }
+// A slider at its "off" end means no limit: 0 for the protein minimum, the maximum for fat and carbs.
+function macroIsOff(key) {
+  return key === "protein" ? macroLimit.protein <= 0 : macroLimit[key] >= Number(macroSliders[key].max);
+}
 function renderMacroControls() {
-  $("#macroProteinOut").textContent = `${macroLimit.protein} г`;
-  $("#macroFatOut").textContent = macroLimit.fat >= 60 ? t("macroOff") : `${macroLimit.fat} г`;
-  $("#macroCarbOut").textContent = macroLimit.carb >= 80 ? t("macroOff") : `${macroLimit.carb} г`;
-  $("#macroReset").hidden = !macroActive();
+  const unit = t("massUnit");
+  let activeCount = 0;
+  for (const [key, outputId] of [["protein", "macroProteinOut"], ["fat", "macroFatOut"], ["carb", "macroCarbOut"]]) {
+    const slider = macroSliders[key], off = macroIsOff(key);
+    const text = off ? t("macroOff") : `${macroLimit[key]} ${unit}`;
+    if (!off) activeCount++;
+    $("#" + outputId).textContent = text;
+    slider.setAttribute("aria-valuetext", text);
+    const [min, max] = slider.closest(".macro-filter-item").querySelectorAll(".macro-scale span");
+    min.textContent = `0 ${unit}`;
+    max.textContent = `${slider.max} ${unit}`;
+  }
+  $("#macroReset").classList.toggle("is-idle", activeCount === 0);
+  const badge = $("#catalogOptionsBadge"), [count, label] = badge.children;
+  badge.hidden = activeCount === 0;
+  count.textContent = String(activeCount);
+  label.textContent = t("macroActiveCount").replace("{count}", activeCount);
 }
 function onMacroInput(key, value) {
   macroLimit[key] = Math.round(Number(value) || 0);

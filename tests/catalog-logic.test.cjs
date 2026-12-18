@@ -17,6 +17,11 @@ test("macro filter keeps products within the limits and hides unknown values", (
   assert.deepEqual(ids({ sortMode: "all", macros: { minProtein: 0, maxFat: null, maxCarb: null } }), foods.map(food => food.id));
   assert.equal(matchesMacros({ p: 5, fat: 1, carb: 2 }, null), true);
 });
+test("the typo-tolerant fallback respects the macro filter too", () => {
+  assert.deepEqual(ids({ sortMode: "all", query: "йогурд" }), ["yogurt"]);
+  assert.deepEqual(ids({ sortMode: "all", query: "йогурд", macros: { maxFat: 2 } }), []);
+  assert.deepEqual(ids({ sortMode: "all", query: "йогурд", macros: { maxFat: 3 } }), ["yogurt"]);
+});
 const settings = { query: "", category: "all", sortMode: "name", language: "ru" };
 const ids = (overrides, source = foods) => listProducts(source, { ...settings, ...overrides }).map(food => food.id);
 

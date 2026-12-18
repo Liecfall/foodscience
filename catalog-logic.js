@@ -69,6 +69,7 @@
     // Only when nothing matches exactly, so correct queries stay precise.
     if (words.length && !matches.length) for (const product of products) {
       if (category !== "all" && product.cat !== category) continue;
+      if (!matchesMacros(product, macros)) continue;
       const name = normalize([product.ru, product.de].join(" "));
       if (words.every(word => has(name, word) || near(name, word))) matches.push({ product, score: 0 });
     }
