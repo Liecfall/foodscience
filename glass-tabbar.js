@@ -1,93 +1,98 @@
 "use strict";
 
-// Liquid Glass renders the lens. MELORA owns the selected page and every click.
+// Let Liquid Glass render the moving lens. MELORA owns clicks and routes.
 (() => {
   const nav = document.querySelector(".mobile-journal-nav");
   if (!nav) return;
   if (matchMedia("(forced-colors: active)").matches) { nav.removeAttribute("data-glass"); return; }
 
-  const isAction = item => item?.matches("[data-open-nutrition], #mobileMoreBtn");
-  const current = () => nav.querySelector(":scope > [aria-current]");
   const glass = () => { try { return window.LiquidGlass?.glass.get(nav) || null; } catch { return null; } };
-  let pointer = null, recovery = 0, frame = 0;
+  const current = () => nav.querySelector(":scope > [aria-current]");
+  const items = [...nav.children].filter(el => el.matches("a, button"));
+  let gesture = null, suppress = null, frame = 0;
 
-  function pageIndex(controller) {
-    return controller.items.findIndex(item => item.el === current());
-  }
-
+  const indexOf = item => glass()?.items.findIndex(entry => entry.el === item) ?? -1;
   function sync() {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
-      const controller = glass();
-      if (!controller || pointer !== null) return;
-      const index = pageIndex(controller);
-      if (index >= 0 && controller.on !== index) controller.go(index);
+      if (gesture?.dragging) return;
+      const controller = glass(), index = indexOf(current());
+      if (controller && index >= 0 && controller.on !== index) controller.go(index);
     });
   }
 
-  function releaseLostGesture() {
-    clearTimeout(recovery);
-    const controller = glass();
-    if (!controller || pointer === null || pageIndex(controller) === controller.on) return;
-    recovery = setTimeout(() => {
-      if (pointer === null) return;
-      const id = pointer;
-      pointer = null;
-      dispatchEvent(new PointerEvent("pointercancel", { pointerId: id }));
-      sync();
-    }, 500);
-  }
-
   function bind(controller) {
-    // v1.4.1 pick() calls mark() on the next frame, which can overwrite the
-    // actual route after the app has navigated. Keep its refraction and drag,
-    // but never let its visual controller rewrite aria-current or open panels.
-    controller.pick = index => {
-      const item = controller.items[index]?.el;
-      if (!item) return;
-      const target = isAction(item) ? pageIndex(controller) : index;
-      if (target >= 0 && controller.on !== target) controller.go(target);
-    };
-    sync();
-  }
-
-  // The vendored script initializes after this one and may defer offscreen
-  // elements. Observe just this bar until its controller exists.
-  const observer = new MutationObserver(() => {
-    const controller = glass();
-    if (!controller) return;
-    observer.disconnect();
-    bind(controller);
-  });
-  observer.observe(nav, { attributes: true, childList: true });
-  if (glass()) { observer.disconnect(); bind(glass()); }
-
-  nav.addEventListener("pointerdown", event => {
-    if (event.isPrimary) pointer = event.pointerId;
-  }, { passive: true });
-  for (const type of ["pointerup", "pointercancel"]) addEventListener(type, event => {
-    if (event.pointerId !== pointer) return;
-    pointer = null;
-    clearTimeout(recovery);
-    queueMicrotask(sync);
-  }, { passive: true });
-
-  // Route changes are authoritative, including back/forward navigation and
-  // actions that leave the page in place. Never observe data-lg-on: it is
-  // transient while the lens moves and can cause a competing animation.
-  new MutationObserver(() => {
-    if (pointer !== null) releaseLostGesture();
-    else sync();
-  }).observe(nav, { subtree: true, attributes: true, attributeFilter: ["aria-current"] });
-  nav.addEventListener("click", event => {
-    if (isAction(event.target.closest("a, button"))) queueMicrotask(sync);
-  });
-  addEventListener("hashchange", sync);
-  addEventListener("blur", () => {
-    if (pointer !== null) {
-      dispatchEvent(new PointerEvent("pointercancel", { pointerId: pointer }));
-      pointer = null;
+    // The vendor's touch handlers suppress clicks after tiny movements and
+    // pick() can overwrite aria-current. Its lenses and observers still work
+    // when input is handled by the actual navigation controls below.
+    if (Array.isArray(controller.off)) {
+      controller.off.forEach(remove => remove());
+      controller.off.length = 0;
     }
     sync();
+  }
+
+  const ready = new MutationObserver(() => {
+    const controller = glass();
+    if (!controller) return;
+    ready.disconnect();
+    bind(controller);
   });
+  ready.observe(nav, { attributes: true, childList: true });
+  if (glass()) { ready.disconnect(); bind(glass()); }
+
+  function itemAt(x, y) {
+    return items.find(item => {
+      const box = item.getBoundingClientRect();
+      return x >= box.left && x < box.right && y >= box.top && y < box.bottom;
+    });
+  }
+
+  nav.addEventListener("pointerdown", event => {
+    const start = event.target.closest("a, button");
+    if (event.button !== 0 || !event.isPrimary || start?.parentElement !== nav) return;
+    gesture = { id: event.pointerId, start, x: event.clientX, y: event.clientY, dragging: false };
+  }, { passive: true });
+
+  addEventListener("pointermove", event => {
+    if (!gesture || event.pointerId !== gesture.id) return;
+    const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
+    if (!gesture.dragging && Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy) * 1.2) gesture.dragging = true;
+    if (!gesture.dragging) return;
+    const controller = glass(), index = indexOf(itemAt(event.clientX, event.clientY));
+    if (controller && index >= 0 && index !== controller.on) controller.go(index);
+  }, { passive: true });
+
+  for (const type of ["pointerup", "pointercancel"]) addEventListener(type, event => {
+    if (!gesture || event.pointerId !== gesture.id) return;
+    const ended = gesture;
+    gesture = null;
+    if (type === "pointerup" && ended.dragging) {
+      const target = itemAt(event.clientX, event.clientY);
+      if (target) {
+        // The browser may emit a second, trusted click after this release.
+        // Ignore that click, while leaving the chosen target's click intact.
+        suppress = { id: ended.id, start: ended.start, target, until: performance.now() + 350 };
+        target.click();
+      }
+    }
+    sync();
+  }, { passive: true });
+
+  nav.addEventListener("click", event => {
+    if (!suppress || !event.isTrusted || performance.now() > suppress.until) return;
+    const target = event.target.closest("a, button");
+    const samePointer = typeof event.pointerId === "number" && event.pointerId === suppress.id;
+    if (!samePointer && target !== suppress.start && !(target === suppress.target && performance.now() < suppress.until - 230)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+    suppress = null;
+  }, true);
+
+  new MutationObserver(sync).observe(nav, {
+    subtree: true, attributes: true, attributeFilter: ["aria-current"]
+  });
+  addEventListener("hashchange", () => { gesture = null; sync(); });
+  addEventListener("blur", () => { gesture = null; sync(); });
+  new ResizeObserver(sync).observe(nav);
 })();
