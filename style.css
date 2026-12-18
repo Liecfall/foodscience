@@ -2304,3 +2304,20 @@ body .melora-disclosure-badge[hidden] { display: none; }
    so without the script (or when the effect is off) the bar keeps its plain look above. */
 body .mobile-journal-nav.lg-host { --glass-accent: #244B3C; --glass-pill: rgba(36, 75, 60, .14); --glass-solid: #fff; }
 body .mobile-journal-nav.lg-host :is(a, button) { color: var(--ink); }
+
+/* ===== Bottom tab bar stays reachable while the portion calculator is open (phones, up to 560 px) =====
+   The calculator (z-index 83) and its backdrop (82) used to cover the bar (69). The bar's height is one variable now:
+   the calculator stops above it and the bar is lifted over the backdrop while the calculator is open. */
+@media (max-width: 899px) {
+  :root { --mobile-nav-h: calc(64px + env(safe-area-inset-bottom, 0px)); }
+  body .mobile-journal-nav { min-height: var(--mobile-nav-h); }
+}
+@media (max-width: 560px) {
+  body #nutritionDrawer { height: calc(100dvh - var(--mobile-nav-h)); }
+  body.drawer-open .mobile-journal-nav { z-index: 84; }
+}
+
+/* The library takes the drop's corner radius from each tab as it was when the bar was read. Only the current tab had a
+   radius (10px above), so the drop was 10px round on one tab and 14px on the others. All tabs now give the same 14px,
+   concentric with the 18px bar. */
+body .mobile-journal-nav.lg-host > :is(a, button) { border-radius: 14px; }

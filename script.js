@@ -318,10 +318,13 @@ function localizeMetadata() {
 }
 function setLang(n){lang=n;try{storage.setItem("foodlab-lang",n)}catch{}document.documentElement.lang=n;$("#accountBtn").setAttribute("aria-label",t("accountAccess"));$("#accountBtn").setAttribute("title",t("accountAccess"));document.querySelectorAll("[data-t]").forEach(e=>{const value=t(e.dataset.t);if(e.textContent!==value)e.textContent=value});document.querySelectorAll("[data-html]").forEach(e=>e.innerHTML=t(e.dataset.html));document.querySelectorAll("[data-aria-label-"+n+"]").forEach(e=>e.setAttribute("aria-label",e.dataset["ariaLabel"+n[0].toUpperCase()+n.slice(1)]));$("#search").placeholder=t("searchPlaceholder");$("#freeNotes").placeholder=lang==="ru"?$("#freeNotes").dataset.placeholderRu:$("#freeNotes").dataset.placeholderDe;$("#langBtn").textContent=n==="ru"?"DE / RU":"RU / DE";localizeMetadata();categoryCards();render();renderSelect();localizeDiarySelects();drawDiary();window.dispatchEvent(new Event("meloralab:account-language"));if($("#modal").classList.contains("show")&&openProductKey)openProduct(openProductKey)}
 function setCatalogFilters(category, favoriteFilter) {
+  const same = activeCat === category && favoritesOnly === favoriteFilter;
   activeCat = category;
   favoritesOnly = favoriteFilter;
   saveFilters({ productCategory: activeCat, favoritesOnly });
   setFavoritesStatus();
+  // The tab bar calls this on every tap of "Каталог"; rebuilding ~340 cards that already show this filter only costs time.
+  if (same && !catalogDirty) return;
   render();
 }
 
@@ -1431,7 +1434,9 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       nutritionBackdrop.classList.add('show');
       nutrition.removeAttribute('aria-hidden');
       document.body.classList.add('drawer-open');
-      modalFocus.open(nutrition, trigger, [nutritionBackdrop]);
+      // On phones the bottom tab bar stays above the calculator, so it must stay reachable: it is not made inert.
+      const bar = window.matchMedia('(max-width: 560px)').matches ? document.querySelector('.mobile-journal-nav') : null;
+      modalFocus.open(nutrition, trigger, bar ? [nutritionBackdrop, bar] : [nutritionBackdrop]);
       return;
     }
     if (!nutrition.classList.contains('open')) return;
@@ -1487,12 +1492,16 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     try { state = window.MeloralabCatalogReturnState?.take(window.sessionStorage) || state; } catch { /* Use the in-memory snapshot. */ }
     if (!state) return false;
     catalogReturnMemory = null;
+    const category = validProductCats.includes(state.category) ? state.category : 'all';
+    // Coming back to the same filters, search and sort: the grid on the page is already right, so it is not rebuilt.
+    const same = !catalogDirty && $('search').value === state.query && activeCat === category
+      && favoritesOnly === state.favoritesOnly && (!state.sortMode || state.sortMode === catalogSortMode);
     $('search').value = state.query;
-    activeCat = validProductCats.includes(state.category) ? state.category : 'all';
+    activeCat = category;
     favoritesOnly = state.favoritesOnly;
     saveFilters({ productQuery: state.query, productCategory: activeCat, favoritesOnly });
     if (state.sortMode) setCatalogSort(state.sortMode);
-    render();
+    if (!same) render();
     requestAnimationFrame(() => {
       if (main.hidden || nutrition.classList.contains('open')) return;
       const card = [...document.querySelectorAll('[data-product-key]')].find(item => item.dataset.productKey === state.cardKey);
@@ -1529,9 +1538,9 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     // Soft fade for the screen that appears (CSS runs it only without reduced motion); not on first load.
     if (screen && changed && screenShown) {
       screen.classList.remove('screen-enter');
-      void screen.offsetWidth;
-      screen.classList.add('screen-enter');
       screen.onanimationend = event => { if (event.target === screen) screen.classList.remove('screen-enter'); };
+      // Restart the fade in the next frame: reading offsetWidth here forced a layout of the whole new screen inside the tap.
+      requestAnimationFrame(() => { if (!screen.hidden) screen.classList.add('screen-enter'); });
     }
     screenShown = true;
     footer.hidden = !hasFooter;
@@ -1964,7 +1973,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       if (anchor) { anchor.setAttribute('tabindex', '-1'); anchor.focus(); anchor.scrollIntoView({ block: 'start' }); }
       return;
     }
-    if (target.closest('#mobileMoreBtn')) { event.preventDefault(); toggleMore(); return; }
+    if (target.closest('#mobileMoreBtn')) { event.preventDefault(); if (nutrition.classList.contains('open')) closeDrawer(); toggleMore(); return; }
     if (target.closest('#mobileMoreClose')) { event.preventDefault(); toggleMore(false); return; }
     if (target.closest('#navFavorites')) { event.preventDefault(); showCatalog(); if (!favoritesOnly) setCatalogFilters(activeCat, true); $('catalog').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }); setRoute('#catalog'); return; }
     if (target.closest('.brand[href="#home"]')) { event.preventDefault(); clearCatalogReturnState(); showOverview(); return; }
@@ -1972,7 +1981,13 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     if (target.closest('#calculatorOpenDiary')) { event.preventDefault(); openDiary({ day: savedPortion?.day }); return; }
     if (target.closest('[data-open-diary]')) { event.preventDefault(); openDiary(); return; }
     const calculator = target.closest('[data-open-nutrition]');
-    if (calculator) { event.preventDefault(); openCalculator({ trigger: calculator }); return; }
+    if (calculator) {
+      event.preventDefault();
+      // Tapping the calculator tab while it is open keeps what was entered and returns focus to the dialog.
+      if (nutrition.classList.contains('open')) { $('drawerClose').focus(); return; }
+      openCalculator({ trigger: calculator });
+      return;
+    }
     if (target.closest('#drawerClose') || target === nutritionBackdrop) { event.preventDefault(); closeDrawer(); return; }
     const portion = target.closest('[data-calculate-product]');
     if (portion) { event.preventDefault(); event.stopPropagation(); const key = portion.dataset.calculateProduct, food = findProductByKey(key); if (food) openCalculator({ productId: food.id, cardKey: key, focusMass: true, trigger: portion }); return; }

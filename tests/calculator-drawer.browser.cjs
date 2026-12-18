@@ -169,3 +169,97 @@ test("opening the calculator closes the product panel; below 1024 px the drawer 
     });
   }
 });
+
+const tabs = [["overview", "[data-nav=\"overview\"]"], ["catalog", "#mobileCatalogNav"], ["diary", "[data-open-diary]"], ["calculator", "[data-open-nutrition]"], ["more", "#mobileMoreBtn"]];
+const phone = { viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true };
+
+for (const width of [390, 320]) {
+  test(`phone ${width} px: the bottom tab bar stays visible and tappable above the open calculator`, async () => {
+    await browse({ ...phone, viewport: { width, height: 844 } }, async page => {
+      await page.locator(`.mobile-journal-nav [data-open-nutrition]`).tap();
+      await page.waitForSelector("#nutritionDrawer.open");
+      await page.waitForTimeout(500);
+      const result = await page.evaluate(selectors => {
+        const nav = document.querySelector(".mobile-journal-nav"), box = nav.getBoundingClientRect();
+        const drawer = document.getElementById("nutritionDrawer").getBoundingClientRect();
+        return {
+          inView: box.top >= 0 && box.bottom <= innerHeight + 1 && box.height > 40,
+          drawerBottom: drawer.bottom, navTop: box.top, inert: nav.inert,
+          hits: selectors.map(selector => {
+            const button = nav.querySelector(selector), rect = button.getBoundingClientRect();
+            const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+            // the glass bar clips the current tab out and routes that tap through the bar itself, so "inside the bar" is the test
+            return { own: nav.contains(hit), w: rect.width, h: rect.height };
+          }),
+        };
+      }, tabs.map(([, selector]) => selector));
+      assert.ok(result.inView, "the bar is on screen");
+      assert.ok(result.drawerBottom <= result.navTop + 1, "the calculator stops above the bar");
+      assert.equal(result.inert, false);
+      for (const [index, hit] of result.hits.entries()) {
+        assert.ok(hit.own, `${tabs[index][0]}: the element at the centre of the tab belongs to the bar, not to the calculator`);
+        assert.ok(hit.w >= 44 && hit.h >= 44, `${tabs[index][0]}: target is at least 44x44`);
+      }
+      // the last button of the calculator can be scrolled above the bar and tapped
+      await page.evaluate(() => { const drawer = document.getElementById("nutritionDrawer"); drawer.scrollTop = drawer.scrollHeight; });
+      const add = await page.evaluate(() => {
+        const rect = document.getElementById("addDiary").getBoundingClientRect(), nav = document.querySelector(".mobile-journal-nav").getBoundingClientRect();
+        const hit = document.elementFromPoint(rect.x + rect.width / 2, rect.y + rect.height / 2);
+        return { above: rect.bottom <= nav.top + 1, own: hit?.closest("#addDiary") !== null, h: rect.height };
+      });
+      assert.ok(add.above && add.own && add.h >= 44, JSON.stringify(add));
+    });
+  });
+}
+
+test("phone: tapping a tab while the calculator is open closes it and opens that section; the calculator tab keeps the input", async () => {
+  await browse(phone, async page => {
+    const open = async () => { await page.locator(".mobile-journal-nav [data-open-nutrition]").tap(); await page.waitForSelector("#nutritionDrawer.open"); await page.waitForTimeout(400); };
+    await open();
+    await page.fill("#drawerGrams", "230");
+    await page.locator(".mobile-journal-nav [data-open-nutrition]").tap();
+    assert.equal(await page.inputValue("#drawerGrams"), "230");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "drawerClose");
+    await page.keyboard.press("Escape");
+    await page.waitForSelector("#nutritionDrawer:not(.open)");
+    assert.equal(await page.evaluate(() => document.activeElement.matches(".mobile-journal-nav [data-open-nutrition]")), true, "focus returns to the tab that opened it");
+    assert.equal(await page.evaluate(() => document.querySelector(".mobile-journal-nav").inert), false);
+    for (const [selector, expected] of [["[data-nav=\"overview\"]", "#home"], ["[data-open-diary]", "#diary"]]) {
+      await open();
+      await page.locator(`.mobile-journal-nav ${selector}`).tap();
+      await page.waitForSelector("#nutritionDrawer:not(.open)");
+      await page.waitForTimeout(300);
+      assert.equal(await page.evaluate(() => location.hash), expected);
+      assert.equal(await page.evaluate(() => document.body.classList.contains("drawer-open")), false);
+      assert.equal(await page.evaluate(async () => { window.scrollTo(0, 0); window.scrollBy(0, 150); await new Promise(resolve => setTimeout(resolve, 250)); return window.scrollY > 100; }), true, "the page scrolls again");
+    }
+    await open();
+    await page.locator(".mobile-journal-nav #mobileMoreBtn").tap();
+    await page.waitForSelector("#nutritionDrawer:not(.open)");
+    assert.equal(await page.evaluate(() => !document.getElementById("mobileMoreMenu").hidden), true, "the More menu opens after the calculator closes");
+  });
+});
+
+test("phone: Tab stays inside the open calculator even though the bar is tappable", async () => {
+  await browse(phone, async page => {
+    await page.locator(".mobile-journal-nav [data-open-nutrition]").tap();
+    await page.waitForSelector("#nutritionDrawer.open");
+    for (let index = 0; index < 45; index += 1) {
+      await page.keyboard.press(index % 2 ? "Tab" : "Shift+Tab");
+      assert.equal(await page.evaluate(() => document.getElementById("nutritionDrawer").contains(document.activeElement)), true, `step ${index}`);
+    }
+  });
+});
+
+test("tablet 768 px: the calculator behaves as before (bar stays behind the backdrop)", async () => {
+  await browse({ viewport: { width: 768, height: 844 } }, async page => {
+    await page.locator(".mobile-journal-nav [data-open-nutrition]").click();
+    await page.waitForSelector("#nutritionDrawer.open");
+    await page.waitForTimeout(400);
+    const state = await page.evaluate(() => {
+      const nav = document.querySelector(".mobile-journal-nav"), drawer = document.getElementById("nutritionDrawer").getBoundingClientRect();
+      return { inert: nav.inert, z: getComputedStyle(nav).zIndex, bottom: drawer.bottom, height: innerHeight };
+    });
+    assert.deepEqual(state, { inert: true, z: "69", bottom: 844, height: 844 });
+  });
+});
