@@ -84,6 +84,74 @@ test("glass tab bar: navigation and the current page mark behave as without the 
   });
 });
 
+const pair = page => page.evaluate(selector => {
+  const text = node => node && node.querySelector("small").textContent.trim();
+  return { drop: text(document.querySelector(selector + " > [data-lg-on]")), current: text(document.querySelector(selector + " > [aria-current]")) };
+}, nav);
+const middle = async (page, selector) => { const box = await page.locator(`${nav} ${selector}`).boundingBox(); return { x: box.x + box.width / 2, y: box.y + box.height / 2 }; };
+const pageTabs = [["[data-nav=\"overview\"]", "Обзор"], ["#mobileCatalogNav", "Каталог"], ["[data-open-diary]", "Дневник"]];
+
+test("glass tab bar: every tap and swipe leaves the drop, the current page and the target on the same tab", async () => {
+  await open({ hasTouch: true, isMobile: true }, async (page, problems) => {
+    for (const [selector, label] of [...pageTabs, ...pageTabs.slice().reverse()]) {
+      await page.locator(`${nav} ${selector}`).tap();
+      await page.waitForTimeout(900);
+      assert.deepEqual(await pair(page), { drop: label, current: label }, "tap " + label);
+    }
+    // swipe: press on one tab, let go over another
+    for (const [from, to] of [[pageTabs[0], pageTabs[2]], [pageTabs[2], pageTabs[1]], [pageTabs[1], pageTabs[0]]]) {
+      await page.locator(`${nav} ${from[0]}`).tap();
+      await page.waitForTimeout(700);
+      const a = await middle(page, from[0]), b = await middle(page, to[0]);
+      await page.mouse.move(a.x, a.y); await page.mouse.down();
+      await page.mouse.move(b.x, b.y, { steps: 10 }); await page.mouse.up();
+      await page.waitForTimeout(900);
+      assert.deepEqual(await pair(page), { drop: to[1], current: to[1] }, `swipe ${from[1]} -> ${to[1]}`);
+    }
+    // the calculator and "more" tabs open panels: tap or swipe, the page stays where it was
+    for (const selector of ["[data-open-nutrition]", "#mobileMoreBtn"]) {
+      const before = await pair(page);
+      await page.locator(`${nav} ${selector}`).tap();
+      await page.waitForTimeout(500);
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(700);
+      assert.deepEqual(await pair(page), before, selector);
+    }
+    assert.deepEqual(problems, []);
+  });
+});
+
+test("glass tab bar: the drop comes back to the current page when the end of a gesture is lost", async () => {
+  await open({}, async page => {
+    const a = await middle(page, "#mobileCatalogNav"), b = await middle(page, "[data-open-diary]");
+    await page.mouse.move(a.x, a.y); await page.mouse.down();
+    await page.mouse.move(b.x, b.y, { steps: 8 });
+    // the finger is "still down" (pointerup never arrives) while the page moves on
+    await page.evaluate(() => { location.hash = "#home"; });
+    await page.waitForTimeout(2200);
+    assert.deepEqual(await pair(page), { drop: "Обзор", current: "Обзор" });
+    await page.mouse.up();
+  });
+});
+
+test("glass tab bar: all tabs give the drop the same radius; it is rounder only while held", async () => {
+  await open({ hasTouch: true, isMobile: true }, async page => {
+    const radius = () => page.evaluate(selector => LiquidGlass.glass.get(document.querySelector(selector)).drop.radius, nav);
+    for (const [selector] of pageTabs) {
+      await page.locator(`${nav} ${selector}`).tap();
+      await page.waitForTimeout(900);
+      assert.equal(await radius(), 14, selector);
+    }
+    const a = await middle(page, "#mobileCatalogNav");
+    await page.mouse.move(a.x, a.y); await page.mouse.down();
+    await page.waitForTimeout(200);
+    assert.equal(await radius(), 20, "held");
+    await page.mouse.up();
+    await page.waitForTimeout(900);
+    assert.equal(await radius(), 14, "back at rest");
+  });
+});
+
 test("glass tab bar: keyboard reaches all five tabs with a visible focus ring", async () => {
   await open({}, async page => {
     await page.locator(`${nav} [data-nav="overview"]`).focus();

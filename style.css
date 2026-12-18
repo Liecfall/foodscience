@@ -2304,3 +2304,7 @@ body .melora-disclosure-badge[hidden] { display: none; }
    so without the script (or when the effect is off) the bar keeps its plain look above. */
 body .mobile-journal-nav.lg-host { --glass-accent: #244B3C; --glass-pill: rgba(36, 75, 60, .14); --glass-solid: #fff; }
 body .mobile-journal-nav.lg-host :is(a, button) { color: var(--ink); }
+/* The library takes the drop's corner radius from each tab as it was when the bar was read. Only the current tab had a
+   radius (10px above), so the drop was 10px round on one tab and 14px on the others. All tabs now give the same 14px,
+   concentric with the 18px bar. */
+body .mobile-journal-nav.lg-host > :is(a, button) { border-radius: 14px; }
