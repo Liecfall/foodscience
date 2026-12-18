@@ -66,7 +66,7 @@ if (location.hash === "#catalog") {
 <link rel="stylesheet" href="assets/vendor/inter/inter.css">
 <link rel="stylesheet" href="assets/vendor/bootstrap-icons/font/melora-icons.css?v=1">
 <link rel="stylesheet" href="tokens.css?v=3">
-<link rel="stylesheet" href="style.css?v=melora-uiux-11">
+<link rel="stylesheet" href="style.css?v=melora-uiux-12">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="account.css?v=3">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="dish.css?v=2">
 <link rel="stylesheet" href="science/science.css?v=4">
@@ -554,7 +554,7 @@ if (location.hash === "#catalog") {
 <script src="script.js?v=394" defer></script>
 <script src="workspace-shell.js?v=11" defer></script>
 <script src="product-video.js?v=1" defer></script>
-<nav class="mobile-journal-nav" aria-label="Быстрая навигация" data-aria-label-ru="Быстрая навигация" data-aria-label-de="Schnellnavigation"><button type="button" data-nav="overview"><span aria-hidden="true"><i class="bi bi-house"></i></span><small data-t="navOverview">Обзор</small></button><a href="#catalog" id="mobileCatalogNav"><span aria-hidden="true"><i class="bi bi-apple"></i></span><small data-t="mobileCatalog">Каталог</small></a><button type="button" data-open-diary><span aria-hidden="true"><i class="bi bi-journal-text"></i></span><small data-t="diaryShort">Дневник</small></button><button type="button" data-open-nutrition><span aria-hidden="true"><i class="bi bi-calculator"></i></span><small data-t="mobileCalc">КБЖУ</small></button><button type="button" id="mobileMoreBtn" aria-expanded="false" aria-haspopup="dialog" aria-controls="mobileMoreMenu"><span aria-hidden="true"><i class="bi bi-grid"></i></span><small data-t="more">Ещё</small></button></nav>
+<nav class="mobile-journal-nav" data-glass="tabs" aria-label="Быстрая навигация" data-aria-label-ru="Быстрая навигация" data-aria-label-de="Schnellnavigation"><button type="button" data-nav="overview"><span aria-hidden="true"><i class="bi bi-house"></i></span><small data-t="navOverview">Обзор</small></button><a href="#catalog" id="mobileCatalogNav"><span aria-hidden="true"><i class="bi bi-apple"></i></span><small data-t="mobileCatalog">Каталог</small></a><button type="button" data-open-diary><span aria-hidden="true"><i class="bi bi-journal-text"></i></span><small data-t="diaryShort">Дневник</small></button><button type="button" data-open-nutrition><span aria-hidden="true"><i class="bi bi-calculator"></i></span><small data-t="mobileCalc">КБЖУ</small></button><button type="button" id="mobileMoreBtn" aria-expanded="false" aria-haspopup="dialog" aria-controls="mobileMoreMenu"><span aria-hidden="true"><i class="bi bi-grid"></i></span><small data-t="more">Ещё</small></button></nav>
 <script>
 if (document.documentElement.classList.contains("catalog-start")) {
   document.getElementById("mobileCatalogNav").setAttribute("aria-current", "page");
@@ -597,6 +597,9 @@ if (document.documentElement.classList.contains("catalog-start")) {
  </div>
 </div>
 
+<!-- liquid-glass v1.4.1 (MIT, vendored; no CDN). Page works without it: the tab bar keeps its normal look. -->
+<script src="glass-tabbar.js?v=1" defer></script>
+<script src="vendor/liquid-glass/liquid-glass.min.js?v=1.4.1" defer></script>
 <script src="science/science-data.js?v=1" defer></script>
 <script src="science/allergens/allergen-data.js?v=2" defer></script>
 <script src="science/allergens/allergen-exceptions.js?v=2" defer></script>
