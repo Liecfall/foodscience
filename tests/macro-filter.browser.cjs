@@ -102,7 +102,8 @@ test("scale labels, 'any' at the off end, aria-valuetext and label association",
 });
 
 test("an active filter shows the badge, the filtered count and a reset that keeps the layout still", async () => {
-  await browse({ viewport: { width: 1440, height: 900 } }, async page => {
+  // 1024 px: the filter column is narrow enough that the title and the reset button wrap in any font.
+  await browse({ viewport: { width: 1024, height: 900 } }, async page => {
     const before = await countText(page);
     assert.doesNotMatch(before, /по фильтру/);
     assert.equal(await page.locator("#catalogOptionsBadge").isVisible(), false, "badge hidden without a filter");

@@ -2284,9 +2284,9 @@ body #catalog .catalog-options-fields { grid-template-columns: minmax(0,1fr); al
 body #catalog .macro-filter { display: grid; gap: var(--space-1); min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
 body #catalog .macro-filter-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0 var(--space-2); min-height: 44px; }
 body #catalog .macro-filter-title { margin: 0; font: 600 .8rem var(--workspace-font); color: var(--muted); }
-/* Reserve the reset button's place so that it appearing never moves the sliders. */
+/* Reserve the reset button's place so that it appearing never moves the sliders (the global [hidden] rule is display:none!important, so an idle class is used). */
 body #catalog .macro-filter #macroReset { min-height: 44px; }
-body #catalog .macro-filter #macroReset[hidden] { display: inline-flex; visibility: hidden; }
+body #catalog .macro-filter #macroReset.is-idle { visibility: hidden; }
 body #catalog .macro-filter-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-3); }
 body #catalog .macro-filter-item { display: grid; gap: 2px; width: 100%; max-width: 280px; min-width: 0; }
 body #catalog .macro-filter-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); }

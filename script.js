@@ -366,7 +366,7 @@ function renderMacroControls() {
     min.textContent = `0 ${unit}`;
     max.textContent = `${slider.max} ${unit}`;
   }
-  $("#macroReset").hidden = activeCount === 0;
+  $("#macroReset").classList.toggle("is-idle", activeCount === 0);
   const badge = $("#catalogOptionsBadge"), [count, label] = badge.children;
   badge.hidden = activeCount === 0;
   count.textContent = String(activeCount);
