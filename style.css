@@ -2278,11 +2278,24 @@ body .week-chart-date { line-height: 1.3; }
   body #nutritionDrawer .calculator-actions .btn { min-height: 48px; }
 }
 
-/* Macro filter (per 100 g) in the catalog */
-.macro-filter{margin:12px 0 0;padding:10px 14px;border:1px solid var(--border,#d8d2c4);border-radius:12px;background:var(--surface-2,#fff)}
-.macro-filter-title{margin:0;font-weight:600;font-size:14px}
-.macro-filter-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:10px}
-.macro-filter-item label{display:flex;justify-content:space-between;gap:8px;font-size:13px}
-.macro-filter-item output{font-weight:600;white-space:nowrap}
-.macro-filter-item input[type=range]{width:100%;min-height:44px;accent-color:#3B6D11}
-.macro-filter #macroReset{margin-top:8px;min-height:44px}
+/* Nutrient filter (per 100 g) inside "Filters and view": same label, field and colour language as the sort field.
+   Below 1024 px the three blocks stack; from 1024 px sort, view and filter share one row, aligned at the top. */
+body #catalog .catalog-options-fields { grid-template-columns: minmax(0,1fr); align-items: start; }
+body #catalog .macro-filter { display: grid; gap: var(--space-1); min-width: 0; margin: 0; padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; }
+body #catalog .macro-filter-head { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0 var(--space-2); min-height: 44px; }
+body #catalog .macro-filter-title { margin: 0; font: 600 .8rem var(--workspace-font); color: var(--muted); }
+/* Reserve the reset button's place so that it appearing never moves the sliders. */
+body #catalog .macro-filter #macroReset { min-height: 44px; }
+body #catalog .macro-filter #macroReset[hidden] { display: inline-flex; visibility: hidden; }
+body #catalog .macro-filter-grid { display: grid; grid-template-columns: minmax(0,1fr); gap: var(--space-3); }
+body #catalog .macro-filter-item { display: grid; gap: 2px; width: 100%; max-width: 280px; min-width: 0; }
+body #catalog .macro-filter-row { display: flex; align-items: baseline; justify-content: space-between; gap: var(--space-2); }
+body #catalog .macro-filter-row label { font: 600 .85rem var(--workspace-font); color: var(--ink); }
+body #catalog .macro-filter-row output { font: 700 .85rem var(--workspace-font); font-variant-numeric: tabular-nums; color: var(--green); white-space: nowrap; }
+body #catalog .macro-filter-item input[type=range] { width: 100%; min-height: 44px; margin: 0; background: none; border: 0; padding: 0; accent-color: var(--green); }
+body #catalog .macro-scale { display: flex; justify-content: space-between; margin-top: -8px; font: 500 .75rem var(--workspace-font); font-variant-numeric: tabular-nums; color: var(--muted); }
+body .melora-disclosure-badge { display: inline-grid; place-items: center; flex: 0 0 auto; min-width: 22px; height: 22px; padding: 0 6px; border-radius: 999px; background: var(--green); color: #fff; font-size: .75rem; font-weight: 700; line-height: 1; }
+body .melora-disclosure-badge[hidden] { display: none; }
+@media (min-width: 1024px) {
+  body #catalog .catalog-options-fields { grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-4); }
+}

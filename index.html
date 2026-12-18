@@ -66,7 +66,7 @@ if (location.hash === "#catalog") {
 <link rel="stylesheet" href="assets/vendor/inter/inter.css">
 <link rel="stylesheet" href="assets/vendor/bootstrap-icons/font/melora-icons.css?v=1">
 <link rel="stylesheet" href="tokens.css?v=3">
-<link rel="stylesheet" href="style.css?v=melora-uiux-9">
+<link rel="stylesheet" href="style.css?v=melora-uiux-10">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="account.css?v=3">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="dish.css?v=2">
 <link rel="stylesheet" href="science/science.css?v=4">
@@ -200,7 +200,7 @@ if (location.hash === "#catalog") {
    <details class="catalog-options melora-disclosure" id="catalogOptions">
     <summary class="melora-disclosure-summary">
      <i class="bi bi-sliders" aria-hidden="true"></i><span data-t="catalogOptionsTitle"><span lang="ru">Фильтры и вид</span><span lang="de">Filter &amp; Ansicht</span></span>
-     <small id="catalogOptionsStatus"></small><i class="bi bi-chevron-down melora-disclosure-arrow" aria-hidden="true"></i>
+     <small id="catalogOptionsStatus"></small><span class="melora-disclosure-badge" id="catalogOptionsBadge" hidden><span aria-hidden="true"></span><span class="visually-hidden"></span></span><i class="bi bi-chevron-down melora-disclosure-arrow" aria-hidden="true"></i>
     </summary>
     <div class="melora-disclosure-content">
      <div class="catalog-options-fields">
@@ -214,25 +214,30 @@ if (location.hash === "#catalog") {
      <option value="protein" data-t="catalogSortProtein">По белку ↓ (на 100 г)</option>
     </select>
    </div>
+      <div class="catalog-options-view"><span data-t="catalogViewLabel">Вид каталога</span><div class="catalog-view-toggle" role="group" aria-label="Вид каталога" data-aria-label-ru="Вид каталога" data-aria-label-de="Ansicht"><button type="button" id="catalogViewGrid" aria-pressed="true" data-t="viewGrid">Сетка</button><button type="button" id="catalogViewTable" aria-pressed="false" data-t="viewTable">Таблица</button></div></div>
       <div class="macro-filter" id="macroFilter" role="group" aria-labelledby="macroFilterTitle">
-       <p class="macro-filter-title" id="macroFilterTitle" data-t="macroFilterTitle">Фильтр по нутриентам (на 100 г)</p>
+       <div class="macro-filter-head">
+        <p class="macro-filter-title" id="macroFilterTitle" data-t="macroFilterTitle">Фильтр по нутриентам (на 100 г)</p>
+        <button type="button" class="catalog-text-action" id="macroReset" data-t="macroReset">Сбросить фильтр</button>
+       </div>
        <div class="macro-filter-grid">
         <div class="macro-filter-item">
-         <label for="macroProtein"><span data-t="macroProtein">Белки, не меньше</span> <output id="macroProteinOut">0 г</output></label>
+         <div class="macro-filter-row"><label for="macroProtein" data-t="macroProtein">Белки, не меньше</label><output id="macroProteinOut" for="macroProtein" aria-live="off">Любые</output></div>
          <input type="range" id="macroProtein" min="0" max="40" step="1" value="0">
+         <div class="macro-scale" aria-hidden="true"><span>0 г</span><span>40 г</span></div>
         </div>
         <div class="macro-filter-item">
-         <label for="macroFat"><span data-t="macroFat">Жиры, не больше</span> <output id="macroFatOut">выкл.</output></label>
+         <div class="macro-filter-row"><label for="macroFat" data-t="macroFat">Жиры, не больше</label><output id="macroFatOut" for="macroFat" aria-live="off">Любые</output></div>
          <input type="range" id="macroFat" min="0" max="60" step="1" value="60">
+         <div class="macro-scale" aria-hidden="true"><span>0 г</span><span>60 г</span></div>
         </div>
         <div class="macro-filter-item">
-         <label for="macroCarb"><span data-t="macroCarb">Углеводы, не больше</span> <output id="macroCarbOut">выкл.</output></label>
+         <div class="macro-filter-row"><label for="macroCarb" data-t="macroCarb">Углеводы, не больше</label><output id="macroCarbOut" for="macroCarb" aria-live="off">Любые</output></div>
          <input type="range" id="macroCarb" min="0" max="80" step="1" value="80">
+         <div class="macro-scale" aria-hidden="true"><span>0 г</span><span>80 г</span></div>
         </div>
        </div>
-       <button type="button" class="catalog-text-action" id="macroReset" data-t="macroReset">Сбросить фильтр</button>
       </div>
-      <div class="catalog-options-view"><span data-t="catalogViewLabel">Вид каталога</span><div class="catalog-view-toggle" role="group" aria-label="Вид каталога" data-aria-label-ru="Вид каталога" data-aria-label-de="Ansicht"><button type="button" id="catalogViewGrid" aria-pressed="true" data-t="viewGrid">Сетка</button><button type="button" id="catalogViewTable" aria-pressed="false" data-t="viewTable">Таблица</button></div></div>
      </div>
      <p class="catalog-sort-hint" id="catalogSortHint" data-t="catalogSortPopularHint" hidden>Сначала — подборка базовых продуктов MELORA.</p>
      <div class="catalog-index">
@@ -525,7 +530,7 @@ if (location.hash === "#catalog") {
 <script src="compare-logic.js?v=1" defer></script>
 <script src="compare-ui.js?v=7" defer></script>
 <script src="text-search.js?v=2" defer></script>
-<script src="catalog-logic.js?v=6" defer></script>
+<script src="catalog-logic.js?v=7" defer></script>
 <script src="calculator-logic.js?v=5" defer></script>
 <script src="diary-undo.js?v=2" defer></script>
 <script src="diary-storage.js?v=1" defer></script>
@@ -546,7 +551,7 @@ if (location.hash === "#catalog") {
 <script src="reference-intake.js?v=1" defer></script>
 <script src="raster-logic.js?v=2" defer></script>
 <script src="raster-ui.js?v=4" defer></script>
-<script src="script.js?v=392" defer></script>
+<script src="script.js?v=393" defer></script>
 <script src="workspace-shell.js?v=11" defer></script>
 <script src="product-video.js?v=1" defer></script>
 <nav class="mobile-journal-nav" aria-label="Быстрая навигация" data-aria-label-ru="Быстрая навигация" data-aria-label-de="Schnellnavigation"><button type="button" data-nav="overview"><span aria-hidden="true"><i class="bi bi-house"></i></span><small data-t="navOverview">Обзор</small></button><a href="#catalog" id="mobileCatalogNav"><span aria-hidden="true"><i class="bi bi-apple"></i></span><small data-t="mobileCatalog">Каталог</small></a><button type="button" data-open-diary><span aria-hidden="true"><i class="bi bi-journal-text"></i></span><small data-t="diaryShort">Дневник</small></button><button type="button" data-open-nutrition><span aria-hidden="true"><i class="bi bi-calculator"></i></span><small data-t="mobileCalc">КБЖУ</small></button><button type="button" id="mobileMoreBtn" aria-expanded="false" aria-haspopup="dialog" aria-controls="mobileMoreMenu"><span aria-hidden="true"><i class="bi bi-grid"></i></span><small data-t="more">Ещё</small></button></nav>
