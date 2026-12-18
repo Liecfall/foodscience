@@ -173,6 +173,29 @@ test("glass tab bar: the lens follows the visible page after rapid changes", asy
   });
 });
 
+test("glass tab bar: action windows open on every first tap", async () => {
+  await open({ hasTouch: true, isMobile: true }, async (page, problems) => {
+    for (let attempt = 0; attempt < 4; attempt++) {
+      await page.locator(`${nav} [data-open-nutrition]`).tap();
+      await page.waitForFunction(() => document.querySelector("#nutritionDrawer")?.classList.contains("open"));
+      await page.keyboard.press("Escape");
+      await page.waitForFunction(() => !document.querySelector("#nutritionDrawer")?.classList.contains("open"));
+      await page.locator(`${nav} #mobileMoreBtn`).tap();
+      await page.waitForFunction(() => document.querySelector("#mobileMoreMenu")?.getAttribute("aria-hidden") !== "true"
+        && getComputedStyle(document.querySelector("#mobileMoreMenu")).display !== "none");
+      await page.keyboard.press("Escape");
+      await page.waitForTimeout(100);
+    }
+    const action = await middle(page, "[data-open-nutrition]");
+    await page.mouse.move(action.x - 18, action.y);
+    await page.mouse.down();
+    await page.mouse.move(action.x + 18, action.y, { steps: 5 });
+    await page.mouse.up();
+    await page.waitForFunction(() => document.querySelector("#nutritionDrawer")?.classList.contains("open"));
+    assert.deepEqual(problems, []);
+  });
+});
+
 test("glass tab bar: the drop comes back to the current page when the end of a gesture is lost", async () => {
   await open({}, async page => {
     const a = await middle(page, "#mobileCatalogNav"), b = await middle(page, "[data-open-diary]");
