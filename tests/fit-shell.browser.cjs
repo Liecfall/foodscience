@@ -78,7 +78,7 @@ test("?fit=on switches Fit on, removes itself from the address and opens the das
     const link = page.locator('#workspaceSidebar [data-workspace="fit"]');
     assert.equal(await link.isVisible(), true);
     assert.equal(await link.getAttribute("aria-current"), "page");
-    assert.match(await page.locator("#fitPage").innerText(), /Данные хранятся только на этом устройстве/);
+    assert.equal(await page.locator("#fitPage [data-sync]").innerText(), "Сохранение: только на этом устройстве");
     assert.match(await page.locator("#fitPage").innerText(), /Профиль не заполнен/);
     assert.equal(await page.locator("#fitPage .fit-area").count(), 5);
     assert.equal(await page.locator("#fitPage .fit-soon").count(), 5);
@@ -126,8 +126,8 @@ test("the profile form saves, survives a reload and resets", async () => {
     await page.locator('select[name="minutes"]').selectOption("60");
     await page.getByRole("button", { name: "Сохранить" }).click();
     assert.match(await page.locator("#fitProfileStatus").innerText(), /сохранён на этом устройстве/);
-    const stored = JSON.parse(await page.evaluate(() => localStorage.getItem("melora-fit-profile-v1")));
-    assert.deepEqual(stored, { version: 1, experience: "advanced", goal: "strength", equipment: ["none", "barbell"], days: 5, minutes: 60, adult: true });
+    const stored = JSON.parse(await page.evaluate(() => localStorage.getItem("melora-fit-data-v1")));
+    assert.deepEqual(stored.records[0], { id: "fit:profile-main", kind: "profile", version: 1, experience: "advanced", goal: "strength", equipment: ["none", "barbell"], days: 5, minutes: 60, adult: true });
 
     await page.reload({ waitUntil: "load" });
     await page.waitForSelector("#fitPage form");
@@ -144,14 +144,14 @@ test("the profile form saves, survives a reload and resets", async () => {
     await page.waitForSelector("#fitPage form");
     page.once("dialog", dialog => dialog.accept());
     await page.locator("#fitProfileReset").click();
-    await page.waitForFunction(() => localStorage.getItem("melora-fit-profile-v1") === null);
-    assert.match(await page.locator("#fitProfileStatus").innerText(), /удалён с этого устройства/);
+    await page.waitForFunction(() => JSON.parse(localStorage.getItem("melora-fit-data-v1")).records.length === 0);
+    assert.match(await page.locator("#fitProfileStatus").innerText(), /Профиль удалён/);
   });
 });
 
-test("a damaged profile in storage falls back to the empty state", async () => {
+test("damaged Fit data in storage falls back to the empty state", async () => {
   await browse(desktop, "/?fit=on#home", async page => {
-    await page.evaluate(() => localStorage.setItem("melora-fit-profile-v1", "{broken"));
+    await page.evaluate(() => localStorage.setItem("melora-fit-data-v1", "{broken"));
     await page.goto(origin + "/#fit", { waitUntil: "load" });
     await page.waitForSelector("#fitTitle");
     assert.match(await page.locator("#fitPage").innerText(), /Профиль не заполнен/);

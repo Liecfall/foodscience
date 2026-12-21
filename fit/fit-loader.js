@@ -4,8 +4,8 @@
   // Fit stays invisible and unloaded unless this browser switched it on: merging to main ships to production.
   const FLAG = "melora-fit-v1";
   const ROUTE = /^#fit(?:\/|$)/;
-  const STYLE = "fit/fit.css?v=1";
-  const SCRIPTS = ["fit/fit-i18n.js?v=1", "fit/fit-profile-logic.js?v=1", "fit/fit-core.js?v=1"];
+  const STYLE = "fit/fit.css?v=2";
+  const SCRIPTS = ["fit/fit-i18n.js?v=2", "fit/fit-profile-logic.js?v=2", "fit/fit-store.js?v=1", "fit/fit-sync.js?v=1", "fit/fit-core.js?v=2"];
 
   // ?fit=on or ?fit=off flips the flag for this browser; anything else changes nothing.
   function parseSwitch(search) {

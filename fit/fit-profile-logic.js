@@ -1,7 +1,6 @@
 (function (root) {
   "use strict";
 
-  const KEY = "melora-fit-profile-v1";
   const EXPERIENCE = ["beginner", "intermediate", "advanced"];
   const GOALS = ["general", "strength", "endurance", "mobility"];
   const EQUIPMENT = ["none", "dumbbells", "barbell", "machines", "bands"];
@@ -25,35 +24,7 @@
     };
   }
 
-  function load(storage) {
-    try {
-      const text = storage.getItem(KEY);
-      return text ? normalize(JSON.parse(text)) : null;
-    } catch {
-      return null;
-    }
-  }
-
-  // Returns false when the browser refuses to store (private mode, quota), so the UI can say so.
-  function save(storage, profile) {
-    try {
-      storage.setItem(KEY, JSON.stringify(normalize(profile)));
-      return true;
-    } catch {
-      return false;
-    }
-  }
-
-  function clear(storage) {
-    try {
-      storage.removeItem(KEY);
-      return true;
-    } catch {
-      return false;
-    }
-  }
-
-  const api = { KEY, EXPERIENCE, GOALS, EQUIPMENT, MINUTES, normalize, load, save, clear };
+  const api = { EXPERIENCE, GOALS, EQUIPMENT, MINUTES, normalize };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.MeloraFitProfile = api;
 })(globalThis);

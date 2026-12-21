@@ -37,7 +37,14 @@ body.fit-mode .footer { position: static; margin-top: 24px; }
 #fitPage .fit-select select { min-height: 44px; max-width: 220px; padding: 8px 12px; border: 1px solid var(--line, #dde3dd); border-radius: var(--control-radius, 8px); background: #fff; color: inherit; font: inherit; }
 #fitPage .fit-hint { margin: 0; font-size: .85rem; color: var(--muted, #545e57); }
 #fitPage .fit-actions { display: flex; flex-wrap: wrap; gap: 10px; }
-#fitPage .fit-note { min-height: 1.4em; color: var(--success, #265642); font-weight: 600; }
+#fitPage .fit-note { min-height: 1.4em; margin: 0; color: var(--success, #265642); font-weight: 600; }
+#fitPage .fit-note:empty { min-height: 0; }
+#fitPage .fit-sync { display: grid; gap: 12px; }
+#fitPage .fit-sync > .fit-btn { justify-self: start; }
+#fitPage .fit-conflict { border-color: #ca8d68; }
+#fitPage .fit-versions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+#fitPage .fit-versions > div { display: grid; gap: 10px; align-content: start; }
+#fitPage .fit-versions h3 { margin: 0; font-size: 1rem; }
 #fitPage :is(a, button, input, select):focus-visible { outline: 3px solid #ca8d68; outline-offset: 3px; }
 @media (max-width: 700px) {
   #fitPage { padding: 20px 0 calc(96px + env(safe-area-inset-bottom)); }

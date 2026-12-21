@@ -8,8 +8,14 @@
   const lang = () => doc.documentElement.lang === "de" ? "de" : "ru";
   const t = key => i18n.t(key, lang());
   const cap = text => text.charAt(0).toUpperCase() + text.slice(1);
+  const controller = root.MeloraFitSync.createController(root);
+  const STATUS = { local: "storageLocal", pending: "syncPending", syncing: "syncSyncing", synced: "syncSynced", conflict: "syncConflict", error: "syncError", unavailable: "syncUnavailable" };
   let current = "";
   let rendered = false;
+  let known = false; // Whose data to show is settled.
+  let shown = "";    // The account and data the screen was drawn from.
+  let notice = "";
+  let quiet = false; // An action on this screen reports its own result.
 
   // Text only: nothing from storage or the address bar is ever parsed as HTML.
   function h(tag, attrs, ...children) {
@@ -27,13 +33,22 @@
     return node;
   }
 
-  function safeStorage() {
-    try { return root.localStorage; } catch { return null; }
+  const fingerprint = () => JSON.stringify([controller.scope(), controller.profile()]);
+  const routeName = () => current.replace(/^#fit\/?/, "").split("/")[0];
+
+  function say(text) {
+    const node = doc.getElementById("fitMessage");
+    if (node) node.textContent = text;
   }
 
-  function readProfile() {
-    const storage = safeStorage();
-    return storage ? profileApi.load(storage) : null;
+  // Runs an action without redrawing the screen under the person's hands.
+  function act(run) {
+    quiet = true;
+    try { return run(); } finally {
+      quiet = false;
+      shown = fingerprint();
+      refreshSync();
+    }
   }
 
   function head(title, intro, trial) {
@@ -57,12 +72,85 @@
     return h("dl", { class: "fit-summary" }, rows.map(([name, value]) => [h("dt", null, name), h("dd", null, value)]));
   }
 
+  function describe(record) {
+    if (!record) return h("p", null, t("deleted"));
+    return record.kind === "profile" ? summary(profileApi.normalize(record)) : h("p", null, record.kind + " · " + record.id);
+  }
+
+  function conflictCard(conflict) {
+    const pick = async choice => {
+      if (!await controller.resolve(conflict, choice)) say(t("conflictChanged"));
+    };
+    return h("section", { class: "fit-card fit-conflict" },
+      h("h2", null, t("conflictTitle")),
+      h("p", null, t("conflictText")),
+      h("div", { class: "fit-versions" },
+        h("div", null, h("h3", null, t("onDevice")), describe(conflict.local),
+          h("button", { class: "fit-btn", type: "button", onclick: () => pick("local") }, t("keepDevice"))),
+        h("div", null, h("h3", null, t("inAccount")), describe(conflict.remote),
+          h("button", { class: "fit-btn fit-btn-quiet", type: "button", onclick: () => pick("remote") }, t("keepAccount")))));
+  }
+
+  function syncBox() {
+    const state = controller.status();
+    return h("div", { class: "fit-sync", id: "fitSync" },
+      h("ul", { class: "fit-status", "aria-label": t("statusLabel") },
+        h("li", { "data-sync": state }, t(STATUS[state])), h("li", null, t("aiOff"))),
+      state === "error" && h("button", { class: "fit-btn fit-btn-quiet", type: "button", onclick: () => controller.syncNow() }, t("retry")),
+      controller.conflicts().map(conflictCard),
+      controller.guestWaiting() && h("section", { class: "fit-card", "aria-labelledby": "fitGuestHead" },
+        h("h2", { id: "fitGuestHead" }, t("guestTitle")),
+        h("p", null, t("guestText")),
+        h("button", { class: "fit-btn", type: "button", onclick: () => { if (!controller.importGuest()) say(t("storageError")); } }, t("guestImport"))));
+  }
+
+  function refreshSync() {
+    const old = doc.getElementById("fitSync");
+    if (!old) return;
+    const held = old.contains(doc.activeElement);
+    old.replaceWith(syncBox());
+    if (held) doc.getElementById("fitTitle")?.focus({ preventScroll: true });
+  }
+
+  function exportData() {
+    try {
+      const url = URL.createObjectURL(new Blob([controller.exportText()], { type: "application/json" }));
+      const link = h("a", { href: url, download: "melora-fit-export.json" });
+      doc.body.append(link);
+      link.click();
+      link.remove();
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    } catch {
+      say(t("storageError"));
+    }
+  }
+
+  async function wipe(event) {
+    const button = event.currentTarget;
+    if (!root.confirm(t(controller.scope() ? "wipeConfirmAccount" : "wipeConfirm"))) return;
+    button.disabled = true;
+    quiet = true;
+    const done = await controller.wipe();
+    quiet = false;
+    button.disabled = false;
+    notice = t(done ? "wipeDone" : "wipeError");
+    if (!page.hidden) draw();
+  }
+
+  function dataCard() {
+    return h("section", { class: "fit-card", "aria-labelledby": "fitDataHead" },
+      h("h2", { id: "fitDataHead" }, t("dataTitle")),
+      h("p", null, t("dataText")),
+      h("div", { class: "fit-actions" },
+        h("button", { class: "fit-btn fit-btn-quiet", type: "button", id: "fitExport", onclick: exportData }, t("exportData")),
+        h("button", { class: "fit-btn fit-btn-quiet", type: "button", id: "fitWipe", onclick: wipe }, t("wipe"))));
+  }
+
   function dashboard() {
-    const profile = readProfile();
+    const profile = controller.profile();
     return [
       head(t("title"), t("intro"), true),
-      h("ul", { class: "fit-status", "aria-label": t("storageLocal") },
-        h("li", null, t("storageLocal")), h("li", null, t("aiOff"))),
+      syncBox(),
       h("section", { class: "fit-card", "aria-labelledby": "fitProfileHead" },
         h("h2", { id: "fitProfileHead" }, profile ? t("profileSummary") : t("profileMissingTitle")),
         profile ? summary(profile) : h("p", null, t("profileMissingText")),
@@ -94,7 +182,7 @@
   }
 
   function profileForm() {
-    const profile = readProfile() || profileApi.normalize({});
+    const profile = controller.profile() || profileApi.normalize({});
     const status = h("p", { class: "fit-note", role: "status", id: "fitProfileStatus" });
     const form = h("form", { class: "fit-card fit-form", novalidate: true },
       field(t("experience"), profileApi.EXPERIENCE.map(value => choice("radio", "experience", value, t("exp" + cap(value)), profile.experience === value))),
@@ -120,13 +208,11 @@
         minutes: data.get("minutes"),
         adult: data.get("adult") === "yes"
       });
-      const storage = safeStorage();
-      status.textContent = storage && profileApi.save(storage, next) ? t("saved") : t("storageError");
+      status.textContent = act(() => controller.saveProfile(next)) ? t("saved") : t("storageError");
     });
     form.querySelector("#fitProfileReset").addEventListener("click", () => {
       if (!root.confirm(t("resetConfirm"))) return;
-      const storage = safeStorage();
-      status.textContent = storage && profileApi.clear(storage) ? t("resetDone") : t("storageError");
+      status.textContent = act(() => controller.resetProfile()) ? t("resetDone") : t("storageError");
       for (const box of form.querySelectorAll("input[type=checkbox]")) box.checked = false;
       form.querySelector("input[name=experience][value=beginner]").checked = true;
       form.querySelector("input[name=goal][value=general]").checked = true;
@@ -134,7 +220,7 @@
       form.elements.days.value = "3";
       form.elements.minutes.value = "45";
     });
-    return [head(t("profileTitle"), t("profileIntro"), false), form, backLink()];
+    return [head(t("profileTitle"), t("profileIntro"), false), syncBox(), form, dataCard(), backLink()];
   }
 
   function backLink() {
@@ -145,19 +231,45 @@
     return [head(t("comingTitle"), t("comingText"), false), backLink()];
   }
 
-  function render(hash) {
-    if (!page) return;
-    current = hash || "#fit";
-    const route = current.replace(/^#fit\/?/, "").split("/")[0];
+  // `move` puts keyboard users on the new heading after a navigation.
+  function draw(move) {
+    const held = page.contains(doc.activeElement);
+    const route = routeName();
     const body = route === "" ? dashboard() : route === "profile" ? profileForm() : coming();
+    shown = fingerprint();
     page.setAttribute("aria-label", t("title"));
-    page.replaceChildren(h("div", { class: "fit-wrap" }, body));
+    page.replaceChildren(h("div", { class: "fit-wrap" }, body, h("p", { class: "fit-note", role: "status", id: "fitMessage" })));
+    say(notice);
+    notice = "";
     doc.title = (route === "profile" ? t("profileTitle") : t("title")) + " · MELORA";
     // Keyboard and screen reader users land on the new heading; the first render keeps the page's own focus.
-    if (rendered && !doc.documentElement.hasAttribute("data-pointer")) doc.getElementById("fitTitle")?.focus({ preventScroll: true });
+    if (held || (move && rendered && !doc.documentElement.hasAttribute("data-pointer"))) doc.getElementById("fitTitle")?.focus({ preventScroll: true });
     rendered = true;
   }
 
-  root.addEventListener("meloralab:account-language", () => { if (page && !page.hidden) render(current); });
+  function render(hash) {
+    if (!page) return;
+    current = hash || "#fit";
+    if (known) {
+      draw(true);
+      controller.syncNow();
+      return;
+    }
+    page.replaceChildren(h("div", { class: "fit-wrap" }, h("p", { role: "status" }, t("loading"))));
+    return controller.ready().then(() => {
+      known = true;
+      if (page.hidden) return;
+      draw(true);
+      controller.syncNow();
+    });
+  }
+
+  // New data or another account redraws the screen; a change of sync status only refreshes its panel.
+  controller.onChange(() => {
+    if (quiet || !known || !page || page.hidden) return;
+    if (fingerprint() === shown) refreshSync();
+    else draw();
+  });
+  root.addEventListener("meloralab:account-language", () => { if (known && page && !page.hidden) draw(); });
   root.MeloraFitCore = { render };
 })(globalThis);
