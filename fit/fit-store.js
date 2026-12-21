@@ -68,14 +68,17 @@
     }
   }
 
-  // Personal product cards. Null means the stored data is damaged, which is not the same as "no products".
-  function products(storage, scope) {
+  // All records of one kind. Null means the stored data is damaged, which is not the same as "none".
+  function records(storage, scope, kind) {
     try {
-      return read(storage, scope).filter(item => item.kind === "personal_product");
+      return read(storage, scope).filter(item => item.kind === kind);
     } catch {
       return null;
     }
   }
+
+  // Also works over plain HTTP (a phone on the local network), where randomUUID does not exist.
+  const newId = () => "fit:" + Array.from(root.crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, "0")).join("");
 
   // Replaces the record with the same kind and id, or adds it.
   function save(storage, scope, record) {
@@ -131,7 +134,7 @@
 
   const api = {
     DATA_KEY, BASE_KEY, KINDS, ID_PATTERN, LIMITS, PROFILE_ID, scoped, keyOf, isRecord,
-    read, write, readBase, writeBase, hasSynced, getProfile, saveProfile, products, save, remove, clear, importGuest, exportSnapshot
+    read, write, readBase, writeBase, hasSynced, getProfile, saveProfile, records, newId, save, remove, clear, importGuest, exportSnapshot
   };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.MeloraFitStore = api;

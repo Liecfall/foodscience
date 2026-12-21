@@ -72,6 +72,23 @@ body.fit-mode .footer { position: static; margin-top: 24px; }
 #fitPage .fit-dialog::backdrop { background: rgb(20 30 24 / .5); }
 #fitPage .fit-dialog h2 { margin: 0 0 8px; font-size: 1.15rem; }
 #fitPage .fit-dialog p { margin: 0 0 12px; }
+#fitPage .fit-block { display: grid; gap: 12px; }
+#fitPage .fit-card h3 { margin: 0; font-size: 1rem; font-weight: 700; overflow-wrap: anywhere; }
+#fitPage .fit-running { border-color: var(--green, #244b3c); }
+#fitPage .fit-timer { grid-template-columns: 1fr auto; align-items: center; }
+#fitPage .fit-timer .fit-clock { margin: 0; color: var(--ink, #202723); font-size: 2.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+#fitPage .fit-timer .fit-hint { grid-column: 1 / -1; }
+#fitPage .fit-timer .fit-hint:empty { display: none; }
+#fitPage details.fit-card { padding: 6px 16px; gap: 4px; }
+#fitPage .fit-exercise details.fit-details { padding: 0; }
+#fitPage .fit-sets { display: grid; gap: 8px; }
+#fitPage .fit-set { display: grid; grid-template-columns: 2ch minmax(0, 1fr) 56px; gap: 8px; align-items: center; }
+#fitPage .fit-sets-weighted .fit-set { grid-template-columns: 2ch minmax(0, 1fr) minmax(0, 1fr) 56px; }
+#fitPage .fit-set-head { color: var(--muted, #545e57); font-size: .8rem; }
+#fitPage .fit-set-head span:last-child { text-align: center; }
+#fitPage .fit-set-done { display: grid; place-items: center; min-width: 44px; min-height: 44px; cursor: pointer; }
+#fitPage .fit-set-done input { width: 24px; height: 24px; margin: 0; accent-color: var(--green, #244b3c); }
+#fitPage .fit-sets-done { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
 #fitPage :is(a, button, input, select, summary):focus-visible { outline: 3px solid #ca8d68; outline-offset: 3px; }
 @media (max-width: 700px) {
   #fitPage { padding: 20px 0 calc(96px + env(safe-area-inset-bottom)); }
@@ -80,6 +97,7 @@ body.fit-mode .footer { position: static; margin-top: 24px; }
   #fitPage .fit-summary dd { margin-bottom: 8px; }
   #fitPage .fit-btn { justify-self: stretch; }
   #fitPage .fit-actions .fit-btn { flex: 1 1 100%; }
+  #fitPage .fit-actions.fit-small .fit-btn { flex: 1 1 auto; padding: 8px 12px; }
 }
 @media (prefers-reduced-motion: no-preference) {
   #fitPage .fit-btn, #fitPage .fit-choice { transition: background-color .15s ease, border-color .15s ease; }

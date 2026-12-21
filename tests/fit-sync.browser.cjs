@@ -206,3 +206,26 @@ test("export downloads the records and delete all removes them here and in the a
     assert.deepEqual((await rows(page)).map(row => row.kind), ["meta"]);
   });
 });
+
+// A sync writes the record back with its keys sorted; that alone must not rebuild the screen.
+test("a sync does not rebuild the workout someone is typing into", async () => {
+  await browse(async page => {
+    await page.locator("#fitStartEmpty").click();
+    await page.waitForSelector("#fitAddExercise");
+    await page.locator('select[name="exercise"]').selectOption("goblet-squat");
+    await page.locator("#fitAddExercise").click();
+    await waitSync(page, "synced");
+    const count = page.locator('input[data-field="count"]').first();
+    await count.evaluate(node => { node.dataset.same = "yes"; });
+    await count.fill("9");
+    await page.waitForFunction(() => window.__db.rows.some(row => row.data.items?.[0]?.sets[0].count === 9));
+    await waitSync(page, "synced");
+    assert.equal(await page.evaluate(() => document.activeElement.dataset.same), "yes");
+    assert.equal(await count.inputValue(), "9");
+
+    await page.locator("#fitSessionDelete").click();
+    await page.waitForFunction(() => window.__db.rows.find(row => row.kind === "session")?.deleted_at);
+    const row = (await rows(page)).find(item => item.kind === "session");
+    assert.deepEqual(Object.keys(row.data).sort(), ["id", "kind"]);
+  }, { url: "/?fit=on#fit/training" });
+});

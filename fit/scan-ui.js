@@ -8,8 +8,6 @@
   const bridge = root.MeloraFitDiary;
   const MEALS = ["breakfast", "lunch", "dinner", "snack"];
   const cap = text => text.charAt(0).toUpperCase() + text.slice(1);
-  // randomUUID needs HTTPS; a phone on the local network opens the site over plain HTTP.
-  const newId = () => "fit:" + Array.from(root.crypto.getRandomValues(new Uint8Array(16)), byte => byte.toString(16).padStart(2, "0")).join("");
 
   const show = value => value == null ? "" : String(value).replace(".", ",");
   const amountOf = value => typeof value === "number" && Number.isFinite(value) && value >= 0 ? value : null;
@@ -121,7 +119,7 @@
 
     function resultBox() {
       if (!search.gtin) return [];
-      const mine = controller.products()?.find(record => record.gtin === search.gtin);
+      const mine = controller.records("personal_product")?.find(record => record.gtin === search.gtin);
       if (mine) {
         return [h("p", null, t("foundMine") + " " + fromRecord(mine).name),
           h("div", { class: "fit-actions" }, button(t("open"), () => openSaved(mine)))];
@@ -281,11 +279,11 @@
         for (const name of state.calculated) origin[name] = "calculated";
         const card = state.card;
         const record = {
-          id: current.id || newId(), kind: "personal_product", name: card.name, brand: card.brand, gtin: card.gtin, basis: card.basis,
+          id: current.id || root.MeloraFitStore.newId(), kind: "personal_product", name: card.name, brand: card.brand, gtin: card.gtin, basis: card.basis,
           servingSize: card.servingSize, servingUnit: card.servingUnit, values: card.values, less: card.less, origin,
           ingredients: current.ingredients, source: current.source, confirmedAt: new Date().toISOString()
         };
-        if (!act(() => controller.saveProduct(record))) {
+        if (!act(() => controller.saveRecord(record))) {
           formNote.textContent = t("storageError");
           return;
         }
@@ -400,7 +398,7 @@
           button(t("open"), () => openSaved(record), false, { "aria-label": t("open") + ": " + card.name }),
           button(t("productDelete"), () => {
             if (!root.confirm(t("productDeleteConfirm"))) return;
-            if (!act(() => controller.removeProduct(record.id))) return say(t("storageError"));
+            if (!act(() => controller.removeRecord("personal_product", record.id))) return say(t("storageError"));
             if (draft?.id === record.id) draft = null;
             redraw();
             say(t("productDeleted"));
@@ -408,7 +406,7 @@
     }
 
     function products() {
-      const list = controller.products();
+      const list = controller.records("personal_product");
       const sorted = list?.slice().sort((a, b) => textOf(a.name, 80).localeCompare(textOf(b.name, 80), lang()));
       return [
         head(t("productsTitle"), t("productsIntro"), false),

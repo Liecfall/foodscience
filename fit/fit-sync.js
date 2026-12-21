@@ -230,14 +230,14 @@
         if (ok) changed();
         return ok;
       },
-      products: () => store.products(storage, scope()),
-      saveProduct(record) {
+      records: kind => store.records(storage, scope(), kind),
+      saveRecord(record) {
         const ok = store.save(storage, scope(), record);
         if (ok) changed();
         return ok;
       },
-      removeProduct(id) {
-        const ok = store.remove(storage, scope(), "personal_product", id);
+      removeRecord(kind, id) {
+        const ok = store.remove(storage, scope(), kind, id);
         if (ok) changed();
         return ok;
       },

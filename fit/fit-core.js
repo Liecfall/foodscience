@@ -35,8 +35,13 @@
 
   const routeParts = () => current.replace(/^#fit\/?/, "").split("/");
   const routeName = () => routeParts()[0];
-  // The product list redraws when its records change; a card under review never does, to keep what is typed.
-  const fingerprint = () => JSON.stringify([controller.scope(), controller.profile(), routeName() === "products" ? controller.products() : null]);
+  // Lists redraw when their records change; a card under review never does, to keep what is typed.
+  function fingerprint() {
+    const [name, ...rest] = routeParts();
+    const shownData = name === "products" ? controller.records("personal_product")
+      : name === "training" ? training.watched(rest) : name === "" ? training.activeId() : null;
+    return JSON.stringify([controller.scope(), controller.profile(), shownData]);
+  }
 
   function say(text) {
     const node = doc.getElementById("fitMessage");
@@ -63,6 +68,22 @@
 
   const AREAS = ["areaScan", "areaTraining", "areaSupplements", "areaProgress", "areaCoach"];
 
+  // Links of the areas that already work; the others are marked "soon".
+  function areaLinks(key) {
+    if (key === "areaScan") return [h("a", { class: "fit-btn", href: "#fit/scan" }, t("open")), h("a", { class: "fit-link", href: "#fit/products" }, t("productsTitle"))];
+    if (key !== "areaTraining") return null;
+    const active = training.activeId();
+    return [h("a", { class: "fit-btn", href: "#fit/training" }, t("open")),
+      active && h("a", { class: "fit-link", href: "#fit/training/session/" + active }, t("activeContinue"))];
+  }
+
+  function area(key) {
+    const links = areaLinks(key);
+    return h("li", { class: links ? "fit-area fit-area-live" : "fit-area" },
+      h("div", null, h("h3", null, t(key)), h("p", null, t(key + "Text")), links && h("p", { class: "fit-links" }, links)),
+      !links && h("span", { class: "fit-soon" }, t("soon")));
+  }
+
   function summary(profile) {
     const rows = [
       [t("experience"), t("exp" + cap(profile.experience))],
@@ -77,7 +98,8 @@
   function describe(record) {
     if (!record) return h("p", null, t("deleted"));
     if (record.kind === "profile") return summary(profileApi.normalize(record));
-    return record.kind === "personal_product" ? screens.describe(record) : h("p", null, record.kind + " · " + record.id);
+    if (record.kind === "personal_product") return screens.describe(record);
+    return record.kind === "template" || record.kind === "session" ? training.describe(record) : h("p", null, record.kind + " · " + record.id);
   }
 
   function conflictCard(conflict) {
@@ -140,6 +162,7 @@
     if (done) {
       root.MeloraFitOff.forget(root.localStorage, scope);
       screens.reset();
+      training.reset();
     }
     notice = t(done ? "wipeDone" : "wipeError");
     if (!page.hidden) draw();
@@ -175,13 +198,7 @@
         h("a", { class: "fit-btn", href: "#fit/profile" }, profile ? t("profileEdit") : t("profileFill"))),
       h("section", { "aria-labelledby": "fitAreasHead" },
         h("h2", { id: "fitAreasHead", class: "fit-h2" }, t("areasTitle")),
-        h("ul", { class: "fit-areas" }, AREAS.map(key =>
-          h("li", { class: key === "areaScan" ? "fit-area fit-area-live" : "fit-area" },
-            h("div", null, h("h3", null, t(key)), h("p", null, t(key + "Text")),
-              key === "areaScan" && h("p", { class: "fit-links" },
-                h("a", { class: "fit-btn", href: "#fit/scan" }, t("open")),
-                h("a", { class: "fit-link", href: "#fit/products" }, t("productsTitle")))),
-            key !== "areaScan" && h("span", { class: "fit-soon" }, t("soon")))))),
+        h("ul", { class: "fit-areas" }, AREAS.map(area))),
       h("section", { class: "fit-card", "aria-labelledby": "fitDiaryHead" },
         h("h2", { id: "fitDiaryHead" }, t("diaryTitle")),
         h("p", null, t("diaryText")),
@@ -252,7 +269,9 @@
     return [head(t("comingTitle"), t("comingText"), false), backLink()];
   }
 
-  const screens = root.MeloraFitScreens({ doc, page, h, t, head, backLink, say, act, controller, lang, syncBox, redraw: () => { if (!page.hidden) draw(); } });
+  const shared = { doc, page, h, t, head, backLink, say, act, controller, lang, syncBox, redraw: () => { if (!page.hidden) draw(); } };
+  const screens = root.MeloraFitScreens(shared);
+  const training = root.MeloraFitTraining(shared);
 
   const TITLES = { profile: "profileTitle", scan: "areaScan", review: "reviewTitle", products: "productsTitle" };
 
@@ -262,19 +281,20 @@
     if (name === "profile") return { key: "profile", body: profileForm() };
     if (name === "products") return { key: "products", body: screens.products() };
     if (name === "scan") return sub === "review" ? { key: "review", body: screens.review() } : { key: "scan", body: screens.scan() };
+    if (name === "training") return training.screen(routeParts().slice(1));
     return { key: "soon", body: coming() };
   }
 
   // `move` puts keyboard users on the new heading after a navigation.
   function draw(move) {
     const held = page.contains(doc.activeElement);
-    const { key, body } = screen();
+    const { key, title, body } = screen();
     shown = fingerprint();
     page.setAttribute("aria-label", t("title"));
     page.replaceChildren(h("div", { class: "fit-wrap" }, body, h("p", { class: "fit-note", role: "status", id: "fitMessage" })));
     say(notice);
     notice = "";
-    doc.title = t(TITLES[key] || "title") + " · MELORA";
+    doc.title = t(title || TITLES[key] || "title") + " · MELORA";
     // Keyboard and screen reader users land on the new heading; the first render keeps the page's own focus.
     if (held || (move && rendered && !doc.documentElement.hasAttribute("data-pointer"))) doc.getElementById("fitTitle")?.focus({ preventScroll: true });
     rendered = true;
