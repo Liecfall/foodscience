@@ -1,0 +1,76 @@
+(function (root) {
+  "use strict";
+
+  // Fit stays invisible and unloaded unless this browser switched it on: merging to main ships to production.
+  const FLAG = "melora-fit-v1";
+  const ROUTE = /^#fit(?:\/|$)/;
+  const STYLE = "fit/fit.css?v=1";
+  const SCRIPTS = ["fit/fit-i18n.js?v=1", "fit/fit-profile-logic.js?v=1", "fit/fit-core.js?v=1"];
+
+  // ?fit=on or ?fit=off flips the flag for this browser; anything else changes nothing.
+  function parseSwitch(search) {
+    const value = new URLSearchParams(search || "").get("fit");
+    return value === "on" || value === "off" ? value : null;
+  }
+
+  function enabled(storage) {
+    try { return (storage || root.localStorage).getItem(FLAG) === "on"; } catch { return false; }
+  }
+
+  function applySwitch(storage, location, history) {
+    const choice = parseSwitch(location.search);
+    if (!choice) return;
+    try {
+      if (choice === "on") storage.setItem(FLAG, "on");
+      else storage.removeItem(FLAG);
+    } catch { /* Without storage the flag cannot persist, so Fit stays off. */ }
+    const params = new URLSearchParams(location.search);
+    params.delete("fit");
+    const query = params.toString();
+    try { history.replaceState(null, "", location.pathname + (query ? "?" + query : "") + location.hash); } catch { /* The address keeps the parameter. */ }
+  }
+
+  const api = { FLAG, parseSwitch, enabled, isRoute: hash => ROUTE.test(hash || "") };
+  if (typeof module === "object" && module.exports) { module.exports = api; return; }
+
+  const doc = root.document;
+  applySwitch(root.localStorage, root.location, root.history);
+  let loading = null;
+
+  function addScript(src) {
+    return new Promise((resolve, reject) => {
+      const node = doc.createElement("script");
+      node.src = src;
+      node.async = false;
+      node.onload = resolve;
+      node.onerror = () => reject(new Error("fit asset failed: " + src));
+      doc.head.append(node);
+    });
+  }
+
+  function load() {
+    if (!loading) {
+      const link = doc.createElement("link");
+      link.rel = "stylesheet";
+      link.href = STYLE;
+      doc.head.append(link);
+      loading = SCRIPTS.reduce((chain, src) => chain.then(() => addScript(src)), Promise.resolve());
+      loading.catch(() => { loading = null; });
+    }
+    return loading;
+  }
+
+  function reveal() {
+    for (const node of doc.querySelectorAll("[data-fit-entry]")) node.hidden = !enabled();
+  }
+
+  root.MeloraFit = {
+    ...api,
+    enabled: () => enabled(),
+    render(hash) {
+      // The address wins: the hash may have changed again while the files were loading.
+      return load().then(() => root.MeloraFitCore.render(ROUTE.test(root.location.hash) ? root.location.hash : hash || "#fit"));
+    }
+  };
+  reveal();
+})(globalThis);

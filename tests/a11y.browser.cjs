@@ -18,7 +18,10 @@ const SCREENS = [
   ["product", "#product/chicken"],
   ["diary", "#diary"],
   ["recipes", "#recipes"],
-  ["compare", "#compare"]
+  ["compare", "#compare"],
+  // Fit is flag-gated: ?fit=on switches it on for the scanned browser.
+  ["fit", "?fit=on#fit"],
+  ["fit profile", "?fit=on#fit/profile"]
 ];
 
 // One browser for the whole file: seven separate launches next to the other browser suites made page loads time out.
@@ -53,6 +56,11 @@ for (const [name, hash] of SCREENS) {
     assert.deepEqual(await scan("de-DE", { width: 1440, height: 900 }, hash), []);
   });
 }
+
+test("axe finds no WCAG A/AA violations on Fit in Russian on a phone", async () => {
+  assert.deepEqual(await scan("ru-RU", { width: 390, height: 844 }, "?fit=on#fit/profile"), []);
+  assert.deepEqual(await scan("ru-RU", { width: 390, height: 844 }, "?fit=on#fit"), []);
+});
 
 test("axe finds no WCAG A/AA violations on the product page in Russian on a phone", async () => {
   assert.deepEqual(await scan("ru-RU", { width: 390, height: 844 }, "#product/chicken"), []);

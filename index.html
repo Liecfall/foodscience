@@ -81,7 +81,7 @@ if (location.hash === "#catalog") {
 <link rel="stylesheet" href="assets/vendor/inter/inter.css">
 <link rel="stylesheet" href="assets/vendor/bootstrap-icons/font/melora-icons.css?v=1">
 <link rel="stylesheet" href="tokens.css?v=3">
-<link rel="stylesheet" href="style.css?v=melora-uiux-14">
+<link rel="stylesheet" href="style.css?v=melora-uiux-15">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="account.css?v=3">
 <link rel="stylesheet" media="print" onload="this.media='all'" href="dish.css?v=2">
 <link rel="stylesheet" href="science/science.css?v=4">
@@ -118,6 +118,7 @@ if (location.hash === "#catalog") {
   <p class="workspace-group-label" id="workspaceGroupKnowledge" data-workspace-label-ru="Наука и практика" data-workspace-label-de="Wissen und Praxis">Наука и практика</p>
   <button type="button" class="workspace-link" data-workspace="science"><i class="bi bi-journal-text" aria-hidden="true"></i><span data-workspace-ru="Наука о пище" data-workspace-de="Lebensmittel&shy;wissenschaft">Наука о пище</span></button>
   <button type="button" class="workspace-link" data-workspace="lab"><i class="bi bi-calculator" aria-hidden="true"></i><span data-workspace-ru="MELORA Lab" data-workspace-de="MELORA Lab">MELORA Lab</span></button>
+  <button type="button" class="workspace-link" data-workspace="fit" data-fit-entry hidden><i class="bi bi-graph-up-arrow" aria-hidden="true"></i><span data-workspace-ru="Fit" data-workspace-de="Fit">Fit</span></button>
  </div>
 </nav>
  <div class="workspace-sidebar-foot">
@@ -531,6 +532,7 @@ if (location.hash === "#catalog") {
  <div role="status"><p id="productVideoError" data-t="productVideoError" hidden>Не удалось загрузить видео.</p></div>
 </dialog>
 <section id="sciencePage" role="main" hidden aria-label="MELORA"></section>
+<section id="fitPage" role="main" hidden aria-label="Fit"></section>
 <nav class="legal-links" aria-label="Impressum und Datenschutz"><a href="impressum/">Impressum</a><a href="datenschutz/">Datenschutz</a></nav>
 <footer class="footer" hidden><div class="wrap footer-inner"><div><div class="brand"><img class="mark melora-logo" src="assets/meloralab-favicon.png" alt="" width="38" height="38" aria-hidden="true"> MELORA</div><p data-t="footer">Знай, что ты ешь. Энциклопедия продуктов на русском и немецком.</p></div><div class="footlinks"><a href="#about" data-t="aboutLink">О проекте</a><a href="#label" data-t="labelLink">Этикетки</a><span>© <span id="year"></span> MELORA</span></div></div></footer>
 <script src="assets/vendor/supabase/supabase-2.120.0.js" defer></script>
@@ -566,8 +568,9 @@ if (location.hash === "#catalog") {
 <script src="reference-intake.js?v=1" defer></script>
 <script src="raster-logic.js?v=2" defer></script>
 <script src="raster-ui.js?v=4" defer></script>
-<script src="script.js?v=396" defer></script>
-<script src="workspace-shell.js?v=11" defer></script>
+<script src="fit/fit-loader.js?v=1" defer></script>
+<script src="script.js?v=397" defer></script>
+<script src="workspace-shell.js?v=12" defer></script>
 <script src="product-video.js?v=1" defer></script>
 <nav class="mobile-journal-nav" data-glass="tabs" aria-label="Быстрая навигация" data-aria-label-ru="Быстрая навигация" data-aria-label-de="Schnellnavigation"><button type="button" data-nav="overview"><span aria-hidden="true"><i class="bi bi-house"></i></span><small data-t="navOverview">Обзор</small></button><a href="#catalog" id="mobileCatalogNav"><span aria-hidden="true"><i class="bi bi-apple"></i></span><small data-t="mobileCatalog">Каталог</small></a><button type="button" data-open-diary><span aria-hidden="true"><i class="bi bi-journal-text"></i></span><small data-t="diaryShort">Дневник</small></button><button type="button" data-open-nutrition><span aria-hidden="true"><i class="bi bi-calculator"></i></span><small data-t="mobileCalc">КБЖУ</small></button><button type="button" id="mobileMoreBtn" aria-expanded="false" aria-haspopup="dialog" aria-controls="mobileMoreMenu"><span aria-hidden="true"><i class="bi bi-grid"></i></span><small data-t="more">Ещё</small></button></nav>
 <script>
@@ -598,6 +601,7 @@ if (document.documentElement.classList.contains("catalog-start")) {
   <div class="mobile-more-grid">
    <button type="button" class="mobile-more-entry" data-workspace="science" id="mobileScienceLink"><i class="bi bi-book" aria-hidden="true"></i><span data-t="moreScience">Наука о пище</span></button>
    <button type="button" class="mobile-more-entry" data-workspace="lab" id="mobileLabLink"><i class="bi bi-calculator" aria-hidden="true"></i><span data-t="navLab">Lab · расчёты</span></button>
+   <button type="button" class="mobile-more-entry" data-workspace="fit" id="mobileFitLink" data-fit-entry hidden><i class="bi bi-graph-up-arrow" aria-hidden="true"></i><span data-t="navFit">Fit</span></button>
    <button type="button" class="mobile-more-entry" data-nav="compare"><i class="bi bi-columns-gap" aria-hidden="true"></i><span data-t="moreCompare">Сравнение</span></button>
    <button type="button" class="mobile-more-entry" data-open-diary data-open-notebook><i class="bi bi-journal-text" aria-hidden="true"></i><span data-t="moreNotebook">Блокнот</span></button>
   </div>

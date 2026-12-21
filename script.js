@@ -14,8 +14,8 @@ Object.assign(T.ru,{panelOpened:"Открыт продукт: {name}",createDish
 Object.assign(T.de,{panelOpened:"Produkt geöffnet: {name}",createDish:"Gericht erstellen",backToCatalog:"Zurück zum Katalog",tabOverview:"Übersicht",tabComposition:"Zusammensetzung",tabTechnology:"Technologie",tabStorage:"Lagerung",tabSources:"Quellen",aboutProduct:"Über das Produkt",nutrition:"Nährwerte",kcalShort:"kcal",noExtraNutrients:"Weitere Nährstoffe liegen derzeit nicht vor.",noData:"Keine Angaben",noExtraSources:"Detaillierte Quellen sind noch nicht angegeben.",productNotFound:"Produkt nicht gefunden",productNotFoundHint:"Prüfe den Link oder kehre zum Katalog zurück.",details:"Details",tabsLabel:"Produktbereiche"});
 Object.assign(T.ru,{tableComposition:"Состав",riNote:"Проценты: доля референсной суточной нормы ЕС для взрослых (Регламент 1169/2011). Это ориентир для этикеток, не личная потребность.",riTitle:"Доля референсной нормы ЕС",viewGrid:"Сетка",viewTable:"Таблица",catalogTableCaption:"Каталог продуктов MELORA — значения на 100 г",tableProduct:"Продукт",tableCategory:"Категория",tableEnergy:"Энергия, ккал",tableActions:"Действия",per100g:"на 100 г"});
 Object.assign(T.de,{tableComposition:"Aufbau",riNote:"Prozentwerte: Anteil an der EU-Referenzmenge für Erwachsene (Verordnung 1169/2011). Das ist ein Richtwert für Etiketten, kein persönlicher Bedarf.",riTitle:"Anteil der EU-Referenzmenge",viewGrid:"Raster",viewTable:"Tabelle",catalogTableCaption:"MELORA-Lebensmittelkatalog — Werte pro 100 g",tableProduct:"Lebensmittel",tableCategory:"Kategorie",tableEnergy:"Energie, kcal",tableActions:"Aktionen",per100g:"pro 100 g"});
-Object.assign(T.ru,{navScience:"Наука о пище",navLab:"Lab · расчёты",navOverview:"Обзор",moreFavorites:"Избранное",moreCompare:"Сравнение",moreRecipes:"Мои блюда",moreLanguage:"Язык"});
-Object.assign(T.de,{navScience:"Lebensmittelkunde",navLab:"Lab · Rechner",navOverview:"Übersicht",moreFavorites:"Favoriten",moreCompare:"Vergleich",moreRecipes:"Meine Gerichte",moreLanguage:"Sprache"});
+Object.assign(T.ru,{navScience:"Наука о пище",navFit:"Fit",navLab:"Lab · расчёты",navOverview:"Обзор",moreFavorites:"Избранное",moreCompare:"Сравнение",moreRecipes:"Мои блюда",moreLanguage:"Язык"});
+Object.assign(T.de,{navScience:"Lebensmittelkunde",navFit:"Fit",navLab:"Lab · Rechner",navOverview:"Übersicht",moreFavorites:"Favoriten",moreCompare:"Vergleich",moreRecipes:"Meine Gerichte",moreLanguage:"Sprache"});
 Object.assign(T.ru,{proteinShort:"Белки",fatShort:"Жиры",carbsShort:"Углеводы"});
 Object.assign(T.de,{proteinShort:"Eiweiß",fatShort:"Fett",carbsShort:"KH"});
 Object.assign(T.de,{more:"Mehr",moreTitle:"Weitere Bereiche",moreScience:"Lebensmittel\u00adkunde",moreTools:"Wissen & Werkzeuge",moreOther:"Weitere Angebote",moreTea:"Tee-Ecke",moreNotebook:"Notizbuch",moreAccount:"Konto",moreHelp:"Etiketten verstehen",moreAbout:"Über das Projekt",portionCalculate:"Portion berechnen",portionHint:"Wähle die Menge — die Werte werden automatisch berechnet.",openDiary:"Tagebuch öffnen",diaryIntro:"Tagebucheinträge, Tagesbilanz und Planung an einem Ort.",diaryFoot:"Die Berechnung ist ein Richtwert. Für genaue Werte bitte die Verpackung prüfen.",syncTitle:"Synchronisierung",syncLocal:"Persönliche Daten werden auf diesem Gerät gespeichert.",syncAccount:"Melde dich an, um den Synchronisierungsstatus zu prüfen.",syncAccountConnected:"Konto verbunden.",syncWorking:"Synchronisierung…",syncComplete:"Neue Einträge wurden synchronisiert.",syncError:"Cloud-Speicherung wurde nicht bestätigt.",noteSaved:"Auf diesem Gerät gespeichert"});
@@ -1422,7 +1422,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   const $ = (id) => document.getElementById(id);
   const nutrition = $('nutritionDrawer'), nutritionBackdrop = $('drawerBackdrop');
   const productModal = $('modal'), teaPage = $('teaPage'), diaryPage = $('diaryPage'), recipesPage = $('recipesPage'), overviewPage = $('overviewPage');
-  const main = document.querySelector('main'), footer = document.querySelector('footer.footer'), sciencePage = $('sciencePage');
+  const main = document.querySelector('main'), footer = document.querySelector('footer.footer'), sciencePage = $('sciencePage'), fitPage = $('fitPage');
   const moreButton = $('mobileMoreBtn'), moreMenu = $('mobileMoreMenu');
   let teaReturn = 'catalog', catalogReturnMemory = null;
   if (!nutrition || !nutritionBackdrop || !diaryPage) return;
@@ -1524,7 +1524,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     catalogReturnMemory = null;
     try { window.MeloralabCatalogReturnState?.clear(window.sessionStorage); } catch { /* Ignore blocked session storage. */ }
   }
-  function routeSection(hash) { return /^#lab(?:\/|$)/.test(hash) ? 'lab' : /^#science(?:\/|$)/.test(hash) ? 'science' : hash === '#diary' ? 'diary' : hash === '#recipes' ? 'recipes' : hash === '#tea' ? 'tea' : hash === '#home' || !hash ? 'overview' : 'products'; }
+  function routeSection(hash) { return /^#fit(?:\/|$)/.test(hash) && window.MeloraFit?.enabled() ? 'fit' : /^#lab(?:\/|$)/.test(hash) ? 'lab' : /^#science(?:\/|$)/.test(hash) ? 'science' : hash === '#diary' ? 'diary' : hash === '#recipes' ? 'recipes' : hash === '#tea' ? 'tea' : hash === '#home' || !hash ? 'overview' : 'products'; }
   function announceRoute(hash) { window.dispatchEvent(new CustomEvent('meloralab:route', { detail: routeSection(hash) })); }
   function setRoute(hash){ if (location.hash !== hash) { try { history.pushState(null, "", hash); } catch { location.hash = hash; } } announceRoute(hash); }
   // One owner for route visibility: every screen (including Science/Lab) is exclusive.
@@ -1532,7 +1532,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   function activateScreen(screen, hasFooter = false) {
     const changed = screen && screen.hidden;
     if (changed) closeProduct({ restoreFocus: false });
-    for (const page of [main, overviewPage, productPage, recipesPage, diaryPage, teaPage, sciencePage]) {
+    for (const page of [main, overviewPage, productPage, recipesPage, diaryPage, teaPage, sciencePage, fitPage]) {
       if (page) page.hidden = page !== screen;
     }
     // Soft fade for the screen that appears (CSS runs it only without reduced motion); not on first load.
@@ -1545,6 +1545,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     screenShown = true;
     footer.hidden = !hasFooter;
     document.body.classList.toggle('science-mode', screen === sciencePage);
+    document.body.classList.toggle('fit-mode', screen === fitPage);
     if (screen !== sciencePage) document.title = t('homePageTitle');
     toggleMore(false);
   }
@@ -1556,6 +1557,16 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     setRoute(hash);
     window.scrollTo({ top: 0, behavior: 'instant' });
     window.MeloraScience?.render();
+  }
+  // Fit is a flag-gated section: without the flag every #fit address falls through to the overview like any unknown hash.
+  function showFit(hash = '#fit') {
+    if (!fitPage || !window.MeloraFit?.enabled()) return;
+    if (!main.hidden) saveCatalogState();
+    setDrawer(false);
+    activateScreen(fitPage, true);
+    setRoute(hash);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    window.MeloraFit.render(hash);
   }
   function showCatalog(restore = true) {
     setDrawer(false);
@@ -1922,6 +1933,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   function routeFromHash(options = {}) {
     const hash = location.hash || '';
     if (routeSection(hash) === 'science' || routeSection(hash) === 'lab') { showKnowledge(hash); return; }
+    if (routeSection(hash) === 'fit') { showFit(hash); return; }
     if (hash.startsWith('#product/')) {
       announceRoute(hash);
       let key = '';
@@ -1941,7 +1953,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     }
     const knownRoute = hash === '#catalog' || hash === '#label' || hash === '#about' || hash === '#diary' || hash === '#recipes' || hash === '#tea' || hash === '#home' || hash === '';
     if (!knownRoute) {
-      if ([main, overviewPage, productPage, recipesPage, diaryPage, teaPage, sciencePage].every(page => !page || page.hidden)) showOverview({ keepHash: true, focusTitle: !options.initial });
+      if ([main, overviewPage, productPage, recipesPage, diaryPage, teaPage, sciencePage, fitPage].every(page => !page || page.hidden)) showOverview({ keepHash: true, focusTitle: !options.initial });
       return;
     }
     announceRoute(hash);
@@ -1959,7 +1971,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   window.addEventListener('hashchange', routeFromHash);
   window.MeloraProductPage = { open: openProductPage, close: closeProductPage, route: routeFromHash };
   window.MeloraOverview = { show: showOverview, render: renderOverview, remember: rememberRecent };
-  window.MeloralabNavigation = { openCalculator, openDiary, showCatalog, showProducts, showRecipes, showOverview, closeDrawer, openCatalog, openProductPage, showKnowledge, closeMore: () => toggleMore(false) };
+  window.MeloralabNavigation = { openCalculator, openDiary, showCatalog, showProducts, showRecipes, showOverview, closeDrawer, openCatalog, openProductPage, showKnowledge, showFit, closeMore: () => toggleMore(false) };
   document.addEventListener('meloralab:open-calculator', event => openCalculator(event.detail || {}));
   document.addEventListener('meloralab:open-diary', event => openDiary(event.detail || {}));
   document.addEventListener('click', event => {
@@ -1968,7 +1980,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     if (moreMenu && !target.closest('#mobileMoreMenu') && !target.closest('#mobileMoreBtn')) toggleMore(false);
     if (target.closest('.catalog-skip-link')) {
       event.preventDefault();
-      const screen = [main, overviewPage, productPage, recipesPage, diaryPage, teaPage, sciencePage].find(page => page && !page.hidden);
+      const screen = [main, overviewPage, productPage, recipesPage, diaryPage, teaPage, sciencePage, fitPage].find(page => page && !page.hidden);
       const anchor = screen === main ? $('catalogTitle') : screen?.querySelector('h1, h2') || screen;
       if (anchor) { anchor.setAttribute('tabindex', '-1'); anchor.focus(); anchor.scrollIntoView({ block: 'start' }); }
       return;
