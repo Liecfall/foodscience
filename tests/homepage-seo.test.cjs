@@ -24,10 +24,10 @@ test("homepage metadata and WebSite structured data identify MELORA and MeloraLa
   assert.deepEqual(website.inLanguage, ["ru", "de"]);
   assert.ok(html.includes(`<link rel="canonical" href="${url}">`));
   assert.ok(html.includes(`<title>${title}</title>`));
-  assert.ok(html.includes(`property="og:title" content="${title}"`));
+  assert.ok(html.includes('property="og:title" content="MELORA – Lebensmittelwissenschaft &amp; Technologie"'));
   assert.ok(html.includes('property="og:site_name" content="MELORA"'));
   assert.ok(html.includes(`name="description" content="${website.description}"`));
-  assert.ok(html.includes(`property="og:description" content="${website.description}"`));
+  assert.ok(html.includes('property="og:description" content="Digitale Plattform für Lebensmittelwissenschaft, Lebensmitteltechnologie und Ernährung. Fachwissen, Nährwerte und praktische Rechner auf Deutsch und Russisch."'));
   assert.ok(html.includes('href="assets/meloralab-favicon.png"'));
   assert.ok(js.includes(`homePageTitle:${JSON.stringify(title)}`));
   assert.ok(js.includes('homePageTitle:"MELORA (MeloraLab) — Lebensmittellexikon"'));
@@ -44,7 +44,8 @@ test("homepage and bilingual reference links remain crawlable", () => {
 test("homepage exposes its introduction before startup and has a social preview", () => {
   assert.doesNotMatch(html.match(/<section id="overviewPage"[^>]+>/)[0], /\bhidden\b/);
   assert.match(html, /name="twitter:card" content="summary_large_image"/);
-  assert.match(html, /property="og:locale" content="ru_RU"/);
+  assert.match(html, /property="og:locale" content="de_DE"/);
+  assert.match(html, /property="og:locale:alternate" content="ru_RU"/);
 });
 
 test("the bundled icon subset covers app and science classes", () => {
