@@ -25,7 +25,8 @@ const SCREENS = [
   ["fit scanner", "?fit=on#fit/scan"],
   ["fit products", "?fit=on#fit/products"],
   ["fit training", "?fit=on#fit/training"],
-  ["fit exercises", "?fit=on#fit/training/exercises"]
+  ["fit exercises", "?fit=on#fit/training/exercises"],
+  ["fit progress", "?fit=on#fit/progress"]
 ];
 
 // One browser for the whole file: seven separate launches next to the other browser suites made page loads time out.

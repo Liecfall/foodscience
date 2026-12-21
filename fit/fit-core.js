@@ -39,7 +39,8 @@
   function fingerprint() {
     const [name, ...rest] = routeParts();
     const shownData = name === "products" ? controller.records("personal_product")
-      : name === "training" ? training.watched(rest) : name === "" ? training.activeId() : null;
+      : name === "training" ? training.watched(rest) : name === "progress" ? progress.watched()
+      : name === "" ? training.activeId() : null;
     return JSON.stringify([controller.scope(), controller.profile(), shownData]);
   }
 
@@ -71,6 +72,7 @@
   // Links of the areas that already work; the others are marked "soon".
   function areaLinks(key) {
     if (key === "areaScan") return [h("a", { class: "fit-btn", href: "#fit/scan" }, t("open")), h("a", { class: "fit-link", href: "#fit/products" }, t("productsTitle"))];
+    if (key === "areaProgress") return [h("a", { class: "fit-btn", href: "#fit/progress" }, t("open"))];
     if (key !== "areaTraining") return null;
     const active = training.activeId();
     return [h("a", { class: "fit-btn", href: "#fit/training" }, t("open")),
@@ -99,6 +101,7 @@
     if (!record) return h("p", null, t("deleted"));
     if (record.kind === "profile") return summary(profileApi.normalize(record));
     if (record.kind === "personal_product") return screens.describe(record);
+    if (record.kind === "progress") return progress.describe(record);
     return record.kind === "template" || record.kind === "session" ? training.describe(record) : h("p", null, record.kind + " · " + record.id);
   }
 
@@ -163,6 +166,7 @@
       root.MeloraFitOff.forget(root.localStorage, scope);
       screens.reset();
       training.reset();
+      progress.reset();
     }
     notice = t(done ? "wipeDone" : "wipeError");
     if (!page.hidden) draw();
@@ -272,6 +276,7 @@
   const shared = { doc, page, h, t, head, backLink, say, act, controller, lang, syncBox, redraw: () => { if (!page.hidden) draw(); } };
   const screens = root.MeloraFitScreens(shared);
   const training = root.MeloraFitTraining(shared);
+  const progress = root.MeloraFitProgress(shared);
 
   const TITLES = { profile: "profileTitle", scan: "areaScan", review: "reviewTitle", products: "productsTitle" };
 
@@ -282,6 +287,7 @@
     if (name === "products") return { key: "products", body: screens.products() };
     if (name === "scan") return sub === "review" ? { key: "review", body: screens.review() } : { key: "scan", body: screens.scan() };
     if (name === "training") return training.screen(routeParts().slice(1));
+    if (name === "progress") return progress.screen();
     return { key: "soon", body: coming() };
   }
 
