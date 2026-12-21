@@ -33,8 +33,10 @@
     return node;
   }
 
-  const fingerprint = () => JSON.stringify([controller.scope(), controller.profile()]);
-  const routeName = () => current.replace(/^#fit\/?/, "").split("/")[0];
+  const routeParts = () => current.replace(/^#fit\/?/, "").split("/");
+  const routeName = () => routeParts()[0];
+  // The product list redraws when its records change; a card under review never does, to keep what is typed.
+  const fingerprint = () => JSON.stringify([controller.scope(), controller.profile(), routeName() === "products" ? controller.products() : null]);
 
   function say(text) {
     const node = doc.getElementById("fitMessage");
@@ -74,7 +76,8 @@
 
   function describe(record) {
     if (!record) return h("p", null, t("deleted"));
-    return record.kind === "profile" ? summary(profileApi.normalize(record)) : h("p", null, record.kind + " · " + record.id);
+    if (record.kind === "profile") return summary(profileApi.normalize(record));
+    return record.kind === "personal_product" ? screens.describe(record) : h("p", null, record.kind + " · " + record.id);
   }
 
   function conflictCard(conflict) {
@@ -127,14 +130,28 @@
 
   async function wipe(event) {
     const button = event.currentTarget;
+    const scope = controller.scope();
     if (!root.confirm(t(controller.scope() ? "wipeConfirmAccount" : "wipeConfirm"))) return;
     button.disabled = true;
     quiet = true;
     const done = await controller.wipe();
     quiet = false;
     button.disabled = false;
+    if (done) {
+      root.MeloraFitOff.forget(root.localStorage, scope);
+      screens.reset();
+    }
     notice = t(done ? "wipeDone" : "wipeError");
     if (!page.hidden) draw();
+  }
+
+  function revokeOff(event) {
+    const done = root.MeloraFitOff.forget(root.localStorage, controller.scope());
+    if (done) {
+      doc.getElementById("fitTitle")?.focus({ preventScroll: true });
+      event.currentTarget.remove();
+    }
+    say(t(done ? "offRevoked" : "storageError"));
   }
 
   function dataCard() {
@@ -143,7 +160,8 @@
       h("p", null, t("dataText")),
       h("div", { class: "fit-actions" },
         h("button", { class: "fit-btn fit-btn-quiet", type: "button", id: "fitExport", onclick: exportData }, t("exportData")),
-        h("button", { class: "fit-btn fit-btn-quiet", type: "button", id: "fitWipe", onclick: wipe }, t("wipe"))));
+        h("button", { class: "fit-btn fit-btn-quiet", type: "button", id: "fitWipe", onclick: wipe }, t("wipe")),
+        root.MeloraFitOff.consented(root.localStorage, controller.scope()) && h("button", { class: "fit-btn fit-btn-quiet", type: "button", id: "fitOffRevoke", onclick: revokeOff }, t("offRevoke"))));
   }
 
   function dashboard() {
@@ -158,9 +176,12 @@
       h("section", { "aria-labelledby": "fitAreasHead" },
         h("h2", { id: "fitAreasHead", class: "fit-h2" }, t("areasTitle")),
         h("ul", { class: "fit-areas" }, AREAS.map(key =>
-          h("li", { class: "fit-area" },
-            h("div", null, h("h3", null, t(key)), h("p", null, t(key + "Text"))),
-            h("span", { class: "fit-soon" }, t("soon")))))),
+          h("li", { class: key === "areaScan" ? "fit-area fit-area-live" : "fit-area" },
+            h("div", null, h("h3", null, t(key)), h("p", null, t(key + "Text")),
+              key === "areaScan" && h("p", { class: "fit-links" },
+                h("a", { class: "fit-btn", href: "#fit/scan" }, t("open")),
+                h("a", { class: "fit-link", href: "#fit/products" }, t("productsTitle")))),
+            key !== "areaScan" && h("span", { class: "fit-soon" }, t("soon")))))),
       h("section", { class: "fit-card", "aria-labelledby": "fitDiaryHead" },
         h("h2", { id: "fitDiaryHead" }, t("diaryTitle")),
         h("p", null, t("diaryText")),
@@ -231,17 +252,29 @@
     return [head(t("comingTitle"), t("comingText"), false), backLink()];
   }
 
+  const screens = root.MeloraFitScreens({ doc, page, h, t, head, backLink, say, act, controller, lang, syncBox, redraw: () => { if (!page.hidden) draw(); } });
+
+  const TITLES = { profile: "profileTitle", scan: "areaScan", review: "reviewTitle", products: "productsTitle" };
+
+  function screen() {
+    const [name, sub] = routeParts();
+    if (name === "") return { key: "", body: dashboard() };
+    if (name === "profile") return { key: "profile", body: profileForm() };
+    if (name === "products") return { key: "products", body: screens.products() };
+    if (name === "scan") return sub === "review" ? { key: "review", body: screens.review() } : { key: "scan", body: screens.scan() };
+    return { key: "soon", body: coming() };
+  }
+
   // `move` puts keyboard users on the new heading after a navigation.
   function draw(move) {
     const held = page.contains(doc.activeElement);
-    const route = routeName();
-    const body = route === "" ? dashboard() : route === "profile" ? profileForm() : coming();
+    const { key, body } = screen();
     shown = fingerprint();
     page.setAttribute("aria-label", t("title"));
     page.replaceChildren(h("div", { class: "fit-wrap" }, body, h("p", { class: "fit-note", role: "status", id: "fitMessage" })));
     say(notice);
     notice = "";
-    doc.title = (route === "profile" ? t("profileTitle") : t("title")) + " · MELORA";
+    doc.title = t(TITLES[key] || "title") + " · MELORA";
     // Keyboard and screen reader users land on the new heading; the first render keeps the page's own focus.
     if (held || (move && rendered && !doc.documentElement.hasAttribute("data-pointer"))) doc.getElementById("fitTitle")?.focus({ preventScroll: true });
     rendered = true;

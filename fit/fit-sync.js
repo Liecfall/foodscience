@@ -230,6 +230,17 @@
         if (ok) changed();
         return ok;
       },
+      products: () => store.products(storage, scope()),
+      saveProduct(record) {
+        const ok = store.save(storage, scope(), record);
+        if (ok) changed();
+        return ok;
+      },
+      removeProduct(id) {
+        const ok = store.remove(storage, scope(), "personal_product", id);
+        if (ok) changed();
+        return ok;
+      },
       // True when signed out records exist and the account has none yet.
       guestWaiting() {
         if (!scope() || status === "syncing") return false;

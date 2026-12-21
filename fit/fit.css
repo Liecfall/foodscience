@@ -45,7 +45,34 @@ body.fit-mode .footer { position: static; margin-top: 24px; }
 #fitPage .fit-versions { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
 #fitPage .fit-versions > div { display: grid; gap: 10px; align-content: start; }
 #fitPage .fit-versions h3 { margin: 0; font-size: 1rem; }
-#fitPage :is(a, button, input, select):focus-visible { outline: 3px solid #ca8d68; outline-offset: 3px; }
+#fitPage .fit-label { display: grid; gap: 6px; min-width: 0; font-weight: 600; font-size: .92rem; }
+#fitPage .fit-input { width: 100%; min-width: 0; min-height: 44px; padding: 8px 12px; border: 1px solid var(--outline, #aeb9b0); border-radius: var(--control-radius, 8px); background: #fff; color: inherit; font: inherit; font-weight: 400; font-size: 1rem; }
+#fitPage .fit-input[aria-invalid="true"] { border-color: #a5362b; border-width: 2px; }
+#fitPage .fit-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; align-items: end; }
+#fitPage .fit-amount { display: flex; align-items: flex-end; gap: 8px; min-width: 0; }
+#fitPage .fit-amount .fit-label { flex: 1; }
+#fitPage .fit-amount > span { padding-bottom: 10px; color: var(--muted, #545e57); }
+#fitPage .fit-result { display: grid; gap: 12px; }
+#fitPage .fit-result:empty { display: none; }
+#fitPage .fit-error { color: #8a2a20; font-weight: 600; }
+#fitPage .fit-error:empty { display: none; }
+#fitPage .fit-issues { margin: 0; padding-left: 20px; display: grid; gap: 4px; }
+#fitPage .fit-issues:empty { display: none; }
+#fitPage .fit-issue-error { color: #8a2a20; font-weight: 600; }
+#fitPage .fit-issue-warning { color: #7a4a12; }
+#fitPage .fit-details summary { display: flex; align-items: center; min-height: 44px; cursor: pointer; font-weight: 600; }
+#fitPage .fit-details p { margin: 0 0 8px; overflow-wrap: anywhere; }
+#fitPage .fit-list { display: grid; gap: 12px; margin: 0; padding: 0; list-style: none; }
+#fitPage .fit-list h2 { overflow-wrap: anywhere; }
+#fitPage .fit-links { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 20px; margin: 0; }
+#fitPage .fit-area-live { border-style: solid; background: var(--paper, #fff); }
+#fitPage .fit-area-live .fit-links { margin-top: 10px; }
+#fitPage .fit-area-live .fit-btn { justify-self: start; }
+#fitPage .fit-dialog { max-width: min(420px, calc(100vw - 32px)); padding: 20px; border: 1px solid var(--line, #dde3dd); border-radius: var(--panel-radius, 16px); background: var(--paper, #fff); color: var(--ink, #202723); }
+#fitPage .fit-dialog::backdrop { background: rgb(20 30 24 / .5); }
+#fitPage .fit-dialog h2 { margin: 0 0 8px; font-size: 1.15rem; }
+#fitPage .fit-dialog p { margin: 0 0 12px; }
+#fitPage :is(a, button, input, select, summary):focus-visible { outline: 3px solid #ca8d68; outline-offset: 3px; }
 @media (max-width: 700px) {
   #fitPage { padding: 20px 0 calc(96px + env(safe-area-inset-bottom)); }
   #fitPage .fit-wrap { padding: 0 16px; }

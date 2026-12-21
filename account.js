@@ -720,6 +720,7 @@
     for (const key of [...Object.values(keys), undoKey, diaryBackupKey]) localStorage.removeItem(scope + key);
     // Fit data that never reached the cloud exists only here, so it stays, like local dishes.
     if (localStorage.getItem(scope + fitKeys[1]) !== null) for (const key of fitKeys) localStorage.removeItem(scope + key);
+    localStorage.removeItem(scope + "melora-fit-off-cache-v1"); // Looked-up barcodes; fetched again when needed.
     localStorage.removeItem(baseKey(id));
     localStorage.removeItem(conflictKey(id));
     return true;

@@ -68,14 +68,25 @@
     }
   }
 
-  function saveProfile(storage, scope, profile) {
-    const record = { id: PROFILE_ID, kind: "profile", ...profileApi.normalize(profile) };
+  // Personal product cards. Null means the stored data is damaged, which is not the same as "no products".
+  function products(storage, scope) {
+    try {
+      return read(storage, scope).filter(item => item.kind === "personal_product");
+    } catch {
+      return null;
+    }
+  }
+
+  // Replaces the record with the same kind and id, or adds it.
+  function save(storage, scope, record) {
     try {
       return write(storage, scope, [...read(storage, scope).filter(item => keyOf(item) !== keyOf(record)), record]);
     } catch {
       return false;
     }
   }
+
+  const saveProfile = (storage, scope, profile) => save(storage, scope, { id: PROFILE_ID, kind: "profile", ...profileApi.normalize(profile) });
 
   function remove(storage, scope, kind, id) {
     try {
@@ -120,7 +131,7 @@
 
   const api = {
     DATA_KEY, BASE_KEY, KINDS, ID_PATTERN, LIMITS, PROFILE_ID, scoped, keyOf, isRecord,
-    read, write, readBase, writeBase, hasSynced, getProfile, saveProfile, remove, clear, importGuest, exportSnapshot
+    read, write, readBase, writeBase, hasSynced, getProfile, saveProfile, products, save, remove, clear, importGuest, exportSnapshot
   };
   if (typeof module === "object" && module.exports) module.exports = api;
   else root.MeloraFitStore = api;

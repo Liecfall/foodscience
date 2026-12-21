@@ -81,7 +81,8 @@ test("?fit=on switches Fit on, removes itself from the address and opens the das
     assert.equal(await page.locator("#fitPage [data-sync]").innerText(), "Сохранение: только на этом устройстве");
     assert.match(await page.locator("#fitPage").innerText(), /Профиль не заполнен/);
     assert.equal(await page.locator("#fitPage .fit-area").count(), 5);
-    assert.equal(await page.locator("#fitPage .fit-soon").count(), 5);
+    assert.equal(await page.locator("#fitPage .fit-soon").count(), 4);
+    assert.equal(await page.locator('#fitPage .fit-area a[href="#fit/scan"]').count(), 1);
     assert.ok(requests.includes("/fit/fit-core.js") && requests.includes("/fit/fit.css"));
     await page.locator('#workspaceSidebar .workspace-link[data-workspace="overview"]').click();
     assert.deepEqual(await visibleScreens(page), ["#overviewPage"]);

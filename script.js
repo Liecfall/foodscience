@@ -881,6 +881,20 @@ calculatorManualForm.addEventListener("submit", event => {
   drawDiary();
 });
 
+// Fit writes portions through the diary's own checks and storage, so the diary keeps one writer.
+window.MeloralabDiary = {
+  add(fields) {
+    const { values, errors } = manualLogic.validate(fields);
+    if (Object.keys(errors).length) return false;
+    const entry = { ...values, id: diaryId(), date: new Date().toLocaleString(lang) };
+    if (fields.fitProductId) entry.fitProductId = fields.fitProductId;
+    if (!saveDiary([entry, ...readDiary()])) return false;
+    renderCalculatorSummary();
+    drawDiary();
+    return true;
+  }
+};
+
 const calculatorFood = $("#drawerFoodSearch");
 const calculatorPicker = $("#calculatorPicker");
 const calculatorOptions = $("#calculatorOptions");

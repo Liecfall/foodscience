@@ -21,7 +21,9 @@ const SCREENS = [
   ["compare", "#compare"],
   // Fit is flag-gated: ?fit=on switches it on for the scanned browser.
   ["fit", "?fit=on#fit"],
-  ["fit profile", "?fit=on#fit/profile"]
+  ["fit profile", "?fit=on#fit/profile"],
+  ["fit scanner", "?fit=on#fit/scan"],
+  ["fit products", "?fit=on#fit/products"]
 ];
 
 // One browser for the whole file: seven separate launches next to the other browser suites made page loads time out.
