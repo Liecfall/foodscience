@@ -2,7 +2,7 @@
 
 const assert = require("node:assert/strict");
 const { test, before, after } = require("node:test");
-const { launch, browse, ean13, barcodePng, photo, axeSource } = require("./fit-camera-harness.cjs");
+const { launch, browse, ean13, barcodePng, packetPng, photo, axeSource } = require("./fit-camera-harness.cjs");
 
 const CODE = "4006381333931";
 
@@ -55,6 +55,16 @@ test("a barcode photo fills the code, also when it is turned, without asking Ope
     }
     assert.equal(asked.filter(line => line.endsWith(".wasm")).length, 1);
     assert.ok(asked.every(line => line.startsWith("GET ")));
+  });
+});
+
+test("a small or slanted code in a full phone photo is still read", { timeout: 120000 }, async () => {
+  await browse(browser, async page => {
+    for (const packet of [{ module: 2 }, { module: 6, angle: 45 }, { module: 6, angle: -35 }]) {
+      await page.locator("#fitCode").fill("");
+      await page.locator("#fitCodePhoto").setInputFiles(photo("packet.png", await packetPng(page, CODE, packet)));
+      await page.locator("#fitPhotoNote").getByText("Код прочитан: " + CODE).waitFor();
+    }
   });
 });
 

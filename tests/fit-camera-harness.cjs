@@ -90,4 +90,20 @@ const textPng = (page, lines) => png(page, (canvas, rows) => {
 
 const photo = (name, buffer) => ({ name, mimeType: "image/png", buffer });
 
-module.exports = { launch, browse, ean13, barcodePng, textPng, photo, axeSource };
+// A whole phone photo of a packet: the code is a small part of it and may lie at an angle.
+const packetPng = (page, code, { module, angle = 0 }) => png(page, (canvas, { bits, module, angle }) => {
+  canvas.width = 4032;
+  canvas.height = 3024;
+  const context = canvas.getContext("2d");
+  context.fillStyle = "#b8321f";
+  context.fillRect(0, 0, canvas.width, canvas.height);
+  context.translate(2600, 2000);
+  context.rotate(angle * Math.PI / 180);
+  const width = bits.length * module;
+  context.fillStyle = "#fff";
+  context.fillRect(-width / 2 - 12 * module, -40 * module, width + 24 * module, 80 * module);
+  context.fillStyle = "#000";
+  [...bits].forEach((bit, i) => { if (bit === "1") context.fillRect(-width / 2 + i * module, -30 * module, module, 60 * module); });
+}, { bits: ean13(code), module, angle });
+
+module.exports = { launch, browse, ean13, barcodePng, packetPng, textPng, photo, axeSource };

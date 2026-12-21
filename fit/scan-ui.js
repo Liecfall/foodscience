@@ -8,7 +8,7 @@
   const bridge = root.MeloraFitDiary;
   const MEALS = ["breakfast", "lunch", "dinner", "snack"];
   // Loaded on first use: most visits never open the camera or read a label.
-  const CAMERA = ["fit/scanner.js?v=1"];
+  const CAMERA = ["fit/scanner.js?v=2"];
   const OCR = [...CAMERA, "fit/label-parse.js?v=1", "fit/ocr.js?v=1"];
   const SOURCES = ["manual", "off", "ocr"];
   const MAX_PHOTOS = 4;

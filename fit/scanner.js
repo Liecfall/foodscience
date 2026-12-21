@@ -54,9 +54,33 @@
     }
   }
 
+  // Turned by 45°, so that a slanted code lies straight enough to be read.
+  function slanted(source, max) {
+    const scale = Math.min(1, max / Math.max(source.width, source.height));
+    const width = source.width * scale;
+    const height = source.height * scale;
+    const canvas = doc.createElement("canvas");
+    canvas.width = canvas.height = Math.ceil((width + height) * Math.SQRT1_2);
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    context.fillStyle = "#fff";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.translate(canvas.width / 2, canvas.height / 2);
+    context.rotate(Math.PI / 4);
+    context.drawImage(source, -width / 2, -height / 2, width, height);
+    return canvas;
+  }
+
+  // On a packet the code is often a small or slanted part of a large photo: first a quick
+  // small picture, then every pixel, then the picture turned.
   async function readPhoto(file) {
-    const canvas = await toCanvas(file, 1600);
-    return accept(await (await decoder())(canvas));
+    const full = await toCanvas(file, 4096);
+    const read = await decoder();
+    const views = [() => draw(doc.createElement("canvas"), full, full.width, full.height, 1600), () => full, () => slanted(full, 2400)];
+    for (const view of views) {
+      const code = accept(await read(view()));
+      if (code) return code;
+    }
+    return null;
   }
 
   // Watches the rear camera in `video` until the first readable code.
