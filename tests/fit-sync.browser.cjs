@@ -201,5 +201,8 @@ test("export downloads the records and delete all removes them here and in the a
     assert.deepEqual((await rows(page)).map(row => row.kind), ["meta"]);
     assert.equal(await page.locator('select[name="days"]').inputValue(), "3");
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem("foodlab-user:user-a:melora-fit-data-v1")).records.length), 0);
+    // The delayed sync has had its turn by now: nothing may save the profile again by itself.
+    await page.waitForTimeout(1500);
+    assert.deepEqual((await rows(page)).map(row => row.kind), ["meta"]);
   });
 });
