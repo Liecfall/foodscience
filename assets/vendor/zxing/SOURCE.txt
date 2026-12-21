@@ -1,0 +1,1 @@
+zxing-wasm 3.1.9 (reader build): MIT, https://github.com/Sec-ant/zxing-wasm (npm: dist/iife/reader/index.js, dist/reader/zxing_reader.wasm). Contains zxing-cpp (Apache-2.0).

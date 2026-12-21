@@ -1,12 +1,17 @@
 (function (root) {
   "use strict";
 
-  // Scanner by typed code, product review and "my products". Camera and OCR come with M2b.
+  // Scanner (typed code, camera, photo, label text), product review and "my products".
   const gtinApi = root.MeloraFitGtin;
   const nutrition = root.MeloraFitNutrition;
   const off = root.MeloraFitOff;
   const bridge = root.MeloraFitDiary;
   const MEALS = ["breakfast", "lunch", "dinner", "snack"];
+  // Loaded on first use: most visits never open the camera or read a label.
+  const CAMERA = ["fit/scanner.js?v=1"];
+  const OCR = [...CAMERA, "fit/label-parse.js?v=1", "fit/ocr.js?v=1"];
+  const SOURCES = ["manual", "off", "ocr"];
+  const MAX_PHOTOS = 4;
   const cap = text => text.charAt(0).toUpperCase() + text.slice(1);
 
   const show = value => value == null ? "" : String(value).replace(".", ",");
@@ -22,7 +27,7 @@
       basis: nutrition.BASES.includes(record.basis) ? record.basis : "100g",
       servingSize: amountOf(record.servingSize) || null, servingUnit: record.servingUnit === "ml" ? "ml" : "g",
       values, less: { ...record.less }, origin: { ...record.origin }, ingredients: textOf(record.ingredients, 2000),
-      source: { type: record.source?.type === "off" ? "off" : "manual", fetchedAt: textOf(record.source?.fetchedAt, 30) }
+      source: { type: SOURCES.includes(record.source?.type) ? record.source.type : "manual", fetchedAt: textOf(record.source?.fetchedAt, 30) }
     };
   }
 
@@ -32,6 +37,10 @@
     const client = off.createClient({ fetch: (...args) => root.fetch(...args), storage });
     let draft = null; // The card on the review screen. Kept in memory only, never in the address.
     let search = { scope: null, input: "", gtin: null, error: "", status: "" };
+    let stopCamera = null;
+    let labelJob = null;
+    let labelLanguage = ""; // What is printed on the pack, not necessarily the language of the page.
+    const loaded = new Map();
 
     const field = (label, control) => h("label", { class: "fit-label" }, h("span", null, label), control);
     const button = (label, onclick, quiet, extra) => h("button", { class: quiet ? "fit-btn fit-btn-quiet" : "fit-btn", type: "button", onclick, ...extra }, label);
@@ -54,7 +63,7 @@
       draft = {
         scope: controller.scope(), id: card.id || null, name: card.name, brand: card.brand, gtin: card.gtin || "",
         basis: card.basis, servingSize, servingUnit: card.servingUnit, fields, origin: { ...card.origin },
-        ingredients: card.ingredients || "", source: card.source, checked, added: false,
+        ingredients: card.ingredients || "", recognised: card.recognised || "", source: card.source, checked, added: false,
         amount: "", meal: mealNow(), day: today()
       };
       root.location.hash = "#fit/scan/review";
@@ -142,6 +151,7 @@
     }
 
     function scan() {
+      halt(); // A redraw builds new controls; the old camera and recognition end here.
       if (search.scope !== controller.scope()) search = { scope: controller.scope(), input: "", gtin: null, error: "", status: "" };
       const error = h("p", { class: "fit-error", role: "alert", id: "fitCodeError" }, search.error && t(search.error));
       const input = h("input", { class: "fit-input", id: "fitCode", name: "code", inputmode: "numeric", autocomplete: "off", maxlength: "20", value: search.input, "aria-describedby": "fitCodeError" });
@@ -162,10 +172,168 @@
       return [
         head(t("areaScan"), t("scanIntro"), false),
         form,
+        codeTools(input, error),
+        labelCard(),
         h("p", { class: "fit-links" }, link(t("productsTitle"), "#fit/products")),
         h("div", { class: "fit-actions" }, button(t("manualNoCode"), () => manual(""), true, { id: "fitManualNoCode" })),
         backLink()
       ];
+    }
+
+    // ---- Camera and photos ----
+
+    const need = files => files.reduce((chain, src) => chain.then(() => {
+      if (!loaded.has(src)) loaded.set(src, root.MeloraFit.load(src).catch(error => { loaded.delete(src); throw error; }));
+      return loaded.get(src);
+    }), Promise.resolve());
+
+    function halt() {
+      stopCamera?.();
+      stopCamera = null;
+      labelJob?.cancel();
+      labelJob = null;
+    }
+
+    // A file input that looks like a button: it lies over it, so it is what gets tapped and focused.
+    function filePicker(label, attrs, onFiles) {
+      const input = h("input", { type: "file", accept: "image/*", ...attrs });
+      input.addEventListener("change", () => {
+        const files = [...input.files];
+        input.value = ""; // The same photo can be chosen again.
+        if (files.length) onFiles(files);
+      });
+      return h("label", { class: "fit-btn fit-btn-quiet fit-file" }, label, input);
+    }
+
+    function codeTools(input, error) {
+      const note = h("p", { class: "fit-note", role: "status", id: "fitPhotoNote" });
+      const video = h("video", { class: "fit-video", playsinline: true, muted: true, "aria-label": t("cameraView") });
+      video.muted = true;
+      // Live video needs a secure page (https); a photo works everywhere.
+      const live = Boolean(root.isSecureContext && root.navigator.mediaDevices?.getUserMedia);
+      let busy = false;
+      const found = code => {
+        search = { scope: controller.scope(), input: code, gtin: code, error: "", status: "" };
+        input.value = code;
+        input.setAttribute("aria-invalid", "false");
+        error.textContent = "";
+        note.textContent = t("codeRead") + " " + code;
+        drawResult();
+      };
+      const start = live ? button(t("cameraStart"), async () => {
+        if (stopCamera || busy) return;
+        busy = true;
+        note.textContent = "";
+        try {
+          await need(CAMERA);
+          if (!view.isConnected) return;
+          view.hidden = false;
+          start.hidden = true;
+          stopCamera = root.MeloraFitCamera.watch(video, {
+            onCode: found,
+            onError: () => { note.textContent = t("cameraError"); },
+            onStop: () => {
+              stopCamera = null;
+              view.hidden = true;
+              start.hidden = false;
+            }
+          });
+          view.querySelector("button").focus({ preventScroll: true });
+        } catch {
+          note.textContent = t("cameraError");
+        } finally {
+          busy = false;
+        }
+      }, false, { id: "fitCamera" }) : null;
+      const view = h("div", { class: "fit-camera", hidden: true }, video,
+        h("p", { class: "fit-hint" }, t("cameraAim")),
+        button(t("cameraStop"), () => { stopCamera?.(); start?.focus(); }, true, { id: "fitCameraStop" }));
+      const photo = filePicker(t("barcodePhoto"), { capture: "environment", id: "fitCodePhoto" }, async ([file]) => {
+        stopCamera?.();
+        note.textContent = t("photoReading");
+        try {
+          await need(CAMERA);
+          const code = await root.MeloraFitCamera.readPhoto(file);
+          if (!note.isConnected) return;
+          if (code) found(code);
+          else note.textContent = t("photoNoCode");
+        } catch {
+          if (note.isConnected) note.textContent = t("photoError");
+        }
+      });
+      return h("section", { class: "fit-card", "aria-labelledby": "fitCodeToolsHead" },
+        h("h2", { id: "fitCodeToolsHead" }, t("codeToolsTitle")),
+        h("p", null, t(live ? "codeToolsText" : "codeToolsPhotoOnly")),
+        view,
+        h("div", { class: "fit-actions" }, start, photo),
+        note);
+    }
+
+    function labelCard() {
+      const note = h("p", { class: "fit-note", role: "status", id: "fitLabelNote" });
+      const progress = h("progress", { class: "fit-progress", max: "1", hidden: true, "aria-label": t("ocrReading") });
+      const select = h("select", { class: "fit-input", id: "fitLabelLanguage" },
+        ["deu", "rus", "eng"].map(key =>
+          h("option", { value: key, selected: key === (labelLanguage || (lang() === "de" ? "deu" : "rus")) }, t("labelIn" + cap(key)))));
+      select.addEventListener("change", () => { labelLanguage = select.value; });
+      const cancel = button(t("ocrCancel"), () => labelJob?.cancel(), true, { id: "fitLabelCancel", hidden: true });
+      const picker = filePicker(t("labelChoose"), { multiple: true, id: "fitLabelPhotos" }, files => recognise(files));
+
+      async function recognise(files) {
+        if (labelJob) return;
+        if (files.length > MAX_PHOTOS) { note.textContent = t("labelTooMany"); return; }
+        stopCamera?.();
+        const scope = controller.scope();
+        const gtin = search.gtin || "";
+        // Holds the place while the files load, so that a second choice starts nothing.
+        let cancelled = false;
+        let mine = labelJob = { cancel: () => { cancelled = true; } };
+        note.textContent = t("ocrLoading");
+        cancel.hidden = false;
+        progress.hidden = false;
+        progress.removeAttribute("value");
+        try {
+          await need(OCR);
+          if (cancelled || !note.isConnected) throw Object.assign(new Error("cancelled"), { name: "AbortError" });
+          const job = mine = labelJob = root.MeloraFitOcr.read(files, select.value, part => {
+            note.textContent = t(part == null ? "ocrLoading" : "ocrReading");
+            if (part == null) progress.removeAttribute("value");
+            else progress.value = part;
+          });
+          const leave = () => job.cancel();
+          const events = ["popstate", "hashchange"];
+          for (const name of events) root.addEventListener(name, leave);
+          let text;
+          try {
+            text = await job.done;
+          } finally {
+            for (const name of events) root.removeEventListener(name, leave);
+          }
+          // The person has moved on or signed out: a late result must not pull them back.
+          if (!note.isConnected || ui.page.hidden || scope !== controller.scope()) return;
+          const card = root.MeloraFitLabel.parse(text);
+          if (!card.count && !card.ingredients) { note.textContent = t("ocrNothing"); return; }
+          const origin = {};
+          for (const name of nutrition.FIELDS) if (card.values[name] != null) origin[name] = "ocr";
+          note.textContent = "";
+          openDraft({ ...card, name: "", brand: "", gtin, origin, recognised: text.trim().slice(0, 4000), source: { type: "ocr", fetchedAt: "" } }, false);
+        } catch (failure) {
+          if (note.isConnected) note.textContent = failure.name === "AbortError" ? "" : t("ocrError");
+        } finally {
+          if (labelJob === mine) labelJob = null;
+          cancel.hidden = true;
+          progress.hidden = true;
+        }
+      }
+
+      return h("section", { class: "fit-card", id: "fitLabel", "aria-labelledby": "fitLabelHead" },
+        h("h2", { id: "fitLabelHead" }, t("labelTitle")),
+        h("p", null, t("labelText")),
+        field(t("labelLanguage"), select),
+        h("div", { class: "fit-actions" }, picker, cancel),
+        progress,
+        note,
+        h("p", { class: "fit-hint" }, t("labelSize")));
     }
 
     // ---- Review ----
@@ -195,7 +363,7 @@
     }
 
     // Data from outside always needs the comparison with the pack; typed data only when something looks odd.
-    const needsCheck = issues => draft.source.type === "off" || issues.some(issue => issue.level === "warning");
+    const needsCheck = issues => draft.source.type !== "manual" || issues.some(issue => issue.level === "warning");
 
     function review() {
       if (!draft || draft.scope !== controller.scope()) {
@@ -331,7 +499,9 @@
       const sourceLine = current.source.type === "off"
         ? h("div", null, h("p", { class: "fit-hint" }, t("sourceOff") + (date ? " · " + t("sourceOffDate") + " " + date : "")),
           current.gtin ? h("a", { class: "fit-link", href: off.page(current.gtin), target: "_blank", rel: "noopener noreferrer" }, t("sourceOpen")) : null)
-        : h("p", { class: "fit-hint" }, t("sourceManual"));
+        : h("p", { class: "fit-hint" }, t(current.source.type === "ocr" ? "sourceOcr" : "sourceManual"));
+      // What could not be read stays empty; the question mark says "unknown", not zero.
+      const unread = current.source.type === "ocr" ? "?" : false;
 
       const form = h("form", { class: "fit-card fit-form", id: "fitReviewForm", novalidate: true },
         sourceLine,
@@ -344,7 +514,7 @@
           field(t("servingUnitLabel"), select("servingUnit", [["g", t("unit_g")], ["ml", t("unit_ml")]], current.servingUnit, value => { current.servingUnit = value; }))),
         h("fieldset", { class: "fit-field" }, h("legend", null, t("valuesLabel")),
           h("div", { class: "fit-grid" }, nutrition.FIELDS.map(name =>
-            field(t("n_" + name), text(name, current.fields[name], { inputmode: "decimal" }, value => {
+            field(t("n_" + name), text(name, current.fields[name], { inputmode: "decimal", placeholder: unread }, value => {
               current.fields[name] = value;
               current.origin[name] = "user";
             }))))),
@@ -352,6 +522,9 @@
           h("summary", null, t("ingredientsTitle")),
           h("p", null, current.ingredients),
           h("p", { class: "fit-hint" }, t("ingredientsNote"))) : null,
+        current.recognised ? h("details", { class: "fit-details" },
+          h("summary", null, t("recognisedTitle")),
+          h("p", { class: "fit-recognised" }, current.recognised)) : null,
         issueList,
         checkRow,
         h("div", { class: "fit-actions" }, h("button", { class: "fit-btn", type: "submit" }, t("productSave"))),
@@ -424,6 +597,7 @@
       scan, review, products, describe,
       // After "delete my Fit data" nothing typed or looked up may stay.
       reset() {
+        halt();
         draft = null;
         search = { scope: null, input: "", gtin: null, error: "", status: "" };
       }

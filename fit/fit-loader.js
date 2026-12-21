@@ -4,11 +4,11 @@
   // Fit stays invisible and unloaded unless this browser switched it on: merging to main ships to production.
   const FLAG = "melora-fit-v1";
   const ROUTE = /^#fit(?:\/|$)/;
-  const STYLE = "fit/fit.css?v=6";
+  const STYLE = "fit/fit.css?v=7";
   const SCRIPTS = [
-    "fit/fit-i18n.js?v=6", "fit/fit-profile-logic.js?v=2", "fit/fit-store.js?v=3", "fit/fit-sync.js?v=3",
+    "fit/fit-i18n.js?v=7", "fit/fit-profile-logic.js?v=2", "fit/fit-store.js?v=3", "fit/fit-sync.js?v=3",
     "fit/gtin-logic.js?v=1", "fit/nutrition-validate.js?v=1", "fit/diary-bridge.js?v=1", "fit/off-client.js?v=2",
-    "fit/scan-ui.js?v=2", "fit/exercises-data.js?v=1", "fit/training-logic.js?v=1", "fit/training-ui.js?v=1", "fit/progress-logic.js?v=1", "fit/progress-ui.js?v=2",
+    "fit/scan-ui.js?v=3", "fit/exercises-data.js?v=1", "fit/training-logic.js?v=1", "fit/training-ui.js?v=1", "fit/progress-logic.js?v=1", "fit/progress-ui.js?v=2",
     "fit/fit-core.js?v=5"
   ];
 
@@ -72,6 +72,7 @@
   root.MeloraFit = {
     ...api,
     enabled: () => enabled(),
+    load: addScript,
     render(hash) {
       // The address wins: the hash may have changed again while the files were loading.
       return load().then(() => root.MeloraFitCore.render(ROUTE.test(root.location.hash) ? root.location.hash : hash || "#fit"));
