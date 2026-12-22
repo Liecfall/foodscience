@@ -20,6 +20,8 @@
       const camera = root.MeloraFitCamera;
       const pictures = [];
       for (const file of files) pictures.push(await camera.toCanvas(file, 2200));
+      // Cancelled while the photos were being prepared: a progress call would undo the cleared status line.
+      if (stopped) return;
       onProgress(null);
       if (!root.Tesseract) await root.MeloraFit.load(BASE + "tesseract-7.0.0.min.js");
       const made = await root.Tesseract.createWorker(LANGUAGES.includes(language) ? language : "deu", 1, {
