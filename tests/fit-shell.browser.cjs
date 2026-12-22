@@ -81,7 +81,8 @@ test("?fit=on switches Fit on, removes itself from the address and opens the das
     assert.equal(await page.locator("#fitPage [data-sync]").innerText(), "Сохранение: только на этом устройстве");
     assert.match(await page.locator("#fitPage").innerText(), /Профиль не заполнен/);
     assert.equal(await page.locator("#fitPage .fit-area").count(), 5);
-    assert.equal(await page.locator("#fitPage .fit-soon").count(), 1);
+    assert.equal(await page.locator("#fitPage .fit-soon").count(), 0);
+    assert.equal(await page.locator('#fitPage .fit-area a[href="#fit/coach"]').count(), 1);
     assert.equal(await page.locator('#fitPage .fit-area a[href="#fit/supplements"]').count(), 1);
     assert.equal(await page.locator('#fitPage .fit-area a[href="#fit/scan"]').count(), 1);
     assert.equal(await page.locator('#fitPage .fit-area a[href="#fit/training"]').count(), 1);
@@ -169,13 +170,12 @@ test("Fit follows the language switch", async () => {
     await page.waitForFunction(() => document.documentElement.lang === "de");
     await page.waitForFunction(() => /Training und Ernährung/.test(document.querySelector("#fitPage").innerText));
     assert.match(await page.locator("#fitPage").innerText(), /Profil noch leer/);
-    assert.equal(await page.locator("#fitPage .fit-soon").first().innerText(), "Bald");
     assert.doesNotMatch(await page.locator("#fitPage").innerText(), /[А-Яа-яЁё]/);
   });
 });
 
 test("an unfinished Fit area shows a clear notice with a way back, and history works", async () => {
-  await browse(desktop, "/?fit=on#fit/coach", async page => {
+  await browse(desktop, "/?fit=on#fit/later", async page => {
     await page.waitForSelector("#fitTitle");
     assert.equal(await page.locator("#fitTitle").innerText(), "Раздел в разработке");
     await page.getByRole("link", { name: /К обзору Fit/ }).click();

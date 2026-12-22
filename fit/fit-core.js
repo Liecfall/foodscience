@@ -41,7 +41,7 @@
     const shownData = name === "products" ? controller.records("personal_product")
       : name === "supplements" ? supplements.watched(rest)
       : name === "training" ? training.watched(rest) : name === "progress" ? progress.watched()
-      : name === "" ? training.activeId() : null;
+      : name === "" ? training.activeId() : null; // The chat keeps its own state.
     return JSON.stringify([controller.scope(), controller.profile(), shownData]);
   }
 
@@ -75,6 +75,7 @@
     if (key === "areaScan") return [h("a", { class: "fit-btn", href: "#fit/scan" }, t("open")), h("a", { class: "fit-link", href: "#fit/products" }, t("productsTitle"))];
     if (key === "areaSupplements") return [h("a", { class: "fit-btn", href: "#fit/supplements" }, t("open"))];
     if (key === "areaProgress") return [h("a", { class: "fit-btn", href: "#fit/progress" }, t("open"))];
+    if (key === "areaCoach") return [h("a", { class: "fit-btn", href: "#fit/coach" }, t("open"))];
     if (key !== "areaTraining") return null;
     const active = training.activeId();
     return [h("a", { class: "fit-btn", href: "#fit/training" }, t("open")),
@@ -125,7 +126,7 @@
     const state = controller.status();
     return h("div", { class: "fit-sync", id: "fitSync" },
       h("ul", { class: "fit-status", "aria-label": t("statusLabel") },
-        h("li", { "data-sync": state }, t(STATUS[state])), h("li", null, t("aiOff"))),
+        h("li", { "data-sync": state }, t(STATUS[state])), h("li", null, t("aiBeta"))),
       state === "error" && h("button", { class: "fit-btn fit-btn-quiet", type: "button", onclick: () => controller.syncNow() }, t("retry")),
       controller.conflicts().map(conflictCard),
       controller.guestWaiting() && h("section", { class: "fit-card", "aria-labelledby": "fitGuestHead" },
@@ -170,6 +171,7 @@
       training.reset();
       progress.reset();
       supplements.reset();
+      coach.reset();
     }
     notice = t(done ? "wipeDone" : "wipeError");
     if (!page.hidden) draw();
@@ -279,12 +281,15 @@
   const shared = {
     doc, page, h, t, head, backLink, say, act, controller, lang, syncBox,
     redraw: () => { if (!page.hidden) draw(); },
-    toSupplement: card => supplements.prefill(card)
+    toSupplement: card => supplements.prefill(card),
+    toReview: card => screens.prefill(card),
+    cardOf: record => screens.cardOf(record)
   };
   const screens = root.MeloraFitScreens(shared);
   const training = root.MeloraFitTraining(shared);
   const progress = root.MeloraFitProgress(shared);
   const supplements = root.MeloraFitSupplementScreens(shared);
+  const coach = root.MeloraFitCoachScreens(shared);
 
   const TITLES = { profile: "profileTitle", scan: "areaScan", review: "reviewTitle", products: "productsTitle" };
 
@@ -297,6 +302,7 @@
     if (name === "training") return training.screen(routeParts().slice(1));
     if (name === "progress") return progress.screen();
     if (name === "supplements") return supplements.screen(routeParts().slice(1));
+    if (name === "coach") return coach.screen(() => draw());
     return { key: "soon", body: coming() };
   }
 

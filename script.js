@@ -892,6 +892,21 @@ window.MeloralabDiary = {
     renderCalculatorSummary();
     drawDiary();
     return true;
+  },
+  // A catalog food the person confirmed in Fit: the same entry the calculator writes.
+  addFood(productId, amount, day, meal) {
+    const product = data.find(food => food.id === productId);
+    const { grams, errors } = validatePortion({ product, query: "", mass: amount, day, meal });
+    if (Object.keys(errors).length) return false;
+    const source = sourceFor(product);
+    const entry = {
+      id: diaryId(), name: product[lang], productId: source.productId, source,
+      ...recalcEntry({ source }, grams), day, meal, date: new Date().toLocaleString(lang)
+    };
+    if (!saveDiary([entry, ...readDiary()])) return false;
+    renderCalculatorSummary();
+    drawDiary();
+    return true;
   }
 };
 

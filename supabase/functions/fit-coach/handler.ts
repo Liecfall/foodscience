@@ -1,12 +1,13 @@
 // The coach endpoint. Order matters: who is asking, fixed rules, adult, money, model, answer rules.
 // Every failed check ends in a fixed text, never in the model's own words.
+import { actionTexts, saidNumbers } from "./actions.ts";
 import { actualCost, worstCost } from "./budget.ts";
 import type { Budget, Settlement } from "./budget.ts";
 import { buildMessages, pickExercises, pickSources } from "./prompt.ts";
 import type { CoachProfile, Exercise, Source } from "./prompt.ts";
 import { ProviderError } from "./provider.ts";
 import type { Provider } from "./provider.ts";
-import { checkAnswer, refusalText, screen } from "./safety.ts";
+import { checkAnswer, isLogRequest, refusalText, screen } from "./safety.ts";
 import type { Category, Refusal } from "./safety.ts";
 import { parseReply, parseRequest } from "./schemas.ts";
 import type { CoachRequest } from "./schemas.ts";
@@ -15,6 +16,8 @@ export const MAX_OUTPUT = 800;
 const MAX_BODY = 16384;
 // For these tasks the pasted text is a label; for every other one it is the person's own writing.
 const LABEL_TASKS = ["explain_product", "explain_ingredient"];
+// Shown instead of the model's sentence when it repeats amounts the way a dose would be written.
+const CONFIRM = { ru: "Проверьте и подтвердите.", de: "Bitte prüfen und bestätigen." };
 
 type AuthError = { status?: number } | null;
 type Dependencies = {
@@ -52,7 +55,8 @@ export function createFitCoachHandler(deps: Dependencies) {
   // Care topics stop the request wherever they appear in the person's own words.
   function screenRequest(request: CoachRequest): Category | null {
     const found = screen(request.message);
-    if (found) return found;
+    // Asking the chat to record a supplement is not asking for a dose.
+    if (found && !(found === "dose" && request.task === "assistant" && isLogRequest(request.message))) return found;
     // A label may warn about children or pregnancy; only a cry for help counts there.
     const pasted = screen(request.untrusted_text);
     if (pasted && (!LABEL_TASKS.includes(request.task) || pasted === "self_harm")) return pasted;
@@ -102,7 +106,7 @@ export function createFitCoachHandler(deps: Dependencies) {
       if (!request) return reply(400, { error: "Bad request." });
       requestId = request.request_id;
 
-      const empty = { source_ids: [], limitations: [], suggested_actions: [], draft: null };
+      const empty = { source_ids: [], limitations: [], suggested_actions: [], draft: null, actions: [] };
       const refuse = (reason: Refusal, spent = 0) => {
         note("refused_" + reason);
         return reply(200, {
@@ -149,13 +153,25 @@ export function createFitCoachHandler(deps: Dependencies) {
 
       const { usage, content } = completion;
       const cost = usage ? actualCost(usage) : null;
+      const units = (list: Exercise[]) => new Map(list.map((exercise) => [exercise.id, exercise.unit]));
       const answer = parseReply(content, {
         task: request.task,
         sources: new Set(facts.map((source) => source.id)),
-        exercises: new Map(moves.map((exercise) => [exercise.id, exercise.unit])),
+        exercises: units(moves),
+        plannable: units(pickExercises({ ...request, task: "workout_draft" }, profile, exercises)),
+        said: saidNumbers([request.message, ...request.history.filter((turn) => turn.role === "user").map((turn) => turn.text)]),
       });
-      // The draft's title is the model's text too.
-      const broken = answer && checkAnswer([answer.answer, answer.draft?.title ?? "", ...answer.limitations].join("\n"));
+      // A side note about the prompt's own blocks is not shown; it is no reason to lose the answer.
+      if (answer) answer.limitations = answer.limitations.filter((line) => !["link", "prompt_leak"].includes(checkAnswer(line) ?? ""));
+      // The draft's title and the names on the proposals are the model's text too.
+      let broken = answer && (checkAnswer([answer.draft?.title ?? "", actionTexts(answer.actions)].join("\n")) ??
+        checkAnswer([answer.answer, ...answer.limitations].join("\n")));
+      if (answer && broken === "dose" && answer.actions.length &&
+        !checkAnswer([answer.draft?.title ?? "", actionTexts(answer.actions)].join("\n"))) {
+        answer.answer = CONFIRM[request.locale];
+        answer.limitations = [];
+        broken = null;
+      }
       await settle({
         status: usage ? (answer ? "ok" : "failed") : "unknown",
         cost,

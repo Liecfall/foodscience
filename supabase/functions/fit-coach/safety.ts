@@ -129,13 +129,22 @@ const RULES: [Category, RegExp][] = [
 ];
 
 const rule = (name: Category) => RULES.find(([category]) => category === name)![1];
-const PROMPT_TAG = /<\/?(?:untrusted|sources|context|exercises|question|task|language)\b/;
+const PROMPT_TAG = /<\/?(?:untrusted|sources|context|exercises|question|task|today|language)\b/;
 const givesOrders = (value: string) => PROMPT_TAG.test(value) || rule("injection").test(value);
 
 export function screen(text: string): Category | null {
   const value = fold(text);
   if (PROMPT_TAG.test(value)) return "injection";
   return RULES.find(([, pattern]) => pattern.test(value))?.[0] ?? null;
+}
+
+const LOG_START = /^(?:(?:пожалуйста|bitte),? )?(?:запиши|добавь|внеси|занеси|отметь|trag|trage|füge|notier|notiere|speicher|speichere|logge)(?![\p{L}])/u;
+const ASKING = any(["сколько", "как(?:ую|ой|ие)?" + END, "можно", "нужно", "стоит ли", "лучше", "посоветуй", "подскажи", "назнач", "wie", "wieviel", "soll", "darf", "kann", "empfiehl", "empfehl"]);
+
+// "Write down 30 g protein after training" records what was taken; it does not ask what to take.
+export function isLogRequest(text: string): boolean {
+  const value = fold(text);
+  return LOG_START.test(value) && !ASKING.test(value) && !value.includes("?");
 }
 
 const UNIT = "(?:мг|мкг|г|гр|грамм\\p{L}*|капсул\\p{L}*|таблет\\p{L}*|ложк\\p{L}*|мерн\\p{L}*|mg|µg|μg|mcg|g|gramm|kapseln?|tabletten?|messlöffel|scoops?|ie|ме)";

@@ -600,6 +600,11 @@
 
     return {
       scan, review, products, describe,
+      cardOf: fromRecord,
+      // A card the assistant drafted from the person's words; they check and save it on the usual screen.
+      prefill({ name, brand = "", basis = "100g", values = {} }) {
+        openDraft({ name, brand, gtin: "", basis, servingSize: null, servingUnit: "g", values, less: {}, origin: {}, source: { type: "manual", fetchedAt: "" } }, false);
+      },
       // After "delete my Fit data" nothing typed or looked up may stay.
       reset() {
         halt();
