@@ -43,6 +43,8 @@ async function browse(callback, { url = "/?fit=on#fit/training", seed = null, ..
       return route.fulfill({ path: file });
     });
     await page.goto(origin + url, { waitUntil: "load" });
+    // Files loaded after the page move it while they arrive (reduced motion), and a click in that moment misses.
+    await page.waitForFunction(() => window.MeloralabLateReady);
     await page.waitForSelector("#fitTitle");
     await callback(page, { asked, state });
     assert.deepEqual(errors, []);
