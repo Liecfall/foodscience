@@ -34,8 +34,9 @@ async function browse(options, url, callback) {
       return route.fulfill({ path: file });
     });
     await page.goto(origin + url, { waitUntil: "load" });
-    // Files loaded after the page move it while they arrive (reduced motion), and a click in that moment misses.
-    await page.waitForFunction(() => window.MeloralabLateReady);
+    // Scripts and stylesheets that follow the page restyle it, and under reduced motion that is a short transition which
+    // ends only with the next frame: a click in between misses.
+    await page.waitForFunction(() => window.MeloralabLateReady && [...document.querySelectorAll("link[rel=stylesheet]")].every(link => link.sheet) && !document.getAnimations().length);
     await callback(page, { requests, blocked });
     assert.deepEqual(errors, []);
     assert.deepEqual(blocked, []);
@@ -50,6 +51,30 @@ const phone = { viewport: { width: 390, height: 844 }, isMobile: true, hasTouch:
 async function visibleScreens(page) {
   return page.locator(screens).evaluateAll(nodes => nodes.filter(node => !node.hidden).map(node => "#" + node.id));
 }
+
+test("a Fit file that fails once does not block the next visit", async () => {
+  const context = await browser.newContext({ locale: "ru-RU", ...desktop });
+  try {
+    const page = await context.newPage();
+    let failures = 1;
+    await page.route("**/*", async route => {
+      const target = new URL(route.request().url());
+      if (target.origin !== origin) return route.abort();
+      if (target.pathname === "/supabase-config.js") return route.fulfill({ contentType: "text/javascript", body: "" });
+      if (target.pathname === "/fit/gtin-logic.js" && failures-- > 0) return route.abort();
+      const file = path.resolve(root, target.pathname === "/" ? "index.html" : "." + target.pathname);
+      return route.fulfill(await fs.stat(file).then(value => value.isFile(), () => false) ? { path: file } : { status: 404 });
+    });
+    await page.goto(origin + "/?fit=on#fit", { waitUntil: "load" });
+    await page.waitForFunction(() => window.MeloralabLateReady && [...document.querySelectorAll("link[rel=stylesheet]")].every(link => link.sheet) && !document.getAnimations().length);
+    assert.equal(await page.locator("#fitTitle").count(), 0);
+    await page.evaluate(() => { location.hash = "#home"; });
+    await page.evaluate(() => { location.hash = "#fit"; });
+    await page.waitForSelector("#fitTitle");
+  } finally {
+    await context.close();
+  }
+});
 
 test("without the flag Fit is invisible, unloaded and its address opens the overview", async () => {
   await browse(desktop, "/#fit", async (page, { requests }) => {

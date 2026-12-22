@@ -88,8 +88,9 @@ async function browse(callback, { signedIn = true, adult = true, consent = true,
       return route.fulfill({ path: file });
     });
     await page.goto(origin + "/#fit/coach", { waitUntil: "load" });
-    // Files loaded after the page move it while they arrive (reduced motion), and a click in that moment misses.
-    await page.waitForFunction(() => window.MeloralabLateReady);
+    // Scripts and stylesheets that follow the page restyle it, and under reduced motion that is a short transition which
+    // ends only with the next frame: a click in between misses.
+    await page.waitForFunction(() => window.MeloralabLateReady && [...document.querySelectorAll("link[rel=stylesheet]")].every(link => link.sheet) && !document.getAnimations().length);
     await page.waitForSelector("#fitTitle");
     await callback(page);
     assert.deepEqual(errors, []);

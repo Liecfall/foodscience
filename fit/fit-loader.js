@@ -60,8 +60,12 @@
       const link = doc.createElement("link");
       link.rel = "stylesheet";
       link.href = STYLE;
+      // A missing stylesheet must not keep the screen from opening.
+      const styled = new Promise(resolve => { link.onload = link.onerror = resolve; });
       doc.head.append(link);
-      loading = SCRIPTS.reduce((chain, src) => chain.then(() => addScript(src)), Promise.resolve());
+      // Downloaded together and run in this order (async = false). The core comes last and on its own, so that
+      // it never starts with a part missing.
+      loading = Promise.all([styled, ...SCRIPTS.slice(0, -1).map(addScript)]).then(() => addScript(SCRIPTS.at(-1)));
       loading.catch(() => { loading = null; });
     }
     return loading;
