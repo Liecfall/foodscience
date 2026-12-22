@@ -5,7 +5,7 @@
   const store = root.MeloraFitStore || (node ? require("./fit-store.js") : null);
   const sync = root.MeloralabSync || (node ? require("../sync-engine.js") : null);
 
-  // Off until the fit_records migration exists in the Supabase project the site talks to.
+  // On for every signed-in account: the coach reads the adult mark from the synced profile. "0" keeps one device local.
   const FLAG = "melora-fit-sync-v1";
   const TABLE = "fit_records";
   const PAGE = 200;
@@ -149,7 +149,7 @@
     let status = "local", conflicts = [], running = null, again = false, timer = 0;
     const scope = () => win.MeloralabAccountSync?.getState().scope || null;
     let seen = scope();
-    const flag = () => { try { return storage.getItem(FLAG) === "1"; } catch { return false; } };
+    const flag = () => { try { return storage.getItem(FLAG) !== "0"; } catch { return false; } };
     const notify = () => listeners.forEach(listener => listener());
     function set(next, list = []) {
       status = next;

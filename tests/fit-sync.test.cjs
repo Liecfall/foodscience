@@ -290,7 +290,7 @@ test("an invalid cloud record stops the sync before anything is stored", async (
 
 function page(cloud, { scope = USER, flag = true } = {}) {
   const storage = memory();
-  if (flag) storage.setItem(FLAG, "1");
+  if (!flag) storage.setItem(FLAG, "0");
   const events = {};
   const win = {
     localStorage: storage,
@@ -304,7 +304,7 @@ function page(cloud, { scope = USER, flag = true } = {}) {
   return { win, storage, controller, emit: name => (events[name] || []).forEach(listener => listener()) };
 }
 
-test("with the flag off or signed out nothing is sent", async () => {
+test("switched off on the device or signed out, nothing is sent", async () => {
   const cloud = server();
   for (const options of [{ flag: false }, { scope: null }]) {
     const { controller } = page(cloud, options);
@@ -333,7 +333,7 @@ test("delete all keeps everything when the cloud cannot be reached, even with sy
   const cloud = server(), { controller, storage } = page(cloud);
   controller.saveProfile({ days: 4 });
   await controller.syncNow();
-  storage.removeItem(FLAG);
+  storage.setItem(FLAG, "0");
   cloud.error = { message: "Failed to fetch" };
   assert.equal(await controller.wipe(), false);
   assert.equal(controller.profile().days, 4);
