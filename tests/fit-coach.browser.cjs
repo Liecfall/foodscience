@@ -134,6 +134,31 @@ test("the chat opens only after the person agrees to the external provider", asy
   }, { consent: false });
 });
 
+test("the agreement can be withdrawn in the profile, and the chat asks again", async () => {
+  await browse(async page => {
+    await send(page, "Привет", ok({ answer: "Привет!" }));
+    await page.evaluate(() => { location.hash = "#fit/profile"; });
+    await page.locator("#fitAiRevoke").click();
+    assert.equal(await page.evaluate(() => localStorage.getItem("foodlab-user:user-a:melora-fit-ai-consent-v1")), null);
+    assert.equal(await page.locator("#fitAiRevoke").count(), 0);
+    assert.match(await page.locator("#fitMessage").innerText(), /Согласие отозвано/);
+    await page.evaluate(() => { location.hash = "#fit/coach"; });
+    await page.waitForSelector("#fitCoachConsent");
+    assert.equal(await page.locator("#fitPage .fit-turn").count(), 0);
+  });
+});
+
+test("the German withdraw button fits a 320px screen", async () => {
+  await browse(async page => {
+    await page.evaluate(() => { location.hash = "#fit/profile"; });
+    await page.locator("#fitAiRevoke").waitFor();
+    assert.equal(await page.locator("#fitAiRevoke").innerText(), "Einwilligung für den KI-Coach widerrufen");
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+    const box = await page.locator("#fitAiRevoke").boundingBox();
+    assert.ok(box.x >= 0 && box.x + box.width <= 320 && box.height >= 44);
+  }, { locale: "de-DE", width: 320 });
+});
+
 test("a diary proposal writes nothing until confirmed, then exactly one catalog entry", async () => {
   await browse(async page => {
     await send(page, "Запиши 150 г творога на обед", ok({ actions: [{ type: "diary_add", day: "today", meal: "lunch", items: [{ food: "творог", grams: 150 }] }] }));

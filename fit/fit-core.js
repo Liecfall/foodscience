@@ -186,6 +186,16 @@
     say(t(done ? "offRevoked" : "storageError"));
   }
 
+  // Withdrawing has to be as easy as agreeing was.
+  function revokeAi(event) {
+    const done = coach.reset();
+    if (done) {
+      doc.getElementById("fitTitle")?.focus({ preventScroll: true });
+      event.currentTarget.remove();
+    }
+    say(t(done ? "aiRevoked" : "storageError"));
+  }
+
   function dataCard() {
     return h("section", { class: "fit-card", "aria-labelledby": "fitDataHead" },
       h("h2", { id: "fitDataHead" }, t("dataTitle")),
@@ -193,7 +203,8 @@
       h("div", { class: "fit-actions" },
         h("button", { class: "fit-btn fit-btn-quiet", type: "button", id: "fitExport", onclick: exportData }, t("exportData")),
         h("button", { class: "fit-btn fit-btn-quiet", type: "button", id: "fitWipe", onclick: wipe }, t("wipe")),
-        root.MeloraFitOff.consented(root.localStorage, controller.scope()) && h("button", { class: "fit-btn fit-btn-quiet", type: "button", id: "fitOffRevoke", onclick: revokeOff }, t("offRevoke"))));
+        root.MeloraFitOff.consented(root.localStorage, controller.scope()) && h("button", { class: "fit-btn fit-btn-quiet", type: "button", id: "fitOffRevoke", onclick: revokeOff }, t("offRevoke")),
+        coach.consented() && h("button", { class: "fit-btn fit-btn-quiet", type: "button", id: "fitAiRevoke", onclick: revokeAi }, t("aiRevoke"))));
   }
 
   function dashboard() {

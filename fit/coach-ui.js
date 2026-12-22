@@ -386,10 +386,11 @@
         body.push(backLink());
         return { key: "coach", title: "areaCoach", body };
       },
-      // After "delete my Fit data" the conversation and the agreement go too.
+      consented,
+      // After "delete my Fit data" or a withdrawal the conversation and the agreement go too.
       reset() {
-        try { storage.removeItem(consentKey()); } catch { /* Nothing was stored. */ }
         state = fresh(controller.scope());
+        try { storage.removeItem(consentKey()); return true; } catch { return false; }
       }
     };
   };
