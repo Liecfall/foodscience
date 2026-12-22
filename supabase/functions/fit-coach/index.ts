@@ -11,7 +11,9 @@ import type { Exercise } from "./prompt.ts";
 const url = Deno.env.get("SUPABASE_URL");
 const keys = Deno.env.get("SUPABASE_PUBLISHABLE_KEYS");
 const publishableKey = (keys && JSON.parse(keys).default) || Deno.env.get("SUPABASE_ANON_KEY");
-const databaseUrl = Deno.env.get("SUPABASE_DB_URL");
+// The second name is for the transaction pooler (port 6543): with it set, a burst of requests cannot use up
+// the database connections. Without it the direct address the platform provides is used.
+const databaseUrl = Deno.env.get("FIT_COACH_DB_URL") || Deno.env.get("SUPABASE_DB_URL");
 if (!url || !publishableKey || !databaseUrl) throw new Error("Missing project configuration");
 
 const origins = (Deno.env.get("MELORA_SITE_ORIGINS") ?? "https://meloralab.de")
@@ -26,8 +28,9 @@ const provider = live ? createDeepSeekProvider({ apiKey: apiKey! }) : createMock
 const auth = createClient(url, publishableKey, {
   auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
 }).auth;
-// Prepared statements do not work through the transaction pooler.
-const sql = postgres(databaseUrl, { prepare: false, max: 2, idle_timeout: 20 });
+// Prepared statements do not work through the transaction pooler. One connection per instance is enough:
+// each request runs single statements one after the other.
+const sql = postgres(databaseUrl, { prepare: false, max: 1, idle_timeout: 20 });
 
 Deno.serve(createFitCoachHandler({
   origins,
