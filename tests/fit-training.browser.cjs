@@ -184,6 +184,54 @@ test("a workout survives a reload, keeps only ticked sets and can be repeated", 
   }, { seed: [TEMPLATE] });
 });
 
+test("a ticked set starts a rest countdown that can be extended, ended or switched off", async () => {
+  await browse(async page => {
+    await page.clock.install();
+    await startFromTemplate(page);
+    const bar = page.locator("#fitRest");
+    const boxes = exercise(page, "Приседания с гантелью у груди").locator(".fit-set-done input");
+    assert.equal(await bar.isVisible(), false);
+    await boxes.first().check();
+    assert.match(await bar.innerText(), /Отдых\s*01:(30|29)/);
+    // A phone: the bar stays on the screen, above the tab bar, while the exercises are scrolled.
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.evaluate(() => document.querySelector("#fitSessionItems").scrollIntoView({ behavior: "instant" }));
+    const box = await bar.boundingBox(), tabs = await page.locator(".mobile-journal-nav").boundingBox();
+    assert.ok(box.y > 0 && box.y + box.height <= tabs.y + 1, JSON.stringify({ box, tabs }));
+    assert.equal(await page.evaluate(() => document.documentElement.scrollWidth - innerWidth), 0);
+
+    // A set ticked at the very bottom of the screen is scrolled clear of the bar.
+    await boxes.first().uncheck();
+    await boxes.nth(1).evaluate(input => window.scrollBy({ top: input.getBoundingClientRect().bottom - innerHeight + 4, behavior: "instant" }));
+    await boxes.nth(1).evaluate(input => input.click());
+    const tick = await boxes.nth(1).boundingBox(), over = await bar.boundingBox();
+    assert.ok(tick.y + tick.height <= over.y, JSON.stringify({ tick, over }));
+    await boxes.nth(1).evaluate(input => input.click());
+    await boxes.first().check();
+
+    await page.getByRole("button", { name: "+30 с" }).click();
+    assert.match(await bar.innerText(), /0(2:00|1:5\d)/);
+    await page.clock.fastForward("02:05");
+    await page.waitForFunction(() => /Отдых окончен/.test(document.querySelector("#fitRest").innerText));
+    assert.equal(await page.locator("#fitMessage").innerText(), "Отдых окончен");
+    await page.getByRole("button", { name: "Закрыть" }).click();
+    assert.equal(await bar.isVisible(), false);
+
+    // Taking a tick back ends the countdown it started.
+    await boxes.nth(1).check();
+    assert.equal(await bar.isVisible(), true);
+    await boxes.nth(1).uncheck();
+    assert.equal(await bar.isVisible(), false);
+
+    await page.locator("#fitRestLength").selectOption("0");
+    await boxes.nth(1).check();
+    assert.equal(await bar.isVisible(), false);
+    await page.reload({ waitUntil: "load" });
+    await page.waitForSelector("#fitSessionItems");
+    assert.equal(await page.locator("#fitRestLength").inputValue(), "0", "the choice stays on the device");
+  }, { seed: [TEMPLATE] });
+});
+
 test("an empty workout takes exercises and is not saved as history without a ticked set", async () => {
   await browse(async page => {
     await page.locator("#fitStartEmpty").click();
@@ -326,6 +374,8 @@ for (const width of [320, 390]) {
       await startFromTemplate(page);
       await page.locator("#fitSessionItems summary").first().click();
       await check("session");
+      await page.locator("#fitSessionItems .fit-set-done input").first().check();
+      await check("session with the rest countdown");
       await go(page, "#fit/training", ".fit-running");
       await check("overview with a running workout");
       await go(page, "#fit/training/calendar", "#fitDayHead");
