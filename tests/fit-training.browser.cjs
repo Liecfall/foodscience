@@ -237,6 +237,61 @@ test("unreadable data is reported and left as it is", async () => {
   }, { url: "/?fit=on#fit" });
 });
 
+test("a workout is planned in the calendar, done, repeated weekly and taken off again", async () => {
+  await browse(async page => {
+    const day = key => page.locator('.fit-day[data-day="' + key + '"]');
+    const [today, first] = await page.evaluate(() => {
+      const now = new Date(), key = date => [date.getFullYear(), date.getMonth() + 1, date.getDate()].map(part => String(part).padStart(2, "0")).join("-");
+      return [key(now), key(new Date(now.getFullYear(), now.getMonth() + 1, 1))];
+    });
+    const plan = async () => (await records(page, "template"))[0];
+
+    assert.equal(await page.locator("#fitToday").count(), 0);
+    await page.getByRole("link", { name: "Календарь тренировок" }).click();
+    await page.waitForSelector("#fitDayHead");
+    assert.equal(await day(today).getAttribute("aria-current"), "date");
+    await page.locator("#fitPlanAdd").click();
+    assert.deepEqual((await plan()).dates, [today]);
+    assert.match(await day(today).getAttribute("aria-label"), /Запланировано: Всё тело/);
+    assert.equal(await page.evaluate(() => document.activeElement.id), "fitDayHead");
+    await page.locator("#fitPlanAdd").click();
+    assert.deepEqual((await plan()).dates, [today], "planning a planned day changes nothing");
+
+    // The editor does not show the plan and must not lose it.
+    await go(page, "#fit/training/template/" + TEMPLATE.id, "#fitTemplateForm");
+    await page.getByRole("button", { name: "Сохранить шаблон" }).click();
+    await title(page, "Тренировки");
+    assert.deepEqual((await plan()).dates, [today]);
+
+    await page.locator("#fitToday").getByRole("button", { name: "Начать: Всё тело" }).click();
+    await page.waitForSelector("#fitSessionItems");
+    await exercise(page, "Приседания с гантелью у груди").locator(".fit-set-done input").first().check();
+    await page.locator("#fitFinish").click();
+    await page.waitForSelector("#fitSessionSummary");
+    await go(page, "#fit/training/calendar", "#fitDayHead");
+    assert.match(await day(today).getAttribute("aria-label"), /Выполнено: Всё тело/);
+    assert.doesNotMatch(await day(today).getAttribute("aria-label"), /Запланировано/);
+    assert.match(await page.locator("#fitDay").innerText(), /Выполнено · Упражнений: 1/);
+
+    await page.locator("#fitNextMonth").click();
+    assert.equal(await day(first).getAttribute("aria-pressed"), "true");
+    assert.match(await page.locator("#fitDay").innerText(), /нет/);
+    await page.locator("#fitPlanWeekly").check();
+    await page.locator("#fitPlanAdd").click();
+    assert.equal((await plan()).weekdays.length, 1);
+    assert.ok(await page.locator(".fit-day .fit-mark-plan").count() >= 4, "every week of the month is marked");
+    assert.equal(await page.locator("#fitDay").getByRole("button", { name: "Начать: Всё тело" }).count(), 0, "a later day cannot be started");
+    await page.getByRole("button", { name: "Убрать повтор: Всё тело" }).click();
+    assert.equal((await plan()).weekdays, undefined);
+    assert.equal(await page.locator(".fit-day .fit-mark-plan").count(), 0);
+
+    // A past day takes no plans.
+    await page.locator("#fitPrevMonth").click();
+    await page.locator("#fitPrevMonth").click();
+    assert.equal(await page.locator("#fitPlanAdd").count(), 0);
+  }, { seed: [TEMPLATE] });
+});
+
 for (const width of [320, 390]) {
   test("on a " + width + " px phone the training screens fit, with large targets and no axe findings", async () => {
     const past = {
@@ -273,6 +328,10 @@ for (const width of [320, 390]) {
       await check("session");
       await go(page, "#fit/training", ".fit-running");
       await check("overview with a running workout");
+      await go(page, "#fit/training/calendar", "#fitDayHead");
+      await page.locator("#fitPlanWeekly").check();
+      await page.locator("#fitPlanAdd").click();
+      await check("calendar");
       await go(page, "#fit", "#fitPage .fit-area");
       await check("dashboard");
     }, { viewport: { width, height: 844 }, isMobile: true, hasTouch: true, seed: [TEMPLATE, past] });

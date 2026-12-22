@@ -1,7 +1,7 @@
 (function (root) {
   "use strict";
 
-  // Workouts: overview, exercise catalogue, template editor and the running or finished session.
+  // Workouts: overview, calendar, exercise catalogue, template editor and the running or finished session.
   const catalogue = root.MeloraFitExercises;
   const logic = root.MeloraFitTrainingLogic;
   const store = root.MeloraFitStore;
@@ -15,6 +15,8 @@
     const doc = ui.doc;
     let draft = null; // The template being edited. In memory only, like the product card under review.
     let note = "";
+    let month = null;  // Calendar: the month on screen (YYYY-MM) and the chosen day, both in memory only.
+    let picked = null;
 
     const locale = () => lang() === "de" ? "de-DE" : "ru-RU";
     const info = id => catalogue.get(id);
@@ -25,6 +27,11 @@
     const field = (label, control) => h("label", { class: "fit-label" }, h("span", null, label), control);
     const go = hash => { root.location.hash = hash; };
     const trainingLink = () => h("p", null, link("← " + t("areaTraining"), BASE));
+    const noon = key => new Date(key + "T12:00:00");
+    const dayTitle = key => cap(noon(key).toLocaleDateString(locale(), { weekday: "long", day: "numeric", month: "long" }));
+    // 5 January 2026 was a Monday.
+    const weekdayName = (index, width) => new Date(2026, 0, 5 + index).toLocaleDateString(locale(), { weekday: width });
+    const byName = list => list.map(logic.template).sort((a, b) => a.name.localeCompare(b.name, lang()));
 
     const records = kind => controller.records(kind);
     const stored = (kind, id) => records(kind)?.find(record => record.id === id) || null;
@@ -100,7 +107,9 @@
       }
       const active = logic.running(sessions);
       const past = logic.history(sessions);
-      const sorted = templates.map(logic.template).sort((a, b) => a.name.localeCompare(b.name, lang()));
+      const sorted = byName(templates);
+      const today = logic.dayKey(new Date());
+      const due = logic.dayPlan(past, sorted, today, today).planned;
       return [
         head(t("areaTraining"), t("trainingIntro"), false),
         syncBox(),
@@ -108,9 +117,14 @@
           h("h2", null, t("activeTitle")),
           h("p", null, record.name + " · " + day(record.startedAt)),
           h("div", { class: "fit-actions" }, h("a", { class: "fit-btn", href: BASE + "/session/" + record.id }, t("activeContinue"))))),
+        due.length > 0 && h("section", { class: "fit-card", id: "fitToday", "aria-labelledby": "fitTodayHead" },
+          h("h2", { id: "fitTodayHead" }, t("calendarToday")),
+          h("div", { class: "fit-actions" }, due.map(plan => active.length ? h("p", null, plan.name)
+            : button(t("startTitle") + ": " + plan.name, () => begin((id, now) => logic.start(id, plan.name, plan, now)))))),
         h("div", { class: "fit-actions" },
           active.length ? h("p", { class: "fit-hint" }, t("activeFirst"))
-            : button(t("startEmpty"), () => begin((id, now) => logic.start(id, t("sessionDefaultName"), null, now)), false, { id: "fitStartEmpty" })),
+            : button(t("startEmpty"), () => begin((id, now) => logic.start(id, t("sessionDefaultName"), null, now)), false, { id: "fitStartEmpty" }),
+          link(t("calendarTitle"), BASE + "/calendar", true)),
         h("section", { "aria-labelledby": "fitTemplatesHead", class: "fit-block" },
           h("h2", { id: "fitTemplatesHead", class: "fit-h2" }, t("templatesTitle")),
           sorted.length ? h("ul", { class: "fit-list" }, sorted.map(record => templateItem(record, active.length > 0)))
@@ -125,6 +139,137 @@
             : h("p", { class: "fit-card" }, t("historyEmpty"))),
         h("p", { class: "fit-links" }, link(t("exercisesTitle"), BASE + "/exercises")),
         backLink()
+      ];
+    }
+
+    // ---- Calendar ----
+
+    function calendar() {
+      const today = logic.dayKey(new Date());
+      picked ||= today;
+      month ||= picked.slice(0, 7);
+      const title = h("h2", { class: "fit-h2", id: "fitMonth", "aria-live": "polite" });
+      const grid = h("tbody");
+      const panel = h("section", { class: "fit-card", id: "fitDay", "aria-labelledby": "fitDayHead" });
+      const read = () => ({
+        past: logic.history(records("session") || []),
+        active: logic.running(records("session") || []),
+        plans: byName(records("template") || [])
+      });
+      const yearMonth = () => month.split("-").map(Number);
+
+      function drawGrid(data) {
+        const [year, number] = yearMonth();
+        title.textContent = cap(new Date(year, number - 1, 1).toLocaleDateString(locale(), { month: "long", year: "numeric" }));
+        grid.replaceChildren(...logic.monthGrid(year, number - 1).map(week => h("tr", null, week.map(key => {
+          if (!key) return h("td");
+          const { done, planned } = logic.dayPlan(data.past, data.plans, key, today);
+          const names = (label, list) => list.length ? label + ": " + list.map(item => item.name).join(", ") : null;
+          return h("td", null, h("button", {
+            class: "fit-day", type: "button", "data-day": key, "aria-pressed": String(key === picked), "aria-current": key === today ? "date" : null,
+            "aria-label": [dayTitle(key), names(t("calendarDone"), done), names(t("calendarPlanned"), planned)].filter(Boolean).join(". "),
+            onclick: () => pick(key)
+          },
+            h("span", null, Number(key.slice(8))),
+            h("span", { class: "fit-marks", "aria-hidden": "true" },
+              done.length > 0 && h("i", { class: "fit-mark-done" }), planned.length > 0 && h("i", { class: "fit-mark-plan" }))));
+        }))));
+      }
+
+      // Saves a changed template and redraws the month and the day in place.
+      function change(record, message) {
+        if (!save(record)) return say(t("storageError"));
+        const data = read();
+        drawGrid(data);
+        drawDay(data);
+        doc.getElementById("fitDayHead")?.focus({ preventScroll: true });
+        say(t(message));
+      }
+
+      // The list offers a template the day does not have yet.
+      function planForm(plans, planned) {
+        const free = plans.find(plan => !planned.some(item => item.id === plan.id));
+        const select = h("select", { class: "fit-input", id: "fitPlanTemplate" },
+          plans.map(plan => h("option", { value: plan.id, selected: plan === free }, plan.name)));
+        const weekly = h("input", { type: "checkbox", id: "fitPlanWeekly" });
+        return h("div", { class: "fit-block" },
+          field(t("calendarPick"), select),
+          h("label", { class: "fit-choice" }, weekly, h("span", null, t("calendarRepeat"))),
+          h("div", { class: "fit-actions" }, button(t("calendarAdd"), () => {
+            const found = stored("template", select.value);
+            if (!found) return redraw();
+            const next = logic.planDay(found, picked, weekly.checked, today);
+            if (!next) return say(t("limitReached"));
+            change(next, "calendarAdded");
+          }, false, { id: "fitPlanAdd" })));
+      }
+
+      function drawDay(data) {
+        const { done, planned } = logic.dayPlan(data.past, data.plans, picked, today);
+        const running = data.active.filter(record => logic.dayKey(new Date(record.startedAt)) === picked);
+        const entry = (name, note, controls) => h("li", null,
+          h("h3", null, name), h("p", null, note), h("div", { class: "fit-actions fit-small" }, controls));
+        const open = (record, label) => h("a", { class: "fit-btn fit-btn-quiet", href: BASE + "/session/" + record.id, "aria-label": label + ": " + record.name }, label);
+        const entries = [
+          ...running.map(record => entry(record.name, t("activeTitle"), open(record, t("activeContinue")))),
+          ...done.map(record => entry(record.name, t("calendarDone") + " · " + summaryLine(record), open(record, t("open")))),
+          ...planned.map(plan => {
+            const weekly = (plan.weekdays || []).includes(logic.weekday(picked));
+            const off = t(weekly ? "calendarUnrepeat" : "calendarUnplan");
+            return entry(plan.name, t("calendarPlanned") + (weekly ? " · " + t("calendarWeekly") : ""), [
+              picked === today && !data.active.length
+                && button(t("startTitle"), () => begin((id, now) => logic.start(id, plan.name, plan, now)), false, { "aria-label": t("startTitle") + ": " + plan.name }),
+              button(off, () => {
+                const found = stored("template", plan.id);
+                if (!found) return redraw();
+                change(logic.unplanDay(found, picked), "calendarRemoved");
+              }, true, { "aria-label": off + ": " + plan.name })
+            ]);
+          })
+        ];
+        panel.replaceChildren(...[
+          h("h2", { id: "fitDayHead", tabindex: "-1" }, dayTitle(picked)),
+          entries.length ? h("ul", { class: "fit-list fit-day-list" }, entries) : h("p", null, t("calendarEmpty")),
+          picked === today && planned.length > 0 && data.active.length > 0 && h("p", { class: "fit-hint" }, t("activeFirst")),
+          picked >= today && (data.plans.length ? planForm(data.plans, planned)
+            : h("div", { class: "fit-block" }, h("p", null, t("templatesEmpty")), h("div", { class: "fit-actions" }, link(t("templateNew"), BASE + "/template/new", true))))
+        ].filter(Boolean));
+      }
+
+      function pick(key) {
+        picked = key;
+        for (const node of grid.querySelectorAll("button")) node.setAttribute("aria-pressed", String(node.dataset.day === key));
+        say("");
+        drawDay(read());
+      }
+
+      function turn(step) {
+        const [year, number] = yearMonth();
+        month = logic.dayKey(new Date(year, number - 1 + step, 1)).slice(0, 7);
+        picked = today.startsWith(month) ? today : month + "-01";
+        const data = read();
+        drawGrid(data);
+        drawDay(data);
+      }
+
+      const data = read();
+      drawGrid(data);
+      drawDay(data);
+      const mark = (kind, label) => h("span", null, h("i", { class: kind, "aria-hidden": "true" }), t(label));
+      return [
+        head(t("calendarTitle"), t("calendarIntro"), false),
+        syncBox(),
+        h("div", { class: "fit-month" },
+          button("←", () => turn(-1), true, { id: "fitPrevMonth", "aria-label": t("calendarPrev") }),
+          title,
+          button("→", () => turn(1), true, { id: "fitNextMonth", "aria-label": t("calendarNext") })),
+        h("div", { class: "fit-calendar-box" }, h("table", { class: "fit-calendar", "aria-labelledby": "fitMonth" },
+          h("thead", null, h("tr", null, Array.from({ length: 7 }, (_, index) =>
+            h("th", { scope: "col", abbr: weekdayName(index, "long") }, weekdayName(index, "short"))))),
+          grid)),
+        h("p", { class: "fit-hint fit-legend" }, mark("fit-mark-done", "calendarDone"), mark("fit-mark-plan", "calendarPlanned")),
+        panel,
+        trainingLink()
       ];
     }
 
@@ -246,7 +391,8 @@
         }
         // The id is fixed at the first save, so a double tap rewrites the same record.
         current.id ||= store.newId();
-        if (!save({ id: current.id, kind: "template", name: current.name.trim(), items: parsed })) return fail(t("storageError"));
+        // The calendar plan of the stored template stays: the editor does not show it.
+        if (!save(logic.template({ ...stored("template", current.id), id: current.id, name: current.name.trim(), items: parsed }))) return fail(t("storageError"));
         draft = null;
         later(t("templateSaved"));
         go(BASE);
@@ -429,6 +575,7 @@
         if (section === "exercises") return { title: "exercisesTitle", body: exercises() };
         // Unreadable data is not "this workout does not exist": the overview says what is wrong.
         if (records("session") === null) return { title: "areaTraining", body: overview() };
+        if (section === "calendar") return { title: "calendarTitle", body: calendar() };
         if (section === "template" && id) return { title: "templateTitle", body: editor(id) };
         if (section === "session" && id) return { title: "sessionTitle", body: session(id) };
         return { title: "areaTraining", body: overview() };
@@ -437,7 +584,7 @@
       // and that must not rebuild a screen someone is typing into. The editor is left alone.
       watched([section, id]) {
         if (section === "session") return id && stored("session", id) ? logic.session(stored("session", id)) : null;
-        if (section) return null;
+        if (section && section !== "calendar") return null;
         const ordered = (kind, shape) => records(kind)?.map(shape).sort((a, b) => String(a.id).localeCompare(String(b.id))) ?? null;
         return [ordered("session", logic.session), ordered("template", logic.template)];
       },
@@ -446,7 +593,8 @@
       describe(record) {
         if (record.kind === "template") {
           const plan = logic.template(record);
-          return h("p", null, plan.name + " · " + plan.items.map(item => nameOf(item.exercise)).join(", "));
+          const when = [...(plan.weekdays || []).map(index => weekdayName(index, "long")), ...(plan.dates || []).map(key => day(noon(key)))].join(", ");
+          return h("p", null, plan.name + " · " + plan.items.map(item => nameOf(item.exercise)).join(", ") + (when ? " · " + t("calendarPlanned") + ": " + when : ""));
         }
         const one = logic.session(record);
         return h("p", null, one.name + " · " + day(one.startedAt) + " · " + summaryLine(one));
@@ -454,6 +602,8 @@
       reset() {
         draft = null;
         note = "";
+        month = null;
+        picked = null;
       }
     };
   };
