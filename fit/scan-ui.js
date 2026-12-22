@@ -32,7 +32,7 @@
   }
 
   root.MeloraFitScreens = function (ui) {
-    const { h, t, head, backLink, say, act, controller, lang, redraw, syncBox } = ui;
+    const { h, t, head, backLink, say, act, controller, lang, redraw, syncBox, toSupplement } = ui;
     const storage = root.localStorage;
     const client = off.createClient({ fetch: (...args) => root.fetch(...args), storage });
     let draft = null; // The card on the review screen. Kept in memory only, never in the address.
@@ -131,7 +131,10 @@
       const mine = controller.records("personal_product")?.find(record => record.gtin === search.gtin);
       if (mine) {
         return [h("p", null, t("foundMine") + " " + fromRecord(mine).name),
-          h("div", { class: "fit-actions" }, button(t("open"), () => openSaved(mine)))];
+          h("div", { class: "fit-actions" }, button(t("open"), () => {
+            if (mine.category === "supplement") root.location.hash = "#fit/supplements/" + mine.id;
+            else openSaved(mine);
+          }))];
       }
       const busy = search.status === "searching";
       return [
@@ -519,15 +522,17 @@
               current.origin[name] = "user";
             }))))),
         current.ingredients ? h("details", { class: "fit-details" },
-          h("summary", null, t("ingredientsTitle")),
+          h("summary", null, t(current.source.type === "off" ? "ingredientsTitle" : "ingredientsPlain")),
           h("p", null, current.ingredients),
-          h("p", { class: "fit-hint" }, t("ingredientsNote"))) : null,
+          h("p", { class: "fit-hint" }, t(current.source.type === "off" ? "ingredientsNote" : "ingredientsPlainNote"))) : null,
         current.recognised ? h("details", { class: "fit-details" },
           h("summary", null, t("recognisedTitle")),
           h("p", { class: "fit-recognised" }, current.recognised)) : null,
         issueList,
         checkRow,
-        h("div", { class: "fit-actions" }, h("button", { class: "fit-btn", type: "submit" }, t("productSave"))),
+        h("div", { class: "fit-actions" }, h("button", { class: "fit-btn", type: "submit" }, t("productSave")),
+          // A card already saved as food stays food.
+          current.id ? null : button(t("supFromScan"), () => toSupplement(current), true, { id: "fitAsSupplement" })),
         formNote);
       form.addEventListener("submit", save);
 
@@ -579,7 +584,7 @@
     }
 
     function products() {
-      const list = controller.records("personal_product");
+      const list = controller.records("personal_product")?.filter(record => record.category !== "supplement");
       const sorted = list?.slice().sort((a, b) => textOf(a.name, 80).localeCompare(textOf(b.name, 80), lang()));
       return [
         head(t("productsTitle"), t("productsIntro"), false),

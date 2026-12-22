@@ -39,6 +39,7 @@
   function fingerprint() {
     const [name, ...rest] = routeParts();
     const shownData = name === "products" ? controller.records("personal_product")
+      : name === "supplements" ? supplements.watched(rest)
       : name === "training" ? training.watched(rest) : name === "progress" ? progress.watched()
       : name === "" ? training.activeId() : null;
     return JSON.stringify([controller.scope(), controller.profile(), shownData]);
@@ -72,6 +73,7 @@
   // Links of the areas that already work; the others are marked "soon".
   function areaLinks(key) {
     if (key === "areaScan") return [h("a", { class: "fit-btn", href: "#fit/scan" }, t("open")), h("a", { class: "fit-link", href: "#fit/products" }, t("productsTitle"))];
+    if (key === "areaSupplements") return [h("a", { class: "fit-btn", href: "#fit/supplements" }, t("open"))];
     if (key === "areaProgress") return [h("a", { class: "fit-btn", href: "#fit/progress" }, t("open"))];
     if (key !== "areaTraining") return null;
     const active = training.activeId();
@@ -100,7 +102,7 @@
   function describe(record) {
     if (!record) return h("p", null, t("deleted"));
     if (record.kind === "profile") return summary(profileApi.normalize(record));
-    if (record.kind === "personal_product") return screens.describe(record);
+    if (record.kind === "personal_product") return (record.category === "supplement" ? supplements : screens).describe(record);
     if (record.kind === "progress") return progress.describe(record);
     return record.kind === "template" || record.kind === "session" ? training.describe(record) : h("p", null, record.kind + " · " + record.id);
   }
@@ -167,6 +169,7 @@
       screens.reset();
       training.reset();
       progress.reset();
+      supplements.reset();
     }
     notice = t(done ? "wipeDone" : "wipeError");
     if (!page.hidden) draw();
@@ -273,10 +276,15 @@
     return [head(t("comingTitle"), t("comingText"), false), backLink()];
   }
 
-  const shared = { doc, page, h, t, head, backLink, say, act, controller, lang, syncBox, redraw: () => { if (!page.hidden) draw(); } };
+  const shared = {
+    doc, page, h, t, head, backLink, say, act, controller, lang, syncBox,
+    redraw: () => { if (!page.hidden) draw(); },
+    toSupplement: card => supplements.prefill(card)
+  };
   const screens = root.MeloraFitScreens(shared);
   const training = root.MeloraFitTraining(shared);
   const progress = root.MeloraFitProgress(shared);
+  const supplements = root.MeloraFitSupplementScreens(shared);
 
   const TITLES = { profile: "profileTitle", scan: "areaScan", review: "reviewTitle", products: "productsTitle" };
 
@@ -288,6 +296,7 @@
     if (name === "scan") return sub === "review" ? { key: "review", body: screens.review() } : { key: "scan", body: screens.scan() };
     if (name === "training") return training.screen(routeParts().slice(1));
     if (name === "progress") return progress.screen();
+    if (name === "supplements") return supplements.screen(routeParts().slice(1));
     return { key: "soon", body: coming() };
   }
 
