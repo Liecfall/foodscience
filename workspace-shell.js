@@ -7,11 +7,11 @@
   const links = [...sidebar.querySelectorAll("[data-workspace]")];
   function routeSection() {
     const hash = location.hash;
-    if (hash && !/^#(?:science|lab|product)(?:\/|$)/.test(hash) && !["#diary", "#recipes", "#tea", "#home", "#catalog", "#label", "#about"].includes(hash)) {
+    if (hash && !/^#(?:science|lab|product)(?:\/|$)/.test(hash) && !(/^#fit(?:\/|$)/.test(hash) && window.MeloraFit?.enabled()) && !["#diary", "#recipes", "#tea", "#home", "#catalog", "#label", "#about"].includes(hash)) {
       const current = document.body.dataset.workspaceView;
       return current === "product" ? "products" : current || "overview";
     }
-    return /^#lab(?:\/|$)/.test(hash) ? "lab" : /^#science(?:\/|$)/.test(hash) ? "science" : hash === "#diary" ? "diary" : hash === "#recipes" ? "recipes" : hash === "#tea" ? "tea" : hash === "#home" || !hash ? "overview" : "products";
+    return /^#fit(?:\/|$)/.test(hash) ? "fit" : /^#lab(?:\/|$)/.test(hash) ? "lab" : /^#science(?:\/|$)/.test(hash) ? "science" : hash === "#diary" ? "diary" : hash === "#recipes" ? "recipes" : hash === "#tea" ? "tea" : hash === "#home" || !hash ? "overview" : "products";
   }
 
   try {
@@ -91,6 +91,7 @@
     } else if (action === "calculator") window.MeloralabNavigation.openCalculator({ trigger: trigger?.closest?.("button") || document.activeElement });
     else if (action === "diary") window.MeloralabNavigation.openDiary();
     else if (action === "science" || action === "lab") window.MeloralabNavigation.showKnowledge("#" + action);
+    else if (action === "fit") window.MeloralabNavigation.showFit("#fit");
     else if (action === "recipes") window.MeloralabNavigation.showRecipes();
     else if (action === "tea") document.querySelector("header [data-open-tea]").click();
     else if (action === "notes") window.MeloralabNavigation.openDiary({ notebook: true });

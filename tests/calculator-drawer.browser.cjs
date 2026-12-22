@@ -231,7 +231,7 @@ test("phone: tapping a tab while the calculator is open closes it and opens that
       await page.waitForTimeout(300);
       assert.equal(await page.evaluate(() => location.hash), expected);
       assert.equal(await page.evaluate(() => document.body.classList.contains("drawer-open")), false);
-      assert.equal(await page.evaluate(async () => { window.scrollTo(0, 0); window.scrollBy(0, 150); await new Promise(resolve => setTimeout(resolve, 250)); return window.scrollY > 100; }), true, "the page scrolls again");
+      assert.equal(await page.evaluate(async () => { window.scrollTo(0, 0); window.scrollBy(0, 150); const end = Date.now() + 3000; while (window.scrollY <= 100 && Date.now() < end) await new Promise(resolve => setTimeout(resolve, 50)); return window.scrollY > 100; }), true, "the page scrolls again");
     }
     await open();
     await page.locator(".mobile-journal-nav #mobileMoreBtn").tap();

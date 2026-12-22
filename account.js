@@ -14,6 +14,8 @@
   const keys = { diary: "foodlab-nutrition-diary-v1", favorites: "foodlab-favorites-v1", notes: "foodlab-free-notes-v1", settings: "foodlab-diary-settings-v1" };
   const undoKey = "foodlab-diary-undo-v1";
   const dishesKey = "foodlab-dishes-v1";
+  // MELORA Fit keeps its own data and snapshot (fit/fit-store.js); account actions must not miss them.
+  const fitKeys = ["melora-fit-data-v1", "melora-fit-base-v1"];
   const dishesEnabled = () => { try { return window.MeloraDishSync?.enabled(localStorage) === true; } catch { return false; } };
   let dishesAvailable = false, dishesChecked = false, deletingAccount = false;
   const activeNames = () => [...Object.keys(keys), ...(dishesEnabled() ? ["dishes"] : [])];
@@ -701,7 +703,7 @@
       }
     }
   }
-  window.MeloralabAccountSync = {getState,resolveConflict,isDiaryDeletionConfirmed};
+  window.MeloralabAccountSync = {getState,resolveConflict,isDiaryDeletionConfirmed,getClient:()=>client};
   function clearUserCache(id, confirmed, includeDishes = false, allowUnsynced = false) {
     if (!confirmed) return false;
     const scope = prefix(id);
@@ -716,6 +718,9 @@
       return true;
     }
     for (const key of [...Object.values(keys), undoKey, diaryBackupKey]) localStorage.removeItem(scope + key);
+    // Fit data that never reached the cloud exists only here, so it stays, like local dishes.
+    if (localStorage.getItem(scope + fitKeys[1]) !== null) for (const key of fitKeys) localStorage.removeItem(scope + key);
+    localStorage.removeItem(scope + "melora-fit-off-cache-v1"); // Looked-up barcodes; fetched again when needed.
     localStorage.removeItem(baseKey(id));
     localStorage.removeItem(conflictKey(id));
     return true;
@@ -741,11 +746,18 @@
     return Promise.race([task,expired]).finally(() => clearTimeout(timeout));
   }
   function offline() { return typeof navigator !== "undefined" && navigator.onLine === false; }
+  // True while synced Fit data has changes the cloud has not confirmed. Damaged data throws: keep it.
+  function fitPending(id) {
+    const [data, base] = fitKeys.map(key => JSON.parse(localStorage.getItem(prefix(id) + key) || "null"));
+    if (!base) return false;
+    const sorted = value => [...(value?.records || [])].sort((a, b) => (a.kind + a.id).localeCompare(b.kind + b.id));
+    return !window.MeloralabSync.equal(sorted(data), sorted(base));
+  }
   function canRemoveCache(id) {
     try {
       const base=readBase(id), local=readValues(id);
       const dishesConfirmed = !dishesEnabled() || (Object.prototype.hasOwnProperty.call(base, "dishes") && window.MeloralabSync.equal(local.dishes || [], base.dishes || []));
-      return base!==null && dishesConfirmed && Object.keys(keys).every(name => window.MeloralabSync.equal(
+      return base!==null && dishesConfirmed && !fitPending(id) && Object.keys(keys).every(name => window.MeloralabSync.equal(
         local[name] ?? (definitions[name].collection ? [] : undefined),
         base[name] ?? (definitions[name].collection ? [] : undefined)
       ));
@@ -866,11 +878,18 @@
       try { dishes = { dishes: JSON.parse(rawDishes) }; }
       catch { dishes = { dishesRaw: rawDishes }; }
     }
+    const rawFit = localStorage.getItem(prefix(id) + fitKeys[0]);
+    let fit;
+    if (rawFit !== null) {
+      try { fit = { fit: JSON.parse(rawFit).records }; }
+      catch { fit = { fitRaw: rawFit }; }
+    }
     return {
       version: 1, exportedAt: new Date().toISOString(), ...readValues(id),
       syncBase: readBase(id),
       conflicts: JSON.parse(localStorage.getItem(conflictKey(id)) || "null"),
-      ...dishes
+      ...dishes,
+      ...fit
     };
   }
   function exportData() {

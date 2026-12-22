@@ -273,14 +273,15 @@ test("mobile More has seven grouped destinations, no dashboard duplicates, safe 
         if (language === "de") await page.locator("#langBtn").click();
         await trigger.click();
         assert.equal(await menu.getAttribute("role"), "dialog");
-        assert.equal(await menu.locator(".mobile-more-entry").count(), 7);
+        // :visible — the hidden Fit entry is in the DOM but off while the fit flag is off.
+        assert.equal(await menu.locator(".mobile-more-entry:visible").count(), 7);
         assert.equal(await menu.locator(".mobile-more-group").count(), 2);
         assert.equal(await menu.locator('[data-nav="favorites"],[data-nav="recipes"],[data-nav="language"],#mobileAccountBtn').count(), 0);
         assert.equal(await menu.locator("h2").innerText(), language === "ru" ? "Ещё разделы" : "Weitere Bereiche");
         const bounds = await menu.boundingBox(), nav = await page.locator(".mobile-journal-nav").boundingBox();
         assert.ok(bounds.x >= 0 && bounds.y >= 0 && bounds.x + bounds.width <= width + 1);
         assert.ok(bounds.y + bounds.height <= nav.y + 1, "menu must not overlap bottom navigation");
-        for (const entry of await menu.locator(".mobile-more-entry").all()) assert.ok((await entry.boundingBox()).height >= 44);
+        for (const entry of await menu.locator(".mobile-more-entry:visible").all()) assert.ok((await entry.boundingBox()).height >= 44);
         assert.equal(await page.evaluate(() => document.activeElement.id), "mobileScienceLink");
         for (let i=0;i<9;i++) {
           await page.keyboard.press("Tab");

@@ -1,0 +1,435 @@
+{
+ "source": "https://eur-lex.europa.eu/legal-content/DE/TXT/?uri=CELEX:02012R0432-20250820",
+ "entries": [
+  {
+   "id": "sub:protein",
+   "ru": "Белок",
+   "de": "Eiweiß",
+   "aliases": [
+    "белок",
+    "белки",
+    "белка",
+    "протеин*",
+    "eiweiß*",
+    "eiweiss*",
+    "protein*",
+    "whey*"
+   ],
+   "claims": {
+    "ru": [
+     "Белки способствуют росту мышечной массы",
+     "Белки способствуют сохранению мышечной массы",
+     "Белки способствуют сохранению нормального состояния костей"
+    ],
+    "de": [
+     "Proteine tragen zu einer Zunahme an Muskelmasse bei",
+     "Proteine tragen zur Erhaltung von Muskelmasse bei",
+     "Proteine tragen zur Erhaltung normaler Knochen bei"
+    ]
+   }
+  },
+  {
+   "id": "sub:creatine",
+   "ru": "Креатин",
+   "de": "Kreatin",
+   "aliases": [
+    "креатин",
+    "креатина",
+    "kreatin",
+    "kreatinmonohydrat",
+    "creatine",
+    "creapure"
+   ],
+   "claims": {
+    "ru": [
+     "Креатин повышает работоспособность при скоростно-силовой нагрузке в коротких интенсивных упражнениях",
+     "Ежедневный приём креатина может усилить влияние силовых тренировок на мышечную силу у взрослых старше 55 лет"
+    ],
+    "de": [
+     "Kreatin erhöht die körperliche Leistung bei Schnellkrafttraining im Rahmen kurzzeitiger intensiver körperlicher Betätigung",
+     "Die tägliche Einnahme von Kreatin kann die Wirkung von Krafttraining auf die Muskelkraft von Erwachsenen über 55 Jahre steigern"
+    ]
+   }
+  },
+  {
+   "id": "sub:vitamin-d",
+   "ru": "Витамин D",
+   "de": "Vitamin D",
+   "aliases": [
+    "витамин d*",
+    "витамин д*",
+    "vitamin d",
+    "vitamin d2",
+    "vitamin d3",
+    "холекальциферол",
+    "cholecalciferol"
+   ],
+   "claims": {
+    "ru": [
+     "Витамин D способствует сохранению нормального состояния костей",
+     "Витамин D способствует сохранению нормальной функции мышц",
+     "Витамин D способствует нормальной работе иммунной системы"
+    ],
+    "de": [
+     "Vitamin D trägt zur Erhaltung normaler Knochen bei",
+     "Vitamin D trägt zur Erhaltung einer normalen Muskelfunktion bei",
+     "Vitamin D trägt zu einer normalen Funktion des Immunsystems bei"
+    ]
+   }
+  },
+  {
+   "id": "sub:vitamin-b12",
+   "ru": "Витамин B12",
+   "de": "Vitamin B12",
+   "aliases": [
+    "витамин b12",
+    "витамин в12",
+    "vitamin b12",
+    "b12",
+    "кобаламин",
+    "цианокобаламин",
+    "cobalamin",
+    "cyanocobalamin"
+   ],
+   "claims": {
+    "ru": [
+     "Витамин B12 способствует нормальному энергетическому обмену",
+     "Витамин B12 способствует нормальному образованию эритроцитов",
+     "Витамин B12 способствует уменьшению усталости и утомления"
+    ],
+    "de": [
+     "Vitamin B12 trägt zu einem normalen Energiestoffwechsel bei",
+     "Vitamin B12 trägt zu einer normalen Bildung roter Blutkörperchen bei",
+     "Vitamin B12 trägt zur Verringerung von Müdigkeit und Ermüdung bei"
+    ]
+   }
+  },
+  {
+   "id": "sub:vitamin-c",
+   "ru": "Витамин C",
+   "de": "Vitamin C",
+   "aliases": [
+    "витамин c",
+    "витамин с",
+    "vitamin c",
+    "аскорбинов*",
+    "ascorbinsäure",
+    "ascorbic"
+   ],
+   "claims": {
+    "ru": [
+     "Витамин C способствует нормальной работе иммунной системы",
+     "Витамин C способствует уменьшению усталости и утомления",
+     "Витамин C повышает усвоение железа"
+    ],
+    "de": [
+     "Vitamin C trägt zu einer normalen Funktion des Immunsystems bei",
+     "Vitamin C trägt zur Verringerung von Müdigkeit und Ermüdung bei",
+     "Vitamin C erhöht die Eisenaufnahme"
+    ]
+   }
+  },
+  {
+   "id": "sub:magnesium",
+   "ru": "Магний",
+   "de": "Magnesium",
+   "aliases": [
+    "магни*",
+    "magnesium*"
+   ],
+   "claims": {
+    "ru": [
+     "Магний способствует уменьшению усталости и утомления",
+     "Магний способствует электролитному балансу",
+     "Магний способствует нормальной функции мышц"
+    ],
+    "de": [
+     "Magnesium trägt zur Verringerung von Müdigkeit und Ermüdung bei",
+     "Magnesium trägt zum Elektrolytgleichgewicht bei",
+     "Magnesium trägt zu einer normalen Muskelfunktion bei"
+    ]
+   }
+  },
+  {
+   "id": "sub:zinc",
+   "ru": "Цинк",
+   "de": "Zink",
+   "aliases": [
+    "цинк*",
+    "zink*",
+    "zinc"
+   ],
+   "claims": {
+    "ru": [
+     "Цинк способствует нормальному синтезу белка",
+     "Цинк способствует сохранению нормального состояния кожи",
+     "Цинк способствует нормальной работе иммунной системы"
+    ],
+    "de": [
+     "Zink trägt zu einer normalen Eiweißsynthese bei",
+     "Zink trägt zur Erhaltung normaler Haut bei",
+     "Zink trägt zu einer normalen Funktion des Immunsystems bei"
+    ]
+   }
+  },
+  {
+   "id": "sub:iron",
+   "ru": "Железо",
+   "de": "Eisen",
+   "aliases": [
+    "железо",
+    "железа",
+    "eisen*",
+    "iron"
+   ],
+   "claims": {
+    "ru": [
+     "Железо способствует нормальному образованию эритроцитов и гемоглобина",
+     "Железо способствует нормальному переносу кислорода в организме",
+     "Железо способствует уменьшению усталости и утомления"
+    ],
+    "de": [
+     "Eisen trägt zur normalen Bildung von roten Blutkörperchen und Hämoglobin bei",
+     "Eisen trägt zu einem normalen Sauerstofftransport im Körper bei",
+     "Eisen trägt zur Verringerung von Müdigkeit und Ermüdung bei"
+    ]
+   }
+  },
+  {
+   "id": "sub:calcium",
+   "ru": "Кальций",
+   "de": "Calcium",
+   "aliases": [
+    "кальци*",
+    "calcium*",
+    "kalzium*"
+   ],
+   "claims": {
+    "ru": [
+     "Кальций способствует нормальной функции мышц",
+     "Кальций необходим для сохранения нормального состояния костей"
+    ],
+    "de": [
+     "Calcium trägt zu einer normalen Muskelfunktion bei",
+     "Calcium wird für die Erhaltung normaler Knochen benötigt"
+    ]
+   }
+  },
+  {
+   "id": "sub:potassium",
+   "ru": "Калий",
+   "de": "Kalium",
+   "aliases": [
+    "калий",
+    "калия",
+    "kalium",
+    "kaliumcitrat",
+    "kaliumchlorid",
+    "potassium"
+   ],
+   "claims": {
+    "ru": [
+     "Калий способствует нормальной работе нервной системы",
+     "Калий способствует нормальной функции мышц"
+    ],
+    "de": [
+     "Kalium trägt zu einer normalen Funktion des Nervensystems bei",
+     "Kalium trägt zu einer normalen Muskelfunktion bei"
+    ]
+   }
+  },
+  {
+   "id": "sub:epa-dha",
+   "ru": "EPA и DHA",
+   "de": "EPA und DHA",
+   "aliases": [
+    "epa/dha",
+    "dha/epa",
+    "epa+dha",
+    "dha+epa",
+    "epa и dha",
+    "epa und dha"
+   ],
+   "claims": {
+    "ru": [
+     "EPA и DHA способствуют нормальной работе сердца"
+    ],
+    "de": [
+     "EPA und DHA tragen zu einer normalen Herzfunktion bei"
+    ]
+   }
+  },
+  {
+   "id": "sub:epa",
+   "ru": "EPA",
+   "de": "EPA",
+   "aliases": [
+    "epa",
+    "эпк",
+    "эйкозапентаен*",
+    "eicosapentaen*"
+   ],
+   "claims": {
+    "ru": [
+     "EPA и DHA способствуют нормальной работе сердца"
+    ],
+    "de": [
+     "EPA und DHA tragen zu einer normalen Herzfunktion bei"
+    ]
+   }
+  },
+  {
+   "id": "sub:dha",
+   "ru": "DHA",
+   "de": "DHA",
+   "aliases": [
+    "dha",
+    "дгк",
+    "докозагексаен*",
+    "docosahexaen*"
+   ],
+   "claims": {
+    "ru": [
+     "DHA способствует сохранению нормальной функции мозга",
+     "DHA способствует сохранению нормального зрения"
+    ],
+    "de": [
+     "DHA trägt zur Erhaltung einer normalen Gehirnfunktion bei",
+     "DHA trägt zur Erhaltung normaler Sehkraft bei"
+    ]
+   }
+  },
+  {
+   "id": "sub:bcaa",
+   "ru": "BCAA",
+   "de": "BCAA",
+   "aliases": [
+    "bcaa",
+    "лейцин",
+    "изолейцин",
+    "валин",
+    "leucin",
+    "isoleucin",
+    "valin"
+   ],
+   "claims": {
+    "ru": [],
+    "de": []
+   }
+  },
+  {
+   "id": "sub:glutamine",
+   "ru": "Глутамин",
+   "de": "Glutamin",
+   "aliases": [
+    "глутамин*",
+    "l-глутамин*",
+    "glutamin*",
+    "l-glutamin*"
+   ],
+   "claims": {
+    "ru": [],
+    "de": []
+   }
+  },
+  {
+   "id": "sub:beta-alanine",
+   "ru": "Бета-аланин",
+   "de": "Beta-Alanin",
+   "aliases": [
+    "бета-аланин*",
+    "beta-alanin*",
+    "β-alanin*"
+   ],
+   "claims": {
+    "ru": [],
+    "de": []
+   }
+  },
+  {
+   "id": "sub:carnitine",
+   "ru": "L-карнитин",
+   "de": "L-Carnitin",
+   "aliases": [
+    "карнитин*",
+    "l-карнитин*",
+    "carnitin*",
+    "l-carnitin*"
+   ],
+   "claims": {
+    "ru": [],
+    "de": []
+   }
+  },
+  {
+   "id": "sub:citrulline",
+   "ru": "Цитруллин",
+   "de": "Citrullin",
+   "aliases": [
+    "цитруллин*",
+    "l-цитруллин*",
+    "citrullin*",
+    "l-citrullin*"
+   ],
+   "claims": {
+    "ru": [],
+    "de": []
+   }
+  },
+  {
+   "id": "sub:arginine",
+   "ru": "Аргинин",
+   "de": "Arginin",
+   "aliases": [
+    "аргинин*",
+    "l-аргинин*",
+    "arginin*",
+    "l-arginin*"
+   ],
+   "claims": {
+    "ru": [],
+    "de": []
+   }
+  },
+  {
+   "id": "sub:caffeine",
+   "ru": "Кофеин",
+   "de": "Koffein",
+   "aliases": [
+    "кофеин*",
+    "koffein*",
+    "coffein*",
+    "caffeine"
+   ],
+   "claims": {
+    "ru": [],
+    "de": []
+   }
+  },
+  {
+   "id": "sub:taurine",
+   "ru": "Таурин",
+   "de": "Taurin",
+   "aliases": [
+    "таурин*",
+    "taurin*"
+   ],
+   "claims": {
+    "ru": [],
+    "de": []
+   }
+  },
+  {
+   "id": "sub:hmb",
+   "ru": "HMB",
+   "de": "HMB",
+   "aliases": [
+    "hmb"
+   ],
+   "claims": {
+    "ru": [],
+    "de": []
+   }
+  }
+ ]
+}

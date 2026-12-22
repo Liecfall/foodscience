@@ -2321,3 +2321,5 @@ body .mobile-journal-nav.lg-host :is(a, button) { color: var(--ink); }
    radius (10px above), so the drop was 10px round on one tab and 14px on the others. All tabs now give the same 14px,
    concentric with the 18px bar. */
 body .mobile-journal-nav.lg-host > :is(a, button) { border-radius: 14px; }
+/* MELORA Fit entries stay hidden until the fit flag is on (fit/fit-loader.js reveals them). */
+[data-fit-entry][hidden] { display: none !important; }

@@ -34,7 +34,7 @@
     let trigger = null, items = [], active = 0;
 
     const sections = () => [...doc.querySelectorAll("#workspaceSidebar .workspace-link[data-workspace]")]
-      .filter(button => !SKIP.has(button.dataset.workspace))
+      .filter(button => !SKIP.has(button.dataset.workspace) && !button.hidden)
       .map(button => ({ id: button.dataset.workspace, label: button.dataset[lang() === "de" ? "workspaceDe" : "workspaceRu"] || button.textContent.trim() }));
 
     function draw() {
