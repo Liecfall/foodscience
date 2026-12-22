@@ -14,6 +14,7 @@
   const CONSENT = "melora-fit-ai-consent-v1";
   const EXAMPLES = ["coachExample1", "coachExample2", "coachExample3"];
   const ERRORS = ["disabled", "not_allowed", "budget", "rate_limited", "busy", "duplicate", "provider", "invalid_reply"];
+  const NEEDS = ["height", "weight", "age"];
   const cap = text => text.charAt(0).toUpperCase() + text.slice(1);
   const show = value => value == null ? "" : String(value).replace(".", ",");
 
@@ -207,6 +208,28 @@
       }, done);
     }
 
+    // The diary already has the calculator; the chat only hands over what the person wrote.
+    function needsProposal(action) {
+      const known = NEEDS.filter(key => action[key] != null);
+      const open = () => {
+        root.MeloralabNavigation.openDiary({});
+        const fill = () => {
+          const box = doc.getElementById("diaryNeeds"), form = box?.querySelector("form");
+          if (!form) return;
+          box.open = true;
+          for (const key of known) form.elements["needs" + cap(key)].value = action[key];
+          form.elements.needsSex.focus();
+        };
+        if (root.MeloralabLateReady) fill();
+        else root.addEventListener("melora:late-ready", fill, { once: true });
+      };
+      return h("section", { class: "fit-proposal", "aria-label": t("coachNeedsTitle") },
+        h("h2", null, t("coachNeedsTitle")),
+        known.length ? h("p", null, known.map(key => t("coachNeeds_" + key).replace("{n}", () => show(action[key]))).join(" · ")) : null,
+        h("p", { class: "fit-hint" }, t("coachNeedsText")),
+        h("div", { class: "fit-actions" }, button(t("coachNeedsOpen"), open)));
+    }
+
     function openProposal(action) {
       if (!SCREENS.includes(action.screen)) return null;
       const name = t("coachScreen_" + action.screen);
@@ -224,6 +247,7 @@
         (reply.actions || []).map((action, index) => action.type === "diary_add" ? diaryProposal(action, kept(index))
           : action.type === "product_add" ? productProposal(action)
           : action.type === "workout_log" ? workoutProposal(action, kept(index))
+          : action.type === "needs" ? needsProposal(action)
           : action.type === "open" ? openProposal(action) : null)
       ];
     }
@@ -269,13 +293,15 @@
         .map(turn => ({ role: turn.role, text: turn.text.slice(0, 600) }));
       add({ role: "user", text: message });
       busy(true);
-      let data = null;
+      let data = null, answered = false;
       try {
         const client = root.MeloralabAccountSync?.getClient?.();
         // Not crypto.randomUUID: it is missing on a phone that opens a local address over plain http.
         const id = store.newId().slice(4).replace(/^(.{8})(.{4})(.{4})(.{4})/, "$1-$2-$3-$4-");
         const body = { request_id: id, locale: lang(), task: "assistant", message, history, today: logic.isoDay(new Date()) };
         const result = await client.functions.invoke("fit-coach", { body });
+        // A status means the server answered: then the network is not to blame.
+        answered = !!result.error?.context?.status;
         data = result.error ? await result.error.context?.clone?.().json().catch(() => null) : result.data;
       } catch {
         data = null;
@@ -287,7 +313,8 @@
         add({ role: "assistant", text: String(data.answer || ""), reply: data.status === "ok" ? data : null, done: {} });
       } else {
         const reason = data?.reason === "invalid_reply" ? "provider" : data?.reason;
-        add({ role: "assistant", text: "", error: ERRORS.includes(reason) ? "coachErr_" + reason : "coachErr_network", done: {} });
+        const key = ERRORS.includes(reason) ? reason : answered ? "rejected" : "network";
+        add({ role: "assistant", text: "", error: "coachErr_" + key, done: {} });
       }
     }
 

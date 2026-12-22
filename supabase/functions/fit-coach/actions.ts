@@ -12,7 +12,8 @@ export type SiteAction =
   | { type: "diary_add"; day: string; meal: Meal | null; items: { food: string; grams: Amount }[] }
   | { type: "product_add"; name: string; brand: string; basis: "100g" | "100ml"; kcal: Amount; protein: Amount; fat: Amount; carb: Amount }
   | { type: "workout_log"; day: string; items: { exercise_id: string; sets: { count: Amount; weight: Amount }[] }[] }
-  | { type: "open"; screen: typeof SCREENS[number] };
+  | { type: "open"; screen: typeof SCREENS[number] }
+  | { type: "needs"; height: Amount; weight: Amount; age: Amount };
 
 const isObject = (value: unknown): value is Record<string, unknown> =>
   !!value && typeof value === "object" && !Array.isArray(value);
@@ -36,6 +37,8 @@ export function saidNumbers(texts: string[]): Set<number> {
 export function parseActions(value: unknown, said: Set<number>, exercises: Map<string, Unit>): SiteAction[] {
   const amount = (input: unknown, max: number): Amount =>
     typeof input === "number" && said.has(input) && input >= 0 && input <= max ? input : null;
+
+  const atLeast = (input: Amount, min: number): Amount => input !== null && input >= min ? input : null;
 
   const actions: SiteAction[] = [];
   for (const raw of list(value, 3)) {
@@ -64,6 +67,15 @@ export function parseActions(value: unknown, said: Set<number>, exercises: Map<s
       if (items.length) actions.push({ type: "workout_log", day: dayOf(raw.day), items });
     } else if (raw.type === "open" && SCREENS.includes(raw.screen as typeof SCREENS[number])) {
       actions.push({ type: "open", screen: raw.screen as typeof SCREENS[number] });
+    } else if (raw.type === "needs") {
+      // The limits of the diary's calculator. "1,80 м" is 180 cm.
+      const tall = raw.height;
+      actions.push({
+        type: "needs",
+        height: typeof tall === "number" && tall >= 130 && tall <= 230 && (said.has(tall) || said.has(tall / 100)) ? tall : null,
+        weight: atLeast(amount(raw.weight, 250), 35),
+        age: atLeast(amount(raw.age, 99), 18),
+      });
     }
   }
   return actions;

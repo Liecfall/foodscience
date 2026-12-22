@@ -217,6 +217,24 @@ test("a new product opens on the review screen with only the stated values, unsa
   });
 });
 
+test("a question about daily calories opens the diary's calculator with what was said", async () => {
+  await browse(async page => {
+    await send(page, "Рост 180, вес 75: какая норма калорий?", ok({ actions: [{ type: "needs", height: 180, weight: 75, age: null }] }));
+    assert.match(await last(page).innerText(), /рост 180 см · вес 75 кг/);
+    await last(page).getByRole("button", { name: "Открыть калькулятор" }).click();
+    await page.waitForFunction(() => !document.querySelector("#diaryPage").hidden && document.querySelector("#diaryNeeds").open);
+    assert.equal(await page.locator("#needsHeight").inputValue(), "180");
+    assert.equal(await page.locator("#needsWeight").inputValue(), "75");
+    assert.equal(await page.locator("#needsAge").inputValue(), "");
+    assert.equal(await page.evaluate(() => document.activeElement.id), "needsSex");
+    assert.equal(await page.evaluate(() => window.MeloralabStore.getItem("melora-needs-profile-v1")), null);
+    await page.locator("#needsSex").selectOption("m");
+    await page.locator("#needsAge").fill("30");
+    await page.getByRole("button", { name: "Рассчитать", exact: true }).click();
+    assert.match(await page.locator(".needs-result").innerText(), /2770 ккал в день/);
+  });
+});
+
 test("refusals and failures are shown as such, and the model's text stays text", async () => {
   await browse(async page => {
     await send(page, "Сколько креатина пить?", { status: "refused", reason: "dose", answer: "Дозы я не назначаю.", actions: [] });
@@ -225,12 +243,14 @@ test("refusals and failures are shown as such, and the model's text stays text",
     assert.match(await last(page).innerText(), /Слишком много запросов/);
     await send(page, "И ещё", null);
     assert.match(await last(page).innerText(), /Не удалось связаться/);
+    await send(page, "Старый сервер", { http: 400, body: { error: "Bad request." } });
+    assert.match(await last(page).innerText(), /С вашей сетью всё в порядке/);
     await send(page, "Покажи", ok({ answer: '<img src=x onerror="window.__xss=1">' }));
     assert.equal(await page.locator("#fitPage .fit-turn img").count(), 0);
     assert.equal(await page.evaluate(() => window.__xss), undefined);
     // Failed turns are not sent back to the model.
     const history = await page.evaluate(() => window.__asked.at(-1).body.history);
-    assert.deepEqual(history.map(turn => turn.text), ["Сколько креатина пить?", "Дозы я не назначаю.", "Ещё раз", "И ещё"]);
+    assert.deepEqual(history.map(turn => turn.text), ["Сколько креатина пить?", "Дозы я не назначаю.", "Ещё раз", "И ещё", "Старый сервер"]);
   });
 });
 

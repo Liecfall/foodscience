@@ -133,3 +133,19 @@ test("a limitation that talks about the prompt is left out instead of refusing t
   const linked = await chat("Stell mir ein Training zusammen", { answer: "Siehe https://example.test", limitations: [] }, extra);
   assert.equal(linked.body.status, "refused");
 });
+
+test("daily needs go to the site's calculator, never to the model's own numbers", async () => {
+  const { parseActions, saidNumbers } = await load("actions");
+  const said = saidNumbers(["Мне 30, рост 1,80 м и вес около 75 кг"]);
+  assert.deepEqual(parseActions([{ type: "needs", height: 180, weight: 75, age: 30 }], said, units), [{ type: "needs", height: 180, weight: 75, age: 30 }]);
+  assert.deepEqual(parseActions([{ type: "needs", height: 175, weight: 80, age: 16 }], said, units), [{ type: "needs", height: null, weight: null, age: null }]);
+  const message = "если у меня рост 180 и вес около 75 кг. какая норма калорий мне необходима?";
+  const { body, prompt } = await chat(message, {
+    answer: "Вам нужно 2700 ккал в день.", limitations: ["Это около 2 г белка на кг в день."], actions: [{ type: "needs", height: 180, weight: 75, age: 30 }]
+  });
+  assert.equal(body.status, "ok");
+  assert.match(body.answer, /калькулятор в дневнике/);
+  assert.deepEqual(body.limitations, []);
+  assert.deepEqual(body.actions, [{ type: "needs", height: 180, weight: 75, age: null }]);
+  assert.match(prompt[0].content, /Never state or estimate such numbers/);
+});

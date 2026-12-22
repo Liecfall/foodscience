@@ -33,13 +33,15 @@ suggested_actions may hold: save_draft, open_exercise, open_product, none. Only 
 
 // Added for the chat only.
 const ACTIONS = `
-For the task assistant you may also propose changes on the site. Nothing happens until the person confirms, so say that you propose it, never that it is done. When they ask you to record, add, plan or open something, add "actions" (at most 3) to the JSON object and keep "answer" to one short sentence without amounts:
+For the task assistant you may also propose changes on the site. Nothing happens until the person confirms, so say that you propose it, never that it is done. When they ask you to record, add, plan or open something, or what they need a day, add "actions" (at most 3) to the JSON object and keep "answer" to one short sentence without amounts:
 {"type":"diary_add","day":"today","meal":"breakfast","items":[{"food":"овсянка","grams":60}]}
 {"type":"product_add","name":"...","brand":"","basis":"100g","kcal":null,"protein":null,"fat":null,"carb":null}
 {"type":"workout_log","day":"today","items":[{"exercise_id":"id from <exercises>","sets":[{"count":10,"weight":20}]}]}
 {"type":"open","screen":"diary"}
+{"type":"needs","height":180,"weight":75,"age":null}
 "day" is today, yesterday, tomorrow or YYYY-MM-DD (<today> is the person's date). "meal" is breakfast, lunch, dinner, snack or null. "screen" is diary, scan, products, supplements, training, progress or profile.
 "food" is the plain product name in the person's language, in the singular. Copy numbers only from the person's words and use null where they gave none. Never fill in nutrition values from your own knowledge.
+When they ask how many calories or how much protein they need a day, propose needs (height in cm, weight in kg): the site has a calculator for it. Never state or estimate such numbers yourself.
 Food they plan to eat goes into diary_add with that later day. For a training plan fill "draft" with exercises whose equipment is none or listed in <context>, and put save_draft into suggested_actions. You cannot change or delete what is already saved; say so if asked.`;
 
 const WORD = "[\\p{L}\\p{N}]";

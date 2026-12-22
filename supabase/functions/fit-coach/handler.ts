@@ -18,6 +18,11 @@ const MAX_BODY = 16384;
 const LABEL_TASKS = ["explain_product", "explain_ingredient"];
 // Shown instead of the model's sentence when it repeats amounts the way a dose would be written.
 const CONFIRM = { ru: "Проверьте и подтвердите.", de: "Bitte prüfen und bestätigen." };
+// Daily needs come from the site's calculator, never from the model's head.
+const NEEDS = {
+  ru: "Норму считает калькулятор в дневнике: проверьте данные и укажите остальное.",
+  de: "Deinen Bedarf berechnet der Rechner im Tagebuch: Prüfe die Angaben und ergänze den Rest.",
+};
 
 type AuthError = { status?: number } | null;
 type Dependencies = {
@@ -161,6 +166,10 @@ export function createFitCoachHandler(deps: Dependencies) {
         plannable: units(pickExercises({ ...request, task: "workout_draft" }, profile, exercises)),
         said: saidNumbers([request.message, ...request.history.filter((turn) => turn.role === "user").map((turn) => turn.text)]),
       });
+      if (answer?.actions.some((action) => action.type === "needs")) {
+        answer.answer = NEEDS[request.locale];
+        answer.limitations = [];
+      }
       // A side note about the prompt's own blocks is not shown; it is no reason to lose the answer.
       if (answer) answer.limitations = answer.limitations.filter((line) => !["link", "prompt_leak"].includes(checkAnswer(line) ?? ""));
       // The draft's title and the names on the proposals are the model's text too.
