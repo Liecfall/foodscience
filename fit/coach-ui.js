@@ -9,6 +9,7 @@
   const nutrition = root.MeloraFitNutrition;
   const bridge = root.MeloraFitDiary;
   const store = root.MeloraFitStore;
+  const supplements = root.MeloraFitSupplementData;
   const MEALS = ["breakfast", "lunch", "dinner", "snack"];
   const SCREENS = ["diary", "scan", "products", "supplements", "training", "progress", "profile"];
   const CONSENT = "melora-fit-ai-consent-v1";
@@ -254,12 +255,20 @@
 
     // ---- Conversation ----
 
+    // Which entries of the app's own list the answer rests on, with the EU register they come from.
+    function sourcesLine(ids) {
+      const names = (ids || []).map(id => supplements.get(id.replace(/^sub:/, ""))?.[lang()]).filter(Boolean);
+      return names.length ? h("p", { class: "fit-hint" }, t("coachSources").replace("{names}", () => names.join(", ")) + " ",
+        h("a", { class: "fit-link", href: supplements.SOURCE.url, target: "_blank", rel: "noopener noreferrer" }, t("supSource"))) : null;
+    }
+
     function build(turn) {
       if (turn.role === "user") return h("div", { class: "fit-turn fit-turn-user" }, h("p", null, turn.text));
       const reply = turn.reply;
       return h("div", { class: "fit-turn" },
         h("p", null, turn.error ? t(turn.error) : turn.text),
         reply?.limitations?.length ? h("p", { class: "fit-hint" }, reply.limitations.join(" ")) : null,
+        reply ? sourcesLine(reply.source_ids) : null,
         reply ? proposals(turn) : null);
     }
 
@@ -284,6 +293,7 @@
       state.busy = on;
       if (!view) return;
       view.send.disabled = on;
+      view.cancel.hidden = !on;
       view.status.textContent = on ? t("coachThinking") : "";
     }
 
@@ -293,13 +303,14 @@
         .map(turn => ({ role: turn.role, text: turn.text.slice(0, 600) }));
       add({ role: "user", text: message });
       busy(true);
+      const stop = mine.stop = new AbortController();
       let data = null, answered = false;
       try {
         const client = root.MeloralabAccountSync?.getClient?.();
         // Not crypto.randomUUID: it is missing on a phone that opens a local address over plain http.
         const id = store.newId().slice(4).replace(/^(.{8})(.{4})(.{4})(.{4})/, "$1-$2-$3-$4-");
         const body = { request_id: id, locale: lang(), task: "assistant", message, history, today: logic.isoDay(new Date()) };
-        const result = await client.functions.invoke("fit-coach", { body });
+        const result = await client.functions.invoke("fit-coach", { body, signal: stop.signal });
         // A status means the server answered: then the network is not to blame.
         answered = !!result.error?.context?.status;
         data = result.error ? await result.error.context?.clone?.().json().catch(() => null) : result.data;
@@ -309,7 +320,9 @@
       // Signed out or another account meanwhile: the answer belongs to nobody on this screen.
       if (state !== mine || mine.scope !== controller.scope()) return;
       busy(false);
-      if (data?.status === "ok" || data?.status === "refused") {
+      // Only the waiting stops: a request that has left may still be answered and counted on the server.
+      if (stop.signal.aborted) add({ role: "assistant", text: "", error: "coachCancelled", done: {} });
+      else if (data?.status === "ok" || data?.status === "refused") {
         add({ role: "assistant", text: String(data.answer || ""), reply: data.status === "ok" ? data : null, done: {} });
       } else {
         const reason = data?.reason === "invalid_reply" ? "provider" : data?.reason;
@@ -343,9 +356,10 @@
       text.addEventListener("input", () => { state.input = text.value; });
       const send = h("button", { class: "fit-btn", type: "submit", disabled: state.busy }, t("coachSend"));
       const status = h("p", { class: "fit-note", role: "status" }, state.busy ? t("coachThinking") : "");
+      const cancel = button(t("coachCancel"), () => state.stop?.abort(), true, { hidden: !state.busy });
       const form = h("form", { class: "fit-card fit-form" },
         field(t("coachQuestion"), text),
-        h("div", { class: "fit-actions" }, send),
+        h("div", { class: "fit-actions" }, send, cancel),
         h("p", { class: "fit-hint" }, t("coachHint")));
       form.addEventListener("submit", event => {
         event.preventDefault();
@@ -354,7 +368,7 @@
         text.value = state.input = "";
         ask(message);
       });
-      view = { list, send, status };
+      view = { list, send, cancel, status };
       const examples = h("div", { class: "fit-actions fit-examples" }, EXAMPLES.map(key =>
         button(t(key), () => { text.value = state.input = t(key); text.focus(); }, true)));
       return [list, status, examples, form];

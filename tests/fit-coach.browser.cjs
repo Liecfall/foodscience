@@ -23,6 +23,9 @@ const mockClient = `(() => {
       asked.push({ name, body: options.body });
       const next = window.__replies.shift();
       if (!next) throw new Error("offline");
+      // Like the real client, a cancelled call resolves with an error instead of throwing.
+      if (next.hang) return new Promise(resolve => options.signal.addEventListener("abort",
+        () => resolve({ data: null, error: new Error("aborted") })));
       if (next.http) return { data: null, error: { context: new Response(JSON.stringify(next.body), { status: next.http }) } };
       return { data: next, error: null };
     } },
@@ -254,9 +257,28 @@ test("refusals and failures are shown as such, and the model's text stays text",
   });
 });
 
+test("waiting for a reply can be cancelled, and the next question works", async () => {
+  await browse(async page => {
+    const cancel = page.getByRole("button", { name: "Отменить" });
+    assert.equal(await cancel.isVisible(), false);
+    await page.evaluate(() => window.__replies.push({ hang: true }));
+    await page.locator("#fitCoachInput").fill("Долгий вопрос");
+    await page.locator('#fitPage form button[type="submit"]').click();
+    await cancel.click();
+    await page.waitForFunction(() => /Отменено/.test(document.querySelector("#fitPage .fit-chat").textContent));
+    assert.equal(await cancel.isVisible(), false);
+    assert.equal(await page.locator('#fitPage form button[type="submit"]').isDisabled(), false);
+    await send(page, "Что такое креатин?", ok({ answer: "Креатин.", source_ids: ["sub:creatine", "sub:unknown"] }));
+    assert.match(await last(page).innerText(), /Источник \(Креатин\):/);
+    assert.equal(await last(page).getByRole("link").getAttribute("href"), await page.evaluate(() => window.MeloraFitSupplementData.SOURCE.url));
+    const history = await page.evaluate(() => window.__asked.at(-1).body.history);
+    assert.deepEqual(history.map(turn => turn.text), ["Долгий вопрос"]);
+  });
+});
+
 test("on a 320 px phone the chat has no overflow, small targets or accessibility errors", async () => {
   await browse(async page => {
-    await send(page, "Запиши 150 г творога", ok({ actions: [{ type: "diary_add", day: "today", meal: "lunch", items: [{ food: "творог", grams: 150 }] }, { type: "workout_log", day: "today", items: [{ exercise_id: "squat-bodyweight", sets: [{ count: 10, weight: 20 }] }] }] }));
+    await send(page, "Запиши 150 г творога", ok({ source_ids: ["sub:protein"], actions: [{ type: "diary_add", day: "today", meal: "lunch", items: [{ food: "творог", grams: 150 }] }, { type: "workout_log", day: "today", items: [{ exercise_id: "squat-bodyweight", sets: [{ count: 10, weight: 20 }] }] }] }));
     assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
     const small = await page.locator("#fitPage .fit-btn, #fitPage .fit-input").evaluateAll(nodes =>
       nodes.map(node => node.getBoundingClientRect()).filter(box => box.width && (box.width < 44 || box.height < 44)).length);
