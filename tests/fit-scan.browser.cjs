@@ -217,8 +217,8 @@ for (const [label, reply, message] of [
   test(label + " at Open Food Facts leaves manual entry", async () => {
     await browse(async page => {
       await lookUp(page);
-      await page.waitForFunction(() => !document.querySelector("#fitOffFind").disabled);
-      assert.match(await page.locator("#fitScanResult").innerText(), message);
+      // The dialog closes one task after the click, so the button is still enabled for a moment: wait for the answer.
+      await page.locator("#fitScanResult", { hasText: message }).waitFor();
       await page.locator("#fitManual").click();
       await reviewReady(page);
       assert.match(await page.locator("#fitReviewForm").innerText(), new RegExp("Штрихкод: " + CODE));
