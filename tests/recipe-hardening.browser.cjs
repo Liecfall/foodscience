@@ -49,6 +49,9 @@ async function addChicken(page, grams) {
 async function createDraft(page, title) {
   await page.locator("#dishCreateInDiary").click();
   await page.locator("#dishBuilder").waitFor();
+  // The builder focuses its title one frame after showing. Typing elsewhere before that loses the focus,
+  // and with it the ingredient suggestions.
+  await page.waitForFunction(() => document.activeElement?.id === "dishTitleRu");
   await page.locator("#dishTitleRu").fill(title);
   await addChicken(page, "100");
 }
