@@ -10,11 +10,11 @@ test("only ?fit=on and ?fit=off are switches", () => {
   }
 });
 
-test("the flag is off by default and only the exact value turns it on", () => {
+test("Fit is on unless this browser switched it off", () => {
   const store = value => ({ getItem: () => value });
-  assert.equal(loader.enabled(store(null)), false);
-  assert.equal(loader.enabled(store("true")), false);
+  assert.equal(loader.enabled(store(null)), true);
   assert.equal(loader.enabled(store("on")), true);
+  assert.equal(loader.enabled(store("off")), false);
   assert.equal(loader.enabled({ getItem() { throw new Error("denied"); } }), false);
 });
 
