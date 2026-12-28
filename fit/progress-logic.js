@@ -9,11 +9,8 @@
   const MEASURES = { weight: { min: 20, max: 400 }, waist: { min: 30, max: 300 } };
   const SERIES_SHOWN = 10;
 
-  const pad = number => String(number).padStart(2, "0");
-  // The calendar day where the person is, as YYYY-MM-DD.
-  const dayKey = date => date.getFullYear() + "-" + pad(date.getMonth() + 1) + "-" + pad(date.getDate());
+  const { dayKey, validDay } = training;
   const monday = date => new Date(date.getFullYear(), date.getMonth(), date.getDate() - (date.getDay() + 6) % 7);
-  const validDay = value => typeof value === "string" && /^\d{4}-\d{2}-\d{2}$/.test(value) && dayKey(new Date(value + "T12:00:00")) === value;
 
   // Finished workouts per week (Monday first), oldest week first, empty weeks included.
   function weeks(records, now, count = 8) {

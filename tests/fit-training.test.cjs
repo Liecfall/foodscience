@@ -127,3 +127,47 @@ test("unfinished and finished workouts are listed apart, newest first", () => {
   assert.deepEqual(logic.running([first, second, third]).map(item => item.name), ["3", "1"]);
   assert.deepEqual(logic.history([first, second, third]).map(item => item.name), ["2"]);
 });
+
+const planned = record => [record.dates || [], record.weekdays || []];
+
+test("a template keeps only real planned weekdays and dates", () => {
+  const read = logic.template({ ...plan, weekdays: [6, 0, 0, 7, "1", -1], dates: ["2026-12-31", "2026-02-30", "soon", "2026-12-24", "2026-12-24"] });
+  assert.deepEqual(read.weekdays, [0, 6]);
+  assert.deepEqual(read.dates, ["2026-12-24", "2026-12-31"]);
+  assert.ok(!("weekdays" in logic.template(plan)) && !("dates" in logic.template(plan)), "an unplanned template stays as it was");
+});
+
+test("a day is planned once or every week, and taken off again", () => {
+  const today = "2026-12-22"; // A Tuesday.
+  assert.equal(logic.weekday(today), 1);
+  const once = logic.planDay({ ...plan, dates: ["2026-12-01"] }, "2026-12-24", false, today);
+  assert.deepEqual(planned(once), [["2026-12-24"], []], "the past date is dropped");
+  const weekly = logic.planDay(once, "2026-12-31", true, today);
+  assert.deepEqual(planned(weekly), [[], [3]], "single Thursdays give way to every Thursday");
+  assert.deepEqual(planned(logic.planDay(weekly, "2027-01-07", false, today)), [[], [3]], "already planned");
+  assert.deepEqual(planned(logic.unplanDay(weekly, "2027-01-07")), [[], []]);
+  assert.deepEqual(planned(logic.unplanDay(once, "2026-12-24")), [[], []]);
+  const full = { ...plan, dates: Array.from({ length: 60 }, (_, at) => logic.dayKey(new Date(2027, 0, at + 1))) };
+  assert.equal(logic.planDay(full, "2027-06-01", false, today), null);
+  assert.equal(logic.planDay(full, "2027-01-05", false, today).dates.length, 60);
+});
+
+test("a month is laid out in weeks from Monday", () => {
+  const weeks = logic.monthGrid(2026, 11);
+  assert.equal(weeks.length, 5);
+  assert.deepEqual(weeks[0], [null, "2026-12-01", "2026-12-02", "2026-12-03", "2026-12-04", "2026-12-05", "2026-12-06"]);
+  assert.deepEqual(weeks[4], ["2026-12-28", "2026-12-29", "2026-12-30", "2026-12-31", null, null, null]);
+  assert.equal(logic.monthGrid(2027, 1).length, 4);
+  assert.equal(logic.monthGrid(2028, 1).flat().filter(Boolean).length, 29);
+});
+
+test("a day shows finished workouts, and plans only from today on", () => {
+  const done = logic.finish(logic.editSet(logic.start("fit:dddddddddddddddd", plan.name, plan, at(0)), 0, 0, { done: true }), at(9));
+  const day = logic.dayKey(at(0));
+  const other = logic.template({ ...plan, id: "fit:template-0002", name: "Beine", weekdays: [logic.weekday(day)] });
+  const same = logic.template({ ...plan, weekdays: [logic.weekday(day)] });
+  const past = logic.history([done]);
+  assert.deepEqual(logic.dayPlan(past, [same, other], day, day).done.map(item => item.name), [plan.name]);
+  assert.deepEqual(logic.dayPlan(past, [same, other], day, day).planned.map(item => item.name), ["Beine"], "a finished plan is not offered twice");
+  assert.deepEqual(logic.dayPlan(past, [same, other], day, "2099-01-01").planned, []);
+});
