@@ -69,7 +69,6 @@ async function browse(callback, { signedIn = true, adult = true, consent = true,
       if (sessionStorage.getItem("seeded")) return;
       sessionStorage.setItem("seeded", "1");
       localStorage.setItem("melora-fit-v1", "on");
-      localStorage.setItem("melora-fit-sync-v1", "1");
       const prefix = signedIn ? "foodlab-user:user-a:" : "";
       localStorage.setItem(prefix + "melora-fit-data-v1", JSON.stringify({ version: 1, records: [{ ...profile, adult }] }));
       if (consent) localStorage.setItem(prefix + "melora-fit-ai-consent-v1", "yes");

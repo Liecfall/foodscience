@@ -69,7 +69,7 @@ async function browse(callback, { url = "/#fit/profile", sync = true, guest = nu
   try {
     await context.addInitScript(({ sync, guest }) => {
       localStorage.setItem("melora-fit-v1", "on");
-      if (sync) localStorage.setItem("melora-fit-sync-v1", "1");
+      if (!sync) localStorage.setItem("melora-fit-sync-v1", "0");
       if (guest) localStorage.setItem("melora-fit-data-v1", guest);
     }, { sync, guest });
     const page = await context.newPage();
@@ -130,7 +130,7 @@ test("a saved profile reaches the account and the screen says so", async () => {
   });
 });
 
-test("without the sync switch Fit sends nothing", async () => {
+test("with sync switched off on the device Fit sends nothing", async () => {
   await browse(async page => {
     await save(page, 5);
     await page.waitForTimeout(1000);

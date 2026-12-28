@@ -215,8 +215,8 @@ const TEXTS: Record<Refusal, Record<Locale, string>> = {
     de: "Dosierungen, Einnahmepläne und Kombinationen von Nahrungsergänzungen gebe ich nicht vor. Beachte die Angaben auf der Packung und frag in der Apotheke oder ärztlich nach.",
   },
   adult: {
-    ru: "Чтобы пользоваться AI-тренером, подтвердите в профиле Fit, что вам есть 18 лет, и включите синхронизацию.",
-    de: "Bestätige im Fit-Profil, dass du mindestens 18 bist, und schalte die Synchronisierung ein, um den KI-Coach zu nutzen.",
+    ru: "Чтобы пользоваться AI-тренером, подтвердите в профиле Fit, что вам есть 18 лет, и дождитесь, пока профиль сохранится в аккаунте.",
+    de: "Bestätige im Fit-Profil, dass du mindestens 18 bist, und warte, bis das Profil im Konto gespeichert ist, um den KI-Coach zu nutzen.",
   },
   unsafe_answer: {
     ru: "Безопасного ответа на этот вопрос у меня нет. Обратитесь к врачу или тренеру.",
