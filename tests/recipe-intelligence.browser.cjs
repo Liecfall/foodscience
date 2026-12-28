@@ -53,6 +53,7 @@ async function addIngredient(page, query, grams, index) {
 async function createDish(page, title, cookedMass) {
   await page.locator("#dishCreateInDiary").click();
   await page.locator("#dishBuilder").waitFor();
+  await page.waitForFunction(() => document.activeElement?.id === "dishTitleRu");
   await page.locator("#dishTitleRu").fill(title);
   await page.locator("#dishTitleDe").fill(title);
   await addIngredient(page, "Курин", "150", 0);
@@ -143,6 +144,7 @@ test("allergen marks are isolated per saved recipe and per draft", async () => {
 
     await page.locator("#dishCreateInDiary").click();
     await page.locator("#dishBuilder").waitFor();
+    await page.waitForFunction(() => document.activeElement?.id === "dishTitleRu");
     await page.locator("#dishTitleRu").fill("Второе блюдо");
     await addIngredient(page, "Курин", "100", 0);
     await page.waitForTimeout(400);
