@@ -76,8 +76,20 @@ test("a Fit file that fails once does not block the next visit", async () => {
   }
 });
 
-test("without the flag Fit is invisible, unloaded and its address opens the overview", async () => {
-  await browse(desktop, "/#fit", async (page, { requests }) => {
+test("a first visit offers Fit and loads none of it until it is opened", async () => {
+  await browse(desktop, "/#home", async (page, { requests }) => {
+    const link = page.locator('#workspaceSidebar [data-workspace="fit"]');
+    assert.equal(await link.isVisible(), true);
+    assert.equal(await page.evaluate(() => localStorage.getItem("melora-fit-v1")), null);
+    assert.deepEqual(requests.filter(name => name.startsWith("/fit/") && name !== "/fit/fit-loader.js"), []);
+    await link.click();
+    await page.waitForFunction(() => !document.querySelector("#fitPage").hidden && document.querySelector("#fitTitle"));
+    assert.deepEqual(await visibleScreens(page), ["#fitPage"]);
+  });
+});
+
+test("switched off, Fit is invisible, unloaded and its address opens the overview", async () => {
+  await browse(desktop, "/?fit=off#fit", async (page, { requests }) => {
     await page.waitForFunction(() => !document.querySelector("#overviewPage").hidden);
     assert.deepEqual(await visibleScreens(page), ["#overviewPage"]);
     assert.equal(await page.evaluate(() => window.MeloraFit.enabled()), false);
@@ -93,12 +105,11 @@ test("without the flag Fit is invisible, unloaded and its address opens the over
   });
 });
 
-test("?fit=on switches Fit on, removes itself from the address and opens the dashboard", async () => {
+test("?fit=on removes itself from the address and opens the dashboard", async () => {
   await browse(desktop, "/?fit=on#fit", async (page, { requests }) => {
     await page.waitForFunction(() => !document.querySelector("#fitPage").hidden && document.querySelector("#fitTitle"));
     assert.equal(new URL(page.url()).search, "");
     assert.equal(new URL(page.url()).hash, "#fit");
-    assert.equal(await page.evaluate(() => localStorage.getItem("melora-fit-v1")), "on");
     assert.deepEqual(await visibleScreens(page), ["#fitPage"]);
     assert.equal(await page.getByRole("main").count(), 1);
     assert.equal(await page.locator("#fitTitle").innerText(), "Fit");
@@ -136,12 +147,17 @@ test("with the flag on, quick search lists Fit and opens it", async () => {
   });
 });
 
-test("?fit=off switches Fit off again", async () => {
-  await browse(desktop, "/?fit=on#home", async page => {
-    assert.equal(await page.locator('#workspaceSidebar [data-workspace="fit"]').isVisible(), true);
+test("?fit=off hides Fit in this browser until ?fit=on", async () => {
+  await browse(desktop, "/#home", async page => {
+    const link = page.locator('#workspaceSidebar [data-workspace="fit"]');
     await page.goto(origin + "/?fit=off#home", { waitUntil: "load" });
+    assert.equal(await link.isVisible(), false);
+    await page.reload({ waitUntil: "load" });
+    assert.equal(await page.evaluate(() => localStorage.getItem("melora-fit-v1")), "off");
+    assert.equal(await link.isVisible(), false);
+    await page.goto(origin + "/?fit=on#home", { waitUntil: "load" });
     assert.equal(await page.evaluate(() => localStorage.getItem("melora-fit-v1")), null);
-    assert.equal(await page.locator('#workspaceSidebar [data-workspace="fit"]').isVisible(), false);
+    assert.equal(await link.isVisible(), true);
   });
 });
 

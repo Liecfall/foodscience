@@ -1,12 +1,12 @@
 (function (root) {
   "use strict";
 
-  // Fit stays invisible and unloaded unless this browser switched it on: merging to main ships to production.
+  // Fit is offered to everyone and its files load only when it is opened. ?fit=off hides it in one browser.
   const FLAG = "melora-fit-v1";
   const ROUTE = /^#fit(?:\/|$)/;
   const STYLE = "fit/fit.css?v=11";
   const SCRIPTS = [
-    "fit/fit-i18n.js?v=16", "fit/fit-profile-logic.js?v=2", "fit/fit-store.js?v=3", "fit/fit-sync.js?v=4",
+    "fit/fit-i18n.js?v=17", "fit/fit-profile-logic.js?v=2", "fit/fit-store.js?v=3", "fit/fit-sync.js?v=4",
     "fit/gtin-logic.js?v=1", "fit/nutrition-validate.js?v=1", "fit/diary-bridge.js?v=1", "fit/off-client.js?v=2",
     "fit/scan-ui.js?v=7", "fit/exercises-data.js?v=1", "fit/training-logic.js?v=2", "fit/training-ui.js?v=3", "fit/progress-logic.js?v=2", "fit/progress-ui.js?v=2",
     "fit/supplements-data.js?v=1", "fit/supplements-logic.js?v=1", "fit/supplements-ui.js?v=1",
@@ -21,16 +21,17 @@
   }
 
   function enabled(storage) {
-    try { return (storage || root.localStorage).getItem(FLAG) === "on"; } catch { return false; }
+    // Unreadable storage keeps Fit hidden: it could not save anything there anyway.
+    try { return (storage || root.localStorage).getItem(FLAG) !== "off"; } catch { return false; }
   }
 
   function applySwitch(storage, location, history) {
     const choice = parseSwitch(location.search);
     if (!choice) return;
     try {
-      if (choice === "on") storage.setItem(FLAG, "on");
+      if (choice === "off") storage.setItem(FLAG, "off");
       else storage.removeItem(FLAG);
-    } catch { /* Without storage the flag cannot persist, so Fit stays off. */ }
+    } catch { /* Without storage the choice cannot persist. */ }
     const params = new URLSearchParams(location.search);
     params.delete("fit");
     const query = params.toString();

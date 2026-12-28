@@ -265,7 +265,7 @@ test("recipe import and export are secondary actions, with create always availab
   });
 });
 
-test("mobile More has seven grouped destinations, no dashboard duplicates, safe bounds and keyboard dismissal", async () => {
+test("mobile More has eight grouped destinations, no dashboard duplicates, safe bounds and keyboard dismissal", async () => {
   for (const [width, height] of [[320,568],[390,844],[820,1180],[667,375]]) {
     await browse({ viewport: { width, height }, reducedMotion: "reduce" }, async page => {
       const trigger = page.locator("#mobileMoreBtn"), menu = page.locator("#mobileMoreMenu");
@@ -273,8 +273,7 @@ test("mobile More has seven grouped destinations, no dashboard duplicates, safe 
         if (language === "de") await page.locator("#langBtn").click();
         await trigger.click();
         assert.equal(await menu.getAttribute("role"), "dialog");
-        // :visible — the hidden Fit entry is in the DOM but off while the fit flag is off.
-        assert.equal(await menu.locator(".mobile-more-entry:visible").count(), 7);
+        assert.equal(await menu.locator(".mobile-more-entry:visible").count(), 8);
         assert.equal(await menu.locator(".mobile-more-group").count(), 2);
         assert.equal(await menu.locator('[data-nav="favorites"],[data-nav="recipes"],[data-nav="language"],#mobileAccountBtn').count(), 0);
         assert.equal(await menu.locator("h2").innerText(), language === "ru" ? "Ещё разделы" : "Weitere Bereiche");
