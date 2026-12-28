@@ -7,6 +7,8 @@
   const store = root.MeloraFitStore;
   const BASE = "#fit/training";
   const HISTORY_SHOWN = 30;
+  const REST = [0, 60, 90, 120, 180]; // Seconds of rest after a ticked set; 0 switches the countdown off.
+  const REST_KEY = "melora-fit-rest-v1"; // A setting of this device, not part of the Fit data.
   const cap = text => text.charAt(0).toUpperCase() + text.slice(1);
   const show = value => value == null ? "" : String(value).replace(".", ",");
 
@@ -17,6 +19,14 @@
     let note = "";
     let month = null;  // Calendar: the month on screen (YYYY-MM) and the chosen day, both in memory only.
     let picked = null;
+    let rest = null;   // The running countdown { id, until, over }; kept here so that a redraw does not lose it.
+
+    const restLength = () => {
+      try {
+        const value = root.localStorage.getItem(REST_KEY);
+        return value !== null && REST.includes(Number(value)) ? Number(value) : 90;
+      } catch { return 90; }
+    };
 
     const locale = () => lang() === "de" ? "de-DE" : "ru-RU";
     const info = id => catalogue.get(id);
@@ -470,8 +480,44 @@
         pauseButton.textContent = t(live.pausedAt ? "resume" : "pause");
         state.textContent = live.pausedAt ? t("paused") : "";
       }
+      // The countdown between sets. It stays at the bottom of the screen while the exercises scroll.
+      const restName = h("span");
+      const restTime = h("span", { class: "fit-rest-time", role: "timer" });
+      let ticked = null; // The checkbox that started the countdown gets the focus back.
+      const restMore = button("+30 " + t("short_seconds"), () => { rest.until += 30000; restTick(); }, true, { id: "fitRestMore" });
+      const restStop = button("", () => { rest = null; restTick(); ticked?.focus({ preventScroll: true }); }, true, { id: "fitRestStop" });
+      const restBox = h("div", { class: "fit-card fit-rest", id: "fitRest", role: "group", "aria-label": t("restLength") },
+        h("p", { class: "fit-rest-head" }, restName, restTime), restMore, restStop);
+      function restTick() {
+        restBox.hidden = rest?.id !== id;
+        if (restBox.hidden) return;
+        const left = Math.ceil((rest.until - Date.now()) / 1000);
+        if (left <= 0 && !rest.over) {
+          rest.over = true;
+          root.navigator.vibrate?.(200);
+          say(t("restOver"));
+        }
+        restName.textContent = t(rest.over ? "restOver" : "rest");
+        restTime.textContent = rest.over ? "" : clock(left * 1000);
+        restMore.hidden = Boolean(rest.over);
+        restStop.textContent = t(rest.over ? "restClose" : "restSkip");
+      }
+      const restSelect = h("select", { class: "fit-input", id: "fitRestLength" },
+        REST.map(seconds => h("option", { value: seconds }, seconds ? clock(seconds * 1000) : t("restOff"))));
+      restSelect.value = restLength();
+      restSelect.addEventListener("change", () => {
+        try { root.localStorage.setItem(REST_KEY, restSelect.value); } catch { say(t("storageError")); }
+        if (restSelect.value === "0") rest = null;
+        restTick();
+      });
+
       tick();
-      const timer = root.setInterval(() => (time.isConnected ? tick() : root.clearInterval(timer)), 1000);
+      restTick();
+      const timer = root.setInterval(() => {
+        if (!time.isConnected) return root.clearInterval(timer);
+        tick();
+        restTick();
+      }, 1000);
 
       const items = h("ul", { class: "fit-list", id: "fitSessionItems" });
 
@@ -515,7 +561,17 @@
                   h("span", null, "№"), h("span", null, t("short_" + item.unit)), weighted && h("span", null, t("kg")), h("span", null, t("done"))),
                 item.sets.map((set, setIndex) => {
                   const box = h("input", { type: "checkbox", checked: set.done, "aria-label": title + ", " + t("set") + " " + (setIndex + 1) + ": " + t("done") });
-                  box.addEventListener("change", () => update(old => logic.editSet(old, index, setIndex, { done: box.checked })));
+                  box.addEventListener("change", () => {
+                    if (!update(old => logic.editSet(old, index, setIndex, { done: box.checked }))) return;
+                    // Ticking a set starts the rest; taking the tick back (a wrong tap) ends it.
+                    const seconds = box.checked ? restLength() : 0;
+                    rest = seconds ? { id, until: Date.now() + seconds * 1000 } : null;
+                    ticked = box;
+                    say("");
+                    restTick();
+                    // The bar must not cover the row that was just ticked.
+                    if (rest) box.scrollIntoView({ block: "nearest" });
+                  });
                   return h("div", { class: "fit-set" },
                     h("span", { "aria-hidden": "true" }, setIndex + 1),
                     input(item, index, setIndex, "count", t("target_" + item.unit)),
@@ -548,13 +604,15 @@
       return [
         head(live.name, day(live.startedAt), false),
         syncBox(),
-        h("div", { class: "fit-card fit-timer" }, time, pauseButton, state),
-        items,
-        adder(exercise => {
-          if (live.items.length >= logic.LIMITS.items) return say(t("limitReached"));
-          const next = update(record => logic.addExercise(record, exercise));
-          if (next) drawItems(next);
-        }),
+        h("div", { class: "fit-card fit-timer" }, time, pauseButton, state, field(t("restLength"), restSelect)),
+        // A block of its own: the rest bar can only stick to the screen edge within the box it shares with the list.
+        h("div", { class: "fit-work" }, items,
+          adder(exercise => {
+            if (live.items.length >= logic.LIMITS.items) return say(t("limitReached"));
+            const next = update(record => logic.addExercise(record, exercise));
+            if (next) drawItems(next);
+          }),
+          restBox),
         h("div", { class: "fit-actions" },
           button(t("finish"), finish, false, { id: "fitFinish" }),
           button(t("sessionDelete"), () => remove(live), true, { id: "fitSessionDelete" })),
@@ -604,6 +662,7 @@
         note = "";
         month = null;
         picked = null;
+        rest = null;
       }
     };
   };

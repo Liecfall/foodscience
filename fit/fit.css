@@ -91,6 +91,14 @@ body.fit-mode .footer { position: static; margin-top: 24px; }
 #fitPage .fit-timer .fit-clock { margin: 0; color: var(--ink, #202723); font-size: 2.2rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 #fitPage .fit-timer .fit-hint { grid-column: 1 / -1; }
 #fitPage .fit-timer .fit-hint:empty { display: none; }
+#fitPage .fit-timer .fit-label { grid-column: 1 / -1; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; }
+#fitPage .fit-work > * + * { margin-top: 20px; }
+#fitPage .fit-rest { position: sticky; bottom: calc(var(--mobile-nav-h, 0px) + 8px); z-index: 2; border-color: var(--green, #244b3c); box-shadow: 0 6px 20px rgb(25 40 30 / .18); display: flex; flex-wrap: wrap; align-items: center; gap: 8px; padding: 10px 12px; }
+#fitPage .fit-rest[hidden], #fitPage .fit-rest .fit-btn[hidden] { display: none; }
+#fitPage .fit-rest-head { margin: 0; color: var(--ink, #202723); flex: 1 1 auto; display: flex; align-items: baseline; gap: 8px; font-weight: 700; }
+#fitPage .fit-set-done input { scroll-margin-bottom: calc(var(--mobile-nav-h, 0px) + 96px); }
+#fitPage .fit-rest-time { font-size: 1.35rem; font-variant-numeric: tabular-nums; }
+#fitPage .fit-rest .fit-btn { padding: 8px 10px; min-width: 56px; justify-content: center; }
 #fitPage details.fit-card { padding: 6px 16px; gap: 4px; }
 #fitPage .fit-exercise details.fit-details { padding: 0; }
 #fitPage .fit-sets { display: grid; gap: 8px; }
