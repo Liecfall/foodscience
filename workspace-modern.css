@@ -89,8 +89,8 @@ body .macro-visual-row { display:grid; grid-template-columns:minmax(0,1fr) auto;
 body .macro-visual-row strong { color:var(--ink); font-variant-numeric:tabular-nums; }
 body .macro-track { grid-column:1/-1; height:8px; border-radius:6px; background:var(--sage); overflow:hidden; }
 body .macro-track > span { display:block; height:100%; width:var(--amount); background:var(--green); border-radius:6px; }
-body .macro-visual-row:nth-of-type(3) .macro-track > span { background:#927039; }
-body .macro-visual-row:nth-of-type(4) .macro-track > span { background:#577c83; }
+body .macro-visual-row:nth-of-type(3) .macro-track > span { background:var(--sub-fat); }
+body .macro-visual-row:nth-of-type(4) .macro-track > span { background:var(--sub-carb); }
 body .macro-visual > small { color:var(--muted); font-size:.75rem; }
 
 /* Diary and scientific calculators: focus on real data and results. */
@@ -143,8 +143,8 @@ body #compareDialog button { overflow-wrap:normal; hyphens:auto; }
 }
 html[lang="ru"] .overview-de, html[lang="de"] .overview-ru { display:none!important; }
 body .overview-knowledge-item small span { display:inline; }
-body .macro-visual-row:nth-of-type(2) .macro-track > span { background:#927039; }
-body .macro-visual-row:nth-of-type(3) .macro-track > span { background:#577c83; }
+body .macro-visual-row:nth-of-type(2) .macro-track > span { background:var(--sub-fat); }
+body .macro-visual-row:nth-of-type(3) .macro-track > span { background:var(--sub-carb); }
 body #diaryPage .diary-metric-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:12px; }
 body #diaryPage .diary-metric-card { padding:12px; background:var(--paper); border:1px solid var(--line); border-radius:10px; min-width:0; display:grid; gap:4px; }
 body #diaryPage .diary-metric-card > span { color:var(--muted); font-size:.76rem; overflow-wrap:break-word; }
@@ -152,10 +152,13 @@ body #diaryPage .diary-metric-card > strong { color:var(--green2); font-size:cla
 body #diaryPage .diary-metric-card:first-child { border-color:#b9cbb9; background:#e9f1e7; }
 @media(max-width:600px) { body #diaryPage .diary-metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 body #compareDialog .compare-metric-track { display:block; height:5px; background:var(--sage); border-radius:4px; overflow:hidden; margin-top:5px; }
-body #compareDialog .compare-metric-track > span { display:block; height:100%; width:var(--amount); background:var(--green); border-radius:4px; }
+body #compareDialog .compare-metric-track > span { display:block; height:100%; width:var(--amount); background:var(--sub-protein); border-radius:4px; }
+body #compareDialog tr[data-part="fat"] .compare-metric-track > span { background:var(--sub-fat); }
+body #compareDialog tr[data-part="carb"] .compare-metric-track > span { background:var(--sub-carb); }
+body #compareDialog tr[data-part="energy"] .compare-metric-track > span { background:var(--muted); }
 body #compareDialog tbody tr:nth-child(even) { background:#f7f9f6; }
 body #compareDialog td { font-variant-numeric:tabular-nums; }
-@media(forced-colors:active) { body #compareDialog .compare-metric-track { border:1px solid CanvasText; } body #compareDialog .compare-metric-track > span { background:Highlight; } }
+@media(forced-colors:active) { body #compareDialog .compare-metric-track { border:1px solid CanvasText; } body #compareDialog .compare-metric-track > span, body #compareDialog tr[data-part] .compare-metric-track > span { forced-color-adjust:none; background:Highlight; } }
 body #compareDialog .compare-scale-note { display:block; margin-top:4px; color:var(--muted); font-size:.75rem; line-height:1.35; }
 body #diaryPage .diary-totals { margin-bottom:12px; }
 

@@ -70,13 +70,13 @@ test("labels keep the catalogue grams, only the cells are scaled to 100", () => 
 });
 
 test("over 100 g: legend and aria-label show catalogue grams and say why the cells differ", () => {
-  for (const [lang, carb, note] of [
-    ["ru", "Углеводы 41 g", /в сумме дают 111 г, это больше 100 г/],
-    ["de", "Kohlenhydrate 41 g", /zusammen 111 g, also mehr als 100 g/]
+  for (const [lang, carb, grams, note] of [
+    ["ru", "Углеводы 41 г", /<strong>41 г<\/strong>/, /в сумме дают 111 г, это больше 100 г/],
+    ["de", "Kohlenhydrate 41 g", /<strong>41 g<\/strong>/, /zusammen 111 g, also mehr als 100 g/]
   ]) {
     const html = render(fries, water(51.6), lang);
     assert.match(html, new RegExp('aria-label="[^"]*' + carb));
-    assert.match(html, /<strong>41 g<\/strong>/);
+    assert.match(html, grams);
     assert.match(html, note);
     assert.doesNotMatch(html, /1 клетка = 1 г|1 Kästchen = 1 g/);
   }

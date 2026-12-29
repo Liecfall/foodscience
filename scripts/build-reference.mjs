@@ -66,7 +66,7 @@ for(const l of languages){
     const id=valid(f[0]), sub='foods/'+id+'/', title=f[n], desc=f[d];
     const image='assets/melora-soft-vector/products/'+id+'.svg';
     const img=fs.existsSync(path.join(root,image))?'<img class="food-image" width="160" height="160" src="../../../../'+image+'" alt="'+esc(title)+'">':'';
-    const rows=[[tr(l,'Энергия','Energie'),f[10],'kcal'],[tr(l,'Белки','Eiweiß'),f[7],'g'],[tr(l,'Жиры','Fett'),f[8],'g'],[tr(l,'Углеводы','Kohlenhydrate'),f[9],'g']];
+    const gram=tr(l,'г','g'), rows=[[tr(l,'Энергия','Energie'),f[10],tr(l,'ккал','kcal')],[tr(l,'Белки','Eiweiß'),f[7],gram],[tr(l,'Жиры','Fett'),f[8],gram],[tr(l,'Углеводы','Kohlenhydrate'),f[9],gram]];
     const table='<table><caption>'+tr(l,'Ориентировочные значения на 100 г','Ungefähre Werte pro 100 g')+'</caption><tbody>'+rows.map(([label,value,unit])=>'<tr><th scope="row">'+esc(label)+'</th><td>'+esc(value==null?'—':new Intl.NumberFormat(l).format(value)+' '+unit)+'</td></tr>').join('')+'</tbody></table>';
     const body=img+para(desc)+section(tr(l,'Пищевая ценность','Nährwerte'),table)+section(tr(l,'Аллергены','Allergene'),para(f[ru?11:12]))+section(tr(l,'Хранение','Lagerung'),para(f[ru?13:14]))+section(tr(l,'Обработка','Verarbeitung'),para(f[ru?15:16]))+para(tr(l,'Справочные данные MELORA. Значения и состав конкретного продукта следует сверять с упаковкой.','Referenzdaten von MELORA. Werte und Zusammensetzung konkreter Produkte bitte auf der Verpackung prüfen.'))+back(l,sub,'#product/'+encodeURIComponent('catalog:'+id));
     add(l,sub,title+' — '+tr(l,'пищевая ценность и свойства','Nährwerte und Eigenschaften'),desc,body);

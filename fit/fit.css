@@ -132,6 +132,11 @@ body.fit-mode .footer { position: static; margin-top: 24px; }
 #fitPage .fit-dot { position: absolute; width: 8px; height: 8px; border: 2px solid #fff; border-radius: 50%; transform: translate(-50%, 50%); box-sizing: content-box; background: #1f7d58; }
 #fitPage .fit-xaxis { grid-column: 2; display: flex; justify-content: space-between; gap: 8px; color: var(--muted, #545e57); font-size: .75rem; }
 #fitPage .fit-xaxis span:only-child { margin-inline: auto; }
+@media (forced-colors: active) {
+  #fitPage :is(.fit-bar, .fit-dot) { forced-color-adjust: none; background: CanvasText; }
+  #fitPage .fit-plot polyline { stroke: CanvasText; }
+  #fitPage .fit-cursor { forced-color-adjust: none; background: Highlight; opacity: 1; }
+}
 #fitPage .fit-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 #fitPage .fit-table :is(th, td) { padding: 6px 8px 6px 0; border-bottom: 1px solid var(--line, #d9ded6); text-align: left; font-weight: 400; }
 #fitPage .fit-table thead th { color: var(--muted, #545e57); font-size: .8rem; }

@@ -11,6 +11,7 @@ window.MELORA_NUTRIENT_LABELS = {
     },
     groups: { vitamins: "Витамины", minerals: "Минералы", aminoAcids: "Аминокислоты", fattyAcids: "Жирные кислоты", other: "Дополнительно" },
     missing: "Данные пока не добавлены.",
+    units: { g: "г", mg: "мг", "µg": "мкг" },
     extended: "Расширенные данные",
     sourceTitle: "Источник данных",
     sourceNote: "Значения взяты из официальных баз: Bundeslebensmittelschlüssel BLS 4.0 (Max Rubner-Institut, CC BY 4.0) и USDA FoodData Central (SR Legacy, CC0). Пересчёт на 100 г. Отсутствующие нутриенты не отображаются и не заменяются нулями.",

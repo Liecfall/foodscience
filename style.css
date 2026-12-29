@@ -1166,6 +1166,13 @@ html { scroll-padding-block:5rem calc(5rem + env(safe-area-inset-bottom)); }
 .week-chart-bar.partial { background: repeating-linear-gradient(45deg, var(--diary-accent) 0 3px, transparent 3px 5px); }
 .week-chart-date { position: absolute; inset: 100% 0 auto; text-align: center; font-size: .72rem; padding-top: 2px; }
 .week-chart-goal { position: absolute; z-index: 1; inset: auto 0 calc(var(--goal-position) - 1px); border-top: 2px dashed currentColor; }
+.week-chart-none { color: var(--muted, #545e57); font-size: .75rem; line-height: 1; padding-bottom: 4px; }
+.week-chart-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 2.4rem 0 0; padding: 0; list-style: none; font-size: .75rem; color: var(--muted, #545e57); }
+.week-chart-key li { display: inline-flex; align-items: center; gap: 6px; }
+/* With a key below the dates the card needs no extra room under it. */
+body #diaryPage .week-chart:has(.week-chart-key) { padding-bottom: 12px; }
+.week-key-goal { width: 18px; border-top: 2px dashed currentColor; }
+.week-key-partial { width: 12px; height: 12px; background: repeating-linear-gradient(45deg, var(--diary-accent) 0 3px, transparent 3px 5px); }
 @media (forced-colors: active) { .week-chart { display: none; } }
 
 @media (min-width: 600px) { .compare-hint { display:none; } }
@@ -2014,6 +2021,11 @@ body .ne-value { font-variant-numeric: tabular-nums; white-space: nowrap; }
 body .ne-source { color: var(--muted); font-size: .78rem; white-space: nowrap; }
 body .ne-empty { color: var(--muted); padding: 10px; }
 body .ne-compare { margin-top: 16px; overflow-x: auto; }
+body .ne-count { margin: 0 0 6px; }
+body .ne-count:empty { display: none; }
+body .ne-more { margin-top: 8px; min-height: 44px; }
+body .ne-table :is(th, td):first-child { position: sticky; inset-inline-start: 0; background: var(--paper, #fff); white-space: normal; min-width: 9rem; }
+body .ne-table thead th { white-space: normal; min-width: 6rem; }
 body .ne-table { border-collapse: collapse; width: 100%; font-size: .85rem; }
 body .ne-table th, body .ne-table td { text-align: start; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 body .extended-badge { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--muted); font-size: .72rem; }

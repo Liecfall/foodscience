@@ -57,6 +57,8 @@ function createComparison({products, nameOf, art, escape, language, calculate}) 
     const foods = ids.map(id=>known.get(id));
     const captions = {cal:text("Энергия, ккал","Energie, kcal"),p:text("Белки, г","Eiweiß, g"),fat:text("Жиры, г","Fett, g"),carb:text("Углеводы, г","Kohlenhydrate, g"),density:text("Белок на 100 ккал, г","Eiweiß je 100 kcal, g")};
     const number = new Intl.NumberFormat(language(),{maximumFractionDigits:1});
+    // The bar takes the colour of its substance, as everywhere else; energy is not a substance.
+    const parts = {cal:"energy",p:"protein",fat:"fat",carb:"carb",density:"protein"};
     dialog.querySelector("h2").textContent = text("Сравнение продуктов","Lebensmittel\u00ADvergleich");
     dialog.querySelector("[data-close]").textContent = text("Закрыть","Schließen");
     dialog.querySelector("p").textContent = text("Сравнивай сопоставимые продукты: сырой и готовый вид могут сильно отличаться.","Vergleiche ähnliche Lebensmittel: rohe und gegarte Produkte können sich deutlich unterscheiden.");
@@ -71,15 +73,20 @@ function createComparison({products, nameOf, art, escape, language, calculate}) 
       const cells = values.map((value, index) => {
         const marker = largest[index] ? `<small>↑ ${text("больше", "höher")}</small>` : "";
         const bar = Number.isFinite(value) && value >= 0 ? '<span class="compare-metric-track" aria-hidden="true"><span style="--amount:' + Math.min(100, value / rowMax * 100) + '%"></span></span>' : "";
-        return `<td>${value === null ? "—" : number.format(value)}${marker}${bar}</td>`;
+        const shown = value === null ? '<span aria-hidden="true">—</span><span class="visually-hidden">' + text("нет данных", "keine Daten") + '</span>' : number.format(value);
+        return `<td>${shown}${marker}${bar}</td>`;
       });
-      return `<tr><th scope="row">${captions[field]}</th>${cells.join("")}</tr>`;
+      return `<tr data-part="${parts[field]}"><th scope="row">${captions[field]}</th>${cells.join("")}</tr>`;
     });
     const actions = foods.map(food => `<td>
       <button type="button" data-remove="${escape(food.id)}">${text("Убрать", "Entfernen")}</button>
       <button type="button" data-portion="${escape(food.id)}">${text("Рассчитать порцию", "Portion berechnen")}</button>
     </td>`);
-    dialog.querySelector(".compare-scroll").innerHTML = `<table class="compare-${foods.length}">
+    const scroll = dialog.querySelector(".compare-scroll");
+    scroll.tabIndex = 0;
+    scroll.setAttribute("role", "region");
+    scroll.setAttribute("aria-label", text("Таблица сравнения", "Vergleichstabelle"));
+    scroll.innerHTML = `<table class="compare-${foods.length}">
       <caption>${text("Значения на 100 г, справочные.", "Richtwerte pro 100 g.")}<small class="compare-scale-note">${text("Полосы сравнивают значения внутри каждой строки.", "Die Balken vergleichen die Werte innerhalb jeder Zeile.")}</small></caption>
       <thead><tr><th scope="col">${text("Показатель", "Nährwert")}</th>${headings.join("")}</tr></thead>
       <tbody>${rasterRow}${rows.join("")}<tr><th scope="row">${text("Действия", "Aktionen")}</th>${actions.join("")}</tr></tbody>

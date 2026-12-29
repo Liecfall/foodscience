@@ -35,7 +35,7 @@
   // Micronutrients and shares below 1 keep two significant digits, so a trace amount never reads as 0,0.
   function rounded(value) { return value && Math.abs(value) < 1 ? format(value, { maximumSignificantDigits: 2 }) : oneDecimal(value); }
   function unit(symbol) { return text("units")[symbol] || symbol; }
-  function mass(value) { return number(value) + " " + unit("g"); }
+  function mass(value) { return number(value) + "\u00a0" + unit("g"); }
   function nutrientName(key) { var map = ((root.MELORA_NUTRIENT_LABELS || {})[lang()] || {}).names || {}; return text("metrics")[key] || map[key] || key; }
   function ingredientName(item) { return (lang() === "de" && item.de) || RI.ingredientName(item); }
   function allergenName(item) { return item.names ? item.names[lang()] : item.id; }
@@ -173,6 +173,16 @@
     container.hidden = false;
     container.innerHTML = '<div class="ri-tabs" role="tablist">' + tabsMarkup() + '</div><div class="ri-panel" id="ri-panel" role="tabpanel" aria-labelledby="ri-tab-' + state.tab + '">' +
       (state.tab === "composition" ? composition(ctx) : state.tab === "nutrients" ? nutrients(ctx) : state.tab === "allergens" ? allergens(ctx) : state.tab === "scaling" ? scaling(ctx) : compare(ctx)) + "</div>";
+    // A wide table scrolls inside the card, and the keyboard can scroll it too.
+    container.querySelectorAll(".ri-table").forEach(function (table) {
+      var box = document.createElement("div");
+      box.className = "ri-scroll";
+      box.tabIndex = 0;
+      box.setAttribute("role", "region");
+      box.setAttribute("aria-label", table.caption?.textContent || table.previousElementSibling?.textContent || I18N[lang()].tabs[state.tab]);
+      table.replaceWith(box);
+      box.appendChild(table);
+    });
     root.MeloraRecipeIntelligenceUI.context = ctx;
     root.MeloraRecipeIntelligenceUI.state = state;
   }

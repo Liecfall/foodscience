@@ -120,6 +120,8 @@ const firstRoute = () => document.documentElement.classList.contains("first-rout
 function productsCount(n){const f=lang==="de"?{one:"Produkt",other:"Produkte"}:{one:"продукт",few:"продукта",many:"продуктов"};return n+" "+(f[new Intl.PluralRules(lang).select(n)]||f.many||f.other)}
 function portions(n){const f=lang==="de"?{one:"Portion",other:"Portionen"}:{one:"порция",few:"порции",many:"порций"};return n+" "+(f[new Intl.PluralRules(lang).select(n)]||f.many||f.other)}
 const metricFormats={};function displayMetric(value,digits=1){return Number.isFinite(value)?(metricFormats[lang+digits]||=new Intl.NumberFormat(lang,{minimumFractionDigits:digits,maximumFractionDigits:digits,useGrouping:false})).format(value):"—"}function scaledMetric(value,m,digits=1){return Number.isFinite(value)?displayMetric(value*m,digits):"—"}
+// A number with its unit in the page language; an unknown value is a dash without a unit.
+function withUnit(value,unit,digits=1){return Number.isFinite(value)?displayMetric(value,digits)+" "+t(unit):"—"}
 const productIllustrations={chicken:"../chicken.png",egg:"../egg.png",salmon:"../salmon.png"};
 const foodIconGroups=[
  ["poultry.png",["🍗","🦃","🦆"]],["beef.png",["🥩"]],["processed-meat.png",["🥓","🍖","🌭"]],
@@ -199,7 +201,7 @@ const CATALOG_VIEW_KEY="melora-catalog-view-v1";
  function catalogTable(products){
   const rows=products.map(f=>{const key=f._favoriteKey||favoriteKey(f),name=lang==="ru"?(f.ru||f.de):(f.de||f.ru),cat=t(catKey[f.cat]||"catOther");
    return '<tr data-product-key="'+esc(key)+'"><th scope="row"><button type="button" class="table-open" data-open-product><span class="table-art">'+productArt(f)+'</span><span class="table-name">'+esc(name)+'</span></button></th><td>'+esc(cat)+'</td><td>'+esc(displayMetric(f.cal,0))+'</td><td>'+esc(displayMetric(f.p,1))+'</td><td>'+esc(displayMetric(f.fat,1))+'</td><td>'+esc(displayMetric(f.carb,1))+'</td><td class="table-strip">'+(window.MeloralabRasterUI?window.MeloralabRasterUI.strip(f,window.MELORA_NUTRIENTS?.[f.id]):"")+'</td><td class="table-actions">'+favoriteButton(f)+comparison.compactButton(f)+'</td></tr>';}).join("");
-  return '<table class="catalog-table"><caption>'+esc(t("catalogTableCaption"))+'</caption><thead><tr><th scope="col">'+esc(t("tableProduct"))+'</th><th scope="col">'+esc(t("tableCategory"))+'</th><th scope="col">'+esc(t("tableEnergy"))+' <small>'+esc(t("per100g"))+'</small></th><th scope="col">'+esc(t("proteinShort"))+'</th><th scope="col">'+esc(t("fatShort"))+'</th><th scope="col">'+esc(t("carbsShort"))+'</th><th scope="col" class="table-strip">'+esc(t("tableComposition"))+'</th><th scope="col"><span class="visually-hidden">'+esc(t("tableActions"))+'</span></th></tr></thead><tbody>'+rows+'</tbody></table>'+(window.MeloralabRasterUI?window.MeloralabRasterUI.keyLine(lang):'');
+  return (window.MeloralabRasterUI?'<div class="table-key">'+window.MeloralabRasterUI.keyLine(lang)+'</div>':'')+'<table class="catalog-table"><caption>'+esc(t("catalogTableCaption"))+'</caption><thead><tr><th scope="col">'+esc(t("tableProduct"))+'</th><th scope="col">'+esc(t("tableCategory"))+'</th><th scope="col">'+esc(t("tableEnergy"))+' <small>'+esc(t("per100g"))+'</small></th><th scope="col">'+esc(t("proteinShort"))+'</th><th scope="col">'+esc(t("fatShort"))+'</th><th scope="col">'+esc(t("carbsShort"))+'</th><th scope="col" class="table-strip">'+esc(t("tableComposition"))+'</th><th scope="col"><span class="visually-hidden">'+esc(t("tableActions"))+'</span></th></tr></thead><tbody>'+rows+'</tbody></table>';
  }
  function syncCatalogView(){const grid=$("#catalogViewGrid"),table=$("#catalogViewTable");if(grid)grid.setAttribute("aria-pressed",String(catalogView!=="table"));if(table)table.setAttribute("aria-pressed",String(catalogView==="table"));}
  function setCatalogView(mode){catalogView=mode==="table"?"table":"grid";try{localStorage.setItem(CATALOG_VIEW_KEY,catalogView)}catch{}syncCatalogView();render();}
@@ -226,7 +228,7 @@ function render(){
  }
   const cards=catalogView==="grid" ? products.map((f,index)=>{
   const key=f._favoriteKey||favoriteKey(f),name=lang==="ru"?(f.ru||f.de):(f.de||f.ru);
-   return `<article class="product" data-id="${esc(f.id)}" data-product-key="${esc(key)}" data-food-category="${esc(f.cat || "other")}"><div class="prod-top"><span class="emoji">${productArt(f, index < 2)}</span><span class="prod-tools">${favoriteButton(f)}${comparison.compactButton(f)}</span></div><span class="tag">${esc(t(catKey[f.cat]||"catOther"))}</span><h3><button type="button" class="product-open" data-open-product><span class="product-open-text">${esc(name)}</span></button></h3>${f.brand?`<div class="sub">${esc(f.brand)}</div>`:""}${window.MELORA_NUTRIENTS && window.MELORA_NUTRIENTS[f.id] ? '<span class="extended-badge">' + esc(((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).extended || "Расширенные данные") + '</span>' : ""}<div class="macros"><div class="macro"><strong>${displayMetric(f.p,1)} g</strong><span>${t("proteinShort")}</span></div><div class="macro"><strong>${displayMetric(f.fat,1)} g</strong><span>${t("fatShort")}</span></div><div class="macro"><strong>${displayMetric(f.carb,1)} g</strong><span>${t("carbsShort")}</span></div><div class="macro"><strong>${displayMetric(f.cal,0)}</strong><span>kcal</span></div></div></article>`;
+   return `<article class="product" data-id="${esc(f.id)}" data-product-key="${esc(key)}" data-food-category="${esc(f.cat || "other")}"><div class="prod-top"><span class="emoji">${productArt(f, index < 2)}</span><span class="prod-tools">${favoriteButton(f)}${comparison.compactButton(f)}</span></div><span class="tag">${esc(t(catKey[f.cat]||"catOther"))}</span><h3><button type="button" class="product-open" data-open-product><span class="product-open-text">${esc(name)}</span></button></h3>${f.brand?`<div class="sub">${esc(f.brand)}</div>`:""}${window.MELORA_NUTRIENTS && window.MELORA_NUTRIENTS[f.id] ? '<span class="extended-badge">' + esc(((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).extended || "Расширенные данные") + '</span>' : ""}<div class="macros"><div class="macro"><strong>${withUnit(f.p,"massUnit")}</strong><span>${t("proteinShort")}</span></div><div class="macro"><strong>${withUnit(f.fat,"massUnit")}</strong><span>${t("fatShort")}</span></div><div class="macro"><strong>${withUnit(f.carb,"massUnit")}</strong><span>${t("carbsShort")}</span></div><div class="macro"><strong>${displayMetric(f.cal,0)}</strong><span>${t("diaryKcalUnit")}</span></div></div></article>`;
  }).join("") : "";
   const grid = $("#products");
   if (document.documentElement.classList.contains("catalog-start")) {
@@ -246,10 +248,10 @@ function render(){
   syncCatalogView();
  }
 function renderSelect(){let s=$("#foodSelect"),old=s.value;s.innerHTML=listed.map(f=>`<option value="${f.id}">${esc(lang==="ru"?f.ru:f.de)}</option>`).join("");if(data.some(f=>f.id===old))s.value=old;calc();localizeCalculator()}
-function calc(){let f=data.find(x=>x.id===$("#foodSelect").value)||data[0],g=Math.max(0,Math.min(5000,Number($("#grams").value)||0)),m=g/100;$("#result").innerHTML=`<small>${t("portionResult")} · ${g} g</small><strong>${scaledMetric(f.cal,m,0)} kcal</strong><small>${scaledMetric(f.cal,m*4.184,0)} ${t("kJ")}</small><div class="macros"><div class="macro"><strong>${scaledMetric(f.p,m)} g</strong><span>${t("protein")}</span></div><div class="macro"><strong>${scaledMetric(f.fat,m)} g</strong><span>${t("fat")}</span></div><div class="macro"><strong>${scaledMetric(f.carb,m)} g</strong><span>${t("carbs")}</span></div></div>`}
+function calc(){let f=data.find(x=>x.id===$("#foodSelect").value)||data[0],g=Math.max(0,Math.min(5000,Number($("#grams").value)||0)),m=g/100;$("#result").innerHTML=`<small>${t("portionResult")} · ${g} ${t("massUnit")}</small><strong>${scaledMetric(f.cal,m,0)} ${t("diaryKcalUnit")}</strong><small>${scaledMetric(f.cal,m*4.184,0)} ${t("kJ")}</small><div class="macros"><div class="macro"><strong>${scaledMetric(f.p,m)} ${t("massUnit")}</strong><span>${t("protein")}</span></div><div class="macro"><strong>${scaledMetric(f.fat,m)} ${t("massUnit")}</strong><span>${t("fat")}</span></div><div class="macro"><strong>${scaledMetric(f.carb,m)} ${t("massUnit")}</strong><span>${t("carbs")}</span></div></div>`}
 let openProductKey="",openProductRecord=null;
 const modalFocus = window.MeloralabModalFocus;
-function openProduct(key, trigger = document.activeElement){let f=findProductByKey(key)||(openProductRecord&&openProductKey===key?openProductRecord:null),ru=lang==="ru";if(!f)return;const switched=openProductKey!==key;openProductKey=key;openProductRecord=f;$("#modalContent").dataset.foodCategory=f.cat||"other";$("#modalContent").innerHTML=`<div class="kicker">${t(catKey[f.cat]||"catOther")}</div><div class="workspace-modal-art">${productArt(f)}</div><div class="modal-title-row"><h2 class="modal-title" id="modalTitle">${esc(ru?(f.ru||f.de):(f.de||f.ru))}</h2>${favoriteButton(f,"modal-favorite")}</div><div class="modal-sub">${esc(ru?(f.de||f.ru):(f.ru||f.de))}</div><div class="modal-cols"><div><h4>${t("description")}</h4><p>${esc(ru?(f.descRu||""):(f.descDe||""))}</p><h4>${t("allergens")}</h4><p>${esc(ru?(f.allRu||""):(f.allDe||""))}</p><h4>${t("storage")}</h4><p>${esc(ru?(f.storeRu||""):(f.storeDe||""))}</p></div><div><h4>${t("energy")} · 100 g</h4><table class="nutri-table"><tr data-part="energy"><td>${t("energy")}</td><td>${displayMetric(f.cal,0)} kcal</td></tr><tr data-part="protein"><td>${t("protein")}</td><td>${displayMetric(f.p,1)} g</td></tr><tr data-part="fat"><td>${t("fat")}</td><td>${displayMetric(f.fat,1)} g</td></tr><tr data-part="carb"><td>${t("carbs")}</td><td>${displayMetric(f.carb,1)} g</td></tr></table><h4 style="margin-top:18px">${t("production")}</h4><p>${esc(ru?(f.procRu||""):(f.procDe||""))}</p></div></div><div class="disclaimer">${esc(t("sourceNote"))}</div><div class="modal-actions">${comparison.cardButton(f)}<button type="button" class="btn" data-modal-portion>${t("portionCalculate")}</button><button type="button" class="btn ghost" data-modal-details>${t("details") || "Подробнее"}</button></div>`;
+function openProduct(key, trigger = document.activeElement){let f=findProductByKey(key)||(openProductRecord&&openProductKey===key?openProductRecord:null),ru=lang==="ru";if(!f)return;const switched=openProductKey!==key;openProductKey=key;openProductRecord=f;$("#modalContent").dataset.foodCategory=f.cat||"other";$("#modalContent").innerHTML=`<div class="kicker">${t(catKey[f.cat]||"catOther")}</div><div class="workspace-modal-art">${productArt(f)}</div><div class="modal-title-row"><h2 class="modal-title" id="modalTitle">${esc(ru?(f.ru||f.de):(f.de||f.ru))}</h2>${favoriteButton(f,"modal-favorite")}</div><div class="modal-sub">${esc(ru?(f.de||f.ru):(f.ru||f.de))}</div><div class="modal-cols"><div><h4>${t("description")}</h4><p>${esc(ru?(f.descRu||""):(f.descDe||""))}</p><h4>${t("allergens")}</h4><p>${esc(ru?(f.allRu||""):(f.allDe||""))}</p><h4>${t("storage")}</h4><p>${esc(ru?(f.storeRu||""):(f.storeDe||""))}</p></div><div><h4>${t("energy")} · 100 ${t("massUnit")}</h4><table class="nutri-table"><tr data-part="energy"><td>${t("energy")}</td><td>${withUnit(f.cal,"diaryKcalUnit",0)}</td></tr><tr data-part="protein"><td>${t("protein")}</td><td>${withUnit(f.p,"massUnit")}</td></tr><tr data-part="fat"><td>${t("fat")}</td><td>${withUnit(f.fat,"massUnit")}</td></tr><tr data-part="carb"><td>${t("carbs")}</td><td>${withUnit(f.carb,"massUnit")}</td></tr></table><h4 style="margin-top:18px">${t("production")}</h4><p>${esc(ru?(f.procRu||""):(f.procDe||""))}</p></div></div><div class="disclaimer">${esc(t("sourceNote"))}</div><div class="modal-actions">${comparison.cardButton(f)}<button type="button" class="btn" data-modal-portion>${t("portionCalculate")}</button><button type="button" class="btn ghost" data-modal-details>${t("details") || "Подробнее"}</button></div>`;
   const modal = $("#modal"), wasOpen = modal.classList.contains("show");
   document.querySelectorAll("[data-product-key]").forEach(card => card.classList.toggle("workspace-selected", card.dataset.productKey === key));
   window.MeloraOverview?.remember(key);
@@ -517,7 +519,7 @@ Object.assign(T.ru, {
   manualMacroError: "Введи число от 0 до 1 000 г или оставь поле пустым.",
   manualLabel: "Введено вручную", manualSaved: "В дневник добавлено: {name}.",
   diaryClearCount: "Удалить все записи из дневника ({count})? Удаление можно отменить.",
-  weekDailyEnergy: "Калории по дням", weekDate: "День", weekEntries: "Записи", weekSum: "Сумма за неделю", weekAverage: "Среднее за дни с записями",
+  weekDailyEnergy: "Калории по дням", weekKeyPartial: "калории указаны не у всех записей", weekKeyNone: "нет данных", macroScale: "Шкала 0–100 г", weekDate: "День", weekEntries: "Записи", weekSum: "Сумма за неделю", weekAverage: "Среднее за дни с записями",
   weekFrequent: "Частые продукты", weekHighest: "День с максимумом калорий", weekLowest: "День с минимумом калорий",
   weekGoalCount: "Дней в пределах цели", weekKnownEnergy: "Учитываются дни с полными данными о калориях.",
   weekUnknownEnergy: "Нет дней с полными данными о калориях."
@@ -530,7 +532,7 @@ Object.assign(T.de, {
   manualMacroError: "Gib einen Wert zwischen 0 und 1.000 g ein oder lass das Feld leer.",
   manualLabel: "Manuell eingetragen", manualSaved: "Zum Tagebuch hinzugefügt: {name}.",
   diaryClearCount: "Alle Einträge im Tagebuch löschen ({count})? Du kannst die Löschung rückgängig machen.",
-  weekDailyEnergy: "Kalorien pro Tag", weekDate: "Tag", weekEntries: "Einträge", weekSum: "Wochensumme", weekAverage: "Durchschnitt an Tagen mit Einträgen",
+  weekDailyEnergy: "Kalorien pro Tag", weekKeyPartial: "nicht alle Einträge mit Kalorien", weekKeyNone: "keine Daten", macroScale: "Skala 0–100 g", weekDate: "Tag", weekEntries: "Einträge", weekSum: "Wochensumme", weekAverage: "Durchschnitt an Tagen mit Einträgen",
   weekFrequent: "Häufige Lebensmittel", weekHighest: "Tag mit den meisten Kalorien", weekLowest: "Tag mit den wenigsten Kalorien",
   weekGoalCount: "Tage im Zielbereich", weekKnownEnergy: "Berücksichtigt werden Tage mit vollständigen Kalorienangaben.",
   weekUnknownEnergy: "Keine Tage mit vollständigen Kalorienangaben."
@@ -625,6 +627,16 @@ function weekDateText(day) {
   });
 }
 
+// Only the marks that are on the chart are explained.
+function weekChartKey(week) {
+  const items = [
+    diaryGoal ? '<li><i class="week-key-goal"></i>' + esc(t("goalValue")) + "</li>" : "",
+    week.days.some(day => day.totals.kcal.partial && day.totals.kcal.value !== null) ? '<li><i class="week-key-partial"></i>' + esc(t("weekKeyPartial")) + "</li>" : "",
+    week.days.some(day => day.totals.kcal.value === null) ? "<li>— " + esc(t("weekKeyNone")) + "</li>" : ""
+  ].join("");
+  return items ? '<ul class="week-chart-key">' + items + "</ul>" : "";
+}
+
 function renderDiaryWeek(entries) {
   if (!weekContainer.closest("details").open) return;
   const dated = entries.flatMap(entry => {
@@ -656,9 +668,10 @@ function renderDiaryWeek(entries) {
       <div class="week-chart-plot">
         ${diaryGoal ? `<span class="week-chart-goal" style="--goal-position:${diaryGoal / chartMax * 100}%"></span>` : ""}
         ${week.days.map(({ day, totals }) => `<span class="week-chart-day">
-          <span class="week-chart-bar${totals.kcal.partial ? " partial" : ""}" style="--bar-height:${(totals.kcal.value ?? 0) / chartMax * 100}%"></span>
+          ${totals.kcal.value === null ? '<span class="week-chart-none">—</span>' : `<span class="week-chart-bar${totals.kcal.partial ? " partial" : ""}" style="--bar-height:${totals.kcal.value / chartMax * 100}%"></span>`}
           <span class="week-chart-date">${esc(weekDateText(day))}</span></span>`).join("")}
       </div>
+      ${weekChartKey(week)}
     </figure>`;
     const top = week.top.length ? `<p><strong>${t("weekFrequent")}</strong></p><ol class="week-top">${week.top.map(product =>
       `<li>${esc(product.name)} · ${product.count} ×${product.grams > 0 ? " · " + formatMass(product.grams) : ""}</li>`).join("")}</ol>` : "";
@@ -736,7 +749,7 @@ function drawDiary() {
     data-recent="${esc(entry._key)}">${esc(entry.name)} · ${diaryEntryAmount(entry)}</button>`).join("")
     : `<small>${t("recentEmpty")}</small>`;
   if (document.activeElement !== $("#diaryGoal")) $("#diaryGoal").value = diaryGoal || "";
-  $("#diaryGoalStatus").innerHTML = diaryGoal ? `<span>${t("goalValue")}: ${diaryGoal} kcal</span>` +
+  $("#diaryGoalStatus").innerHTML = diaryGoal ? `<span>${t("goalValue")}: ${diaryGoal} ${t("diaryKcalUnit")}</span>` +
     (dayRows.length && !totals.kcal.partial
       ? `<progress max="${diaryGoal}" value="${Math.min(totals.kcal.value, diaryGoal)}"></progress>`
       : `<small>${dayRows.length ? t("goalPartial") : t("goalNoEntries")}</small>`) : t("goalUnset");
@@ -989,7 +1002,7 @@ function calcDrawer() {
   const portion = calculatePortion(sourceFor(product).per100, grams);
   const macros = [["protein", portion.p], ["fat", portion.fat], ["carbs", portion.carb]];
   result.innerHTML = `<span class="energy">${displayMetric(portion.kcal, 0)}
-    <small>kcal · ${scaledMetric(product.cal, grams / 100 * 4.184, 0)} ${t("kJ")}</small></span>
+    <small>${t("diaryKcalUnit")} · ${scaledMetric(product.cal, grams / 100 * 4.184, 0)} ${t("kJ")}</small></span>
     <div class="drawer-macros">${macros.map(([key, value]) =>
       `<div data-part="${key === "carbs" ? "carb" : key}"><strong>${displayMetric(value)} ${t("massUnit")}</strong><span>${t(key)}</span></div>`
     ).join("")}</div>`;
@@ -1012,7 +1025,7 @@ function renderCalculatorOptions() {
   const expanded = calculatorSearchOpen && calculatorMatches.length > 0;
   calculatorFood.removeAttribute("aria-activedescendant");
   calculatorOptions.innerHTML = calculatorMatches.map((product, index) => {
-    const energy = Number.isFinite(product.cal) ? displayMetric(product.cal, 0) + " kcal" : "—";
+    const energy = withUnit(product.cal, "diaryKcalUnit", 0);
     return `<li id="calculator-option-${index}" role="option" data-index="${index}" aria-selected="false">
       <strong>${esc(product[lang])}</strong><small>${product.dishPer100 ? esc(window.MeloralabDishUI.label("own", lang)) + " · " : ""}${esc(t("calculatorPer100").replace("{kcal}", energy))}</small>
     </li>`;
@@ -1314,7 +1327,7 @@ function renderLateBlocks() {
 // Modules the first screen does not need load after it, so they do not compete with it for bandwidth. Order matters: logic before ui.
 (function loadLateModules() {
   const styles = ['swap.css?v=3', 'command-palette.css?v=2'];
-  const scripts = ['energy-logic.js?v=1', 'energy-ui.js?v=2', 'methodology-ui.js?v=1', 'needs-logic.js?v=1', 'needs-ui.js?v=2', 'diary-gap-logic.js?v=1', 'diary-gap-ui.js?v=1', 'swap-logic.js?v=1', 'swap-ui.js?v=1', 'command-palette.js?v=2'];
+  const scripts = ['energy-logic.js?v=1', 'energy-ui.js?v=3', 'methodology-ui.js?v=1', 'needs-logic.js?v=1', 'needs-ui.js?v=2', 'diary-gap-logic.js?v=1', 'diary-gap-ui.js?v=1', 'swap-logic.js?v=1', 'swap-ui.js?v=2', 'command-palette.js?v=3'];
   let pending = scripts.length;
   const finish = () => {
     if (--pending) return;
@@ -1933,7 +1946,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     const labels = (window.MELORA_NUTRIENT_LABELS || {})[lang] || {};
     const tabLabel = key => (labels.tabs && labels.tabs[key]) || key;
     const nutrientName = key => (labels.names && labels.names[key]) || key;
-    const formatNutrient = item => esc(Number(item.value).toLocaleString(isRu ? 'ru-RU' : 'de-DE', { maximumFractionDigits: 3 })) + ' ' + esc(item.unit);
+    const formatNutrient = item => esc(Number(item.value).toLocaleString(isRu ? 'ru-RU' : 'de-DE', { maximumFractionDigits: 3 })) + ' ' + esc(window.MELORA_NUTRIENT_LABELS?.[isRu ? 'ru' : 'de']?.units?.[item.unit] || item.unit);
     const groupPanel = (group, title) => {
       const rows = nutrients?.groups?.[group];
       if (!rows || !Object.keys(rows).length) return '<div class="product-panel"><h2>' + esc(title) + '</h2><p class="product-note">' + esc(labels.missing || t('noData')) + '</p></div>';
@@ -1954,11 +1967,11 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     const sodium = nutrients?.groups?.minerals?.sodium;
     const extra = [['fiber', other.fiber], ['sugars', other.sugars], ['water', other.water], ['sodium', sodium]].filter(([, value]) => value);
     // Show mass per 100 g, not relative calorie shares; unknown values stay unknown.
-    const macroVisual = '<div class="macro-visual" aria-hidden="true"><small>' + esc(t('per100g')) + '</small>' + [['proteinShort',f.p],['fatShort',f.fat],['carbsShort',f.carb]].map(([key,raw]) => {
+    const macroVisual = '<div class="macro-visual" aria-hidden="true"><small>' + esc(t('macroScale')) + '</small>' + [['proteinShort',f.p],['fatShort',f.fat],['carbsShort',f.carb]].map(([key,raw]) => {
       const known = typeof raw === 'number' && Number.isFinite(raw) && raw >= 0;
-      return '<div class="macro-visual-row"><span>' + esc(t(key)) + '</span><strong>' + esc(displayMetric(raw, 1)) + (known ? ' g' : '') + '</strong>' + (known ? '<span class="macro-track"><span style="--amount:' + Math.min(raw,100) + '%"></span></span>' : '') + '</div>';
+      return '<div class="macro-visual-row"><span>' + esc(t(key)) + '</span><strong>' + esc(displayMetric(raw, 1)) + (known ? ' ' + esc(t('massUnit')) : '') + '</strong>' + (known ? '<span class="macro-track"><span style="--amount:' + Math.min(raw,100) + '%"></span></span>' : '') + '</div>';
     }).join('') + '</div>';
-    const nutrition = '<div class="product-panel product-nutrition"><h2>' + esc(t('nutrition')) + '</h2><p>' + esc(t('per100g')) + '</p><span class="big">' + esc(displayMetric(f.cal, 0)) + ' ' + esc(t('kcalShort') || 'kcal') + '</span>' + macroVisual + (window.MeloralabEnergyUI ? window.MeloralabEnergyUI.sources(f, lang) : '') + '<dl class="nutrient-list"><dt>' + esc(t('proteinShort')) + '</dt><dd>' + esc(displayMetric(f.p, 1)) + ' g</dd><dt>' + esc(t('fatShort')) + '</dt><dd>' + esc(displayMetric(f.fat, 1)) + ' g</dd><dt>' + esc(t('carbsShort')) + '</dt><dd>' + esc(displayMetric(f.carb, 1)) + ' g</dd>' + extra.map(([key, item]) => '<dt>' + esc(nutrientName(key)) + '</dt><dd>' + formatNutrient(item) + '</dd>').join('') + '</dl><p class="product-note">' + esc(t('sourceNote')) + '</p></div>';
+    const nutrition = '<div class="product-panel product-nutrition"><h2>' + esc(t('nutrition')) + '</h2><p>' + esc(t('per100g')) + '</p><span class="big">' + esc(displayMetric(f.cal, 0)) + ' ' + esc(t('diaryKcalUnit')) + '</span>' + macroVisual + (window.MeloralabEnergyUI ? window.MeloralabEnergyUI.sources(f, lang) : '') + '<dl class="nutrient-list"><dt>' + esc(t('proteinShort')) + '</dt><dd>' + esc(withUnit(f.p, 'massUnit')) + '</dd><dt>' + esc(t('fatShort')) + '</dt><dd>' + esc(withUnit(f.fat, 'massUnit')) + '</dd><dt>' + esc(t('carbsShort')) + '</dt><dd>' + esc(withUnit(f.carb, 'massUnit')) + '</dd>' + extra.map(([key, item]) => '<dt>' + esc(nutrientName(key)) + '</dt><dd>' + formatNutrient(item) + '</dd>').join('') + '</dl><p class="product-note">' + esc(t('sourceNote')) + '</p></div>';
     const source = nutrients?.source;
     const sourceField = key => (labels.fields && labels.fields[key]) || key;
     // ISO dates read as DD.MM.YYYY in both German and Russian.

@@ -42,7 +42,7 @@
       const result = search(input.value, root.MELORALAB_FOODS.filter(row => !root.MeloraAliases?.isAlias(row[0])), sections(), language, find);
       items = [
         ...result.sections.map(item => ({ kind: "section", id: item.id, label: item.label })),
-        ...result.foods.map(row => ({ kind: "food", id: row[0], label: row[language === "de" ? 4 : 3], note: row[10] + " kcal" }))
+        ...result.foods.map(row => ({ kind: "food", id: row[0], label: row[language === "de" ? 4 : 3], note: row[10] + (language === "de" ? " kcal" : " ккал") }))
       ];
       active = Math.min(active, Math.max(0, items.length - 1));
       let html = "", last = "";

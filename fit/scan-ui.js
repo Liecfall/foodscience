@@ -561,7 +561,7 @@
 
     // ---- My products ----
 
-    const kcalLine = card => card.values.kcal == null ? basisName(card.basis) : show(card.values.kcal) + " kcal · " + basisName(card.basis);
+    const kcalLine = card => card.values.kcal == null ? basisName(card.basis) : show(card.values.kcal) + " " + t("unit_kcal") + " · " + basisName(card.basis);
 
     // Used by the conflict card too, where two versions of one product are compared.
     function describe(record) {
