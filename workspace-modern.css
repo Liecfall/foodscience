@@ -74,6 +74,9 @@ body #catalog .catalog-heading h2 { color:var(--green2); letter-spacing:-.035em;
 body #catalog .product { border-radius:15px; }
 /* Keep every result in the DOM, but lay out distant cards on approach. */
 body #products .product { content-visibility:auto; contain-intrinsic-block-size:auto 320px; }
+/* WebKit skips the card again as soon as a press takes the focus from its heart button, and the tap then lands on
+   the card instead of the button under the finger. A card that is being used is always rendered. */
+body #products .product:is(:hover,:focus-within,:active) { content-visibility:visible; }
 body #catalog .product:hover { border-color:#9daf9f; }
 body #catalog .prod-top .emoji { background:#e9efe7; border-radius:10px; }
 body #catalog .product .macros { background:#f3f6f1; border-radius:9px; }

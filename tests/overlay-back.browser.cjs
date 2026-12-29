@@ -314,3 +314,36 @@ test("reload with an overlay open does not leave a dead step", async () => {
     await assertState(page, "overviewPage", "#home");
   });
 });
+
+// Safari and Firefox differ from Chrome when a layer gives its history entry back. Both differences are imitated
+// here, so that the Chrome run keeps guarding them.
+test("the focus survives a history step that drops it, as in Safari and Firefox", async () => {
+  await browse(desktop, async page => {
+    await click(page, '#workspaceSidebar [data-workspace="products"]');
+    await page.waitForSelector("#products .product");
+    await openVisibleProduct(page);
+    await page.evaluate(() => {
+      const go = history.go.bind(history);
+      history.go = steps => { go(steps); document.activeElement.blur(); };
+    });
+    await press(page, "Escape");
+    assert.equal(await page.evaluate(() => document.activeElement.matches("#products [data-open-product]")), true);
+  });
+});
+
+test("a page chosen while the closed layer's entry is still being given back stays", async () => {
+  await browse(phone, async page => {
+    await deepInCatalog(page);
+    await click(page, `${nav} #mobileMoreBtn`);
+    await page.evaluate(() => {
+      const go = history.go.bind(history);
+      // The scanner sets the hash as soon as its answer is there, which can be before the traversal lands.
+      history.go = steps => { history.go = go; go(steps); location.hash = "#about"; };
+    });
+    await press(page, "Escape");
+    await page.waitForTimeout(600);
+    assert.equal(await page.evaluate(() => location.hash), "#about");
+    await back(page);
+    await assertState(page, "home", "#catalog");
+  });
+});

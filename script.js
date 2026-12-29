@@ -1572,7 +1572,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   function announceRoute(hash) { window.dispatchEvent(new CustomEvent('meloralab:route', { detail: routeSection(hash) })); }
   /* "Back" closes only the top overlay. Every open layer (quick view, calculator, "More", any dialog) holds one history
      entry with the same address; closing a layer by hand gives its entry back, so no dead step is left behind. */
-  let layers = [], layerHash = location.hash, layerTraversal = false, layerPass = false, lateRoute = '', layerTimer = 0;
+  let layers = [], layerHash = location.hash, layerTraversal = false, layerPass = false, lateRoute = '', layerTimer = 0, layerFocus = null, layerBack = '', lateTimer = 0;
   function layerDepth() { return history.state?.meloraLayer || 0; }
   function setRoute(hash){
     if (location.hash !== hash) {
@@ -1613,7 +1613,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     layerHash = location.hash;
     if (layerTraversal) return;
     let depth = layerDepth();
-    if (depth > layers.length) { layerTraversal = true; history.go(layers.length - depth); return; }
+    if (depth > layers.length) { layerTraversal = true; layerFocus = document.activeElement; layerBack = location.hash; history.go(layers.length - depth); return; }
     while (depth < layers.length) {
       history.scrollRestoration = 'manual'; // The entry left behind: Back to it must not move the page under the layer.
       if (depth) history.replaceState({ ...history.state, meloraUnder: true }, ''); // Another layer lies on this one.
@@ -1630,6 +1630,19 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   // Capture: a Back that only closes a layer is not a navigation, so other popstate listeners do not see it.
   window.addEventListener('popstate', event => {
     const moved = location.hash !== layerHash, own = layerTraversal, passing = layerPass, late = own ? lateRoute : '';
+    // A page chosen by its hash while the entry is still being given back (the scanner does that when a dialog closes):
+    // WebKit delivers that page first and the traversal after it, Chrome may drop the traversal. Wait for it a moment.
+    if (own && !passing && location.hash !== layerBack) {
+      lateRoute = layerHash = location.hash;
+      clearTimeout(lateTimer);
+      lateTimer = setTimeout(() => { layerTraversal = false; lateRoute = ''; queueLayerSync(); }, 500);
+      return;
+    }
+    clearTimeout(lateTimer);
+    // Firefox and Safari drop the focus to the page when they travel through history, Chrome keeps it.
+    const held = own ? layerFocus : null;
+    layerFocus = null;
+    if (held && held !== document.body) setTimeout(() => { if (document.activeElement === document.body && held.isConnected) held.focus({ preventScroll: true }); });
     if (own && reloadY) window.scrollTo({ top: reloadY, behavior: 'instant' });
     reloadY = 0;
     layerHash = location.hash;
