@@ -154,6 +154,7 @@ test("science: coming back from a card keeps the place in the list, an empty sea
     await page.evaluate(() => window.scrollTo(0, 700));
     await page.evaluate(() => [...document.querySelectorAll(".science-card a")].find(link => link.getBoundingClientRect().top > 0).click());
     await page.waitForFunction(() => location.hash.split("/").length === 3);
+    await page.locator(".science-detail").waitFor(); // Nobody goes back from a card that is not there yet.
     await page.goBack();
     await page.waitForFunction(() => Math.abs(scrollY - 700) < 5);
     await page.locator("[data-science-filter-input]").fill("zzzz");
