@@ -22,7 +22,9 @@
 .lab-result-row strong { color: #244B3C; }
 .lab-error { border-color: #b42318; background: #fff7f6; }
 .lab-success { border-color: #244B3C; }
+/* An auto track grows to the input's own width and pushes the fields off a phone screen. */
+.lab-form, .lab-rows, .lab-field { grid-template-columns: minmax(0, 1fr); }
 @media (max-width: 700px) {
-  .lab-row { grid-template-columns: 1fr; }
+  .lab-row { grid-template-columns: minmax(0, 1fr); }
   .lab-actions .btn { width: 100%; justify-content: center; }
 }

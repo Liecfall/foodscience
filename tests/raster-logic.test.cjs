@@ -1,6 +1,7 @@
 const test = require("node:test");
 const assert = require("node:assert/strict");
 const { PARTS, composition, cells, counts, featured } = require("../raster-logic.js");
+const { render } = require("../raster-ui.js");
 
 const sum = grams => PARTS.reduce((total, key) => total + grams[key], 0);
 
@@ -55,4 +56,34 @@ test("featured food is stable per day, cycles through foods with measured water,
   assert.deepEqual([0, 1, 2].map(day => featured(foods, nutrients, day).id), ["a", "c", "a"]);
   assert.equal(featured(foods, {}, 5), null);
   assert.equal(featured(foods, nutrients, -1).id, "c");
+});
+
+const fries = { id: "french_fries", p: 3.4, fat: 15, carb: 41 };
+const water = value => ({ groups: { other: { water: { value } } } });
+
+test("labels keep the catalogue grams, only the cells are scaled to 100", () => {
+  const result = composition(fries, water(51.6));
+  assert.deepEqual(result.source, { protein: 3.4, fat: 15, carb: 41, water: 51.6, rest: 0 });
+  assert.ok(Math.abs(result.total - 111) < 1e-9);
+  assert.ok(Math.abs(sum(result.grams) - 100) < 1e-9);
+  assert.equal(counts(cells(result.grams)).carb, 37);
+});
+
+test("over 100 g: legend and aria-label show catalogue grams and say why the cells differ", () => {
+  for (const [lang, carb, note] of [
+    ["ru", "Углеводы 41 g", /в сумме дают 111 г, это больше 100 г/],
+    ["de", "Kohlenhydrate 41 g", /zusammen 111 g, also mehr als 100 g/]
+  ]) {
+    const html = render(fries, water(51.6), lang);
+    assert.match(html, new RegExp('aria-label="[^"]*' + carb));
+    assert.match(html, /<strong>41 g<\/strong>/);
+    assert.match(html, note);
+    assert.doesNotMatch(html, /1 клетка = 1 г|1 Kästchen = 1 g/);
+  }
+});
+
+test("no over-100 note when the sum is 100 g at the shown precision", () => {
+  const html = render({ p: 0, fat: 0, carb: 100 }, water(0.02), "ru");
+  assert.doesNotMatch(html, /больше 100 г/);
+  assert.match(html, /1 клетка = 1 г/);
 });

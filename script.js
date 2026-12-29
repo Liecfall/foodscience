@@ -1555,7 +1555,95 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   }
   function routeSection(hash) { return /^#fit(?:\/|$)/.test(hash) && window.MeloraFit?.enabled() ? 'fit' : /^#lab(?:\/|$)/.test(hash) ? 'lab' : /^#science(?:\/|$)/.test(hash) ? 'science' : hash === '#diary' ? 'diary' : hash === '#recipes' ? 'recipes' : hash === '#tea' ? 'tea' : hash === '#home' || !hash ? 'overview' : 'products'; }
   function announceRoute(hash) { window.dispatchEvent(new CustomEvent('meloralab:route', { detail: routeSection(hash) })); }
-  function setRoute(hash){ if (location.hash !== hash) { try { history.pushState(null, "", hash); } catch { location.hash = hash; } } announceRoute(hash); }
+  /* "Back" closes only the top overlay. Every open layer (quick view, calculator, "More", any dialog) holds one history
+     entry with the same address; closing a layer by hand gives its entry back, so no dead step is left behind. */
+  let layers = [], layerHash = location.hash, layerTraversal = false, layerPass = false, lateRoute = '', layerTimer = 0;
+  function layerDepth() { return history.state?.meloraLayer || 0; }
+  function setRoute(hash){
+    if (location.hash !== hash) {
+      if (layerTraversal) lateRoute = hash; // A closed layer's entry is still being given back, under this change.
+      try {
+        // A screen opened from inside a layer takes over the layer's history entry instead of stacking on it.
+        if (layerDepth()) { history.replaceState(null, "", hash); history.scrollRestoration = 'auto'; }
+        else history.pushState(null, "", hash);
+      } catch { location.hash = hash; }
+      queueLayerSync();
+    }
+    announceRoute(hash);
+  }
+  function openLayers() {
+    return [
+      productModal?.classList.contains('show') && productModal,
+      nutrition.classList.contains('open') && nutrition,
+      moreMenu && !moreMenu.hidden && moreMenu,
+      ...document.querySelectorAll('dialog[open]')
+    ].filter(Boolean);
+  }
+  function closeLayer(layer) {
+    if (layer === productModal) closeProduct();
+    else if (layer === nutrition) closeDrawer();
+    else if (layer === moreMenu) toggleMore(false);
+    else {
+      // The dialog's own Escape path returns the focus; a dialog without one is simply closed.
+      layer.dispatchEvent(new Event('cancel', { cancelable: true }));
+      if (layer.open) layer.close();
+    }
+  }
+  // Runs after the current task, so "close one layer, then open another or navigate" reuses the entry.
+  function queueLayerSync() { if (!layerTimer) layerTimer = setTimeout(syncLayers); }
+  function syncLayers() {
+    layerTimer = 0;
+    const open = openLayers();
+    layers = layers.filter(layer => open.includes(layer)).concat(open.filter(layer => !layers.includes(layer)));
+    layerHash = location.hash;
+    if (layerTraversal) return;
+    let depth = layerDepth();
+    if (depth > layers.length) { layerTraversal = true; history.go(layers.length - depth); return; }
+    while (depth < layers.length) {
+      history.scrollRestoration = 'manual'; // The entry left behind: Back to it must not move the page under the layer.
+      if (depth) history.replaceState({ ...history.state, meloraUnder: true }, ''); // Another layer lies on this one.
+      history.pushState({ meloraLayer: ++depth }, '');
+    }
+    history.scrollRestoration = 'auto'; // The current entry: a reload restores its scroll.
+  }
+  const layerWatch = new MutationObserver(queueLayerSync);
+  layerWatch.observe(document.body, { subtree: true, attributeFilter: ['open'] });
+  for (const layer of [productModal, nutrition, moreMenu]) if (layer) layerWatch.observe(layer, { attributeFilter: ['class', 'hidden'] });
+  // Safari does not restore the scroll of a layer entry after a reload, so the offset travels in the entry's state.
+  let reloadY = history.state?.meloraY;
+  window.addEventListener('pagehide', () => { if (layerDepth()) history.replaceState({ ...history.state, meloraY: window.scrollY }, ''); });
+  // Capture: a Back that only closes a layer is not a navigation, so other popstate listeners do not see it.
+  window.addEventListener('popstate', event => {
+    const moved = location.hash !== layerHash, own = layerTraversal, passing = layerPass, late = own ? lateRoute : '';
+    if (own && reloadY) window.scrollTo({ top: reloadY, behavior: 'instant' });
+    reloadY = 0;
+    layerHash = location.hash;
+    layerTraversal = layerPass = false;
+    lateRoute = '';
+    if (late) {
+      // The traversal landed under a screen that was chosen meanwhile: put that screen on top again.
+      event.stopImmediatePropagation();
+      setRoute(late);
+      layerHash = location.hash;
+      queueLayerSync();
+      return;
+    }
+    if (moved) {
+      // A page was opened above this layer entry without setRoute (the palette does): mark it, forward passes it too.
+      if (!own && layerDepth() > layers.length) history.replaceState({ ...history.state, meloraSkip: true }, '');
+      return; // The hashchange listeners route the new address.
+    }
+    // A leftover entry with a page above it (marked, or under the marked one): "forward" goes on to that page.
+    const leftover = history.state?.meloraSkip || (history.state?.meloraUnder && layerDepth() > layers.length);
+    if (leftover && (!own || passing)) { layerTraversal = layerPass = true; history.forward(); }
+    else if (own) event.stopImmediatePropagation();
+    else if (layerDepth() < layers.length) {
+      event.stopImmediatePropagation();
+      while (layers.length > layerDepth()) closeLayer(layers.pop());
+    }
+    queueLayerSync();
+  }, true);
+  queueLayerSync(); // A reload can land on the entry of a layer that is gone.
   // One owner for route visibility: every screen (including Science/Lab) is exclusive.
   let screenShown = false;
   function activateScreen(screen, hasFooter = false) {
@@ -1970,14 +2058,15 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       if (!productPage) return;
       const resolved = window.MeloraKeys?.resolve(key);
       const exists = resolved && data.some(item => item.id === resolved.id);
+      // history.state is kept: it may mark the entry of an overlay.
       if (exists && !productPage.hidden && productPageKey === resolved.key) {
-        history.replaceState(null, '', '#product/' + encodeURIComponent(resolved.key));
+        history.replaceState(history.state, '', '#product/' + encodeURIComponent(resolved.key));
         return;
       }
       if (productPage.hidden) openProductPage(key, { keepHash: true });
       else renderProductPage(key);
       window.scrollTo({ top: 0, behavior: 'instant' });
-      if (exists) history.replaceState(null, '', '#product/' + encodeURIComponent(resolved.key));
+      if (exists) history.replaceState(history.state, '', '#product/' + encodeURIComponent(resolved.key));
       return;
     }
     const knownRoute = hash === '#catalog' || hash === '#label' || hash === '#about' || hash === '#diary' || hash === '#recipes' || hash === '#tea' || hash === '#home' || hash === '';
@@ -1998,6 +2087,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     if (!hash || hash === '#home') { if (overviewPage && (options.initial || overviewPage.hidden)) showOverview({ keepHash: true, focusTitle: !options.initial }); }
   }
   window.addEventListener('hashchange', routeFromHash);
+  window.addEventListener('hashchange', () => { layerHash = location.hash; queueLayerSync(); }); // After routing.
   window.MeloraProductPage = { open: openProductPage, close: closeProductPage, route: routeFromHash };
   window.MeloraOverview = { show: showOverview, render: renderOverview, remember: rememberRecent };
   window.MeloralabNavigation = { openCalculator, openDiary, showCatalog, showProducts, showRecipes, showOverview, closeDrawer, openCatalog, openProductPage, showKnowledge, showFit, closeMore: () => toggleMore(false) };

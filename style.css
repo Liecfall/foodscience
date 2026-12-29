@@ -1101,11 +1101,12 @@ body *:is(h1,h2,h3,h4,h5,h6) em{font-style:normal!important}
  body,header,.hero,.hero-quick,.catalog-index,.info-card,.account-dialog,.modal-box,.nutrition-drawer,.product,.category,.category .category-art,.callout,.callout .label-step,.tea-page,.tea-hero,.tea-card,.tea-intro,.mobile-journal-nav,.footer,.drawer-result,.drawer-macros div,.diary-meal,.diary-item,.recent-product,.repeat-preview,.week-day,.diary-totals,.result-card,.result,.drawer-tabs,.drawer-tabs [role=tab]{background-image:none!important;background-color:Canvas!important;color:CanvasText!important;box-shadow:none!important;border-color:CanvasText!important}
  input,select,textarea,.free-notes,.auth-password button,.btn,.chip,.lang,.account-btn,.calculator-nav,.tea-back,.close,.drawer-close,.favorite-btn,.modal-favorite,.drawer-tabs [role=tab],#diaryList .diary-meal-head button,#diaryList .diary-item-actions button{background:ButtonFace!important;color:ButtonText!important;border:1px solid ButtonText!important;box-shadow:none!important}
  a,.hero-quick-link,.product .open-label,.navlinks a{color:LinkText!important}
- .btn:not(.ghost),.chip.active,.catalog-status-row .chip.active,.drawer-tabs [role=tab][aria-selected=true],.category.active{background:Highlight!important;color:HighlightText!important;border-color:Highlight!important}
+ /* forced-color-adjust:none on filled controls: otherwise the browser paints a Canvas plate behind the text and HighlightText vanishes on it. */
+ .btn:not(.ghost),.chip.active,.catalog-status-row .chip.active,.drawer-tabs [role=tab][aria-selected=true],.category.active{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important;border-color:Highlight!important}
  .product .macro,.product .macro:nth-child(n),.product .macro:last-child{background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important}
  .product .macro strong,.product .macro:nth-child(n) strong,.introline strong,.account-title,.tea-card .tea-group,.tea-rec b{color:CanvasText!important}
- .calculator-options li[aria-selected="true"],.calculator-presets button[aria-pressed="true"]{background:Highlight!important;color:HighlightText!important;outline:1px solid HighlightText}
- .calculator-options li[aria-selected="true"] small{color:HighlightText}
+ .calculator-options li[aria-selected="true"],.calculator-presets button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important;outline:1px solid HighlightText}
+ .calculator-options li[aria-selected="true"] small,.category.active span{color:HighlightText}
  .diary-page,.diary-page :is(.diary-page-heading,.diary-day-panel,.diary-date-tools,.diary-empty,.diary-goal,.diary-collapsible,.diary-recent-panel,.diary-notebook,.diary-sync-status){background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important}
  .diary-page .week-day.selected{outline-color:Highlight}
  .diary-page :focus-visible{outline:3px solid Highlight!important;outline-offset:3px}

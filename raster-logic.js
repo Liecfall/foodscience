@@ -10,16 +10,17 @@
 
   // Grams of every part per 100 g, or null when a macronutrient is unknown (nothing is invented).
   // "rest" is what the catalogue does not split: fibre, minerals, and water where water is unknown.
+  // "source" are the catalogue grams (for every number shown); "grams" fill the 100 cells.
   function composition(food, nutrients) {
     const protein = num(food?.p), fat = num(food?.fat), carb = num(food?.carb);
     if (protein === null || fat === null || carb === null) return null;
     const water = num(nutrients?.groups?.other?.water?.value);
-    const grams = { protein, fat, carb, water: water ?? 0, rest: 0 };
-    const known = protein + fat + carb + (water ?? 0);
-    // Source rounding can push the sum a little over 100: scale down so the field stays one product.
-    if (known > 100) for (const key of PARTS) grams[key] = grams[key] * 100 / known;
-    else grams.rest = 100 - known;
-    return { grams, waterKnown: water !== null };
+    const total = protein + fat + carb + (water ?? 0);
+    const source = { protein, fat, carb, water: water ?? 0, rest: Math.max(0, 100 - total) };
+    const grams = { ...source };
+    // The catalogue values can add up to more than 100 g: scale the cells so the field stays one product.
+    if (total > 100) for (const key of PARTS) grams[key] = source[key] * 100 / total;
+    return { grams, source, total, waterKnown: water !== null };
   }
 
   // Largest-remainder rounding: always exactly 100 cells, order bottom-up by PARTS.

@@ -216,9 +216,10 @@ body .product-panels { grid-template-columns:minmax(0,1fr); }
 body .product-panels-inner:not([hidden]) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr)); gap:var(--space-3); align-items:start; }
 body .product-panel { min-width:0; overflow-wrap:anywhere; }
 body .product-panel p { max-width:80ch; }
-body .source-list { grid-template-columns:minmax(0,14rem) minmax(0,1fr); }
+/* .product-panel in the selector: it has to beat the generic "body .product-panel dl" columns in style.css. */
+body .product-panel .source-list { grid-template-columns:minmax(0,14rem) minmax(0,1fr); }
 body .source-list dd { text-align:start; white-space:normal; }
-@media (max-width:600px) { body .source-list { grid-template-columns:minmax(0,1fr); gap:2px; } body .source-list dd { margin-bottom:8px; } }
+@media (max-width:600px) { body .product-panel .source-list { grid-template-columns:minmax(0,1fr); gap:2px; } body .source-list dd { margin-bottom:8px; } }
 @media (min-width:1000px) {
   body #ppanel-overview .product-panel { columns:2; column-gap:var(--space-6); }
   body #ppanel-overview .product-panel h2 { break-after:avoid; }

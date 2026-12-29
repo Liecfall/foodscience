@@ -8,6 +8,7 @@
     ru: {
       tabs: { composition: "Состав", nutrients: "Нутриенты", allergens: "Аллергены", scaling: "Масштабирование", compare: "Сравнение" },
       composition: "Состав", ingredient: "Ингредиент", grams: "г", share: "%", inputMass: "Масса исходных ингредиентов", outputMass: "Масса готового блюда", cookedMass: "Заданная масса после приготовления", total: "Сумма ингредиентов", portions: "Порции", per100: "на 100 г", perPortion: "на порцию", perRecipe: "на всю рецептуру", metric: "Показатель",
+      metrics: { kcal: "Энергети\u00ADческая ценность", p: "Белки", fat: "Жиры", carb: "Углеводы", fiber: "Клетчатка" }, units: { g: "г", mg: "мг", "µg": "мкг", kcal: "ккал" },
       nutrients: "Нутриенты", complete: "полные данные", partial: "частичные данные", noDataStatus: "нет данных", known: "известно", of: "из", unknown: "без данных", sources: "Источники", noData: "Нет данных о нутриентах для ингредиентов.", partialSum: "Известная часть — неполная расчётная сумма, не полный состав.", noLosses: "Расчёт не учитывает потери нутриентов при обработке: коэффициенты удержания не используются.",
       allergens: "Аллергены", status: "Статус", unknownStatus: "Нет информации", contains: "Подтверждено наличие", cross: "Возможен перекрёстный контакт", allergenNote: "Пользовательские отметки. Они не подтверждают безопасность рецептуры и не являются юридической маркировкой.", userMarks: "Пользовательские отметки",
       scaling: "Масштабирование", mode: "Что масштабируем", byMass: "Целевую массу", byFactor: "Коэффициент", byPortions: "Количество порций", massBasis: "Какая масса", basisInput: "Исходная масса ингредиентов", basisOutput: "Масса готового блюда", value: "Значение", preview: "Предпросмотр", createCopy: "Создать копию рецептуры", copyHint: "Исходная рецептура не изменяется. Предпросмотр совпадает с сохраняемой копией.", invalid: "Введите положительное конечное число.", invalidPortions: "Количество порций — целое положительное число.", limitsError: "Масштабированная рецептура выходит за допустимые ограничения конструктора (масса ингредиента или количество порций).", saveError: "Не удалось сохранить копию рецептуры.", scaledInput: "Исходная масса копии", scaledOutput: "Масса готового блюда копии", scaledPortions: "Порции копии",
@@ -16,6 +17,7 @@
     de: {
       tabs: { composition: "Zusammensetzung", nutrients: "Nährstoffe", allergens: "Allergene", scaling: "Skalierung", compare: "Vergleich" },
       composition: "Zusammensetzung", ingredient: "Zutat", grams: "g", share: "%", inputMass: "Masse der Ausgangszutaten", outputMass: "Masse des Fertiggerichts", cookedMass: "Angegebene Masse nach dem Kochen", total: "Zutaten gesamt", portions: "Portionen", per100: "pro 100 g", perPortion: "pro Portion", perRecipe: "für die gesamte Rezeptur", metric: "Kennwert",
+      metrics: { kcal: "Brennwert", p: "Eiweiß", fat: "Fett", carb: "Kohlen\u00ADhydrate", fiber: "Ballast\u00ADstoffe" }, units: {},
       nutrients: "Nährstoffe", complete: "vollständige Daten", partial: "teilweise Daten", noDataStatus: "keine Daten", known: "bekannt", of: "von", unknown: "ohne Daten", sources: "Quellen", noData: "Keine Nährstoffdaten für die Zutaten.", partialSum: "Bekannter Anteil — unvollständige Berechnungssumme, keine vollständige Zusammensetzung.", noLosses: "Die Berechnung berücksichtigt keine Nährstoffverluste bei der Verarbeitung: Es werden keine Retentionsfaktoren verwendet.",
       allergens: "Allergene", status: "Status", unknownStatus: "Keine Information", contains: "Nachweislich enthalten", cross: "Kreuzkontakt möglich", allergenNote: "Benutzerdefinierte Angaben. Sie bestätigen keine Sicherheit der Rezeptur und sind keine rechtsverbindliche Kennzeichnung.", userMarks: "Benutzerdefinierte Angaben",
       scaling: "Skalierung", mode: "Was skalieren", byMass: "Zielmasse", byFactor: "Faktor", byPortions: "Portionen", massBasis: "Welche Masse", basisInput: "Ausgangsmasse der Zutaten", basisOutput: "Masse des Fertiggerichts", value: "Wert", preview: "Vorschau", createCopy: "Kopie der Rezeptur erstellen", copyHint: "Die Originalrezeptur bleibt unverändert. Die Vorschau entspricht der gespeicherten Kopie.", invalid: "Bitte eine positive endliche Zahl eingeben.", invalidPortions: "Portionen müssen eine positive ganze Zahl sein.", limitsError: "Die skalierte Rezeptur überschreitet die zulässigen Grenzen des Editors (Zutatenmasse oder Portionszahl).", saveError: "Die Kopie konnte nicht gespeichert werden.", scaledInput: "Ausgangsmasse der Kopie", scaledOutput: "Masse des Fertiggerichts der Kopie", scaledPortions: "Portionen der Kopie",
@@ -26,8 +28,16 @@
   function lang() { return (document.documentElement.lang || localStorage.getItem("foodlab-lang") || "ru").slice(0, 2) === "de" ? "de" : "ru"; }
   function text(key) { return I18N[lang()][key]; }
   function esc(value) { return String(value == null ? "" : value).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
-  function number(value, digits) { return Number.isFinite(value) ? new Intl.NumberFormat(lang() === "de" ? "de-DE" : "ru-RU", { maximumFractionDigits: digits == null ? 2 : digits }).format(value) : "—"; }
-  function nutrientName(key) { var map = ((root.MELORA_NUTRIENT_LABELS || {})[lang()] || {}).names || {}; return map[key] || key; }
+  function format(value, options) { return Number.isFinite(value) ? new Intl.NumberFormat(lang() === "de" ? "de-DE" : "ru-RU", options).format(value) : "—"; }
+  function number(value, digits) { return format(value, { maximumFractionDigits: digits == null ? 2 : digits }); }
+  // Same rounding as the dish table above the panel: one decimal.
+  function oneDecimal(value) { return format(value, { minimumFractionDigits: 1, maximumFractionDigits: 1 }); }
+  // Micronutrients and shares below 1 keep two significant digits, so a trace amount never reads as 0,0.
+  function rounded(value) { return value && Math.abs(value) < 1 ? format(value, { maximumSignificantDigits: 2 }) : oneDecimal(value); }
+  function unit(symbol) { return text("units")[symbol] || symbol; }
+  function mass(value) { return number(value) + " " + unit("g"); }
+  function nutrientName(key) { var map = ((root.MELORA_NUTRIENT_LABELS || {})[lang()] || {}).names || {}; return text("metrics")[key] || map[key] || key; }
+  function ingredientName(item) { return (lang() === "de" && item.de) || RI.ingredientName(item); }
   function allergenName(item) { return item.names ? item.names[lang()] : item.id; }
 
   function storageKey(ctx) {
@@ -59,12 +69,13 @@
       var per100 = a.macros.per100[item[0]];
       var perPortion = a.macros.perPortion[item[0]];
       var perRecipe = a.macros.perRecipe ? a.macros.perRecipe[item[0]] : null;
-      return "<tr><th scope=\"row\">" + esc(item[0]) + '</th><td>' + (per100 == null ? "—" : number(per100) + " " + item[1]) + '</td><td>' + (perPortion == null ? "—" : number(perPortion) + " " + item[1]) + '</td><td>' + (perRecipe == null ? "—" : number(perRecipe) + " " + item[1]) + "</td></tr>";
+      var suffix = " " + unit(item[1]);
+      return "<tr><th scope=\"row\">" + esc(nutrientName(item[0])) + '</th><td>' + (per100 == null ? "—" : oneDecimal(per100) + suffix) + '</td><td>' + (perPortion == null ? "—" : oneDecimal(perPortion) + suffix) + '</td><td>' + (perRecipe == null ? "—" : oneDecimal(perRecipe) + suffix) + "</td></tr>";
     }).join("") : "";
     return '<h3>' + esc(text("composition")) + "</h3>" +
-      '<p>' + esc(text("inputMass")) + ": <strong>" + number(a.inputMass) + " g</strong> · " + esc(text("outputMass")) + ": <strong>" + number(a.outputMass) + " g</strong>" + (a.cookedMass != null ? " · " + esc(text("cookedMass")) + ": <strong>" + number(a.cookedMass) + " g</strong>" : "") + " · " + esc(text("portions")) + ": <strong>" + portions + "</strong></p>" +
+      '<p>' + esc(text("inputMass")) + ": <strong>" + mass(a.inputMass) + "</strong> · " + esc(text("outputMass")) + ": <strong>" + mass(a.outputMass) + "</strong>" + (a.cookedMass != null ? " · " + esc(text("cookedMass")) + ": <strong>" + mass(a.cookedMass) + "</strong>" : "") + " · " + esc(text("portions")) + ": <strong>" + portions + "</strong></p>" +
       '<table class="ri-table"><thead><tr><th scope="col">' + esc(text("ingredient")) + '</th><th scope="col">' + esc(text("grams")) + '</th><th scope="col">' + esc(text("share")) + "</th></tr></thead><tbody>" +
-      a.shares.map(function (share) { return "<tr><td>" + esc(share.name) + "</td><td>" + number(share.grams) + " g</td><td>" + (share.percent == null ? "—" : number(share.percent) + " %") + "</td></tr>"; }).join("") + "</tbody></table>" +
+      a.shares.map(function (share, index) { return "<tr><td>" + esc(ingredientName(ctx.recipe.ingredients[index])) + "</td><td>" + mass(share.grams) + "</td><td>" + (share.percent == null ? "—" : rounded(share.percent) + " %") + "</td></tr>"; }).join("") + "</tbody></table>" +
       (macroRows ? '<table class="ri-table"><caption>' + esc(text("per100")) + " / " + esc(text("perPortion")) + " / " + esc(text("perRecipe")) + '</caption><thead><tr><th scope="col">' + esc(text("metric")) + '</th><th scope="col">' + esc(text("per100")) + '</th><th scope="col">' + esc(text("perPortion")) + '</th><th scope="col">' + esc(text("perRecipe")) + "</th></tr></thead><tbody>" + macroRows + "</tbody></table>" : "");
   }
 
@@ -78,8 +89,8 @@
       var list = a.nutrients.filter(function (item) { return item.groupKey === group; });
       if (!list.length) return "";
       var rows = list.map(function (item) {
-        var value = item.status === "none" ? text("noDataStatus") : number(item.per100, 3) + " " + item.unit;
-        var portion = item.status === "none" ? text("noDataStatus") : number(item.perPortion, 3) + " " + item.unit;
+        var value = item.status === "none" ? text("noDataStatus") : rounded(item.per100) + " " + unit(item.unit);
+        var portion = item.status === "none" ? text("noDataStatus") : rounded(item.perPortion) + " " + unit(item.unit);
         var coverage = text("known") + " " + item.known + " " + text("of") + " " + (item.known + item.unknown);
         var status = item.status === "complete" ? text("complete") : item.status === "partial" ? text("partial") : text("noDataStatus");
         return "<tr><th scope=\"row\">" + esc(nutrientName(item.key)) + "</th><td>" + esc(value) + "</td><td>" + esc(portion) + '</td><td>' + esc(coverage) + " · " + esc(status) + (item.sources.length ? " · " + esc(item.sources.join(", ")) : "") + "</td></tr>";
@@ -120,8 +131,8 @@
       else if (state.scaleMode === "portions" && !Number.isInteger(numeric)) error = text("invalidPortions");
       else {
         var scaled = RI.scale(ctx.recipe, a, state.scaleMode, numeric, state.scaleBasis);
-        preview = '<div class="ri-scaled-summary"><p>' + esc(text("scaledInput")) + ": <strong>" + number(scaled.inputMass) + " g</strong> · " + esc(text("scaledOutput")) + ": <strong>" + number(scaled.outputMass) + " g</strong> · " + esc(text("scaledPortions")) + ": <strong>" + (scaled.portions == null ? "—" : number(scaled.portions, 1)) + "</strong></p></div>" +
-          '<table class="ri-table"><thead><tr><th scope="col">' + esc(text("ingredient")) + '</th><th scope="col">' + esc(text("grams")) + '</th></tr></thead><tbody>' + scaled.ingredients.map(function (item) { return "<tr><td>" + esc(RI.ingredientName(item)) + "</td><td>" + number(item.grams) + " g</td></tr>"; }).join("") + "</tbody></table>";
+        preview = '<div class="ri-scaled-summary"><p>' + esc(text("scaledInput")) + ": <strong>" + mass(scaled.inputMass) + "</strong> · " + esc(text("scaledOutput")) + ": <strong>" + mass(scaled.outputMass) + "</strong> · " + esc(text("scaledPortions")) + ": <strong>" + (scaled.portions == null ? "—" : number(scaled.portions, 1)) + "</strong></p></div>" +
+          '<table class="ri-table"><thead><tr><th scope="col">' + esc(text("ingredient")) + '</th><th scope="col">' + esc(text("grams")) + '</th></tr></thead><tbody>' + scaled.ingredients.map(function (item) { return "<tr><td>" + esc(ingredientName(item)) + "</td><td>" + mass(item.grams) + "</td></tr>"; }).join("") + "</tbody></table>";
         ctx.previewScaled = scaled;
       }
     } catch (err) { error = text("invalid"); }
@@ -138,7 +149,7 @@
     var a = ctx.analysis;
     if (state.compareId && state.compareId === ctx.recipeId) state.compareId = "";
     var options = (ctx.saved || []).filter(function (entry) { return entry.recipe.id !== ctx.recipeId; }).map(function (entry) {
-      return '<option value="' + esc(entry.recipe.id) + '"' + (state.compareId === entry.recipe.id ? " selected" : "") + ">" + esc(entry.recipe.ru) + "</option>";
+      return '<option value="' + esc(entry.recipe.id) + '"' + (state.compareId === entry.recipe.id ? " selected" : "") + ">" + esc((lang() === "de" && entry.recipe.de) || entry.recipe.ru) + "</option>";
     }).join("");
     if (!options) return '<p class="ri-note">' + esc(text("none")) + "</p>";
     var other = (ctx.saved || []).find(function (entry) { return entry.recipe.id === state.compareId && entry.recipe.id !== ctx.recipeId; });
@@ -147,9 +158,10 @@
       var rows = RI.compare(a, other.analysis);
       body = '<table class="ri-table"><thead><tr><th scope="col">' + esc(text("metric")) + '</th><th scope="col">' + esc(text("current")) + " (" + esc(text("per100")) + ')</th><th scope="col">' + esc(text("other")) + " (" + esc(text("per100")) + ")</th></tr></thead><tbody>" +
         rows.map(function (row) {
-          var value = row.complete ? number(row.first, 3) + " " + row.unit : "—";
-          var otherValue = row.complete ? number(row.second, 3) + " " + row.unit : "—";
-          return "<tr><th scope=\"row\">" + esc(row.key === "p" ? "protein" : row.key === "fat" ? "fat" : row.key === "carb" ? "carb" : nutrientName(row.key)) + "</th><td>" + esc(value) + "</td><td>" + esc(otherValue) + "</td></tr>";
+          var round = row.statusFirst ? rounded : oneDecimal; // macro rows carry no status
+          var value = row.complete ? round(row.first) + " " + unit(row.unit) : "—";
+          var otherValue = row.complete ? round(row.second) + " " + unit(row.unit) : "—";
+          return "<tr><th scope=\"row\">" + esc(nutrientName(row.key)) + "</th><td>" + esc(value) + "</td><td>" + esc(otherValue) + "</td></tr>";
         }).join("") + "</tbody></table><p class=\"ri-note\">" + esc(text("onlyComplete")) + " " + esc(text("noJudgement")) + "</p>";
     }
     return '<h3>' + esc(text("compare")) + '</h3><label>' + esc(text("choose")) + '<select data-compare-id><option value="">—</option>' + options + "</select></label>" + body;
