@@ -119,3 +119,67 @@ a.science-cat { display: block; color: inherit; text-decoration: none; }
   .tech-filters > * { flex: 0 0 auto; }
   .tech-diagram { display: none; }
 }
+
+/* Interactive diagrams (#science/interactive) */
+.science-card h2 { margin: 0 0 6px; font-size: 1.05rem; }
+.science-card h2 a { color: #202723; text-decoration: none; }
+.science-card h2 a:hover { text-decoration: underline; }
+.demo-cards .science-card { position: relative; }
+.demo-cards .science-card:hover { border-color: #244B3C; }
+.demo-cards h2 a::after { content: ""; position: absolute; inset: 0; }
+.demo-cards h2 a:focus-visible { outline: none; }
+.demo-cards .science-card:focus-within { outline: 3px solid #244B3C; outline-offset: 2px; }
+@media (max-width: 700px) { .science-destinations a:last-child:nth-child(odd) { grid-column: 1 / -1; } .tech-diagram-title { display: none; } }
+.demo-badge { display: inline-block; margin: 0 0 16px; padding: 6px 12px; border-radius: 10px; background: #eef1ec; color: #545e57; font-size: .8rem; }
+.demo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; margin-bottom: 8px; }
+.demo-stage { margin: 0; min-width: 0; align-self: start; }
+.demo-stage svg { display: block; width: 100%; height: auto; border: 1px solid #DDE3DD; border-radius: 14px; background: #fff; }
+#sciencePage .demo-now { margin-top: 8px; min-height: 3.2em; line-height: 1.5; }
+.demo-panel { min-width: 0; }
+.demo-field { margin: 0 0 12px; padding: 0; border: 0; min-width: 0; }
+.demo-field legend { padding: 0; margin-bottom: 6px; font-size: .85rem; font-weight: 600; }
+.demo-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.demo-options label { position: relative; display: flex; flex: 1 1 auto; }
+.demo-options input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.demo-options span { flex: 1; display: flex; align-items: center; justify-content: center; min-height: 44px; padding: 8px 12px; border: 1px solid #c5cfc6; border-radius: 10px; background: #fff; text-align: center; font-size: .9rem; line-height: 1.25; pointer-events: none; }
+.demo-options input:checked + span { border-color: #244B3C; background: #244B3C; color: #fff; font-weight: 600; }
+.demo-options input:focus-visible + span { outline: 3px solid #244B3C; outline-offset: 2px; }
+.demo-actions { display: flex; flex-wrap: wrap; gap: 8px; margin: 4px 0 12px; }
+.demo-actions button { flex: 1 1 auto; min-height: 44px; padding: 8px 16px; border: 1px solid #244B3C; border-radius: 10px; background: #fff; color: #244B3C; font: inherit; font-weight: 600; cursor: pointer; }
+.demo-actions .demo-play { background: #244B3C; color: #fff; }
+.demo-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; margin: 0; padding: 0; list-style: none; font-size: .82rem; color: #545e57; }
+.demo-legend li { display: flex; align-items: center; gap: 6px; }
+.demo-limits { max-width: 760px; padding-left: 18px; line-height: 1.55; }
+#sciencePage :is(.demo-article, .demo-open) { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; color: #244B3C; font-weight: 600; }
+@media (min-width: 900px) { .demo { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 24px; } }
+
+/* Shapes: the meaning is carried by form and label as well as colour. */
+.demo :is(.demo-glass, .demo-crack, .demo-heat, .demo-bond, .demo-chain, .demo-gel) { fill: none; stroke-linecap: round; }
+.demo-glass { stroke: #6a736d; stroke-width: 3; }
+.demo-water { fill: var(--sub-water, #8fbccb); fill-opacity: .45; }
+.demo-oil { fill: #d8ae4e; stroke: var(--sub-fat, #927039); stroke-width: 1; }
+.demo-ring { fill: none; stroke: var(--sub-protein, #244b3c); stroke-width: 3; stroke-dasharray: 3 3; }
+.demo-pan { fill: #6a736d; }
+.demo-food { stroke: #8a6a3a; stroke-width: 1.5; }
+.demo-pigment { fill: #54300f; }
+.demo-drop { fill: var(--sub-water, #8fbccb); stroke: var(--sub-carb, #577c83); stroke-width: 1.5; }
+.demo-crack { stroke: #3d2b16; stroke-width: 2.5; }
+.demo-heat { stroke: #a4492f; stroke-width: 3.5; }
+.demo-meter { fill: var(--sub-protein, #244b3c); }
+.demo-chain { stroke: var(--sub-protein, #244b3c); stroke-width: 3; stroke-linejoin: round; }
+.demo-bond { stroke: #7a5c2b; stroke-width: 2.5; stroke-dasharray: 2 5; }
+.demo-residue { fill: #cfdccd; stroke: var(--sub-protein, #244b3c); stroke-width: 2; }
+.demo-acid { fill: #a4492f; }
+.demo-dough { fill: #ecdfc0; }
+.demo-milk { fill: #f3f1e8; }
+.demo-sugar { fill: #fff; stroke: var(--sub-carb, #577c83); stroke-width: 2.5; }
+.demo-yeast { fill: #9dbb98; stroke: var(--sub-protein, #244b3c); stroke-width: 2; }
+.demo-bacteria { fill: var(--sub-protein, #244b3c); }
+.demo-gas { fill: #fff; stroke: #6a736d; stroke-width: 2; }
+.demo-ethanol { fill: var(--sub-alcohol, #8a5a83); }
+.demo-casein { fill: #b9c0b6; stroke: var(--sub-rest-edge, #868f83); stroke-width: 1.5; }
+.demo-gel { stroke: var(--sub-rest-edge, #868f83); stroke-width: 3; }
+@media (forced-colors: active) {
+  .demo-stage svg, .demo-legend svg { forced-color-adjust: none; background: #fff; }
+  .demo-options input:checked + span { forced-color-adjust: none; background: Highlight; color: HighlightText; border-color: Highlight; }
+}

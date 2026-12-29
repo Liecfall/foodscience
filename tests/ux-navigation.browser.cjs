@@ -57,7 +57,7 @@ test("mobile navigation, direct knowledge URLs and history expose only one scree
     await page.locator("#mobileScienceLink").click();
     await assertScreen(page, "#sciencePage");
     assert.equal(await page.locator("#mobileMoreMenu").isVisible(), false);
-    assert.equal(await page.locator(".science-destinations a").count(), 4);
+    assert.equal(await page.locator(".science-destinations a").count(), 5);
     const category = await page.locator(".science-cat").first().getAttribute("data-science-category");
     await page.locator(".science-cat").first().click();
     await page.locator("[data-science-filter-cat]").waitFor();

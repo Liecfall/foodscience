@@ -98,6 +98,11 @@
       '<section class="tech-home-links"><div><a class="btn" href="#science/technology/compare">' + esc(tr("Сравнить технологии", "Verfahren vergleichen")) + '</a> <a class="btn ghost" href="#science/glossary">' + esc(tr("Глоссарий", "Glossar")) + '</a></div><div><h2>' + esc(tr("Рекомендуемые статьи", "Empfohlene Artikel")) + '</h2><ul class="science-quick">' + recommended + "</ul></div></section></div>";
   }
 
+  function demoLink(id) {
+    var demo = window.MeloraDemoData && window.MeloraDemoData.demos.find(function (row) { return row.article === id; });
+    return demo ? '<p><a class="demo-open" href="#science/interactive/' + demo.id + '">' + esc(tr("Открыть интерактивную схему", "Interaktives Modell öffnen")) + ' <span aria-hidden="true">→</span></a></p>' : "";
+  }
+
   function pageDetail(item) {
     var article = ARTICLES["technology/" + item.id] || ARTICLES["glossary/" + item.id];
     var sources = sourceItems((article ? article.sources : []).concat(item.sources));
@@ -107,9 +112,9 @@
     var stages = "<ol class=\"tech-stages\">" + item.stages.map(function (stage) { return "<li>" + esc(stage[lang()]) + "</li>"; }).join("") + "</ol>";
     return '<div class="science-wrap science-detail tech-detail"><p><a href="#science/technology">← ' + esc(tr("К списку технологий", "Zur Verfahrensliste")) + "</a></p>" +
       '<div class="science-detail-head"><p class="science-e">' + esc(catName(item.category)) + '</p><h1 id="scienceTitle">' + esc(item.names[lang()]) + "</h1></div>" +
-      "<h2>" + esc(tr("Простое объяснение", "Einfach erklärt")) + "</h2><p>" + esc(item.simple[lang()]) + "</p>" + articleText(article, "h2") +
+      "<h2>" + esc(tr("Простое объяснение", "Einfach erklärt")) + "</h2><p>" + esc(item.simple[lang()]) + "</p>" + demoLink(item.id) + articleText(article, "h2") +
       "<h2>" + esc(tr("Принцип работы", "Funktionsprinzip")) + "</h2><p>" + esc(item.principle[lang()]) + "</p>" +
-      "<h2>" + esc(tr("Схема процесса", "Prozessschema")) + "</h2>" + diagram(item) +
+      '<h2 class="tech-diagram-title">' + esc(tr("Схема процесса", "Prozessschema")) + "</h2>" + diagram(item) +
       "<h2>" + esc(tr("Основные стадии", "Prozessschritte")) + "</h2>" + stages +
       "<h2>" + esc(tr("Назначение процесса", "Zweck des Verfahrens")) + "</h2><p>" + esc(item.purpose[lang()]) + "</p>" +
       "<h2>" + esc(tr("Оборудование", "Anlagen")) + "</h2>" + list(item.equipment) +
