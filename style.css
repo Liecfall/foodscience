@@ -2301,103 +2301,10 @@ body .melora-disclosure-badge[hidden] { display: none; }
   body #catalog .catalog-options-fields { grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--space-4); }
 }
 
-/* Liquid Glass (vendor/liquid-glass v1.4.1, adapter glass-tabbar.js), material in data-glass-status. Without the script
-   everything keeps its plain look above. At most two surfaces filter what is behind them at the same time:
-     bottom tab bar   full (bent), frost, off
-     phone header     full (bent), frost, off; opaque while "More" is open
-     "More" menu      frost, off: the lighter effect, no displacement map
-     flying lens      frost only: the header is the second bent surface
-     sidebar entry    volume, off: nothing lies behind the sidebar, so nothing is blurred or bent
-   The --glass-* numbers are px for the engine. A bowl rim looks `depth` px inwards at the edge and 0 px at `bezel`;
-   with depth much over bezel / 2 lines would be seen twice.
-   The frost rules repeat blur 4 and saturate 1.3 in numbers: some Safari versions ignore var() inside backdrop-filter
-   (bugs.webkit.org 289800, 297620), and the thin tint without its blur would show the page's text under the labels. */
-body > header, body .mobile-journal-nav, body .mobile-more-menu {
-  --glass-accent: #244B3C; --glass-solid: #fff;
-  /* Blur 4: with less, headings under the labels stay readable as letters (text on text). */
-  --glass-profile: bowl; --glass-bezel: 14; --glass-depth: 8; --glass-blur: 4; --glass-saturate: 1.3;
-  --glass-shine: .55; --glass-glow: 0; --glass-shade: .1;
-}
-body .mobile-journal-nav {
-  /* Sideways moves belong to glass-tabbar.js in every material: without this a finger swipe ends in pointercancel. */
-  touch-action: pan-y pinch-zoom;
-  --glass-pill: rgba(36, 75, 60, .14);
-  /* Clearer at the rim, where the page bends; dense enough behind the labels for 4.5:1 even over black. */
-  --glass-tint: linear-gradient(rgba(255, 255, 255, .35), rgba(255, 255, 255, .8) 14px);
-  /* The flying lens: a small quiet one, no magnification and no parted colours. */
-  --glass-drop-bezel: 10; --glass-drop-depth: 5; --glass-drop-zoom: 1; --glass-drop-rainbow: 0; --glass-drop-shade: .12;
-}
-/* The header's only rim on the screen is the lower one. Unglazed it is opaque: the old blur behind it was never seen. */
-body > header {
-  --glass-tint: linear-gradient(0deg, rgba(255, 255, 255, .35), rgba(255, 255, 255, .8) 14px);
-  -webkit-backdrop-filter: none; backdrop-filter: none;
-}
-/* The lens passes under the labels. The engine would cut them out of the bar and print them again through the lens:
-   the two edges leave a thin line through every letter they cross. */
-body .mobile-journal-nav.lg-host > :is(a, button) { clip-path: none !important; }
-body .mobile-journal-nav.lg-host > .lg-ink { display: none; }
-body > header:is([data-glass-status="full"], [data-glass-status="frost"]),
-body .mobile-journal-nav:is([data-glass-status="full"], [data-glass-status="frost"]) { border-color: rgba(36, 75, 60, .14); }
+/* Liquid Glass prototype: bottom tab bar only (vendor/liquid-glass v1.4.1). Every rule is scoped to .lg-host,
+   so without the script (or when the effect is off) the bar keeps its plain look above. */
+body .mobile-journal-nav.lg-host { --glass-accent: #244B3C; --glass-pill: rgba(36, 75, 60, .14); --glass-solid: #fff; }
 body .mobile-journal-nav.lg-host :is(a, button) { color: var(--ink); }
-/* A filter on the bar itself makes it the backdrop root: the lens inside would see nothing of the page. */
-body .mobile-journal-nav.lg-host[data-glass-status="full"] { -webkit-backdrop-filter: none; backdrop-filter: none; }
-/* The engine stopped half way: stay opaque and readable. */
-body > header.lg-host:not([data-glass-status="full"]),
-body .mobile-journal-nav.lg-host:not([data-glass-status="full"]) { background-color: var(--paper) !important; }
-/* The pane lies over the bar's 1 px border (else a ring of the raw page shows there) and, as the bar stands on the
-   bottom edge, reaches below it, so its rounded bottom corners stay out of sight. The header's pane covers its bottom
-   border and reaches out of the screen on the three other sides. */
-body .mobile-journal-nav > .lg-pane { inset: -1px -1px -20px; }
-body > header > .lg-pane { inset: -20px -20px -1px; }
-/* The flying lens only frosts. Its own bend changed a real page by 0.3 of 255 levels on average, and the header is
-   the second bent surface now. */
-body .mobile-journal-nav > .lg-drop > .lg-view {
-  -webkit-backdrop-filter: blur(calc(var(--glass-blur) * 1px)) saturate(var(--glass-saturate));
-  backdrop-filter: blur(calc(var(--glass-blur) * 1px)) saturate(var(--glass-saturate));
-}
-body .mobile-journal-nav > .lg-drop .lg-bent { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-/* The engine's warm-up double of the lens would be a third bent backdrop on the screen. */
-html > .lg-stage * { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-body > header[data-glass-status="frost"],
-body .mobile-journal-nav[data-glass-status="frost"] {
-  background: var(--glass-tint);
-  -webkit-backdrop-filter: blur(4px) saturate(1.3);
-  backdrop-filter: blur(4px) saturate(1.3);
-}
-body > header[data-glass-status="frost"] { box-shadow: inset 0 -1px 0 rgba(255, 255, 255, .55), var(--shadow); }
-body .mobile-journal-nav[data-glass-status="frost"] { box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), var(--shadow); }
-/* Without the engine the current tab is a plate that slides to its place; glass-tabbar.js measures it. */
-body .mobile-journal-nav[data-glass-status="frost"]::before {
-  content: ""; position: absolute; left: 0; top: 0; pointer-events: none; border-radius: 10px; background: #e0ede2;
-  width: var(--tab-w, 0); height: var(--tab-h, 0); opacity: var(--tab-on, 0); transform: translate(var(--tab-x, 0), var(--tab-y, 0));
-}
-body .mobile-journal-nav[data-glass-status="frost"].tab-slides::before { transition: transform .28s cubic-bezier(.2, .8, .2, 1), width .28s; }
-body .mobile-journal-nav[data-glass-status="frost"] > :is(a, button) { position: relative; background: transparent; }
-/* "More" is full of small labels: frost only, and dense enough for its grey group titles to keep 4.5:1 over black. */
-body .mobile-more-menu[data-glass-status="frost"] {
-  background: rgba(255, 255, 255, .88);
-  border-color: rgba(36, 75, 60, .14);
-  -webkit-backdrop-filter: blur(4px) saturate(1.3);
-  backdrop-filter: blur(4px) saturate(1.3);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 8px 32px #20272326;
-}
-/* While it is open the header gives up its filter: never more than two at a time. */
-body:has(#mobileMoreMenu:not([hidden])) > header[data-glass-status] {
-  -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--paper) !important;
-}
-body:has(#mobileMoreMenu:not([hidden])) > header > .lg-pane > .lg-view { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-/* Nothing scrolls behind the sidebar, so there is nothing to bend: its current entry gets a lit top and a soft shade. */
-#workspaceSidebar[data-glass-status="volume"] .workspace-link:is(.active, [aria-current]:not([aria-current=false])) {
-  border-color: rgba(36, 75, 60, .14);
-  background-image: linear-gradient(rgba(255, 255, 255, .55), rgba(255, 255, 255, 0) 60%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, .55), 0 1px 3px rgba(32, 39, 35, .1);
-}
-/* The sticky-bar rule for <header> also blurs the dialog's own one, behind which there is only its white box. */
-#compareDialog header { -webkit-backdrop-filter: none; backdrop-filter: none; }
-body .mobile-journal-nav[data-glass-mode="off"] { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--paper); }
-@media (prefers-reduced-transparency: reduce), (forced-colors: active) {
-  body > header, body .mobile-journal-nav, body .mobile-more-menu { -webkit-backdrop-filter: none; backdrop-filter: none; background: var(--paper); }
-}
 
 /* ===== Bottom tab bar stays reachable while the portion calculator is open (phones, up to 560 px) =====
    The calculator (z-index 83) and its backdrop (82) used to cover the bar (69). The bar's height is one variable now:

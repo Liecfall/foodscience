@@ -26,7 +26,7 @@
 | `--food-tile`, `--food-chip`, `--food-ink` | `workspace-modern.css:163-178` | категорийные цвета |
 | `--mobile-nav-h` = 64 px + safe-area | `style.css:2312`, до 899 px | высота нижней панели |
 | `--diary-*` | `style.css:1398` | алиасы дневника на общие токены |
-| `--glass-*` | блок «Liquid Glass» в `style.css` | стекло таббара, шапки телефона и меню «Ещё»; значения в MOTION.md |
+| `--glass-accent`, `--glass-pill`, `--glass-solid` | `style.css:2305` | стекло таббара |
 
 Типографика (семейство, размеры, веса, переносы): [TYPOGRAPHY.md](TYPOGRAPHY.md).
 
@@ -54,7 +54,7 @@
 | hover | кнопка `.ghost`: фон `--sage`, рамка `--green`; главная: `--green2` | `style.css:1192-1200` |
 | hover карточки каталога | рамка `#9bb39e` и слабая тень (перекрывает `--outline` из `style.css:1327`) | `workspace-modern.css:192` |
 | pressed, выбрано | `[aria-pressed=true]`: `--sage`; активная категория и пресет массы: заливка `--green` | `style.css:1201`, `raster.css` |
-| текущий раздел | `[aria-current]`: в сайдбаре фон `#e4eee6` и полоса 3 px, в нижней панели `#e0ede2` (свои hex, близкие к `--sage`); при включённом стекле выбор показывает линза, а пункт сайдбара получает объём (блик, рамка, тень) | `workspace-modern.css:65-69` |
+| текущий раздел | `[aria-current]`: в сайдбаре фон `#e4eee6` и полоса 3 px, в нижней панели `#e0ede2` (свои hex, близкие к `--sage`); при включённом стекле выбор показывает линза | `workspace-modern.css:65-69` |
 | focus | кольцо `--green`, offset 3 px | `style.css:1185` |
 | disabled | `opacity .6`, `not-allowed` | `style.css:1205` |
 | ошибка | `[aria-invalid=true]`: рамка `--rust`, текст `--rust` | `style.css:1213-1214` |

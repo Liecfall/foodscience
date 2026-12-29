@@ -32,4 +32,4 @@ endings. An upgrade has to carry this change over or drop it on purpose.
 
 MELORA's adapter (glass-tabbar.js) also relies on something that is not part of the documented API: the list `off` of
 the tab bar controller, through which it takes the engine's own touch and click handlers off again. After an upgrade,
-check that it still exists and run tests/glass-tabbar.browser.cjs and tests/glass-optics.browser.cjs.
+check that it still exists and run tests/glass-tabbar.browser.cjs.

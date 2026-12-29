@@ -12,7 +12,7 @@ const root = path.resolve(__dirname, "..");
 const origin = "http://melora.test";
 const nav = ".mobile-journal-nav";
 
-async function open(contextOptions, callback, { blockGlass = false, query = "" } = {}) {
+async function open(contextOptions, callback, { blockGlass = false } = {}) {
   const browser = await chromium.launch(process.env.CHROMIUM_PATH
     ? { executablePath: process.env.CHROMIUM_PATH } : { channel: "chrome" });
   try {
@@ -32,7 +32,7 @@ async function open(contextOptions, callback, { blockGlass = false, query = "" }
       }
       return route.fulfill({ path: file });
     });
-    await page.goto(origin + "/" + query + "#catalog", { waitUntil: "load" });
+    await page.goto(origin + "/#catalog", { waitUntil: "load" });
     await page.waitForSelector("#products .product");
     await page.waitForTimeout(500);
     await callback(page, problems);
@@ -257,53 +257,6 @@ test("glass tab bar: without the script the bar keeps its plain look and still w
   }, { blockGlass: true });
 });
 
-// A finger, not the mouse: the browser may take a moving finger for a scroll of its own and cancel the pointer.
-async function finger(page, from, to) {
-  const session = await page.context().newCDPSession(page);
-  const send = (type, ...touchPoints) => session.send("Input.dispatchTouchEvent", { type, touchPoints });
-  await send("touchStart", from);
-  for (let step = 1; step <= 8; step++) {
-    await page.waitForTimeout(12);
-    await send("touchMove", { x: from.x + (to.x - from.x) * step / 8, y: from.y + (to.y - from.y) * step / 8 });
-  }
-  await send("touchEnd");
-  await session.detach();
-  await page.waitForTimeout(500);
-}
-
-test("glass tab bar: a finger swipes and taps sloppily with every material, and still scrolls the page", async () => {
-  const iphone = "Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1";
-  for (const [name, context, options, reduced] of [
-    ["full", {}, {}], ["frost", {}, { query: "?glass=frost" }], ["off", {}, { query: "?glass=off" }],
-    ["iPhone user agent", { userAgent: iphone }, {}], ["reduced transparency", {}, {}, true],
-    ["forced colors", { forcedColors: "active" }, {}], ["script blocked", {}, { blockGlass: true }]
-  ]) {
-    await open({ hasTouch: true, isMobile: true, ...context }, async (page, problems) => {
-      if (reduced) {
-        const session = await page.context().newCDPSession(page);
-        await session.send("Emulation.setEmulatedMedia", { features: [{ name: "prefers-reduced-transparency", value: "reduce" }] });
-        await page.waitForFunction(selector => document.querySelector(selector).dataset.glassStatus === "off", nav);
-      }
-      const overview = '[data-nav="overview"]', catalog = "#mobileCatalogNav", diary = "[data-open-diary]";
-      const at = async () => [await page.evaluate(() => location.hash), await current(page)];
-      for (const [from, to, expected] of [[catalog, diary, ["#diary", "Дневник=page"]], [diary, overview, ["#home", "Обзор=page"]], [overview, catalog, ["#catalog", "Каталог=page"]]]) {
-        await finger(page, await middle(page, from), await middle(page, to));
-        assert.deepEqual(await at(), expected, `${name}: swipe ${from} -> ${to}`);
-      }
-      const tap = await middle(page, diary);
-      await finger(page, tap, { x: tap.x + 24, y: tap.y + 2 });
-      assert.deepEqual(await at(), ["#diary", "Дневник=page"], `${name}: tap that drifts 24 px`);
-      await finger(page, await middle(page, catalog), await middle(page, catalog));
-      const start = await middle(page, diary), before = await page.evaluate(() => scrollY);
-      await finger(page, start, { x: start.x + 6, y: start.y - 260 });
-      assert.ok(await page.evaluate(() => scrollY) > before + 50, `${name}: a vertical swipe from the bar scrolls`);
-      assert.deepEqual(await at(), ["#catalog", "Каталог=page"], `${name}: and does not navigate`);
-      // the blocked script itself is reported by the browser
-      assert.deepEqual(options.blockGlass ? problems.filter(text => !text.includes("ERR_FAILED")) : problems, [], name);
-    }, options);
-  }
-});
-
 test("glass tab bar: forced-colors mode skips the effect without errors", async () => {
   await open({ forcedColors: "active" }, async (page, problems) => {
     assert.equal(await page.locator(nav).getAttribute("data-glass"), null);
@@ -319,61 +272,4 @@ test("glass tab bar: hidden on wide screens, shown on tablets narrower than 900 
       assert.deepEqual(problems, []);
     });
   }
-});
-
-// Frost has no engine (Safari, Firefox, ?glass=frost): the current tab is a plate that slides to its place.
-const plate = page => page.evaluate(selector => {
-  const bar = document.querySelector(selector), style = getComputedStyle(bar, "::before");
-  const item = bar.querySelector(":scope > [aria-current]");
-  const at = new DOMMatrix(style.transform);
-  return {
-    shown: style.content !== "none" && Number(style.opacity) === 1,
-    off: item ? Math.abs(at.m41 - item.offsetLeft) + Math.abs(at.m42 - item.offsetTop) : null,
-    width: item ? Math.abs(parseFloat(style.width) - item.offsetWidth) : null,
-    // The site's reduced-motion rule sets every transition to .01ms.
-    slides: parseFloat(style.transitionDuration) > .001,
-    own: item && getComputedStyle(item).backgroundColor,
-    x: at.m41
-  };
-}, nav);
-
-test("glass tab bar, frost: the plate slides under the current tab and follows a drag", async () => {
-  await open({}, async (page, problems) => {
-    let state = await plate(page);
-    assert.ok(state.shown && state.off < 1 && state.width < 1, JSON.stringify(state));
-    assert.equal(state.slides, true);
-    assert.equal(state.own, "rgba(0, 0, 0, 0)", "one highlight, not two");
-    const start = state.x;
-    await tabs(page).nth(2).click();
-    await page.waitForTimeout(600);
-    state = await plate(page);
-    assert.ok(state.off < 1 && state.x > start, JSON.stringify(state));
-    const [from, to] = await Promise.all([2, 0].map(index => tabs(page).nth(index).boundingBox()));
-    await page.mouse.move(from.x + from.width / 2, from.y + from.height / 2);
-    await page.mouse.down();
-    await page.mouse.move(to.x + to.width / 2, to.y + to.height / 2, { steps: 8 });
-    await page.waitForTimeout(600);
-    const dragged = await plate(page);
-    assert.ok(dragged.x < state.x, "the plate is under the pointer before the release: " + JSON.stringify(dragged));
-    await page.mouse.up();
-    await page.waitForTimeout(600);
-    assert.ok((await plate(page)).off < 1);
-    assert.deepEqual(problems, []);
-  }, { query: "?glass=frost" });
-});
-
-test("glass tab bar, frost: reduced motion moves the plate without sliding", async () => {
-  await open({ reducedMotion: "reduce" }, async page => {
-    await tabs(page).nth(2).click();
-    await page.waitForTimeout(100);
-    const state = await plate(page);
-    assert.ok(state.shown && state.off < 1, JSON.stringify(state));
-    assert.equal(state.slides, false);
-  }, { query: "?glass=frost" });
-});
-
-test("glass tab bar, full: no extra plate under the engine's own", async () => {
-  await open({}, async page => {
-    assert.equal(await page.locator(nav).evaluate(node => getComputedStyle(node, "::before").content), "none");
-  });
 });
