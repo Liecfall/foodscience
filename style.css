@@ -2434,7 +2434,7 @@ body #catalog .catalog-main:not(:has(> details[open])) > details > summary { hei
   body #catalog .catalog-status-row .chip { padding-inline: 10px; white-space: nowrap; }
   body #catalog .catalog-status-row .count { flex-basis: auto; margin-left: auto; white-space: normal; text-align: end; }
   body #catalog .catalog-status-row .favorites-status:empty { display: none; }
-  body #catalog .catalog-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body #catalog .catalog-main { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
   body #catalog .catalog-main > details { margin-bottom: 8px; }
   body #catalog .catalog-main > #nutrientExplorer { grid-column: 1 / -1; }
   body #catalog .catalog-main:not(:has(> details[open])) > details > summary { gap: 6px; min-height: 48px; padding: 6px 10px; font-size: .8rem; line-height: 1.25; }
