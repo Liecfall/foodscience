@@ -166,7 +166,7 @@ body.fit-mode .footer { position: static; margin-top: 24px; }
   #fitPage .fit-actions.fit-small .fit-btn { flex: 1 1 auto; padding: 8px 12px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  #fitPage .fit-btn, #fitPage .fit-choice { transition: background-color .15s ease, border-color .15s ease; }
+  #fitPage .fit-btn, #fitPage .fit-choice { transition: background-color var(--motion-base) ease, border-color var(--motion-base) ease; }
 }
 /* Training calendar */
 #fitPage .fit-month { display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; align-items: center; gap: 8px; }

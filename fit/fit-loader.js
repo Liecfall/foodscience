@@ -4,7 +4,7 @@
   // Fit is offered to everyone and its files load only when it is opened. ?fit=off hides it in one browser.
   const FLAG = "melora-fit-v1";
   const ROUTE = /^#fit(?:\/|$)/;
-  const STYLE = "fit/fit.css?v=13";
+  const STYLE = "fit/fit.css?v=14";
   const SCRIPTS = [
     "fit/fit-i18n.js?v=19", "fit/fit-profile-logic.js?v=2", "fit/fit-store.js?v=3", "fit/fit-sync.js?v=4",
     "fit/gtin-logic.js?v=1", "fit/nutrition-validate.js?v=1", "fit/diary-bridge.js?v=1", "fit/off-client.js?v=2",

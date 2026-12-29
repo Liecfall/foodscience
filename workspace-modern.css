@@ -110,7 +110,7 @@ body #sciencePage .lab-result-row strong { font-size:1.1rem; font-variant-numeri
 body #compareDialog th,body #compareDialog td { overflow-wrap:normal; }
 body #compareDialog button { overflow-wrap:normal; hyphens:auto; }
 @media(prefers-reduced-motion:no-preference) {
-  body .overview-card,body .overview-knowledge-item { transition:border-color 150ms ease,background-color 150ms ease,transform 150ms ease; }
+  body .overview-card,body .overview-knowledge-item { transition:border-color var(--motion-base) ease,background-color var(--motion-base) ease,transform var(--motion-base) ease; }
   body .overview-card:active,body .overview-knowledge-item:active { transform:translateY(1px); }
 }
 @media(max-width:900px) {
@@ -194,7 +194,7 @@ body #catalog .product .macros { background:#f3f6f1; }
 body #catalog .product .macro:last-child { background:#e5eee3; border-radius:6px; }
 body #catalog .product:hover { border-color:#9bb39e; box-shadow:0 3px 12px #244b3c0c; }
 @media(prefers-reduced-motion:no-preference) {
-  body #catalog .product { transition:border-color 150ms ease,box-shadow 150ms ease; }
+  body #catalog .product { transition:border-color var(--motion-base) ease,box-shadow var(--motion-base) ease; }
 }
 @media(forced-colors:active) {
   body #catalog .product .prod-top .emoji .product-art--soft { filter:none; }

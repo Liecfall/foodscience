@@ -40,6 +40,11 @@
   --space-6: 32px;
   --space-7: 48px;
   --space-8: 64px;
+  /* Motion: press, state change, screen or tab, sliding panel. Longer only in the learning diagrams. */
+  --motion-fast: 120ms;
+  --motion-base: 160ms;
+  --motion-enter: 200ms;
+  --motion-panel: 300ms;
   --control-radius: 8px;
   --card-radius: 12px;
   --panel-radius: 16px;

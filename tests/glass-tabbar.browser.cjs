@@ -365,7 +365,8 @@ test("glass menu: the panel is see-through glass, its entries keep their boxes a
 
 test("glass menu: it scrolls in a low window, and without the library it is the plain panel", async () => {
   for (const blockGlass of [false, true]) {
-    await open({ hasTouch: true, isMobile: true, viewport: { width: 667, height: 375 } }, async page => {
+    // 300px high: at 375 the three-column menu of a sideways phone shows every entry without scrolling.
+    await open({ hasTouch: true, isMobile: true, viewport: { width: 667, height: 300 } }, async page => {
       await openMore(page);
       const scroller = page.locator("#mobileMoreMenu .mobile-more-scroll");
       assert.ok(await scroller.evaluate(node => node.scrollHeight > node.clientHeight));

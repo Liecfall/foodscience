@@ -1326,7 +1326,7 @@ function renderLateBlocks() {
 }
 // Modules the first screen does not need load after it, so they do not compete with it for bandwidth. Order matters: logic before ui.
 (function loadLateModules() {
-  const styles = ['swap.css?v=3', 'command-palette.css?v=2'];
+  const styles = ['swap.css?v=4', 'command-palette.css?v=3'];
   const scripts = ['energy-logic.js?v=1', 'energy-ui.js?v=3', 'methodology-ui.js?v=1', 'needs-logic.js?v=1', 'needs-ui.js?v=2', 'diary-gap-logic.js?v=1', 'diary-gap-ui.js?v=1', 'swap-logic.js?v=1', 'swap-ui.js?v=2', 'command-palette.js?v=3'];
   let pending = scripts.length;
   const finish = () => {
@@ -2206,6 +2206,34 @@ for (const type of ["pointerdown", "keydown", "click", "hashchange", "popstate"]
   addEventListener(type, () => document.documentElement.classList.remove("first-route"), { capture: true, once: true });
 }
 window.MeloraProductPage?.route({ initial: true });
+// A hash naming a hidden element (the old #home) would start Tab from there, past the whole screen.
+// The browser jumps to the fragment around the load event, so the start is moved after it.
+addEventListener("load", () => setTimeout(() => {
+  if (location.hash.length < 2 || document.activeElement !== document.body || !document.getElementById(location.hash.slice(1))?.closest("[hidden]")) return;
+  document.body.tabIndex = -1; document.body.focus({ preventScroll: true }); document.body.blur(); document.body.removeAttribute("tabindex");
+}), { once: true });
+// A short pulse confirms a favourite or comparison switch, and only when the state really changed.
+document.addEventListener("click", event => {
+  const button = event.target.closest?.("[data-favorite-key], [data-compare-id]");
+  if (!button) return;
+  const attribute = button.hasAttribute("data-favorite-key") ? "data-favorite-key" : "data-compare-id";
+  const selector = "[" + attribute + '="' + CSS.escape(button.getAttribute(attribute)) + '"]';
+  const before = button.getAttribute("aria-pressed");
+  setTimeout(() => document.querySelectorAll(selector).forEach(control => {
+    control.classList.remove("just-toggled");
+    if (control.getAttribute("aria-pressed") === before || !control.offsetParent) return;
+    void control.offsetWidth;
+    control.classList.add("just-toggled");
+  }));
+}, true);
+// The overview picture settles in once per visit; search and text never wait for it.
+const heroArt = document.querySelector(".overview-welcome-art img");
+if (heroArt) {
+  const settle = () => { heroArt.classList.add("hero-intro"); heroArt.addEventListener("animationend", () => heroArt.classList.remove("hero-intro"), { once: true }); };
+  if (heroArt.complete) settle(); else heroArt.addEventListener("load", settle, { once: true });
+}
+// Safari on iPhone applies :active styles only when the page listens for touches.
+document.addEventListener("touchstart", () => {}, { passive: true });
 window.addEventListener("meloralab:account-data-loaded", () => {
   if (!dishUI.onScopeChange() || !calculatorProduct?.dishPer100) return;
   calculatorProduct = null;
