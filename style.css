@@ -1133,7 +1133,7 @@ body *:is(h1,h2,h3,h4,h5,h6) em{font-style:normal!important}
 .compare-scroll .product-art { width:3rem; height:3rem; object-fit:contain; }
 .compare-scroll button { max-width:100%; margin:.15rem 0; }
 #langBtn,#mobileMoreMenu :is(a,button),#diaryList button { min-height:44px; min-width:44px; }
-#mobileMoreMenu { max-height:calc(100dvh - 9rem - env(safe-area-inset-bottom)); overflow-y:auto; }
+#mobileMoreMenu { max-height:calc(100dvh - 9rem - env(safe-area-inset-bottom)); }
 html { scroll-padding-block:5rem calc(5rem + env(safe-area-inset-bottom)); }
 #nutritionDrawer { scroll-padding-block:1rem calc(1rem + env(safe-area-inset-bottom)); }
 #teaPage :is(.tea-count,.tea-group,.tea-de,.tea-rec b,.tea-footer),#modalContent h4 { color:#70482e; }
@@ -2125,10 +2125,16 @@ body .catalog-table-wrap { position: relative; }
     width: min(420px, calc(100% - 24px)); min-width: 0;
     max-height: calc(100vh - 92px - env(safe-area-inset-bottom, 0px));
     max-height: calc(100dvh - 92px - env(safe-area-inset-bottom, 0px));
-    box-sizing: border-box; padding: 12px; gap: 12px; overflow-y: auto;
-    overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 16px;
+    box-sizing: border-box; padding: 0; display: flex; flex-direction: column;
+    border: 1px solid var(--line); border-radius: 22px;
     background: var(--paper); box-shadow: 0 8px 32px #20272326;
   }
+  /* The scroller and not the panel scrolls: the panel's glass has to stay where it is. */
+  body .mobile-more-scroll {
+    display: flex; flex-direction: column; gap: 12px; min-height: 0; padding: 12px;
+    overflow-y: auto; overscroll-behavior: contain; border-radius: inherit;
+  }
+  body .mobile-more-scroll > * { flex: none; }
   body .mobile-more-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   body .mobile-more-header h2 { margin: 0; font-size: 1.1rem; line-height: 1.25; color: var(--ink); }
   body .mobile-more-menu .mobile-more-close {
@@ -2364,3 +2370,36 @@ body .mobile-journal-nav .lg-ink .tab-icon-off { opacity: 0 !important; }
 body .mobile-journal-nav.lg-host > :is(a, button) { border-radius: 999px; }
 /* MELORA Fit entries stay hidden until the fit flag is on (fit/fit-loader.js reveals them). */
 [data-fit-entry][hidden] { display: none !important; }
+
+/* The More panel in the same glass. It carries text over a busy page, so it is frosted more than the bar. */
+@media (max-width: 899px) {
+  body .mobile-more-menu {
+    --glass-tint: rgba(255, 255, 255, .34); --glass-blur: 7; --glass-bezel: 26; --glass-depth: 44; --glass-rainbow: 1.5;
+    --glass-contrast: .75; --glass-bright: 1.15;
+  }
+  body .mobile-more-menu.lg-host {
+    position: fixed; background: transparent; border-color: rgba(255, 255, 255, .9);
+    box-shadow: 0 0 0 1px rgba(32, 39, 35, .12), 0 10px 34px rgba(32, 39, 35, .22);
+  }
+  body .mobile-more-menu.lg-host .mobile-more-scroll { position: relative; }
+  body .mobile-more-menu.lg-host .mobile-more-entry { background: rgba(255, 255, 255, .42); border-color: rgba(255, 255, 255, .9); box-shadow: 0 0 0 1px rgba(32, 39, 35, .1); }
+  body .mobile-more-menu.lg-host .mobile-more-entry:is(:hover, [aria-current="page"]) { background: rgba(214, 227, 218, .85); }
+  body .mobile-more-menu.lg-host h3 { color: var(--ink); text-shadow: 0 0 6px #fff; }
+  /* Safari and Firefox: see the tab bar above. */
+  body .mobile-more-menu.lg-host:not([data-glass-lens="live"]) > .lg-pane > .lg-view {
+    backdrop-filter: blur(12px) saturate(1.8) contrast(.75) brightness(1.15) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(1.8) contrast(.75) brightness(1.15) !important;
+  }
+  body .mobile-more-menu.lg-host:not([data-glass-lens="live"]) > .lg-pane::after {
+    content: ""; position: absolute; inset: 0; box-sizing: border-box; border-radius: inherit; padding: 10px;
+    backdrop-filter: blur(5px) saturate(2.4) contrast(.7) brightness(1.2);
+    -webkit-backdrop-filter: blur(5px) saturate(2.4) contrast(.7) brightness(1.2);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    box-shadow: inset 0 1.5px 1px #fff, inset 0 0 7px rgba(255, 255, 255, .5);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  body .mobile-more-menu.lg-host > .lg-pane > .lg-view, body .mobile-more-menu.lg-host > .lg-pane::after { display: none; }
+}

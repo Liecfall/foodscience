@@ -1485,7 +1485,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     moreMenu.hidden = !open;
     moreButton.setAttribute('aria-expanded', String(open));
     if (open) {
-      moreMenu.scrollTop = 0;
+      (moreMenu.querySelector('.mobile-more-scroll') || moreMenu).scrollTop = 0;
       modalFocus.open(moreMenu, moreButton, [moreButton.closest("nav")]);
       modalFocus.focus(moreMenu.querySelector(".mobile-more-entry"));
     } else if (hadFocus) {

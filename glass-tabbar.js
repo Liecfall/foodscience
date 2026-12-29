@@ -168,3 +168,18 @@
   addEventListener("blur", abandon);
   new ResizeObserver(sync).observe(nav);
 })();
+
+// The More panel is glass as well: only the panel, no loupe, so its entries behave as plain buttons.
+// Without the library it is the plain panel.
+(() => {
+  const menu = document.getElementById("mobileMoreMenu");
+  if (!menu || matchMedia("(forced-colors: active)").matches) return;
+  // Made on the first opening: a hidden panel has no sizes. The library follows its size from then on.
+  new MutationObserver(() => {
+    if (menu.hidden || !window.LiquidGlass || window.LiquidGlass.glass.get(menu)) return;
+    try {
+      // Chromium bends the real page. See style.css: elsewhere the rim is drawn in CSS.
+      if (window.LiquidGlass.glass(menu, { type: "panel" }).way === "live") menu.dataset.glassLens = "live";
+    } catch { /* the plain panel stays */ }
+  }).observe(menu, { attributes: true, attributeFilter: ["hidden"] });
+})();

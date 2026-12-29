@@ -340,3 +340,38 @@ test("glass tab bar: hidden on wide screens, shown on tablets narrower than 900 
     });
   }
 });
+
+const openMore = async page => {
+  await page.locator(`${nav} #mobileMoreBtn`).tap();
+  await page.waitForTimeout(300);
+};
+
+test("glass menu: the panel is see-through glass, its entries keep their boxes and there is no loupe", async () => {
+  await open({ hasTouch: true, isMobile: true }, async (page, problems) => {
+    await openMore(page);
+    const look = await page.evaluate(() => {
+      const menu = document.querySelector("#mobileMoreMenu"), entry = menu.querySelector(".mobile-more-entry");
+      return {
+        pane: !!menu.querySelector(":scope > .lg-pane"), menu: getComputedStyle(menu).backgroundColor, position: getComputedStyle(menu).position,
+        entry: getComputedStyle(entry).backgroundColor, loupes: menu.querySelectorAll(".lg-drop, .lg-ink").length
+      };
+    });
+    assert.deepEqual(look, { pane: true, menu: "rgba(0, 0, 0, 0)", position: "fixed", entry: "rgba(255, 255, 255, 0.42)", loupes: 0 });
+    await page.locator('#mobileMoreMenu [data-workspace="lab"]').tap();
+    await page.waitForFunction(() => location.hash.startsWith("#lab") && document.querySelector("#mobileMoreMenu").hidden);
+    assert.deepEqual(problems, []);
+  });
+});
+
+test("glass menu: it scrolls in a low window, and without the library it is the plain panel", async () => {
+  for (const blockGlass of [false, true]) {
+    await open({ hasTouch: true, isMobile: true, viewport: { width: 667, height: 375 } }, async page => {
+      await openMore(page);
+      const scroller = page.locator("#mobileMoreMenu .mobile-more-scroll");
+      assert.ok(await scroller.evaluate(node => node.scrollHeight > node.clientHeight));
+      await page.locator('#mobileMoreMenu [href="#about"]').scrollIntoViewIfNeeded();
+      assert.ok(await scroller.evaluate(node => node.scrollTop > 0));
+      assert.equal(await page.locator("#mobileMoreMenu > .lg-pane").count(), blockGlass ? 0 : 1);
+    }, { blockGlass });
+  }
+});
