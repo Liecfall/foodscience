@@ -66,3 +66,10 @@ for (const variant of VARIANTS) {
     }
   });
 }
+
+// Variant A was chosen (29.12.2026): the site shows these drawings, so the generator stays their source
+test('pilot art: the site uses variant A for the ten products', () => {
+  for (const id of IDS) {
+    assert.equal(read(path.join(ROOT, 'assets', 'melora-soft-vector', 'products', `${id}.svg`)), read(path.join(artDir('a'), `${id}.svg`)), id);
+  }
+});

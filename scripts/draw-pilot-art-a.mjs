@@ -133,41 +133,32 @@ const SHADOW =
 
 /* ---------- the ten products ---------- */
 
-// One raw boneless breast without skin: thick round end, flat tail, the small fillet along one edge.
+// Two breast fillets on a wooden board with a sprig of herbs.
 function chicken() {
   const [ml, mb, ms, md] = TONE.meat;
-  const rad = (24 * Math.PI) / 180;
-  // drop = cut thickness below the top face; it thins out towards the tail so there is one tip only
-  const at = (points, drop = 0) =>
-    points.map(([x, y]) => [
-      119 + 1.09 * (x * Math.cos(rad) - y * Math.sin(rad)),
-      139 + drop * Math.min(1, Math.max(0.1, (90 - x) / 80)) + 1.09 * (x * Math.sin(rad) + y * Math.cos(rad)),
-    ]);
-  const breast = [
-    [-95, -2], [-88, -38], [-64, -60], [-32, -64], [-2, -54], [28, -37], [56, -20], [84, -5], [101, 11],
-    [99, 18], [84, 21], [56, 20], [24, 24], [-10, 30], [-44, 33], [-76, 31], [-92, 18],
-  ];
-  const tender = [
-    [-88, 33], [-72, 24], [-42, 22], [-8, 24], [22, 20], [50, 14], [70, 14], [58, 28], [32, 42], [0, 52],
-    [-34, 56], [-68, 50],
-  ];
+  const [wl, wb, ws] = TONE.wood;
   let s = "";
-  // cut thickness below both pieces
-  s += path(smooth(at(breast, 14), true), ms) + path(smooth(at(tender, 10), true), md);
-  s += path(smooth(at(breast), true), mb);
-  // the flank turned away from the light
-  s += path(band(at([[-50, 18], [4, 24], [48, 5], [92, 12]]), (t) => 9 * Math.sin(Math.PI * t)), ms);
-  // the small fillet: its own volume, set off by a shaded groove
-  s += path(smooth(at(tender), true), mb);
-  s += path(band(at([[-64, 46], [-28, 55], [18, 46], [50, 24]]), (t) => 4.6 * Math.sin(Math.PI * t), -1, 1, 8), ms);
-  s += path(band(at([[-84, 27], [-34, 14], [20, 30], [76, 12]]), (t) => 4.2 * Math.sin(Math.PI * (0.05 + 0.9 * t)), -1, 1, 10), md);
-  s += path(band(at([[-72, 31], [-34, 24], [12, 34], [50, 21]]), (t) => 2.6 * Math.sin(Math.PI * t), -1, 1, 8), ml);
-  // one soft light from the upper left
-  s += path(band(at([[-83, -24], [-74, -48], [-50, -58], [-22, -51]]), (t) => 6.5 * Math.sin(Math.PI * t), -1, 1, 8), ml);
-  // two short fibres at the thick end
-  const fibre = (c) => path(band(at(c), (t) => 1.8 * Math.sin(Math.PI * t), -1, 1, 5), "#e6b19e");
-  s += fibre([[-76, -6], [-64, -13], [-52, -15], [-40, -13]]);
-  s += fibre([[-74, 9], [-62, 4], [-50, 3], [-40, 5]]);
+  // board seen from above at an angle, with its thickness
+  s += path("M46 102L196 102Q210 102 215 114L231 180Q234 195 219 195L23 195Q8 195 11 180L27 114Q32 102 46 102Z", ws);
+  s += path("M46 96L196 96Q210 96 215 108L229 170Q232 183 218 183L24 183Q10 183 13 170L27 108Q32 96 46 96Z", wb);
+  s += path("M47 100L150 100L138 108L40 115Z", wl);
+  const fillet = (points, hi, lo, mid) => {
+    let f = path(smooth(points.map(([x, y]) => [x + 2, y + 9]), true), md);
+    f += path(smooth(points, true), mb);
+    f += path(band(lo, (t) => 8 * Math.sin(Math.PI * t), -1, 1, 10), ms);
+    f += path(band(hi, (t) => 6.5 * Math.sin(Math.PI * t), -1, 1, 8), ml);
+    f += path(band(mid, (t) => 2.4 * Math.sin(Math.PI * t), -1, 1, 8), "#e8b7a4");
+    return f;
+  };
+  // the far one
+  s += fillet([[92, 56], [124, 44], [162, 52], [192, 80], [210, 114], [220, 144], [208, 150], [186, 140], [156, 124], [122, 108], [94, 88], [84, 70]],
+    [[100, 64], [124, 50], [156, 54], [182, 78]], [[108, 94], [148, 108], [184, 132], [212, 144]], [[106, 76], [142, 74], [172, 96], [198, 128]]);
+  // the near one
+  s += fillet([[34, 124], [48, 100], [76, 92], [108, 102], [138, 122], [168, 146], [192, 168], [184, 178], [158, 176], [122, 182], [82, 184], [50, 172], [34, 150]],
+    [[42, 132], [48, 108], [74, 98], [104, 108]], [[52, 164], [92, 176], [134, 166], [182, 172]], [[54, 138], [86, 124], [122, 136], [162, 164]]);
+  // sprig at the lower left, over the board
+  s += path(band([[16, 192], [36, 172], [62, 168], [94, 186]], () => 1.8, -1, 1, 8), "#5c8452");
+  for (const [x, y, x2, y2] of [[31, 177, 18, 164], [43, 171, 41, 153], [57, 169, 68, 154], [36, 180, 44, 198], [54, 171, 62, 189], [74, 175, 92, 168]]) s += leaf(x, y, x2, y2, 8);
   return s;
 }
 
@@ -531,7 +522,7 @@ function rice() {
 /* ---------- output ---------- */
 // [scale, dx, dy] per object: scaling is anchored on the ground line (120, 204).
 const FIT = {
-  chicken: [1, 9, 0],
+  chicken: [1, 0, 6],
   egg: [1, -1, -1],
   salmon: [1, -5, 0],
   milk: [1, -4, 0],
