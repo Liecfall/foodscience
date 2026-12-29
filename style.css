@@ -2303,8 +2303,49 @@ body .melora-disclosure-badge[hidden] { display: none; }
 
 /* Liquid Glass prototype: bottom tab bar only (vendor/liquid-glass v1.4.1). Every rule is scoped to .lg-host,
    so without the script (or when the effect is off) the bar keeps its plain look above. */
+/* The drop is the library's loupe: one lens over the bar and the labels, larger than a tab while it moves, the colours
+   part along its rim. Asked for on the nav itself: the library reads it before it adds .lg-host. */
+body .mobile-journal-nav { --glass-drop-kind: loupe; --glass-drop-rainbow: 2.2; --glass-drop-veil: .2; }
 body .mobile-journal-nav.lg-host { --glass-accent: #244B3C; --glass-pill: rgba(36, 75, 60, .14); --glass-solid: #fff; }
 body .mobile-journal-nav.lg-host :is(a, button) { color: var(--ink); }
+
+/* Clear glass: the page shows through and the rim bends it (contrast and bright lift dark things behind, so that the
+   labels stay readable). The nav itself must not blur: the library has a layer for
+   that, and in Chromium a second blur fences the page off from the lens, which then shows a dark ring.
+   touch-action: a finger on the bar never scrolls the page, or the browser would cancel the tap half way. The library
+   writes pan-y on the element itself, hence !important. */
+body .mobile-journal-nav { --glass-tint: rgba(255, 255, 255, .22); --glass-blur: 2; --glass-bezel: 24; --glass-depth: 44; --glass-rainbow: 1.5; --glass-contrast: .6; --glass-bright: 1.25; touch-action: none !important; }
+body .mobile-journal-nav.lg-host { backdrop-filter: none; -webkit-backdrop-filter: none; border-color: rgba(255, 255, 255, .9); box-shadow: 0 0 0 1px rgba(32, 39, 35, .12), 0 -6px 18px rgba(32, 39, 35, .12); }
+body .mobile-journal-nav.lg-host small { text-shadow: 0 0 3px #fff, 0 0 7px #fff; }
+body .mobile-journal-nav.lg-host .tab-icon svg { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #fff); }
+/* Safari and Firefox cannot bend the page behind an element. There the middle stays nearly clear and a ring along the
+   edge gathers and brightens what passes under it, which reads as a thick rim. */
+body .mobile-journal-nav.lg-host:not([data-glass-lens="live"]) > .lg-pane > .lg-view { backdrop-filter: blur(2px) saturate(1.7) contrast(.6) brightness(1.25) !important; -webkit-backdrop-filter: blur(2px) saturate(1.7) contrast(.6) brightness(1.25) !important; }
+body .mobile-journal-nav.lg-host:not([data-glass-lens="live"]) > .lg-pane::after {
+  content: ""; position: absolute; inset: 0; box-sizing: border-box; border-radius: inherit; padding: 10px 10px 0;
+  backdrop-filter: blur(6px) saturate(2.4) contrast(.7) brightness(1.2); -webkit-backdrop-filter: blur(6px) saturate(2.4) contrast(.7) brightness(1.2);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  box-shadow: inset 0 1.5px 1px #fff, inset 0 0 7px rgba(255, 255, 255, .5);
+}
+@media (prefers-reduced-transparency: reduce) {
+  body .mobile-journal-nav.lg-host > .lg-pane > .lg-view, body .mobile-journal-nav.lg-host > .lg-pane::after { display: none; }
+}
+
+/* Tab icons come in pairs: an outline for the tabs at rest, a filled one for the current tab and for whatever lies under
+   the lens (.lg-ink is the lens's copy of the labels; data-lg-lens does the same for the picture Safari draws). */
+body .mobile-journal-nav .tab-icon { display: grid; color: #5c665f; }
+body .mobile-journal-nav .tab-icon svg { grid-area: 1 / 1; width: 1em; height: 1em; fill: currentColor; }
+body .mobile-journal-nav .tab-icon-on { opacity: 0; }
+body .mobile-journal-nav :is([aria-current], [data-lg-on]) .tab-icon { color: var(--green); }
+body .mobile-journal-nav :is([aria-current], [data-lg-on]) .tab-icon-on { opacity: 1; }
+body .mobile-journal-nav :is([aria-current], [data-lg-on]) .tab-icon-off { opacity: 0; }
+body .mobile-journal-nav.lg-tabs[data-lg-live=""] [data-lg-item] .tab-icon { color: #5c665f; }
+body .mobile-journal-nav.lg-tabs[data-lg-live=""] [data-lg-item] .tab-icon-on { opacity: 0; }
+body .mobile-journal-nav.lg-tabs[data-lg-live=""] [data-lg-item] .tab-icon-off { opacity: 1; }
+body .mobile-journal-nav .lg-ink .tab-icon { color: var(--green) !important; }
+body .mobile-journal-nav .lg-ink .tab-icon-on { opacity: 1 !important; }
+body .mobile-journal-nav .lg-ink .tab-icon-off { opacity: 0 !important; }
 
 /* ===== Bottom tab bar stays reachable while the portion calculator is open (phones, up to 560 px) =====
    The calculator (z-index 83) and its backdrop (82) used to cover the bar (69). The bar's height is one variable now:
@@ -2318,9 +2359,8 @@ body .mobile-journal-nav.lg-host :is(a, button) { color: var(--ink); }
   body.drawer-open .mobile-journal-nav { z-index: 84; }
 }
 
-/* The library takes the drop's corner radius from each tab as it was when the bar was read. Only the current tab had a
-   radius (10px above), so the drop was 10px round on one tab and 14px on the others. All tabs now give the same 14px,
-   concentric with the 18px bar. */
-body .mobile-journal-nav.lg-host > :is(a, button) { border-radius: 14px; }
+/* The library takes the drop's corner radius from each tab as it was when the bar was read. All tabs give the same one:
+   a full capsule, so the pill at rest and the lens have the same shape. */
+body .mobile-journal-nav.lg-host > :is(a, button) { border-radius: 999px; }
 /* MELORA Fit entries stay hidden until the fit flag is on (fit/fit-loader.js reveals them). */
 [data-fit-entry][hidden] { display: none !important; }

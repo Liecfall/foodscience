@@ -9,16 +9,44 @@
   const glass = () => { try { return window.LiquidGlass?.glass.get(nav) || null; } catch { return null; } };
   const current = () => nav.querySelector(":scope > [aria-current]");
   const items = [...nav.children].filter(el => el.matches("a, button"));
-  let gesture = null, suppress = null, frame = 0;
+  let gesture = null, suppress = null, tap = null, frame = 0;
 
   const indexOf = item => glass()?.items.findIndex(entry => entry.el === item) ?? -1;
   function sync() {
     cancelAnimationFrame(frame);
     frame = requestAnimationFrame(() => {
-      if (gesture?.dragging) return;
+      if (gesture?.dragging || gesture?.held) return;
       const controller = glass(), index = indexOf(current());
       if (controller && index >= 0 && controller.on !== index) controller.go(index);
     });
+  }
+
+  // While a finger is down the lens is lifted and follows it; letting go puts it on `item`. Only the looks:
+  // the library's own grab()/drag() move the lens, and the routes stay with the handlers below.
+  function hold(event) {
+    const controller = glass(), index = indexOf(gesture.start);
+    if (!controller?.grab || index < 0) return;
+    const at = controller.point(event);
+    controller.p = { id: event.pointerId, i: index, at, from: at, trail: [] };
+    controller.grab();
+    gesture.held = Boolean(controller.p.on); // grab() does nothing when motion is reduced
+    if (!gesture.held) controller.p = null;
+  }
+  function follow(event) {
+    const controller = glass();
+    if (!controller?.p) return;
+    controller.p.at = controller.point(event);
+    controller.drag(true);
+  }
+  function letGo(item) {
+    const controller = glass();
+    if (!controller?.p) return;
+    controller.p = null;
+    controller.give?.to(false);
+    // Only pages become current. A tab that opens a panel (КБЖУ, Ещё) sends the lens straight back.
+    const index = indexOf(item?.matches("[data-nav], [href], [data-open-diary]") ? item : current());
+    controller.go(index >= 0 ? index : controller.on);
+    setTimeout(() => { if (!gesture) sync(); }, 450); // in case the page did not change after all
   }
 
   function bind(controller) {
@@ -29,6 +57,8 @@
       controller.off.forEach(remove => remove());
       controller.off.length = 0;
     }
+    // Chromium bends the real page. See style.css: there the bar must not blur it a second time.
+    if (controller.drop && !controller.drop.piece) nav.dataset.glassLens = "live";
     sync();
   }
 
@@ -65,7 +95,9 @@
     const start = event.target.closest("a, button") || itemAt(event.clientX, event.clientY);
     if (event.button !== 0 || !event.isPrimary || start?.parentElement !== nav) return;
     suppress = null; // A fresh press is never the trailing click of a prior swipe.
-    gesture = { id: event.pointerId, start, x: event.clientX, y: event.clientY, dragging: false };
+    tap = null;
+    gesture = { id: event.pointerId, start, x: event.clientX, y: event.clientY, dragging: false, held: false };
+    hold(event);
   }, { passive: true });
 
   addEventListener("pointermove", event => {
@@ -73,6 +105,7 @@
     const dx = event.clientX - gesture.x, dy = event.clientY - gesture.y;
     if (!gesture.dragging && Math.abs(dx) > 16 && Math.abs(dx) > Math.abs(dy) * 1.2) gesture.dragging = true;
     if (!gesture.dragging) return;
+    if (gesture.held) { follow(event); return; }
     const controller = glass(), index = indexOf(itemAt(event.clientX, event.clientY));
     if (controller && index >= 0 && index !== controller.on) controller.go(index);
   }, { passive: true });
@@ -81,9 +114,14 @@
     if (!gesture || event.pointerId !== gesture.id) return;
     const ended = gesture;
     gesture = null;
-    if (type === "pointerup") {
+    // A drag picks what it is let go on. A tap picks what was pressed, unless the finger slid off the bar.
+    const released = type === "pointerup" ? itemAt(event.clientX, event.clientY) : null;
+    const picked = ended.dragging ? released : released && ended.start;
+    if (ended.held) letGo(picked || current());
+    if (type === "pointerup" && !ended.dragging && event.pointerType !== "mouse") tap = picked; // see touchend
+    else if (type === "pointerup") {
       const nativeTarget = event.target.closest?.("a, button");
-      const target = ended.dragging ? itemAt(event.clientX, event.clientY) :
+      const target = ended.dragging ? released :
         nativeTarget?.parentElement === nav ? null : ended.start;
       if (target) {
         // A glass layer or a swipe can leave the browser clicking the bar
@@ -98,8 +136,20 @@
         else target.click();
       }
     }
-    sync();
+    if (!ended.held) sync(); // a lens that was held is already on its way, and letGo() checks it again
   }, { passive: true });
+
+  // A tapping finger that drifts gets no click from the browser, and the lens would just go back. So a touch tap is
+  // acted on here, and the browser's own click is called off. Screen readers send a click with no touch: not ours.
+  nav.addEventListener("touchend", event => {
+    const item = tap;
+    tap = null;
+    if (!item) return;
+    if (event.cancelable) event.preventDefault();
+    item.click();
+    // after a gesture the browser took for a scroll there is nothing to cancel: swallow a click, should one still come
+    if (!event.cancelable) suppress = { until: performance.now() + 350 };
+  }, { passive: false });
 
   nav.addEventListener("click", event => {
     if (!suppress || !event.isTrusted || performance.now() > suppress.until) return;
@@ -113,7 +163,8 @@
   new MutationObserver(sync).observe(nav, {
     subtree: true, attributes: true, attributeFilter: ["aria-current"]
   });
-  addEventListener("hashchange", () => { gesture = null; sync(); });
-  addEventListener("blur", () => { gesture = null; sync(); });
+  const abandon = () => { if (gesture?.held) letGo(current()); gesture = null; sync(); };
+  addEventListener("hashchange", abandon);
+  addEventListener("blur", abandon);
   new ResizeObserver(sync).observe(nav);
 })();

@@ -25,11 +25,15 @@ and the files in dist/ that are built from them.
 
 Changes in this copy (MELORA)
 
-liquid-glass.min.js is version 1.4.1 with one local change: in the tab bar's pointermove handler a press counts as a
+liquid-glass.min.js is version 1.4.1 with two local changes. First: in the tab bar's pointermove handler a press counts as a
 drag only after 12 px instead of 5 px (`Math.hypot(...)>12`, upstream `>5`), so that a tap with a shaky finger stays a
-tap. index.html asks for it as `?v=1.4.1-touch2`. Nothing else differs from dist/liquid-glass.min.js apart from line
-endings. An upgrade has to carry this change over or drop it on purpose.
+tap. Second: in the function that draws the labels into a picture for the shader (src/stamp.js, `walk`), an element
+with `data-lg-lens` is drawn even while it is transparent on the page, and one with `data-lg-plain` is left out. So the
+tab icons are outlines on the bar and filled under the lens. index.html asks for the file as `?v=1.4.1-melora3`. Nothing
+else differs from dist/liquid-glass.min.js apart from line endings. An upgrade has to carry both changes over or drop
+them on purpose.
 
-MELORA's adapter (glass-tabbar.js) also relies on something that is not part of the documented API: the list `off` of
-the tab bar controller, through which it takes the engine's own touch and click handlers off again. After an upgrade,
-check that it still exists and run tests/glass-tabbar.browser.cjs.
+MELORA's adapter (glass-tabbar.js) also relies on things that are not part of the documented API: the list `off` of
+the tab bar controller, through which it takes the engine's own touch and click handlers off again, and `p`, `point()`,
+`grab()`, `drag()` and `give`, with which it lets the lens follow a finger. After an upgrade, check that they still exist
+and run tests/glass-tabbar.browser.cjs.

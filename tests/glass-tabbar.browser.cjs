@@ -152,6 +152,30 @@ test("glass tab bar: a slightly moving finger still taps the intended tab", asyn
   });
 });
 
+test("glass tab bar: a finger that drifts while it taps still gets its tab", async () => {
+  await open({ hasTouch: true, isMobile: true }, async (page, problems) => {
+    // Real touch events: a finger that moves gets no click from the browser, and sideways scrolling would cancel it.
+    const cdp = await page.context().newCDPSession(page);
+    const touch = (type, ...touchPoints) => cdp.send("Input.dispatchTouchEvent", { type, touchPoints });
+    const drift = async (selector, dx, dy) => {
+      const from = await middle(page, selector);
+      await touch("touchStart", from);
+      for (let step = 1; step <= 4; step++) await touch("touchMove", { x: from.x + dx * step / 4, y: from.y + dy * step / 4 });
+      await touch("touchEnd");
+      await page.waitForTimeout(500);
+    };
+    for (const [selector, label] of [["[data-open-diary]", "Дневник"], ['[data-nav="overview"]', "Обзор"], ["#mobileCatalogNav", "Каталог"]]) {
+      await drift(selector, 6, -24);
+      assert.deepEqual(await pair(page), { drop: label, current: label });
+    }
+    await drift('[data-nav="overview"]', 0, -150); // slid off the bar: nothing happens
+    assert.deepEqual(await pair(page), { drop: "Каталог", current: "Каталог" });
+    await drift("#mobileMoreBtn", 4, 22); // a panel opens once, it does not open and shut
+    assert.equal(await page.locator("#mobileMoreMenu").isVisible(), true);
+    assert.deepEqual(problems, []);
+  });
+});
+
 test("glass tab bar: the lens follows the visible page after rapid changes", async () => {
   await open({ hasTouch: true, isMobile: true }, async (page, problems) => {
     for (const [selector, label, hash] of [
@@ -209,21 +233,64 @@ test("glass tab bar: the drop comes back to the current page when the end of a g
   });
 });
 
-test("glass tab bar: all tabs give the drop the same radius; it is rounder only while held", async () => {
+test("glass tab bar: the pill and the lens are one capsule on every tab", async () => {
   await open({ hasTouch: true, isMobile: true }, async page => {
     const radius = () => page.evaluate(selector => LiquidGlass.glass.get(document.querySelector(selector)).drop.radius, nav);
+    const capsule = await page.locator(`${nav} [data-nav="overview"]`).evaluate(item => item.offsetHeight / 2);
     for (const [selector] of pageTabs) {
       await page.locator(`${nav} ${selector}`).tap();
       await page.waitForTimeout(900);
-      assert.equal(await radius(), 14, selector);
+      assert.equal(await radius(), capsule, selector);
     }
     const a = await middle(page, "#mobileCatalogNav");
     await page.mouse.move(a.x, a.y); await page.mouse.down();
     await page.waitForTimeout(200);
-    assert.equal(await radius(), 14, "held (no extra lens generation)");
+    assert.equal(await radius(), capsule, "held");
     await page.mouse.up();
     await page.waitForTimeout(900);
-    assert.equal(await radius(), 14, "back at rest");
+    assert.equal(await radius(), capsule, "back at rest");
+  });
+});
+
+test("glass tab bar: the drop is a lens that lifts under a finger, follows it and settles on the current tab", async () => {
+  await open({ hasTouch: true, isMobile: true }, async page => {
+    const lens = () => page.evaluate(selector => {
+      const el = document.querySelector(selector), controller = LiquidGlass.glass.get(el), box = controller.drop.el.getBoundingClientRect();
+      return { lifted: controller.drop.lifted, held: Boolean(controller.p), on: controller.on, x: box.x + box.width / 2 };
+    }, nav);
+    const a = await middle(page, '[data-nav="overview"]'), b = await middle(page, "#mobileCatalogNav");
+    await page.mouse.move(a.x, a.y); await page.mouse.down();
+    await page.waitForTimeout(400);
+    assert.equal((await lens()).lifted, true, "lifted while held");
+    const between = a.x + (b.x - a.x) * 0.5;
+    await page.mouse.move(between, a.y, { steps: 6 });
+    await page.waitForTimeout(400);
+    assert.ok(Math.abs((await lens()).x - between) < 12, "the lens is under the finger, between two tabs");
+    await page.mouse.up();
+    await page.waitForTimeout(1200);
+    const after = await lens();
+    assert.deepEqual([after.lifted, after.held], [false, false], "let go");
+    const current = await page.evaluate(selector => [...document.querySelector(selector).children].findIndex(item => item.hasAttribute("aria-current")), nav);
+    assert.equal(after.on, current, "rests on the current tab");
+  });
+});
+
+test("glass tab bar: where the lens bends the real page, nothing on the bar fences the page off", async () => {
+  await open({ hasTouch: true, isMobile: true }, async page => {
+    const style = await page.evaluate(selector => {
+      const node = document.querySelector(selector);
+      return { lens: node.dataset.glassLens, blur: getComputedStyle(node).backdropFilter };
+    }, nav);
+    assert.deepEqual(style, { lens: "live", blur: "none" });
+  });
+});
+
+test("glass tab bar: a tab that only opens a dialog gets the lens back to the current tab", async () => {
+  await open({ hasTouch: true, isMobile: true }, async page => {
+    await page.locator(`${nav} #mobileMoreBtn`).tap();
+    await page.waitForTimeout(1200);
+    assert.deepEqual(await pair(page), { drop: "Каталог", current: "Каталог" });
+    assert.equal(await page.evaluate(selector => LiquidGlass.glass.get(document.querySelector(selector)).on, nav), 1);
   });
 });
 
