@@ -161,3 +161,23 @@ test("science: coming back from a card keeps the place in the list, an empty sea
     assert.ok(await page.locator(".science-card").count() > 1);
   });
 });
+
+// The early row is painted before the rest of the grid: whatever stands below it must not be on screen and jump.
+test("catalog link on a computer: nothing below the grid jumps while the cards arrive", async () => {
+  for (const [width, height] of [[1440, 900], [1920, 1080]]) {
+    await browse("/#catalog", { viewport: { width, height }, locale: "ru-RU" }, async page => {
+      // On a slow line the screen is painted before the application has arrived. Hold it back to get that order.
+      await page.route(/\/script\.js/, async route => { await new Promise(done => setTimeout(done, 800)); await route.fallback(); });
+      await page.evaluate(() => { localStorage.clear(); sessionStorage.clear(); });
+      await page.reload({ waitUntil: "load" });
+      await page.waitForFunction(() => window.MeloralabNavigation);
+      const shift = await page.evaluate(() => new Promise(resolve => {
+        let total = 0;
+        new PerformanceObserver(list => { for (const entry of list.getEntries()) total += entry.value; })
+          .observe({ type: "layout-shift", buffered: true });
+        setTimeout(() => resolve(total), 800);
+      }));
+      assert.ok(shift < 0.05, width + "x" + height + ": layout shift " + shift.toFixed(3));
+    });
+  }
+});

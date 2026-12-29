@@ -2,6 +2,8 @@
 .pending-route #overviewPage { display:none; }
 html.catalog-start #home[hidden] { display:block!important; }
 html.catalog-start[lang="ru"] #catalog [lang="de"], html.catalog-start[lang="de"] #catalog [lang="ru"] { display:none!important; }
+/* Only the first row is painted early: keep the rest of the screen for the grid, or the block below jumps. */
+html.catalog-start #products { min-height:100vh; align-content:start; }
 body .overview-page { padding-top: clamp(18px, 3vw, 36px); }
 body .overview-welcome {
   display:grid; grid-template-columns:minmax(0, 1.6fr) minmax(0, 1fr);
