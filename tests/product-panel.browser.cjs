@@ -134,11 +134,11 @@ test("resizing across 1024 px switches between dialog and region without leaving
   await browse({ viewport: { width: 1440, height: 900 } }, async page => {
     await open(page, 0).click();
     await page.setViewportSize({ width: 800, height: 900 });
-    await page.waitForTimeout(200);
+    await page.waitForSelector("#modal[role=dialog]");
     assert.equal(await page.locator("#modal").getAttribute("role"), "dialog");
     assert.equal(await anyInert(page), true);
     await page.setViewportSize({ width: 1440, height: 900 });
-    await page.waitForTimeout(200);
+    await page.waitForSelector("#modal[role=region]");
     assert.equal(await page.locator("#modal").getAttribute("role"), "region");
     assert.equal(await anyInert(page), false);
     assert.equal(await page.evaluate(() => document.body.classList.contains("product-modal-open")), false);

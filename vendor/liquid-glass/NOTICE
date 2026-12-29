@@ -8,7 +8,7 @@ drop for tab bars (`--glass-drop-kind: loupe`), together with the clear bar it l
   AndroidLiquidGlass (Backdrop)
   https://github.com/Kyant0/AndroidLiquidGlass
   Copyright 2025 Kyant
-  Apache License 2.0, see licenses/Apache-2.0.txt
+  Apache License 2.0, see Apache-2.0.txt in this folder
 
 Taken from there: that the loupe is one lens over the page, the bar and the labels, how large it gets, and how the
 colours part in seven readings, as they are in its example of bottom tabs. And the profile `dome`, which bends along a
@@ -20,3 +20,16 @@ picture. The loupe looks outwards in a ring along its rim, and the labels lie st
 
 The files this is about: src/loupe.js, src/eyepiece.js, boxLoupe in src/paint.js, the profile `dome` in src/optics.js,
 and the files in dist/ that are built from them.
+
+---
+
+Changes in this copy (MELORA)
+
+liquid-glass.min.js is version 1.4.1 with one local change: in the tab bar's pointermove handler a press counts as a
+drag only after 12 px instead of 5 px (`Math.hypot(...)>12`, upstream `>5`), so that a tap with a shaky finger stays a
+tap. index.html asks for it as `?v=1.4.1-touch2`. Nothing else differs from dist/liquid-glass.min.js apart from line
+endings. An upgrade has to carry this change over or drop it on purpose.
+
+MELORA's adapter (glass-tabbar.js) also relies on something that is not part of the documented API: the list `off` of
+the tab bar controller, through which it takes the engine's own touch and click handlers off again. After an upgrade,
+check that it still exists and run tests/glass-tabbar.browser.cjs and tests/glass-optics.browser.cjs.

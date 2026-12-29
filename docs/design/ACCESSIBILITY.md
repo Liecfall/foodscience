@@ -41,7 +41,7 @@
 |---|---|
 | `prefers-reduced-motion` | глобальное отключение `style.css:344` и точечные правила |
 | `forced-colors` | `style.css:1099-1115`, `workspace-modern.css:139-143,196-199`, `raster.css` |
-| `prefers-reduced-transparency` | только CSS движка стекла |
+| `prefers-reduced-transparency` | нижняя панель, шапка телефона и меню «Ещё» непрозрачны, движок стекла снят, сайдбар плоский (`glass-tabbar.js`, `style.css`); остальные полупрозрачные поверхности не меняются |
 | `prefers-contrast` | нет |
 | Тема | только светлая (`color-scheme: only light`) |
 
