@@ -116,30 +116,32 @@
       '<p class="product-note">' + esc(ui("assumptions")) + ": " + esc(lang() === "de" ? "Die Rechner dienen der Schätzung und ersetzen keine Produktionsvorschriften oder Sicherheitsentscheidungen." : "Калькуляторы предназначены для оценки и планирования и не заменяют производственные регламенты и решения о безопасности.") + "</p></div>";
   }
 
-  function readField(key) { var el = document.querySelector('[data-field="' + key + '"]'); return el ? el.value : ""; }
+  function fieldOf(key) { return document.querySelector('[data-field="' + key + '"]'); }
+  function readField(key) { var el = fieldOf(key); return el ? el.value : ""; }
+  function fail(error, input) { throw { code: error.code, input: input }; }
   function readMass(key, unitKey, optional) {
     var raw = readField(key);
     if (raw === "" && optional) return null;
-    if (raw === "") throw { code: "required" };
+    if (raw === "") fail({ code: "required" }, fieldOf(key));
     var unit = document.querySelector('[data-unit="' + unitKey + '"]');
     var checked = F.validateMass(raw, unit ? unit.value : "kg");
-    if (!checked.ok) throw checked;
+    if (!checked.ok) fail(checked, fieldOf(key));
     return checked.value;
   }
   function readPercent(key, optional) {
     var raw = readField(key);
     if (raw === "" && optional) return null;
-    if (raw === "") throw { code: "required" };
+    if (raw === "") fail({ code: "required" }, fieldOf(key));
     var checked = F.validatePercent(raw);
-    if (!checked.ok) throw checked;
+    if (!checked.ok) fail(checked, fieldOf(key));
     return checked.value;
   }
   function readMoney(key, optional) {
     var raw = readField(key);
     if (raw === "" && optional) return 0;
-    if (raw === "") throw { code: "required" };
+    if (raw === "") fail({ code: "required" }, fieldOf(key));
     var checked = F.validateMoney(raw);
-    if (!checked.ok) throw checked;
+    if (!checked.ok) fail(checked, fieldOf(key));
     return checked.value;
   }
   function ingredientData(kind) {
@@ -149,11 +151,11 @@
       var massRaw = row.querySelector('[data-field="mass"]').value;
       var unit = row.querySelector('[data-unit="unit"]').value;
       var mass = F.validateMass(massRaw, unit);
-      if (!mass.ok) throw mass;
+      if (!mass.ok) fail(mass, row.querySelector('[data-field="mass"]'));
       var item = { name: name, mass: mass.value };
       if (kind === "cost") {
         var price = F.validateMoney(row.querySelector('[data-field="price"]').value);
-        if (!price.ok) throw price;
+        if (!price.ok) fail(price, row.querySelector('[data-field="price"]'));
         item.pricePerKg = price.value;
       }
       return item;
@@ -183,7 +185,7 @@
         var total = readMass("totalMass", "totalUnit");
         var out = [];
         var component = readMass("componentMass", "componentUnit", true);
-        if (component != null && component > total) throw { code: "component_exceeds_total" };
+        if (component != null && component > total) fail({ code: "component_exceeds_total" }, fieldOf("componentMass"));
         if (component != null) { var fraction = M.massFraction(component, total); out.push([L.percent, F.formatNumber(fraction.percent, lang(), 3) + " %"]); }
         var targetPercent = readPercent("targetPercent", true);
         if (targetPercent != null) { var reverse = M.massForFraction(targetPercent, total); out.push([L.reverseMass, massText(reverse.componentMass)]); }
@@ -250,19 +252,25 @@
       var outputMass = readMass("outputMass", "outputUnit");
       var unitsRaw = readField("unitCount");
       var unitCount = unitsRaw === "" ? null : F.validateNumber(F.parseNumber(unitsRaw), { min: 1, integer: true, code: unitsRaw.trim() === "" ? "required" : "unit_count_integer" });
-      if (unitCount && !unitCount.ok) throw { code: unitCount.code === "not_integer" ? "unit_count_integer" : unitCount.code };
+      if (unitCount && !unitCount.ok) fail({ code: unitCount.code === "not_integer" ? "unit_count_integer" : unitCount.code }, fieldOf("unitCount"));
       var c = M.cost(ingredients, additional, outputMass, unitCount ? unitCount.value : null);
       var resultRows = [[L.materialCost, money(c.materialCost)], [L.additionalCost, money(c.additionalCost)], [L.totalCost, money(c.totalCost)], [L.costPerKg, money(c.costPerKg)]];
       if (c.costPerUnit != null) resultRows.push([L.costPerUnit, money(c.costPerUnit)]);
       return { title: t(id, "title"), rows: resultRows };
     } catch (error) {
       var code = error && error.code ? error.code : "calc_error";
-      renderError(errorText(code));
+      renderError(errorText(code), error && error.input);
       return null;
     }
   }
 
+  function clearFieldError() {
+    var note = document.getElementById("labFieldError");
+    if (note) note.remove();
+    document.querySelectorAll("#labForm [aria-invalid]").forEach(function (input) { input.removeAttribute("aria-invalid"); input.removeAttribute("aria-describedby"); });
+  }
   function clearResult() {
+    clearFieldError();
     var box = document.getElementById("labResult");
     if (box) { box.className = "lab-result"; box.innerHTML = ""; delete box.dataset.copy; }
     var copy = document.querySelector('[data-lab-action="copy"]');
@@ -285,15 +293,25 @@
     }
     return data;
   }
-  function renderError(message) {
+  function renderError(message, input) {
     var box = document.getElementById("labResult");
     if (!box) return;
+    clearFieldError();
+    var label = input && input.closest("label");
+    if (label) message = label.querySelector("span").textContent + ": " + message;
     box.className = "lab-result lab-error";
     box.innerHTML = "<strong>" + esc(ui("errorTitle")) + "</strong><p>" + esc(message) + "</p>";
+    // The message stands by the field, where the reader is; the result box below may be off screen.
+    if (!label) return void box.scrollIntoView({ block: "nearest" });
+    label.insertAdjacentHTML("afterend", '<p class="lab-field-error" id="labFieldError">' + esc(message) + "</p>");
+    input.setAttribute("aria-invalid", "true");
+    input.setAttribute("aria-describedby", "labFieldError");
+    input.focus();
   }
   function renderResult(result) {
     var box = document.getElementById("labResult");
     if (!box) return;
+    clearFieldError();
     box.className = "lab-result lab-success";
     box.innerHTML = "<h2>" + esc(ui("result")) + "</h2>" + (result.warnings && result.warnings.length ? result.warnings.map(function (warning) { return '<p class="lab-warning">' + esc(warning) + "</p>"; }).join("") : "") + rows(result.rows) + '<p class="product-note">' + esc(ui("explanation")) + ": " + esc(t(document.getElementById("labForm").getAttribute("data-calc"), "explanation")) + "</p>";
     var copy = document.querySelector('[data-lab-action="copy"]');
@@ -318,7 +336,7 @@
       '<section><h2>' + esc(ui("calculators")) + " (" + CATALOG.length + ")</h2>" +
       (list.length ? '<div class="science-grid">' + list.map(function (item) {
         return '<article class="science-card lab-card"><p class="science-e">' + esc(catName(item.category)) + '</p><h3><a href="#lab/' + esc(item.id) + '">' + esc(t(item.id, "title")) + "</a></h3><p>" + esc(t(item.id, "desc")) + "</p></article>";
-      }).join("") + "</div>" : '<p class="science-empty">' + esc(ui("noResults")) + "</p>") + "</section></div>";
+      }).join("") + "</div>" : '<p class="science-empty">' + esc(ui("noResults")) + '</p><p class="science-empty-actions"><button type="button" class="btn ghost" data-lab-showall>' + esc(lang() === "de" ? "Alles anzeigen" : "Показать всё") + "</button></p>") + "</section></div>";
   }
 
   function pageNotFound() {
@@ -341,7 +359,7 @@
     page.hidden = false;
     document.body.classList.add("science-mode");
     var heading = page.querySelector("h1");
-    if (heading) { heading.setAttribute("tabindex", "-1"); page.setAttribute("aria-label", heading.textContent); heading.focus(); }
+    if (heading) { heading.setAttribute("tabindex", "-1"); page.setAttribute("aria-label", heading.textContent); if (!document.documentElement.classList.contains("first-route")) heading.focus(); }
     document.title = (current.name === "home" ? ui("title") : current.name === "calc" ? t(current.id, "title") : ui("notFoundTitle")) + " · MELORA";
   }
 
@@ -416,6 +434,20 @@
       else { fallbackCopy(text); done(); }
     }
   });
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest || !event.target.closest("[data-lab-showall]")) return;
+    state.q = ""; state.category = "all"; save(); render();
+    document.getElementById("labSearch")?.focus();
+  });
+  // A language change redraws the page: calculate again, so that the result does not vanish.
+  window.addEventListener("meloralab:account-language", function () {
+    if (!document.querySelector("#labResult.lab-success")) return;
+    setTimeout(function () {
+      var form = document.getElementById("labForm");
+      var result = form && compute(form.dataset.calc);
+      if (result) renderResult(result);
+    }, 0);
+  }, true);
   function fallbackCopy(text) {
     var area = document.createElement("textarea");
     area.value = text; area.setAttribute("readonly", "");

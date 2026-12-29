@@ -93,7 +93,7 @@
   function resultsHtml(list) {
     return list.length
       ? '<div class="science-grid">' + list.map(card).join("") + "</div>"
-      : '<p class="science-empty">' + esc(tr("Ничего не найдено. Попробуйте E330, E 330 или 330.", "Nichts gefunden. Versuchen Sie E330, E 330 oder 330.")) + "</p>";
+      : '<p class="science-empty">' + esc(tr("Ничего не найдено. Попробуйте E330, E 330 или 330.", "Nichts gefunden. Versuchen Sie E330, E 330 oder 330.")) + '</p><p class="science-empty-actions"><button type="button" class="btn ghost" data-science-reset>' + esc(tr("Показать всё", "Alles anzeigen")) + "</button></p>";
   }
 
   function pageList() {
@@ -150,7 +150,7 @@
     document.body.classList.toggle("science-mode", active);
     if (active) {
       var heading = page.querySelector("h1");
-      if (heading) { heading.setAttribute("tabindex", "-1"); page.setAttribute("aria-label", heading.textContent); heading.focus(); }
+      if (heading) { heading.setAttribute("tabindex", "-1"); page.setAttribute("aria-label", heading.textContent); if (!document.documentElement.classList.contains("first-route")) heading.focus(); }
     }
   }
 
@@ -174,6 +174,10 @@
       state.category = category.dataset.scienceCategory;
       state.q = "";
       save();
+    }
+    if (event.target.closest && event.target.closest("[data-science-reset]")) {
+      state.q = ""; state.category = "all"; save(); render();
+      document.querySelector("[data-science-filter-input]")?.focus();
     }
     var back = event.target.closest && event.target.closest("[data-science-back]");
     if (back) { save(); }

@@ -57,7 +57,7 @@ function createComparison({products, nameOf, art, escape, language, calculate}) 
     const foods = ids.map(id=>known.get(id));
     const captions = {cal:text("Энергия, ккал","Energie, kcal"),p:text("Белки, г","Eiweiß, g"),fat:text("Жиры, г","Fett, g"),carb:text("Углеводы, г","Kohlenhydrate, g"),density:text("Белок на 100 ккал, г","Eiweiß je 100 kcal, g")};
     const number = new Intl.NumberFormat(language(),{maximumFractionDigits:1});
-    dialog.querySelector("h2").textContent = text("Сравнение продуктов","Lebensmittelvergleich");
+    dialog.querySelector("h2").textContent = text("Сравнение продуктов","Lebensmittel\u00ADvergleich");
     dialog.querySelector("[data-close]").textContent = text("Закрыть","Schließen");
     dialog.querySelector("p").textContent = text("Сравнивай сопоставимые продукты: сырой и готовый вид могут сильно отличаться.","Vergleiche ähnliche Lebensmittel: rohe und gegarte Produkte können sich deutlich unterscheiden.");
     const hint = dialog.querySelector(".compare-hint");

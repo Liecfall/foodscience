@@ -94,7 +94,7 @@
       '<form class="science-search" data-tech-search><label for="techSearch">' + esc(tr("Поиск по названию или синониму", "Suche nach Name oder Synonym")) + '</label><input id="techSearch" type="search" value="' + esc(state.q) + '" placeholder="' + esc(tr("пастеризация, ферментация, Trocknung", "Pasteurisation, Fermentation, Trocknung")) + '"><button type="submit">' + esc(tr("Найти", "Suchen")) + "</button></form>" +
       '<div class="tech-filters">' + cats + "</div>" +
       '<p class="science-count">' + esc(tr("Доступно материалов", "Verfügbare Materialien")) + ": " + TECH.length + " · " + esc(tr("найдено", "gefunden")) + ": " + list.length + "</p>" +
-      (list.length ? '<div class="science-grid">' + list.map(card).join("") + "</div>" : '<p class="science-empty">' + esc(tr("Ничего не найдено. Попробуйте «пастеризация» или «Trocknung».", "Nichts gefunden. Versuchen Sie „Pasteurisation“ oder „Trocknung“.")) + "</p>") +
+      (list.length ? '<div class="science-grid">' + list.map(card).join("") + "</div>" : '<p class="science-empty">' + esc(tr("Ничего не найдено. Попробуйте «пастеризация» или «Trocknung».", "Nichts gefunden. Versuchen Sie „Pasteurisation“ oder „Trocknung“.")) + '</p><p class="science-empty-actions"><button type="button" class="btn ghost" data-tech-reset>' + esc(tr("Показать всё", "Alles anzeigen")) + "</button></p>") +
       '<section class="tech-home-links"><div><a class="btn" href="#science/technology/compare">' + esc(tr("Сравнить технологии", "Verfahren vergleichen")) + '</a> <a class="btn ghost" href="#science/glossary">' + esc(tr("Глоссарий", "Glossar")) + '</a></div><div><h2>' + esc(tr("Рекомендуемые статьи", "Empfohlene Artikel")) + '</h2><ul class="science-quick">' + recommended + "</ul></div></section></div>";
   }
 
@@ -174,7 +174,7 @@
     page.hidden = false;
     document.body.classList.add("science-mode");
     var heading = page.querySelector("h1");
-    if (heading) { heading.setAttribute("tabindex", "-1"); page.setAttribute("aria-label", heading.textContent); heading.focus(); }
+    if (heading) { heading.setAttribute("tabindex", "-1"); page.setAttribute("aria-label", heading.textContent); if (!document.documentElement.classList.contains("first-route")) heading.focus(); }
     document.title = (current.name === "home" ? tr("Пищевые технологии", "Lebensmitteltechnologie") : current.name === "compare" ? tr("Сравнение технологий", "Verfahrensvergleich") : current.name === "glossary" ? tr("Глоссарий", "Glossar") : current.name === "detail" ? current.item.names[lang()] : tr("Материал не найден", "Material nicht gefunden")) + " · MELORA";
   }
 
@@ -200,6 +200,11 @@
     render();
   });
   document.addEventListener("click", function (event) {
+    if (event.target.closest && event.target.closest("[data-tech-reset]")) {
+      state.q = ""; state.category = "all"; save(); render();
+      document.getElementById("techSearch")?.focus();
+      return;
+    }
     var chip = event.target.closest && event.target.closest("[data-tech-cat]");
     if (chip) { state.category = chip.getAttribute("data-tech-cat"); save(); render(); }
   });

@@ -255,3 +255,12 @@ body .diary-page #clearDiary { margin-inline-start:auto; background:none; border
 body .drawer-result .energy { font-family:inherit; font-variant-numeric:tabular-nums; }
 
 @media (max-width:380px) { body .diary-page .diary-date-tools :is(#diaryPrev,#diaryNext,#diaryToday) { padding-inline:1px; } }
+
+/* Stage 4, phones: the illustration stands beside the headline; intro and search keep the full width. */
+@media (max-width:600px) {
+  body .overview-welcome { grid-template-columns:minmax(0,1fr) 38%; column-gap:4px; }
+  body .overview-welcome-copy { display:contents; }
+  body .overview-welcome h1 { grid-area:1/1; align-self:center; font-size:clamp(1.5rem,7.4vw,2.5rem); margin-bottom:10px; }
+  body .overview-welcome-art { display:flex; grid-area:1/2; align-self:center; margin:-8px -10px 2px 0; pointer-events:none; }
+  body .overview-welcome :is(.overview-intro,.overview-search) { grid-column:1/-1; }
+}

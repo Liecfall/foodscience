@@ -8,7 +8,7 @@
       factors: "Berechnet mit den EU-Faktoren: Eiweiß und Kohlenhydrate 4 kcal, Fett 9 kcal pro Gramm.",
       same: (calc, listed) => "Berechnet ca. " + calc + " kcal, im Katalog " + listed + " kcal.",
       fibre: "Bei diesem Lebensmittel zählen die Kohlenhydrate Ballaststoffe mit, die weniger Energie liefern. Deshalb liegt der Katalogwert niedriger.",
-      builderTitle: "Energie-Baukasten: stelle deine 100 g zusammen",
+      builderTitle: "Energie-Baukasten: deine 100\u00a0g",
       builderHint: "Schiebe die Regler: Die Summe bleibt bei 100 g, der Rest ist Wasser.",
       result: "Energie pro 100 g", unit: "kcal", of: " g × ", equals: " = ", water: "Wasser (ohne Energie)", gram: "g", full: "Die 100 g sind voll, es bleibt kein Platz für Wasser.",
       note: "Faktoren nach Verordnung (EU) Nr. 1169/2011, Anhang XIV."
@@ -19,7 +19,7 @@
       factors: "Расчёт по коэффициентам ЕС: белки и углеводы 4 ккал, жиры 9 ккал на грамм.",
       same: (calc, listed) => "По расчёту около " + calc + " ккал, в каталоге " + listed + " ккал.",
       fibre: "У этого продукта в углеводы входит клетчатка, у неё калорий меньше. Поэтому значение в каталоге ниже расчётного.",
-      builderTitle: "Энергия: собери свои 100 г",
+      builderTitle: "Энергия: собери свои 100\u00a0г",
       builderHint: "Двигай ползунки: сумма не превысит 100 г, остальное вода.",
       result: "Энергия на 100 г", unit: "ккал", of: " г × ", equals: " = ", water: "Вода (без энергии)", gram: "г", full: "100 г заполнены, на воду места не осталось.",
       note: "Коэффициенты по Регламенту ЕС № 1169/2011, приложение XIV."

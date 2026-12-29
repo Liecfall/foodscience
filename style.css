@@ -2403,3 +2403,86 @@ body .mobile-journal-nav.lg-host > :is(a, button) { border-radius: 999px; }
 @media (prefers-reduced-transparency: reduce) {
   body .mobile-more-menu.lg-host > .lg-pane > .lg-view, body .mobile-more-menu.lg-host > .lg-pane::after { display: none; }
 }
+
+/* ===== Stage 4: the catalog shows products on the first screen (phones and desktop) =====
+   The three tools sit side by side while closed (two and one on phones), each with its arrow.
+   The DOM order is the visual order, so the keyboard follows the eye. */
+body #catalog .catalog-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); column-gap: 8px; align-content: start; }
+body #catalog .catalog-main > * { grid-column: 1 / -1; min-width: 0; }
+body #catalog .catalog-main > details { grid-column: auto; margin-block: 0 10px; }
+body #catalog .catalog-main:has(> details[open]) > details { grid-column: 1 / -1; }
+body #catalog .catalog-main:not(:has(> details[open])) > details > summary { height: 100%; box-sizing: border-box; }
+@media (max-width: 700px) {
+  body #catalog { padding-top: 12px; }
+  body #catalog .catalog-heading.catalog-heading { margin: 0 0 8px; padding: 9px 12px; }
+  body #catalog .catalog-heading.catalog-heading h2 { font-size: 1.15rem; }
+  /* The search field says the same; kept for screen readers. */
+  body #catalog .catalog-heading p { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  body #catalog .catalog-status-row { flex-wrap: nowrap; gap: 8px; margin-bottom: 8px; }
+  body #catalog .catalog-status-row .chip { padding-inline: 10px; white-space: nowrap; }
+  body #catalog .catalog-status-row .count { flex-basis: auto; margin-left: auto; white-space: normal; text-align: end; }
+  body #catalog .catalog-status-row .favorites-status:empty { display: none; }
+  body #catalog .catalog-main { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body #catalog .catalog-main > details { margin-bottom: 8px; }
+  body #catalog .catalog-main > #nutrientExplorer { grid-column: 1 / -1; }
+  body #catalog .catalog-main:not(:has(> details[open])) > details > summary { gap: 6px; min-height: 48px; padding: 6px 10px; font-size: .8rem; line-height: 1.25; }
+  /* Full names and readable nutrient labels on the cards */
+  body #catalog .product .product-open-text { -webkit-line-clamp: 3; }
+  body #catalog .product .macro strong { font-size: .8rem; }
+  body #catalog .product .macro span { font-size: .68rem; }
+}
+/* One card per row: all four values fit in one line again. */
+@media (max-width: 360px) {
+  body #catalog .product .macros { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  body #catalog .product .macro:nth-child(2) { border-inline-end: 1px solid var(--line); }
+}
+/* Table: the product stays in place while the numbers scroll sideways. */
+body .catalog-table :is(thead, tbody) tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); box-shadow: 1px 0 0 var(--line); }
+body .catalog-table tbody tr:hover > :first-child { background: var(--bg); }
+@media (max-width: 640px) {
+  body .catalog-table tbody tr > :first-child { min-width: 150px; max-width: 170px; }
+}
+/* Nutrient Explorer controls stay inside a 320 px screen */
+body .ne-field { min-width: 0; max-width: 100%; }
+body .ne-field select { max-width: 100%; }
+
+/* The comparison bar follows the reader, so that the count and the "up to three" warning are seen. */
+body #comparePanel:not([hidden]) {
+  position: fixed; z-index: 45; left: 50%; bottom: 16px; transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 16px); box-sizing: border-box; justify-content: center; margin: 0; padding: 8px 10px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 28px rgba(32, 39, 35, .22);
+}
+body:has(#comparePanel:not([hidden])) #catalog { padding-bottom: 96px; }
+@media (max-width: 899px) {
+  body #comparePanel:not([hidden]) { bottom: calc(var(--mobile-nav-h) + 8px); }
+}
+/* Comparison dialog: row names stay while the columns scroll, long German titles wrap */
+body .compare-scroll tr > th:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); }
+body #compareDialog h2 { min-width: 0; font-size: clamp(1.15rem, 5vw, 1.5rem); overflow-wrap: anywhere; hyphens: auto; }
+
+/* Quick view below 1024 px: the energy strip comes right after the name, the long texts after it. */
+@media (max-width: 1023px) {
+  body #modalContent .workspace-modal-art { min-height: 0; margin-block: var(--space-2); }
+  body #modalContent .workspace-modal-art :is(.product-art, .product-art--soft) { height: 140px; max-height: 140px; }
+  body #modalContent .modal-cols { display: grid; gap: 0; }
+  body #modalContent .modal-cols > div { display: contents; }
+  body #modalContent .modal-cols > div:first-child > * { order: 10; }
+  body #modalContent .modal-cols > div:last-child > * { order: 20; }
+  body #modalContent .modal-cols > div:last-child > :nth-child(-n+2) { order: 1; }
+  body #modalContent .modal-cols h4 { margin: var(--space-3) 0 var(--space-1); }
+  body #modalContent .modal-cols h4[style] { margin-top: var(--space-3) !important; }
+  body #modalContent .nutri-table, body #modalContent .nutri-table tbody { display: block; width: 100%; }
+  body #modalContent .nutri-table tbody { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-1); }
+  body #modalContent .nutri-table tr { display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; padding: 8px 2px; border-radius: var(--control-radius); background: var(--sage); }
+  body #modalContent .nutri-table td { padding: 0; border: 0; text-align: center; font-size: .75rem; line-height: 1.2; color: var(--muted); }
+  body #modalContent .nutri-table td:last-child { font-size: .9375rem; font-weight: 700; white-space: nowrap; color: var(--ink); }
+}
+/* Lab: the field that stopped the calculation */
+body .lab-field-error { grid-column: 1 / -1; margin: -4px 0 4px; color: #b42318; font-size: .875rem; line-height: 1.4; }
+body #labForm [aria-invalid="true"] { border-color: #b42318; }
+
+/* Diary: section headings stay below the page title. */
+body #diaryPage h2 { font-size: clamp(1.15rem, 1.6vw, 1.4rem); }
+
+/* Nothing shows through below the sticky actions of the quick view (the panel's bottom padding). */
+body #modalContent .modal-actions::after { content: ""; position: absolute; top: 100%; inset-inline: 0; height: 40px; background: var(--paper); }
