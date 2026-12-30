@@ -237,18 +237,20 @@ test("glass tab bar: the pill and the lens are one capsule on every tab", async 
   await open({ hasTouch: true, isMobile: true }, async page => {
     const radius = () => page.evaluate(selector => LiquidGlass.glass.get(document.querySelector(selector)).drop.radius, nav);
     const capsule = await page.locator(`${nav} [data-nav="overview"]`).evaluate(item => item.offsetHeight / 2);
+    // The radius comes from a measured box: on Linux it can read 25.99999 for 26.
+    const fits = async label => { const got = await radius(); assert.ok(Math.abs(got - capsule) < 0.1, label + ": radius " + got + ", capsule " + capsule); };
     for (const [selector] of pageTabs) {
       await page.locator(`${nav} ${selector}`).tap();
       await page.waitForTimeout(900);
-      assert.equal(await radius(), capsule, selector);
+      await fits(selector);
     }
     const a = await middle(page, "#mobileCatalogNav");
     await page.mouse.move(a.x, a.y); await page.mouse.down();
     await page.waitForTimeout(200);
-    assert.equal(await radius(), capsule, "held");
+    await fits("held");
     await page.mouse.up();
     await page.waitForTimeout(900);
-    assert.equal(await radius(), capsule, "back at rest");
+    await fits("back at rest");
   });
 });
 
