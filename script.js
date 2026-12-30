@@ -3,13 +3,13 @@ const storage = window.MeloralabStore || localStorage;
 
 const T={
 ru:{menuTitle:"Меню",menuProducts:"Продукты",menuProductsDesc:"Каталог и поиск",menuCalculator:"Калькулятор КБЖУ",menuCalculatorDesc:"Расчёт порции и дневник питания",menuLabels:"Как читать этикетку",menuLabelsDesc:"Состав и аллергены",menuCategories:"Категории",menuCategoriesDesc:"Группы продуктов",menuNotes:"Мой блокнот",menuNotesDesc:"Личные заметки на устройстве",menuAbout:"О проекте",menuAboutDesc:"Что такое MELORA",menuFoot:"MELORA · знания о продуктах",menuTea:"Спешл фор Настюша",menuTeaDesc:"Чайная коллекция и рекомендации",
-navProducts:"Продукты",mobileHome:"Главная",mobileCatalog:"Каталог",mobileCalc:"КБЖУ",mobileTea:"Чай",diaryShort:"Дневник",navLabels:"Этикетки",navNutrition:"Пищевая ценность",navAbout:"О проекте",eyebrow:"Еда — понятнее, чем кажется",heroTitle:"Ты ешь.<br><em>Мы анализируем.</em>",heroLead:"Продукты без секретов и цифры без лишних вопросов.",homeSearch:"Поиск RU / DE",homeNutrition:"Расчёт КБЖУ",homeTea:"100 видов чая",heroCalculator:"Калькулятор КБЖУ",diaryTotal:"Всего в дневнике",dayToday:"Сегодня",dayYesterday:"Вчера",explore:"Открыть энциклопедию ↘",labelButton:"Как читать этикетку",promise:"Понятно. Практично. С опорой на источники.",intro:"Справочные данные — не замена этикетке конкретного продукта.",catalogTitle:"Энциклопедия продуктов",catalogDesc:"Ищи продукты по названию, категории или немецкому переводу. Открой карточку, чтобы увидеть подробности.",reset:"Сбросить",all:"Все продукты",dairy:"Молочные",meat:"Мясо и птица",fish:"Рыба",grain:"Зерновые",fruit:"Овощи и фрукты",other:"Другое",labelKicker:"Полезный навык",labelTitle:"Читай этикетку увереннее.",labelDesc:"Три пункта, которые помогут понять упаковку и сравнить похожие продукты.",label1:"Список ингредиентов",label1d:"Ингредиенты обычно перечислены по убыванию массы на момент использования при производстве.",label2:"Аллергены",label2d:"Проверь выделенные аллергены и предупреждения. Не полагайся только на один фрагмент упаковки.",label3:"Пищевая ценность",label3d:"Для сравнения смотри значения на 100 г или 100 мл, а не только на порцию.",nutritionTitle:"Пищевая ценность",nutritionDesc:"Выбери продукт и массу порции. Калькулятор пересчитает ориентировочные значения из карточки.",calcTitle:"Калькулятор порции",calcDesc:"Расчёт по справочным значениям на 100 г.",food:"Продукт",grams:"Масса порции, г",compareTitle:"Как сравнивать продукты?",compareDesc:"Сравнение корректно, когда показатели приведены к одной основе.",compare1:"Сравнивай похожие категории продуктов.",compare2:"Используй значения на 100 г или 100 мл.",compare3:"Учитывай способ приготовления: сырой и готовый продукт могут отличаться.",compare4:"Проверяй состав конкретной упаковки.",categoriesTitle:"Категории",categoriesDesc:"Выбери группу, чтобы отфильтровать каталог.",aboutTitle:"Знания о еде без лишнего шума.",aboutDesc:"MELORA — независимый образовательный проект о пищевых продуктах. Мы объясняем термины и помогаем ориентироваться в маркировке.",trustTitle:"Как мы работаем с данными",trust1:"Справочные значения обозначаются как ориентировочные.",trust2:"Данные конкретного бренда нужно сверять с его упаковкой.",trust3:"Информация о безопасности не заменяет официальные рекомендации и требования.",scopeTitle:"Что будет дальше",scopeDesc:"Будущие обновления расширят список продуктов, справочники и учебные материалы.",footer:"Знай, что ты ешь. Энциклопедия продуктов на русском и немецком.",aboutLink:"О проекте",labelLink:"Этикетки",protein:"Белки",fat:"Жиры",carbs:"Углеводы",energy:"Энергия",description:"Описание",allergens:"Аллергены и важные замечания",storage:"Хранение",production:"Как производят",sourceNote:"Пищевая ценность — ориентир на 100 г съедобной части. Значения могут различаться по сорту, бренду, рецептуре и обработке. Для точных данных проверяй упаковку или спецификацию производителя.",open:"Подробнее ↗",noResults:"Ничего не найдено. Попробуй другое название или категорию.",products:"продуктов",countLabel:"В каталоге",catDairy:"Молочные продукты",catMeat:"Мясо, птица и яйца",catFish:"Рыба и морепродукты",catGrain:"Зерновые и хлеб",catFruit:"Овощи и фрукты",catOther:"Прочие продукты",searchPlaceholder:"Например: овсянка, Milch, яблоко…",portionResult:"Пищевая ценность порции",kJ:"кДж",notebookTitle:"Мой блокнот",notebookDesc:"Записывай идеи, заметки и всё, что хочешь сохранить.",openNotebook:"Открыть блокнот ↗",notebookHint:"Пиши здесь всё, что захочешь. Текст автоматически сохраняется на этом устройстве.",clearFreeNotes:"Очистить текст",nutritionPanel:"Питание и КБЖУ",calcTab:"Калькулятор КБЖУ",accountLogin:"Аккаунт",accountAccess:"Войти или создать аккаунт",panelHint:"Выбери продукт и укажи массу порции — значения пересчитаются автоматически.",addDiary:"Добавить в дневник",diaryTitle:"Дневник питания",diaryEntries:"Записи по дням",diaryEmpty:"Пока нет сохранённых порций.",diarySaved:"Добавлено в дневник",panelOpen:"Открыть калькулятор КБЖУ",panelClose:"Закрыть панель",diaryClear:"Очистить дневник",diaryConfirm:"Очистить дневник питания?",legumes:"Бобовые, орехи и семена",oils:"Масла, соусы и специи",drinks:"Напитки",snacks:"Сладости и снеки",prepared:"Готовые блюда",favorites:"Избранное",addFavorite:"Добавить {product} в избранное",removeFavorite:"Удалить {product} из избранного",favoritesEmpty:"Здесь будут любимые продукты. Нажми на сердечко в карточке, чтобы сохранить продукт",favoriteStorageError:"Не удалось сохранить избранное в браузере. Изменения не сохранены.",favoriteIdError:"Этот продукт нельзя сохранить."},
-de:{menuTitle:"Menü",menuProducts:"Lebensmittel",menuProductsDesc:"Katalog und Suche",menuCalculator:"Nährwertrechner",menuCalculatorDesc:"Portionsberechnung und Ernährungstagebuch",menuLabels:"Etiketten verstehen",menuLabelsDesc:"Zutaten und Allergene",menuCategories:"Kategorien",menuCategoriesDesc:"Lebensmittelgruppen",menuNotes:"Mein Notizbuch",menuNotesDesc:"Persönliche Notizen auf diesem Gerät",menuAbout:"Über das Projekt",menuAboutDesc:"Was ist MELORA?",menuFoot:"MELORA · Wissen über Lebensmittel",menuTea:"Special für Nastjuscha",menuTeaDesc:"Teesammlung und Empfehlungen",navProducts:"Produkte",mobileHome:"Start",mobileCatalog:"Katalog",mobileCalc:"Nährwerte",mobileTea:"Tee",diaryShort:"Tagebuch",navLabels:"Etiketten",navNutrition:"Nährwerte",navAbout:"Über MELORA",eyebrow:"Lebensmittel besser verstehen",heroTitle:"Du isst.<br><em>Wir analysieren.</em>",heroLead:"Lebensmittel ohne Geheimnisse und Zahlen ohne offene Fragen.",homeSearch:"Suche auf RU / DE",homeNutrition:"Nährwerte berechnen",homeTea:"100 Teesorten",heroCalculator:"Nährwertrechner",diaryTotal:"Tagebuch gesamt",dayToday:"Heute",dayYesterday:"Gestern",explore:"Enzyklopädie öffnen ↘",labelButton:"Etiketten verstehen",promise:"Verständlich. Praktisch. Quellenorientiert.",intro:"Richtwerte ersetzen nicht die Kennzeichnung eines konkreten Produkts.",catalogTitle:"Lebensmittel-Enzyklopädie",catalogDesc:"Suche nach Produktname, Kategorie oder russischer Bezeichnung. Öffne eine Karte für weitere Informationen.",reset:"Zurücksetzen",all:"Alle Produkte",dairy:"Milchprodukte",meat:"Fleisch & Geflügel",fish:"Fisch",grain:"Getreide",fruit:"Obst & Gemüse",other:"Weitere",labelKicker:"Alltagswissen",labelTitle:"Etiketten sicherer lesen.",labelDesc:"Drei Punkte helfen dir, Verpackungsangaben zu verstehen und ähnliche Produkte zu vergleichen.",label1:"Zutatenverzeichnis",label1d:"Zutaten werden üblicherweise nach abnehmendem Gewicht zum Zeitpunkt ihrer Verwendung aufgeführt.",label2:"Allergene",label2d:"Achte auf hervorgehobene Allergene und Warnhinweise. Verlasse dich nicht nur auf einen Ausschnitt der Verpackung.",label3:"Nährwertangaben",label3d:"Vergleiche Werte pro 100 g oder 100 ml und nicht nur pro Portion.",nutritionTitle:"Nährwerte",nutritionDesc:"Wähle ein Produkt und eine Portionsmenge. Der Rechner skaliert die Richtwerte aus dem Produktdatensatz.",calcTitle:"Portionsrechner",calcDesc:"Berechnung anhand von Richtwerten pro 100 g.",food:"Produkt",grams:"Portionsgewicht, g",compareTitle:"Lebensmittel vergleichen",compareDesc:"Ein Vergleich ist sinnvoll, wenn die Angaben auf derselben Grundlage beruhen.",compare1:"Vergleiche ähnliche Produktgruppen.",compare2:"Nutze Werte pro 100 g oder 100 ml.",compare3:"Berücksichtige die Zubereitung: rohe und gegarte Lebensmittel können sich unterscheiden.",compare4:"Prüfe die Angaben auf der konkreten Verpackung.",categoriesTitle:"Kategorien",categoriesDesc:"Wähle eine Gruppe, um den Katalog zu filtern.",aboutTitle:"Lebensmittelwissen ohne unnötige Komplexität.",aboutDesc:"MELORA ist ein unabhängiges Bildungsprojekt über Lebensmittel. Wir erklären Begriffe und helfen, Kennzeichnungen zu verstehen.",trustTitle:"Unser Umgang mit Daten",trust1:"Referenzwerte sind als Richtwerte gekennzeichnet.",trust2:"Markenspezifische Angaben müssen mit der Verpackung abgeglichen werden.",trust3:"Sicherheitsinformationen ersetzen keine offiziellen Empfehlungen oder Anforderungen.",scopeTitle:"Wie es weitergeht",scopeDesc:"Künftige Updates erweitern den Produktbestand und ergänzen die Nachschlagewerke und Lernmaterialien.",footer:"Wissen, was du isst. Lebensmittel-Enzyklopädie auf Russisch und Deutsch.",aboutLink:"Über MELORA",labelLink:"Etiketten",protein:"Eiweiß",fat:"Fett",carbs:"Kohlenhydrate",energy:"Energie",description:"Beschreibung",allergens:"Allergene und Hinweise",storage:"Lagerung",production:"Herstellung",sourceNote:"Nährwerte sind Richtwerte pro 100 g essbarem Anteil. Werte können je nach Sorte, Marke, Rezeptur und Verarbeitung variieren. Für genaue Angaben Verpackung oder Herstellerspezifikation prüfen.",open:"Details ↗",noResults:"Keine Treffer. Bitte ändere Suchbegriff oder Kategorie.",products:"Produkte",countLabel:"Im Katalog",catDairy:"Milchprodukte",catMeat:"Fleisch, Geflügel & Eier",catFish:"Fisch & Meeresfrüchte",catGrain:"Getreide & Brot",catFruit:"Obst & Gemüse",catOther:"Weitere Lebensmittel",searchPlaceholder:"Zum Beispiel: Haferflocken, Milch, Apfel…",portionResult:"Nährwerte der Portion",kJ:"kJ",notebookTitle:"Mein Notizbuch",notebookDesc:"Schreibe Ideen, Notizen und alles auf, was du festhalten möchtest.",openNotebook:"Notizbuch öffnen ↗",notebookHint:"Schreibe hier, was du möchtest. Der Text wird automatisch auf diesem Gerät gespeichert.",clearFreeNotes:"Text löschen",nutritionPanel:"Ernährung & Nährwerte",calcTab:"Nährwertrechner",accountLogin:"Konto",accountAccess:"Anmelden oder Konto erstellen",panelHint:"Wähle ein Lebensmittel und gib die Portionsmenge ein — die Werte werden automatisch berechnet.",addDiary:"Zum Tagebuch hinzufügen",diaryTitle:"Ernährungstagebuch",diaryEntries:"Einträge nach Tagen",diaryEmpty:"Noch keine gespeicherten Portionen.",diarySaved:"Zum Tagebuch hinzugefügt",panelOpen:"Nährwertrechner öffnen",panelClose:"Panel schließen",diaryClear:"Tagebuch leeren",diaryConfirm:"Ernährungstagebuch leeren?",legumes:"Hülsenfrüchte, Nüsse & Samen",oils:"Öle, Soßen & Gewürze",drinks:"Getränke",snacks:"Süßes & Snacks",prepared:"Fertiggerichte",favorites:"Favoriten",addFavorite:"{product} zu den Favoriten hinzufügen",removeFavorite:"{product} aus den Favoriten entfernen",favoritesEmpty:"Hier findest du deine Lieblingsprodukte. Tippe auf das Herz auf einer Produktkarte, um ein Produkt zu speichern",favoriteStorageError:"Favoriten konnten nicht im Browser gespeichert werden. Die Änderung wurde nicht übernommen.",favoriteIdError:"Dieses Produkt kann nicht gespeichert werden."}
+navProducts:"Продукты",mobileHome:"Главная",mobileCatalog:"Каталог",mobileCalc:"КБЖУ",mobileTea:"Чай",diaryShort:"Дневник",navLabels:"Этикетки",navNutrition:"Пищевая ценность",navAbout:"О проекте",eyebrow:"Еда — понятнее, чем кажется",heroTitle:"Ты ешь.<br><em>Мы анализируем.</em>",heroLead:"Продукты без секретов и цифры без лишних вопросов.",homeSearch:"Поиск RU / DE",homeNutrition:"Расчёт КБЖУ",homeTea:"100 видов чая",heroCalculator:"Калькулятор КБЖУ",diaryTotal:"Всего в дневнике",dayToday:"Сегодня",dayYesterday:"Вчера",explore:"Открыть энциклопедию ↘",labelButton:"Как читать этикетку",promise:"Понятно. Практично. С опорой на источники.",intro:"Справочные данные — не замена этикетке конкретного продукта.",catalogTitle:"Энциклопедия продуктов",catalogDesc:"Ищи продукты по названию, категории или немецкому переводу. Открой карточку, чтобы увидеть подробности.",reset:"Сбросить",all:"Все продукты",dairy:"Молочные",meat:"Мясо и птица",fish:"Рыба",grain:"Зерновые",fruit:"Овощи и фрукты",other:"Другое",labelKicker:"Полезный навык",labelTitle:"Читай этикетку увереннее.",labelDesc:"Три пункта, которые помогут понять упаковку и сравнить похожие продукты.",label1:"Список ингредиентов",label1d:"Ингредиенты обычно перечислены по убыванию массы на момент использования при производстве.",label2:"Аллергены",label2d:"Проверь выделенные аллергены и предупреждения. Не полагайся только на один фрагмент упаковки.",label3:"Пищевая ценность",label3d:"Для сравнения смотри значения на 100 г или 100 мл, а не только на порцию.",nutritionTitle:"Пищевая ценность",nutritionDesc:"Выбери продукт и массу порции. Калькулятор пересчитает ориентировочные значения из карточки.",calcTitle:"Калькулятор порции",calcDesc:"Расчёт по справочным значениям на 100 г.",food:"Продукт",grams:"Масса порции, г",compareTitle:"Как сравнивать продукты?",compareDesc:"Сравнение корректно, когда показатели приведены к одной основе.",compare1:"Сравнивай похожие категории продуктов.",compare2:"Используй значения на 100 г или 100 мл.",compare3:"Учитывай способ приготовления: сырой и готовый продукт могут отличаться.",compare4:"Проверяй состав конкретной упаковки.",categoriesTitle:"Категории",categoriesDesc:"Выбери группу, чтобы отфильтровать каталог.",aboutTitle:"Знания о еде без лишнего шума.",aboutDesc:"MELORA — независимый образовательный проект о пищевых продуктах. Мы объясняем термины и помогаем ориентироваться в маркировке.",trustTitle:"Как мы работаем с данными",trust1:"Справочные значения обозначаются как ориентировочные.",trust2:"Данные конкретного бренда нужно сверять с его упаковкой.",trust3:"Информация о безопасности не заменяет официальные рекомендации и требования.",scopeTitle:"Что будет дальше",scopeDesc:"Будущие обновления расширят список продуктов, справочники и учебные материалы.",footer:"Знай, что ты ешь. Энциклопедия продуктов на русском и немецком.",aboutLink:"О проекте",labelLink:"Этикетки",protein:"Белки",fat:"Жиры",carbs:"Углеводы",energy:"Энергия",description:"Описание",allergens:"Аллергены и важные замечания",storage:"Хранение",production:"Как производят",sourceNote:"Пищевая ценность — ориентир на 100 г съедобной части. Значения могут различаться по сорту, бренду, рецептуре и обработке. Для точных данных проверяй упаковку или спецификацию производителя.",open:"Подробнее ↗",noResults:"Ничего не найдено. Попробуй другое название или категорию.",products:"продуктов",countLabel:"В каталоге",catDairy:"Молочные продукты",catMeat:"Мясо, птица и яйца",catFish:"Рыба и морепродукты",catGrain:"Зерновые и хлеб",catFruit:"Овощи и фрукты",catOther:"Прочие продукты",searchPlaceholder:"Овсянка, Milch, яблоко…",portionResult:"Пищевая ценность порции",kJ:"кДж",notebookTitle:"Мой блокнот",notebookDesc:"Записывай идеи, заметки и всё, что хочешь сохранить.",openNotebook:"Открыть блокнот ↗",notebookHint:"Пиши здесь всё, что захочешь. Текст автоматически сохраняется на этом устройстве.",clearFreeNotes:"Очистить текст",nutritionPanel:"Питание и КБЖУ",calcTab:"Калькулятор КБЖУ",accountLogin:"Аккаунт",accountAccess:"Войти или создать аккаунт",panelHint:"Выбери продукт и укажи массу порции — значения пересчитаются автоматически.",addDiary:"Добавить в дневник",diaryTitle:"Дневник питания",diaryEntries:"Записи по дням",diaryEmpty:"Пока нет сохранённых порций.",diarySaved:"Добавлено в дневник",panelOpen:"Открыть калькулятор КБЖУ",panelClose:"Закрыть панель",diaryClear:"Очистить дневник",diaryConfirm:"Очистить дневник питания?",legumes:"Бобовые, орехи и семена",oils:"Масла, соусы и специи",drinks:"Напитки",snacks:"Сладости и снеки",prepared:"Готовые блюда",favorites:"Избранное",addFavorite:"Добавить {product} в избранное",removeFavorite:"Удалить {product} из избранного",favoritesEmpty:"Здесь будут любимые продукты. Нажми на сердечко в карточке, чтобы сохранить продукт",favoriteStorageError:"Не удалось сохранить избранное в браузере. Изменения не сохранены.",favoriteIdError:"Этот продукт нельзя сохранить."},
+de:{menuTitle:"Menü",menuProducts:"Lebensmittel",menuProductsDesc:"Katalog und Suche",menuCalculator:"Nährwertrechner",menuCalculatorDesc:"Portionsberechnung und Ernährungstagebuch",menuLabels:"Etiketten verstehen",menuLabelsDesc:"Zutaten und Allergene",menuCategories:"Kategorien",menuCategoriesDesc:"Lebensmittelgruppen",menuNotes:"Mein Notizbuch",menuNotesDesc:"Persönliche Notizen auf diesem Gerät",menuAbout:"Über das Projekt",menuAboutDesc:"Was ist MELORA?",menuFoot:"MELORA · Wissen über Lebensmittel",menuTea:"Special für Nastjuscha",menuTeaDesc:"Teesammlung und Empfehlungen",navProducts:"Produkte",mobileHome:"Start",mobileCatalog:"Katalog",mobileCalc:"Nährwerte",mobileTea:"Tee",diaryShort:"Tagebuch",navLabels:"Etiketten",navNutrition:"Nährwerte",navAbout:"Über MELORA",eyebrow:"Lebensmittel besser verstehen",heroTitle:"Du isst.<br><em>Wir analysieren.</em>",heroLead:"Lebensmittel ohne Geheimnisse und Zahlen ohne offene Fragen.",homeSearch:"Suche auf RU / DE",homeNutrition:"Nährwerte berechnen",homeTea:"100 Teesorten",heroCalculator:"Nährwertrechner",diaryTotal:"Tagebuch gesamt",dayToday:"Heute",dayYesterday:"Gestern",explore:"Enzyklopädie öffnen ↘",labelButton:"Etiketten verstehen",promise:"Verständlich. Praktisch. Quellenorientiert.",intro:"Richtwerte ersetzen nicht die Kennzeichnung eines konkreten Produkts.",catalogTitle:"Lebensmittel-Enzyklopädie",catalogDesc:"Suche nach Produktname, Kategorie oder russischer Bezeichnung. Öffne eine Karte für weitere Informationen.",reset:"Zurücksetzen",all:"Alle Produkte",dairy:"Milchprodukte",meat:"Fleisch & Geflügel",fish:"Fisch",grain:"Getreide",fruit:"Obst & Gemüse",other:"Weitere",labelKicker:"Alltagswissen",labelTitle:"Etiketten sicherer lesen.",labelDesc:"Drei Punkte helfen dir, Verpackungsangaben zu verstehen und ähnliche Produkte zu vergleichen.",label1:"Zutatenverzeichnis",label1d:"Zutaten werden üblicherweise nach abnehmendem Gewicht zum Zeitpunkt ihrer Verwendung aufgeführt.",label2:"Allergene",label2d:"Achte auf hervorgehobene Allergene und Warnhinweise. Verlasse dich nicht nur auf einen Ausschnitt der Verpackung.",label3:"Nährwertangaben",label3d:"Vergleiche Werte pro 100 g oder 100 ml und nicht nur pro Portion.",nutritionTitle:"Nährwerte",nutritionDesc:"Wähle ein Produkt und eine Portionsmenge. Der Rechner skaliert die Richtwerte aus dem Produktdatensatz.",calcTitle:"Portionsrechner",calcDesc:"Berechnung anhand von Richtwerten pro 100 g.",food:"Produkt",grams:"Portionsgewicht, g",compareTitle:"Lebensmittel vergleichen",compareDesc:"Ein Vergleich ist sinnvoll, wenn die Angaben auf derselben Grundlage beruhen.",compare1:"Vergleiche ähnliche Produktgruppen.",compare2:"Nutze Werte pro 100 g oder 100 ml.",compare3:"Berücksichtige die Zubereitung: rohe und gegarte Lebensmittel können sich unterscheiden.",compare4:"Prüfe die Angaben auf der konkreten Verpackung.",categoriesTitle:"Kategorien",categoriesDesc:"Wähle eine Gruppe, um den Katalog zu filtern.",aboutTitle:"Lebensmittelwissen ohne unnötige Komplexität.",aboutDesc:"MELORA ist ein unabhängiges Bildungsprojekt über Lebensmittel. Wir erklären Begriffe und helfen, Kennzeichnungen zu verstehen.",trustTitle:"Unser Umgang mit Daten",trust1:"Referenzwerte sind als Richtwerte gekennzeichnet.",trust2:"Markenspezifische Angaben müssen mit der Verpackung abgeglichen werden.",trust3:"Sicherheitsinformationen ersetzen keine offiziellen Empfehlungen oder Anforderungen.",scopeTitle:"Wie es weitergeht",scopeDesc:"Künftige Updates erweitern den Produktbestand und ergänzen die Nachschlagewerke und Lernmaterialien.",footer:"Wissen, was du isst. Lebensmittel-Enzyklopädie auf Russisch und Deutsch.",aboutLink:"Über MELORA",labelLink:"Etiketten",protein:"Eiweiß",fat:"Fett",carbs:"Kohlenhydrate",energy:"Energie",description:"Beschreibung",allergens:"Allergene und Hinweise",storage:"Lagerung",production:"Herstellung",sourceNote:"Nährwerte sind Richtwerte pro 100 g essbarem Anteil. Werte können je nach Sorte, Marke, Rezeptur und Verarbeitung variieren. Für genaue Angaben Verpackung oder Herstellerspezifikation prüfen.",open:"Details ↗",noResults:"Keine Treffer. Bitte ändere Suchbegriff oder Kategorie.",products:"Produkte",countLabel:"Im Katalog",catDairy:"Milchprodukte",catMeat:"Fleisch, Geflügel & Eier",catFish:"Fisch & Meeresfrüchte",catGrain:"Getreide & Brot",catFruit:"Obst & Gemüse",catOther:"Weitere Lebensmittel",searchPlaceholder:"Haferflocken, Milch, Apfel…",portionResult:"Nährwerte der Portion",kJ:"kJ",notebookTitle:"Mein Notizbuch",notebookDesc:"Schreibe Ideen, Notizen und alles auf, was du festhalten möchtest.",openNotebook:"Notizbuch öffnen ↗",notebookHint:"Schreibe hier, was du möchtest. Der Text wird automatisch auf diesem Gerät gespeichert.",clearFreeNotes:"Text löschen",nutritionPanel:"Ernährung & Nährwerte",calcTab:"Nährwertrechner",accountLogin:"Konto",accountAccess:"Anmelden oder Konto erstellen",panelHint:"Wähle ein Lebensmittel und gib die Portionsmenge ein — die Werte werden automatisch berechnet.",addDiary:"Zum Tagebuch hinzufügen",diaryTitle:"Ernährungstagebuch",diaryEntries:"Einträge nach Tagen",diaryEmpty:"Noch keine gespeicherten Portionen.",diarySaved:"Zum Tagebuch hinzugefügt",panelOpen:"Nährwertrechner öffnen",panelClose:"Panel schließen",diaryClear:"Tagebuch leeren",diaryConfirm:"Ernährungstagebuch leeren?",legumes:"Hülsenfrüchte, Nüsse & Samen",oils:"Öle, Soßen & Gewürze",drinks:"Getränke",snacks:"Süßes & Snacks",prepared:"Fertiggerichte",favorites:"Favoriten",addFavorite:"{product} zu den Favoriten hinzufügen",removeFavorite:"{product} aus den Favoriten entfernen",favoritesEmpty:"Hier findest du deine Lieblingsprodukte. Tippe auf das Herz auf einer Produktkarte, um ein Produkt zu speichern",favoriteStorageError:"Favoriten konnten nicht im Browser gespeichert werden. Die Änderung wurde nicht übernommen.",favoriteIdError:"Dieses Produkt kann nicht gespeichert werden."}
 };
 Object.assign(T.ru,{recentProducts:"Недавно добавленные",repeatPanel:"Повторить приём пищи",repeatSource:"День-источник",repeatTarget:"День назначения",diaryPrev:"Предыдущий день",diaryNext:"Следующий день",diaryToday:"Сегодня",diaryDate:"Дата",meal:"Приём пищи",mealChoose:"Выбери приём пищи",mealBreakfast:"Завтрак",mealLunch:"Обед",mealDinner:"Ужин",mealSnack:"Перекус",mealUnassigned:"Без категории",diaryWeek:"Неделя",weekPrev:"Предыдущая неделя",weekNext:"Следующая неделя",weekDaysWithEntries:"Дней с записями",weekNoEntries:"Нет записей",dayEmpty:"За этот день пока нет записей.",emptyAdd:"Добавить продукт",addProduct:"Добавить продукт",partial:"частично",unknown:"неизвестно",undated:"Записи без даты",edit:"Изменить",repeat:"Повторить",delete:"Удалить",save:"Сохранить",cancel:"Отмена",grams:"Масса порции, г",date:"Дата",massError:"Укажи массу больше 0 г. Подходит точка или запятая.",dateError:"Выбери корректную дату.",mealRequired:"Выбери приём пищи перед добавлением.",editNoBase:"У этой старой записи нет исходных показателей. Массу нельзя пересчитать; выбери продукт заново.",deleteConfirm:"Удалить эту запись?",saveError:"Не удалось сохранить. Изменения не сохранены.",storageError:"Дневник повреждён или недоступен. Исходные данные защищены от перезаписи.",unknownProduct:"Неизвестный продукт",recentEmpty:"Здесь появятся недавние продукты.",recentReselect:"Для старой записи не сохранились данные продукта. Выбери его в каталоге снова.",repeatConfirm:"Скопировать приём пищи",repeatDone:"Записи скопированы.",repeatNoEntries:"В выбранном приёме пищи нет записей.",repeatFields:"Укажи дату и приём пищи для источника и назначения.",repeatQuick:"Повторить вчерашний завтрак",goalNote:"Цель — общая настройка и не применяется задним числом.",goalTitle:"Цель калорий (необязательно)",goalLabel:"ккал в день",goalSave:"Сохранить цель",goalClear:"Убрать цель",goalValue:"Цель",goalUnset:"Цель не задана.",goalNoEntries:"Нет данных за этот день.",goalPartial:"Дневные данные неполные.",goalError:"Укажи цель от 1 до 100000 ккал."});Object.assign(T.de,{recentProducts:"Zuletzt hinzugefügt",repeatPanel:"Mahlzeit wiederholen",repeatSource:"Quelltag",repeatTarget:"Zieltag",diaryPrev:"Vorheriger Tag",diaryNext:"Nächster Tag",diaryToday:"Heute",diaryDate:"Datum",meal:"Mahlzeit",mealChoose:"Mahlzeit auswählen",mealBreakfast:"Frühstück",mealLunch:"Mittagessen",mealDinner:"Abendessen",mealSnack:"Snack",mealUnassigned:"Nicht zugeordnet",diaryWeek:"Woche",weekPrev:"Vorherige Woche",weekNext:"Nächste Woche",weekDaysWithEntries:"Tage mit Einträgen",weekNoEntries:"Keine Einträge",dayEmpty:"Für diesen Tag gibt es noch keine Einträge.",emptyAdd:"Lebensmittel hinzufügen",addProduct:"Lebensmittel hinzufügen",partial:"teilweise",unknown:"unbekannt",undated:"Einträge ohne Datum",edit:"Bearbeiten",repeat:"Wiederholen",delete:"Löschen",save:"Speichern",cancel:"Abbrechen",grams:"Portionsmenge, g",date:"Datum",massError:"Gib mehr als 0 g ein. Punkt oder Komma möglich.",dateError:"Wähle ein gültiges Datum.",mealRequired:"Wähle vor dem Hinzufügen eine Mahlzeit aus.",editNoBase:"Für diesen alten Eintrag fehlen Ausgangswerte. Die Menge kann nicht neu berechnet werden; wähle das Produkt erneut.",deleteConfirm:"Diesen Eintrag löschen?",saveError:"Speichern fehlgeschlagen; Änderung nicht übernommen.",storageError:"Tagebuch beschädigt oder nicht verfügbar. Quelldaten sind vor Überschreiben geschützt.",unknownProduct:"Unbekanntes Lebensmittel",recentEmpty:"Hier erscheinen zuletzt verwendete Produkte.",recentReselect:"Produktdaten des alten Eintrags fehlen. Bitte im Katalog erneut auswählen.",repeatConfirm:"Mahlzeit kopieren",repeatDone:"Einträge wurden kopiert.",repeatNoEntries:"Für diese Mahlzeit gibt es keine Einträge.",repeatFields:"Datum und Mahlzeit für Quelle und Ziel auswählen.",repeatQuick:"Frühstück von gestern wiederholen",goalNote:"Das Ziel ist eine allgemeine Einstellung und gilt nicht rückwirkend.",goalTitle:"Kalorienziel (optional)",goalLabel:"kcal pro Tag",goalSave:"Ziel speichern",goalClear:"Ziel entfernen",goalValue:"Ziel",goalUnset:"Kein Ziel festgelegt.",goalNoEntries:"Keine Tagesdaten.",goalPartial:"Tagesdaten sind unvollständig.",goalError:"Ziel zwischen 1 und 100000 kcal eingeben."});
 Object.assign(T.ru,{more:"Ещё",moreTitle:"Ещё разделы",moreScience:"Наука о пище",moreTools:"Знания и инструменты",moreOther:"Дополнительно",moreTea:"Чайный уголок",moreNotebook:"Блокнот",moreAccount:"Аккаунт",moreHelp:"Как читать этикетку",moreAbout:"О проекте",portionCalculate:"Рассчитать порцию",portionHint:"Выбери массу — значения пересчитаются автоматически.",openDiary:"Открыть дневник",diaryIntro:"Записи за день, итоги и планирование питания в одном месте.",diaryFoot:"Расчёт ориентировочный. Для точных значений сверяйся с упаковкой продукта.",syncTitle:"Синхронизация",syncLocal:"Личные данные хранятся на этом устройстве.",syncAccount:"Войди в аккаунт, чтобы проверить статус синхронизации.",syncAccountConnected:"Аккаунт подключён.",syncWorking:"Синхронизация…",syncComplete:"Новые записи синхронизированы.",syncError:"Облачное сохранение не подтверждено.",noteSaved:"Сохранено на этом устройстве"});
-Object.assign(T.ru,{overviewTitle:"Твой мир продуктов.",homePageTitle:"MELORA (MeloraLab) — энциклопедия продуктов и пищевой науки",overviewIntro:"MELORA — энциклопедия продуктов и пищевой науки на русском и немецком.",overviewSearch:"Найти продукт…",quickAccess:"Быстрый доступ",recentTitle:"Недавно просмотренные",clearHistory:"Очистить историю",allLink:"Все",allRecipes:"Все рецептуры",recentEmpty:"Открой продукт, чтобы увидеть его здесь.",favoritesEmpty:"Добавь продукт в избранное — он появится здесь.",dishesEmpty:"Сохранённых блюд пока нет.",quickProducts:"Каталог продуктов",dishes:"Мои блюда",quickRecipesTitle:"Мои блюда",quickCalculatorTitle:"Калькулятор",quickDiary:"Открыть дневник",quickRecipes:"Создать или открыть",quickCalculator:"Рассчитать порцию",productsSuffix:"продуктов"});
-Object.assign(T.de,{overviewTitle:"Deine Welt der Lebensmittel.",homePageTitle:"MELORA (MeloraLab) — Lebensmittellexikon",overviewIntro:"MELORA — Lexikon für Lebensmittel und Lebensmittelwissenschaft auf Deutsch und Russisch.",overviewSearch:"Lebensmittel suchen…",quickAccess:"Schnellzugriff",recentTitle:"Zuletzt angesehen",clearHistory:"Verlauf löschen",allLink:"Alle",allRecipes:"Alle Rezepte",recentEmpty:"Öffne ein Produkt, um es hier zu sehen.",favoritesEmpty:"Füge ein Produkt zu den Favoriten hinzu.",dishesEmpty:"Noch keine gespeicherten Gerichte.",quickProducts:"Lebensmittelkatalog",dishes:"Meine Gerichte",quickRecipesTitle:"Meine Gerichte",quickCalculatorTitle:"Rechner",quickDiary:"Tagebuch öffnen",quickRecipes:"Erstellen oder öffnen",quickCalculator:"Portion berechnen",productsSuffix:"Produkte"});
+Object.assign(T.ru,{overviewTitle:"Твой мир продуктов.",homePageTitle:"MELORA (MeloraLab) — энциклопедия продуктов и пищевой науки",overviewIntro:"MELORA — энциклопедия продуктов и пищевой науки на русском и немецком.",overviewSearch:"Найти продукт…",quickAccess:"Быстрый доступ",recentTitle:"Недавно просмотренные",clearHistory:"Очистить историю",allLink:"Все",allRecipes:"Все рецептуры",viewedEmpty:"Открой продукт, чтобы увидеть его здесь.",overviewFavoritesEmpty:"Добавь продукт в избранное — он появится здесь.",dishesEmpty:"Сохранённых блюд пока нет.",quickProducts:"Каталог продуктов",dishes:"Мои блюда",quickRecipesTitle:"Мои блюда",quickCalculatorTitle:"Калькулятор",quickDiary:"Открыть дневник",quickRecipes:"Создать или открыть",quickCalculator:"Рассчитать порцию",productsSuffix:"продуктов"});
+Object.assign(T.de,{overviewTitle:"Deine Welt der Lebensmittel.",homePageTitle:"MELORA (MeloraLab) — Lebensmittellexikon",overviewIntro:"MELORA — Lexikon für Lebensmittel und Lebensmittelwissenschaft auf Deutsch und Russisch.",overviewSearch:"Lebensmittel suchen…",quickAccess:"Schnellzugriff",recentTitle:"Zuletzt angesehen",clearHistory:"Verlauf löschen",allLink:"Alle",allRecipes:"Alle Rezepte",viewedEmpty:"Öffne ein Produkt, um es hier zu sehen.",overviewFavoritesEmpty:"Füge ein Produkt zu den Favoriten hinzu.",dishesEmpty:"Noch keine gespeicherten Gerichte.",quickProducts:"Lebensmittelkatalog",dishes:"Meine Gerichte",quickRecipesTitle:"Meine Gerichte",quickCalculatorTitle:"Rechner",quickDiary:"Tagebuch öffnen",quickRecipes:"Erstellen oder öffnen",quickCalculator:"Portion berechnen",productsSuffix:"Produkte"});
 Object.assign(T.ru,{panelOpened:"Открыт продукт: {name}",createDish:"Создать блюдо",backToCatalog:"Назад к каталогу",tabOverview:"Обзор",tabComposition:"Состав",tabTechnology:"Технология",tabStorage:"Хранение",tabSources:"Источники",aboutProduct:"О продукте",nutrition:"Пищевая ценность",kcalShort:"ккал",noExtraNutrients:"Дополнительных нутриентов в данных пока нет.",noData:"Нет данных",noExtraSources:"Подробные источники пока не указаны.",productNotFound:"Продукт не найден",productNotFoundHint:"Проверьте ссылку или вернитесь в каталог.",details:"Подробнее",tabsLabel:"Разделы продукта"});
 Object.assign(T.de,{panelOpened:"Produkt geöffnet: {name}",createDish:"Gericht erstellen",backToCatalog:"Zurück zum Katalog",tabOverview:"Übersicht",tabComposition:"Zusammensetzung",tabTechnology:"Technologie",tabStorage:"Lagerung",tabSources:"Quellen",aboutProduct:"Über das Produkt",nutrition:"Nährwerte",kcalShort:"kcal",noExtraNutrients:"Weitere Nährstoffe liegen derzeit nicht vor.",noData:"Keine Angaben",noExtraSources:"Detaillierte Quellen sind noch nicht angegeben.",productNotFound:"Produkt nicht gefunden",productNotFoundHint:"Prüfe den Link oder kehre zum Katalog zurück.",details:"Details",tabsLabel:"Produktbereiche"});
 Object.assign(T.ru,{tableComposition:"Состав",riNote:"Проценты: доля референсной суточной нормы ЕС для взрослых (Регламент 1169/2011). Это ориентир для этикеток, не личная потребность.",riTitle:"Доля референсной нормы ЕС",viewGrid:"Сетка",viewTable:"Таблица",catalogTableCaption:"Каталог продуктов MELORA — значения на 100 г",tableProduct:"Продукт",tableCategory:"Категория",tableEnergy:"Энергия, ккал",tableActions:"Действия",per100g:"на 100 г"});
@@ -116,8 +116,12 @@ function commitFavorites(next){try{storage.setItem(FAVORITES_KEY,JSON.stringify(
 function normalizeFavoriteEntry(entry){return typeof entry?.id==="string"&&data.some(f=>f.id===entry.id)?{source:"catalog",id:entry.id}:null}
 function toggleFavoriteEntry(entry,focusIndex=0){const record=normalizeFavoriteEntry(entry);if(!record){setFavoritesStatus("favoriteIdError");return false}const key=favoriteKey(record),present=favoriteItems.some(x=>favoriteKey(x)===key),modalWasOpen=$("#modal").classList.contains("show");const next=present?favoriteItems.filter(x=>favoriteKey(x)!==key):[...favoriteItems,record];if(!commitFavorites(next))return false;render();if(modalWasOpen&&openProductKey){openProduct(openProductKey);$("#modalContent").querySelector(".modal-favorite")?.focus();return true}const buttons=[...document.querySelectorAll(".favorite-btn")].filter(b=>b.offsetParent!==null);const target=buttons.find(b=>b.dataset.favoriteKey===key);if(target){target.focus();return true}($("#favoritesToggle")||$("#catalogTitle"))?.focus();return true}
 
+const firstRoute = () => document.documentElement.classList.contains("first-route");
+function productsCount(n){const f=lang==="de"?{one:"Produkt",other:"Produkte"}:{one:"продукт",few:"продукта",many:"продуктов"};return n+" "+(f[new Intl.PluralRules(lang).select(n)]||f.many||f.other)}
 function portions(n){const f=lang==="de"?{one:"Portion",other:"Portionen"}:{one:"порция",few:"порции",many:"порций"};return n+" "+(f[new Intl.PluralRules(lang).select(n)]||f.many||f.other)}
 const metricFormats={};function displayMetric(value,digits=1){return Number.isFinite(value)?(metricFormats[lang+digits]||=new Intl.NumberFormat(lang,{minimumFractionDigits:digits,maximumFractionDigits:digits,useGrouping:false})).format(value):"—"}function scaledMetric(value,m,digits=1){return Number.isFinite(value)?displayMetric(value*m,digits):"—"}
+// A number with its unit in the page language; an unknown value is a dash without a unit.
+function withUnit(value,unit,digits=1){return Number.isFinite(value)?displayMetric(value,digits)+" "+t(unit):"—"}
 const productIllustrations={chicken:"../chicken.png",egg:"../egg.png",salmon:"../salmon.png"};
 const foodIconGroups=[
  ["poultry.png",["🍗","🦃","🦆"]],["beef.png",["🥩"]],["processed-meat.png",["🥓","🍖","🌭"]],
@@ -197,7 +201,7 @@ const CATALOG_VIEW_KEY="melora-catalog-view-v1";
  function catalogTable(products){
   const rows=products.map(f=>{const key=f._favoriteKey||favoriteKey(f),name=lang==="ru"?(f.ru||f.de):(f.de||f.ru),cat=t(catKey[f.cat]||"catOther");
    return '<tr data-product-key="'+esc(key)+'"><th scope="row"><button type="button" class="table-open" data-open-product><span class="table-art">'+productArt(f)+'</span><span class="table-name">'+esc(name)+'</span></button></th><td>'+esc(cat)+'</td><td>'+esc(displayMetric(f.cal,0))+'</td><td>'+esc(displayMetric(f.p,1))+'</td><td>'+esc(displayMetric(f.fat,1))+'</td><td>'+esc(displayMetric(f.carb,1))+'</td><td class="table-strip">'+(window.MeloralabRasterUI?window.MeloralabRasterUI.strip(f,window.MELORA_NUTRIENTS?.[f.id]):"")+'</td><td class="table-actions">'+favoriteButton(f)+comparison.compactButton(f)+'</td></tr>';}).join("");
-  return '<table class="catalog-table"><caption>'+esc(t("catalogTableCaption"))+'</caption><thead><tr><th scope="col">'+esc(t("tableProduct"))+'</th><th scope="col">'+esc(t("tableCategory"))+'</th><th scope="col">'+esc(t("tableEnergy"))+' <small>'+esc(t("per100g"))+'</small></th><th scope="col">'+esc(t("proteinShort"))+'</th><th scope="col">'+esc(t("fatShort"))+'</th><th scope="col">'+esc(t("carbsShort"))+'</th><th scope="col" class="table-strip">'+esc(t("tableComposition"))+'</th><th scope="col"><span class="visually-hidden">'+esc(t("tableActions"))+'</span></th></tr></thead><tbody>'+rows+'</tbody></table>'+(window.MeloralabRasterUI?window.MeloralabRasterUI.keyLine(lang):'');
+  return (window.MeloralabRasterUI?'<div class="table-key">'+window.MeloralabRasterUI.keyLine(lang)+'</div>':'')+'<table class="catalog-table"><caption>'+esc(t("catalogTableCaption"))+'</caption><thead><tr><th scope="col">'+esc(t("tableProduct"))+'</th><th scope="col">'+esc(t("tableCategory"))+'</th><th scope="col">'+esc(t("tableEnergy"))+' <small>'+esc(t("per100g"))+'</small></th><th scope="col">'+esc(t("proteinShort"))+'</th><th scope="col">'+esc(t("fatShort"))+'</th><th scope="col">'+esc(t("carbsShort"))+'</th><th scope="col" class="table-strip">'+esc(t("tableComposition"))+'</th><th scope="col"><span class="visually-hidden">'+esc(t("tableActions"))+'</span></th></tr></thead><tbody>'+rows+'</tbody></table>';
  }
  function syncCatalogView(){const grid=$("#catalogViewGrid"),table=$("#catalogViewTable");if(grid)grid.setAttribute("aria-pressed",String(catalogView!=="table"));if(table)table.setAttribute("aria-pressed",String(catalogView==="table"));}
  function setCatalogView(mode){catalogView=mode==="table"?"table":"grid";try{localStorage.setItem(CATALOG_VIEW_KEY,catalogView)}catch{}syncCatalogView();render();}
@@ -224,7 +228,7 @@ function render(){
  }
   const cards=catalogView==="grid" ? products.map((f,index)=>{
   const key=f._favoriteKey||favoriteKey(f),name=lang==="ru"?(f.ru||f.de):(f.de||f.ru);
-   return `<article class="product" data-id="${esc(f.id)}" data-product-key="${esc(key)}" data-food-category="${esc(f.cat || "other")}"><div class="prod-top"><span class="emoji">${productArt(f, index < 2)}</span><span class="prod-tools">${favoriteButton(f)}${comparison.compactButton(f)}</span></div><span class="tag">${esc(t(catKey[f.cat]||"catOther"))}</span><h3><button type="button" class="product-open" data-open-product><span class="product-open-text">${esc(name)}</span></button></h3>${f.brand?`<div class="sub">${esc(f.brand)}</div>`:""}${window.MELORA_NUTRIENTS && window.MELORA_NUTRIENTS[f.id] ? '<span class="extended-badge">' + esc(((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).extended || "Расширенные данные") + '</span>' : ""}<div class="macros"><div class="macro"><strong>${displayMetric(f.p,1)} g</strong><span>${t("proteinShort")}</span></div><div class="macro"><strong>${displayMetric(f.fat,1)} g</strong><span>${t("fatShort")}</span></div><div class="macro"><strong>${displayMetric(f.carb,1)} g</strong><span>${t("carbsShort")}</span></div><div class="macro"><strong>${displayMetric(f.cal,0)}</strong><span>kcal</span></div></div></article>`;
+   return `<article class="product" data-id="${esc(f.id)}" data-product-key="${esc(key)}" data-food-category="${esc(f.cat || "other")}"><div class="prod-top"><span class="emoji">${productArt(f, index < 2)}</span><span class="prod-tools">${favoriteButton(f)}${comparison.compactButton(f)}</span></div><span class="tag">${esc(t(catKey[f.cat]||"catOther"))}</span><h3><button type="button" class="product-open" data-open-product><span class="product-open-text">${esc(name)}</span></button></h3>${f.brand?`<div class="sub">${esc(f.brand)}</div>`:""}${window.MELORA_NUTRIENTS && window.MELORA_NUTRIENTS[f.id] ? '<span class="extended-badge">' + esc(((window.MELORA_NUTRIENT_LABELS || {})[lang] || {}).extended || "Расширенные данные") + '</span>' : ""}<div class="macros"><div class="macro"><strong>${withUnit(f.p,"massUnit")}</strong><span>${t("proteinShort")}</span></div><div class="macro"><strong>${withUnit(f.fat,"massUnit")}</strong><span>${t("fatShort")}</span></div><div class="macro"><strong>${withUnit(f.carb,"massUnit")}</strong><span>${t("carbsShort")}</span></div><div class="macro"><strong>${displayMetric(f.cal,0)}</strong><span>${t("diaryKcalUnit")}</span></div></div></article>`;
  }).join("") : "";
   const grid = $("#products");
   if (document.documentElement.classList.contains("catalog-start")) {
@@ -244,10 +248,10 @@ function render(){
   syncCatalogView();
  }
 function renderSelect(){let s=$("#foodSelect"),old=s.value;s.innerHTML=listed.map(f=>`<option value="${f.id}">${esc(lang==="ru"?f.ru:f.de)}</option>`).join("");if(data.some(f=>f.id===old))s.value=old;calc();localizeCalculator()}
-function calc(){let f=data.find(x=>x.id===$("#foodSelect").value)||data[0],g=Math.max(0,Math.min(5000,Number($("#grams").value)||0)),m=g/100;$("#result").innerHTML=`<small>${t("portionResult")} · ${g} g</small><strong>${scaledMetric(f.cal,m,0)} kcal</strong><small>${scaledMetric(f.cal,m*4.184,0)} ${t("kJ")}</small><div class="macros"><div class="macro"><strong>${scaledMetric(f.p,m)} g</strong><span>${t("protein")}</span></div><div class="macro"><strong>${scaledMetric(f.fat,m)} g</strong><span>${t("fat")}</span></div><div class="macro"><strong>${scaledMetric(f.carb,m)} g</strong><span>${t("carbs")}</span></div></div>`}
+function calc(){let f=data.find(x=>x.id===$("#foodSelect").value)||data[0],g=Math.max(0,Math.min(5000,Number($("#grams").value)||0)),m=g/100;$("#result").innerHTML=`<small>${t("portionResult")} · ${g} ${t("massUnit")}</small><strong>${scaledMetric(f.cal,m,0)} ${t("diaryKcalUnit")}</strong><small>${scaledMetric(f.cal,m*4.184,0)} ${t("kJ")}</small><div class="macros"><div class="macro"><strong>${scaledMetric(f.p,m)} ${t("massUnit")}</strong><span>${t("protein")}</span></div><div class="macro"><strong>${scaledMetric(f.fat,m)} ${t("massUnit")}</strong><span>${t("fat")}</span></div><div class="macro"><strong>${scaledMetric(f.carb,m)} ${t("massUnit")}</strong><span>${t("carbs")}</span></div></div>`}
 let openProductKey="",openProductRecord=null;
 const modalFocus = window.MeloralabModalFocus;
-function openProduct(key, trigger = document.activeElement){let f=findProductByKey(key)||(openProductRecord&&openProductKey===key?openProductRecord:null),ru=lang==="ru";if(!f)return;const switched=openProductKey!==key;openProductKey=key;openProductRecord=f;$("#modalContent").dataset.foodCategory=f.cat||"other";$("#modalContent").innerHTML=`<div class="kicker">${t(catKey[f.cat]||"catOther")}</div><div class="workspace-modal-art">${productArt(f)}</div><div class="modal-title-row"><h2 class="modal-title" id="modalTitle">${esc(ru?(f.ru||f.de):(f.de||f.ru))}</h2>${favoriteButton(f,"modal-favorite")}</div><div class="modal-sub">${esc(ru?(f.de||f.ru):(f.ru||f.de))}</div><div class="modal-cols"><div><h4>${t("description")}</h4><p>${esc(ru?(f.descRu||""):(f.descDe||""))}</p><h4>${t("allergens")}</h4><p>${esc(ru?(f.allRu||""):(f.allDe||""))}</p><h4>${t("storage")}</h4><p>${esc(ru?(f.storeRu||""):(f.storeDe||""))}</p></div><div><h4>${t("energy")} · 100 g</h4><table class="nutri-table"><tr data-part="energy"><td>${t("energy")}</td><td>${displayMetric(f.cal,0)} kcal</td></tr><tr data-part="protein"><td>${t("protein")}</td><td>${displayMetric(f.p,1)} g</td></tr><tr data-part="fat"><td>${t("fat")}</td><td>${displayMetric(f.fat,1)} g</td></tr><tr data-part="carb"><td>${t("carbs")}</td><td>${displayMetric(f.carb,1)} g</td></tr></table><h4 style="margin-top:18px">${t("production")}</h4><p>${esc(ru?(f.procRu||""):(f.procDe||""))}</p></div></div><div class="disclaimer">${esc(t("sourceNote"))}</div><div class="modal-actions">${comparison.cardButton(f)}<button type="button" class="btn" data-modal-portion>${t("portionCalculate")}</button><button type="button" class="btn ghost" data-modal-details>${t("details") || "Подробнее"}</button></div>`;
+function openProduct(key, trigger = document.activeElement){let f=findProductByKey(key)||(openProductRecord&&openProductKey===key?openProductRecord:null),ru=lang==="ru";if(!f)return;const switched=openProductKey!==key;openProductKey=key;openProductRecord=f;$("#modalContent").dataset.foodCategory=f.cat||"other";$("#modalContent").innerHTML=`<div class="kicker">${t(catKey[f.cat]||"catOther")}</div><div class="workspace-modal-art">${productArt(f)}</div><div class="modal-title-row"><h2 class="modal-title" id="modalTitle">${esc(ru?(f.ru||f.de):(f.de||f.ru))}</h2>${favoriteButton(f,"modal-favorite")}</div><div class="modal-sub">${esc(ru?(f.de||f.ru):(f.ru||f.de))}</div><div class="modal-cols"><div><h4>${t("description")}</h4><p>${esc(ru?(f.descRu||""):(f.descDe||""))}</p><h4>${t("allergens")}</h4><p>${esc(ru?(f.allRu||""):(f.allDe||""))}</p><h4>${t("storage")}</h4><p>${esc(ru?(f.storeRu||""):(f.storeDe||""))}</p></div><div><h4>${t("energy")} · 100 ${t("massUnit")}</h4><table class="nutri-table"><tr data-part="energy"><td>${t("energy")}</td><td>${withUnit(f.cal,"diaryKcalUnit",0)}</td></tr><tr data-part="protein"><td>${t("protein")}</td><td>${withUnit(f.p,"massUnit")}</td></tr><tr data-part="fat"><td>${t("fat")}</td><td>${withUnit(f.fat,"massUnit")}</td></tr><tr data-part="carb"><td>${t("carbs")}</td><td>${withUnit(f.carb,"massUnit")}</td></tr></table><h4 style="margin-top:18px">${t("production")}</h4><p>${esc(ru?(f.procRu||""):(f.procDe||""))}</p></div></div><div class="disclaimer">${esc(t("sourceNote"))}</div><div class="modal-actions">${comparison.cardButton(f)}<button type="button" class="btn" data-modal-portion>${t("portionCalculate")}</button><button type="button" class="btn ghost" data-modal-details>${t("details") || "Подробнее"}</button></div>`;
   const modal = $("#modal"), wasOpen = modal.classList.contains("show");
   document.querySelectorAll("[data-product-key]").forEach(card => card.classList.toggle("workspace-selected", card.dataset.productKey === key));
   window.MeloraOverview?.remember(key);
@@ -303,7 +307,7 @@ function closeProduct({ restoreFocus = true } = {}) {
   modal.setAttribute("aria-hidden", "true");
   document.body.classList.remove("product-modal-open");
 }
-function categoryCards(){let cats=[["dairy","dairy.png","catDairy"],["meat","poultry.png","catMeat"],["fish","fish-seafood.png","catFish"],["grain","grains.png","catGrain"],["fruit","vegetables.png","catFruit"],["legumes","legumes.png","legumes"],["oils","olive-oil.png","oils"],["drinks","juice.png","drinks"],["snacks","ice-cream.png","snacks"],["prepared","prepared.png","prepared"],["other","honey.png","catOther"]];$("#categoryGrid").setAttribute("aria-label",lang==="ru"?"Категории продуктов":"Produktkategorien");$("#categoryGrid").innerHTML=cats.map(([c,icon,k])=>`<button type="button" class="category${activeCat===c?" active":""}" data-jump="${c}" aria-pressed="${activeCat===c}"><span class="category-art" aria-hidden="true"><img src="assets/meloralab-watercolor/icons/${icon}" alt="" loading="lazy"></span><strong><span class="catalog-check" aria-hidden="true">✓</span>${t(k)}</strong><span>${data.filter(f=>f.cat===c).length} ${t("products")}</span></button>`).join("")}
+function categoryCards(){let cats=[["dairy","dairy.png","catDairy"],["meat","poultry.png","catMeat"],["fish","fish-seafood.png","catFish"],["grain","grains.png","catGrain"],["fruit","vegetables.png","catFruit"],["legumes","legumes.png","legumes"],["oils","olive-oil.png","oils"],["drinks","juice.png","drinks"],["snacks","ice-cream.png","snacks"],["prepared","prepared.png","prepared"],["other","honey.png","catOther"]];$("#categoryGrid").setAttribute("aria-label",lang==="ru"?"Категории продуктов":"Produktkategorien");$("#categoryGrid").innerHTML=cats.map(([c,icon,k])=>`<button type="button" class="category${activeCat===c?" active":""}" data-jump="${c}" aria-pressed="${activeCat===c}"><span class="category-art" aria-hidden="true"><img src="assets/meloralab-watercolor/icons/${icon}" alt="" loading="lazy"></span><strong><span class="catalog-check" aria-hidden="true">✓</span>${t(k)}</strong><span>${productsCount(listed.filter(f=>f.cat===c).length)}</span></button>`).join("")}
 const defaultDescription = document.querySelector('meta[name="description"]').content;
 function localizeMetadata() {
   const title = t("homePageTitle");
@@ -515,7 +519,7 @@ Object.assign(T.ru, {
   manualMacroError: "Введи число от 0 до 1 000 г или оставь поле пустым.",
   manualLabel: "Введено вручную", manualSaved: "В дневник добавлено: {name}.",
   diaryClearCount: "Удалить все записи из дневника ({count})? Удаление можно отменить.",
-  weekDailyEnergy: "Калории по дням", weekDate: "День", weekEntries: "Записи", weekSum: "Сумма за неделю", weekAverage: "Среднее за дни с записями",
+  weekDailyEnergy: "Калории по дням", weekKeyPartial: "калории указаны не у всех записей", weekKeyNone: "нет данных", macroScale: "Шкала 0–100 г", weekDate: "День", weekEntries: "Записи", weekSum: "Сумма за неделю", weekAverage: "Среднее за дни с записями",
   weekFrequent: "Частые продукты", weekHighest: "День с максимумом калорий", weekLowest: "День с минимумом калорий",
   weekGoalCount: "Дней в пределах цели", weekKnownEnergy: "Учитываются дни с полными данными о калориях.",
   weekUnknownEnergy: "Нет дней с полными данными о калориях."
@@ -528,7 +532,7 @@ Object.assign(T.de, {
   manualMacroError: "Gib einen Wert zwischen 0 und 1.000 g ein oder lass das Feld leer.",
   manualLabel: "Manuell eingetragen", manualSaved: "Zum Tagebuch hinzugefügt: {name}.",
   diaryClearCount: "Alle Einträge im Tagebuch löschen ({count})? Du kannst die Löschung rückgängig machen.",
-  weekDailyEnergy: "Kalorien pro Tag", weekDate: "Tag", weekEntries: "Einträge", weekSum: "Wochensumme", weekAverage: "Durchschnitt an Tagen mit Einträgen",
+  weekDailyEnergy: "Kalorien pro Tag", weekKeyPartial: "nicht alle Einträge mit Kalorien", weekKeyNone: "keine Daten", macroScale: "Skala 0–100 g", weekDate: "Tag", weekEntries: "Einträge", weekSum: "Wochensumme", weekAverage: "Durchschnitt an Tagen mit Einträgen",
   weekFrequent: "Häufige Lebensmittel", weekHighest: "Tag mit den meisten Kalorien", weekLowest: "Tag mit den wenigsten Kalorien",
   weekGoalCount: "Tage im Zielbereich", weekKnownEnergy: "Berücksichtigt werden Tage mit vollständigen Kalorienangaben.",
   weekUnknownEnergy: "Keine Tage mit vollständigen Kalorienangaben."
@@ -623,6 +627,16 @@ function weekDateText(day) {
   });
 }
 
+// Only the marks that are on the chart are explained.
+function weekChartKey(week) {
+  const items = [
+    diaryGoal ? '<li><i class="week-key-goal"></i>' + esc(t("goalValue")) + "</li>" : "",
+    week.days.some(day => day.totals.kcal.partial && day.totals.kcal.value !== null) ? '<li><i class="week-key-partial"></i>' + esc(t("weekKeyPartial")) + "</li>" : "",
+    week.days.some(day => day.totals.kcal.value === null) ? "<li>— " + esc(t("weekKeyNone")) + "</li>" : ""
+  ].join("");
+  return items ? '<ul class="week-chart-key">' + items + "</ul>" : "";
+}
+
 function renderDiaryWeek(entries) {
   if (!weekContainer.closest("details").open) return;
   const dated = entries.flatMap(entry => {
@@ -654,9 +668,10 @@ function renderDiaryWeek(entries) {
       <div class="week-chart-plot">
         ${diaryGoal ? `<span class="week-chart-goal" style="--goal-position:${diaryGoal / chartMax * 100}%"></span>` : ""}
         ${week.days.map(({ day, totals }) => `<span class="week-chart-day">
-          <span class="week-chart-bar${totals.kcal.partial ? " partial" : ""}" style="--bar-height:${(totals.kcal.value ?? 0) / chartMax * 100}%"></span>
+          ${totals.kcal.value === null ? '<span class="week-chart-none">—</span>' : `<span class="week-chart-bar${totals.kcal.partial ? " partial" : ""}" style="--bar-height:${totals.kcal.value / chartMax * 100}%"></span>`}
           <span class="week-chart-date">${esc(weekDateText(day))}</span></span>`).join("")}
       </div>
+      ${weekChartKey(week)}
     </figure>`;
     const top = week.top.length ? `<p><strong>${t("weekFrequent")}</strong></p><ol class="week-top">${week.top.map(product =>
       `<li>${esc(product.name)} · ${product.count} ×${product.grams > 0 ? " · " + formatMass(product.grams) : ""}</li>`).join("")}</ol>` : "";
@@ -734,7 +749,7 @@ function drawDiary() {
     data-recent="${esc(entry._key)}">${esc(entry.name)} · ${diaryEntryAmount(entry)}</button>`).join("")
     : `<small>${t("recentEmpty")}</small>`;
   if (document.activeElement !== $("#diaryGoal")) $("#diaryGoal").value = diaryGoal || "";
-  $("#diaryGoalStatus").innerHTML = diaryGoal ? `<span>${t("goalValue")}: ${diaryGoal} kcal</span>` +
+  $("#diaryGoalStatus").innerHTML = diaryGoal ? `<span>${t("goalValue")}: ${diaryGoal} ${t("diaryKcalUnit")}</span>` +
     (dayRows.length && !totals.kcal.partial
       ? `<progress max="${diaryGoal}" value="${Math.min(totals.kcal.value, diaryGoal)}"></progress>`
       : `<small>${dayRows.length ? t("goalPartial") : t("goalNoEntries")}</small>`) : t("goalUnset");
@@ -987,7 +1002,7 @@ function calcDrawer() {
   const portion = calculatePortion(sourceFor(product).per100, grams);
   const macros = [["protein", portion.p], ["fat", portion.fat], ["carbs", portion.carb]];
   result.innerHTML = `<span class="energy">${displayMetric(portion.kcal, 0)}
-    <small>kcal · ${scaledMetric(product.cal, grams / 100 * 4.184, 0)} ${t("kJ")}</small></span>
+    <small>${t("diaryKcalUnit")} · ${scaledMetric(product.cal, grams / 100 * 4.184, 0)} ${t("kJ")}</small></span>
     <div class="drawer-macros">${macros.map(([key, value]) =>
       `<div data-part="${key === "carbs" ? "carb" : key}"><strong>${displayMetric(value)} ${t("massUnit")}</strong><span>${t(key)}</span></div>`
     ).join("")}</div>`;
@@ -1010,7 +1025,7 @@ function renderCalculatorOptions() {
   const expanded = calculatorSearchOpen && calculatorMatches.length > 0;
   calculatorFood.removeAttribute("aria-activedescendant");
   calculatorOptions.innerHTML = calculatorMatches.map((product, index) => {
-    const energy = Number.isFinite(product.cal) ? displayMetric(product.cal, 0) + " kcal" : "—";
+    const energy = withUnit(product.cal, "diaryKcalUnit", 0);
     return `<li id="calculator-option-${index}" role="option" data-index="${index}" aria-selected="false">
       <strong>${esc(product[lang])}</strong><small>${product.dishPer100 ? esc(window.MeloralabDishUI.label("own", lang)) + " · " : ""}${esc(t("calculatorPer100").replace("{kcal}", energy))}</small>
     </li>`;
@@ -1311,8 +1326,8 @@ function renderLateBlocks() {
 }
 // Modules the first screen does not need load after it, so they do not compete with it for bandwidth. Order matters: logic before ui.
 (function loadLateModules() {
-  const styles = ['swap.css?v=3', 'command-palette.css?v=2'];
-  const scripts = ['energy-logic.js?v=1', 'energy-ui.js?v=1', 'methodology-ui.js?v=1', 'needs-logic.js?v=1', 'needs-ui.js?v=2', 'diary-gap-logic.js?v=1', 'diary-gap-ui.js?v=1', 'swap-logic.js?v=1', 'swap-ui.js?v=1', 'command-palette.js?v=2'];
+  const styles = ['swap.css?v=4', 'command-palette.css?v=3'];
+  const scripts = ['energy-logic.js?v=1', 'energy-ui.js?v=3', 'methodology-ui.js?v=1', 'needs-logic.js?v=1', 'needs-ui.js?v=2', 'diary-gap-logic.js?v=1', 'diary-gap-ui.js?v=1', 'swap-logic.js?v=1', 'swap-ui.js?v=2', 'command-palette.js?v=3'];
   let pending = scripts.length;
   const finish = () => {
     if (--pending) return;
@@ -1485,7 +1500,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     moreMenu.hidden = !open;
     moreButton.setAttribute('aria-expanded', String(open));
     if (open) {
-      moreMenu.scrollTop = 0;
+      (moreMenu.querySelector('.mobile-more-scroll') || moreMenu).scrollTop = 0;
       modalFocus.open(moreMenu, moreButton, [moreButton.closest("nav")]);
       modalFocus.focus(moreMenu.querySelector(".mobile-more-entry"));
     } else if (hadFocus) {
@@ -1555,7 +1570,108 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
   }
   function routeSection(hash) { return /^#fit(?:\/|$)/.test(hash) && window.MeloraFit?.enabled() ? 'fit' : /^#lab(?:\/|$)/.test(hash) ? 'lab' : /^#science(?:\/|$)/.test(hash) ? 'science' : hash === '#diary' ? 'diary' : hash === '#recipes' ? 'recipes' : hash === '#tea' ? 'tea' : hash === '#home' || !hash ? 'overview' : 'products'; }
   function announceRoute(hash) { window.dispatchEvent(new CustomEvent('meloralab:route', { detail: routeSection(hash) })); }
-  function setRoute(hash){ if (location.hash !== hash) { try { history.pushState(null, "", hash); } catch { location.hash = hash; } } announceRoute(hash); }
+  /* "Back" closes only the top overlay. Every open layer (quick view, calculator, "More", any dialog) holds one history
+     entry with the same address; closing a layer by hand gives its entry back, so no dead step is left behind. */
+  let layers = [], layerHash = location.hash, layerTraversal = false, layerPass = false, lateRoute = '', layerTimer = 0, layerFocus = null, layerBack = '', lateTimer = 0;
+  function layerDepth() { return history.state?.meloraLayer || 0; }
+  function setRoute(hash){
+    if (location.hash !== hash) {
+      if (layerTraversal) lateRoute = hash; // A closed layer's entry is still being given back, under this change.
+      try {
+        // A screen opened from inside a layer takes over the layer's history entry instead of stacking on it.
+        if (layerDepth()) { history.replaceState(null, "", hash); history.scrollRestoration = 'auto'; }
+        else history.pushState(null, "", hash);
+      } catch { location.hash = hash; }
+      queueLayerSync();
+    }
+    announceRoute(hash);
+  }
+  function openLayers() {
+    return [
+      productModal?.classList.contains('show') && productModal,
+      nutrition.classList.contains('open') && nutrition,
+      moreMenu && !moreMenu.hidden && moreMenu,
+      ...document.querySelectorAll('dialog[open]')
+    ].filter(Boolean);
+  }
+  function closeLayer(layer) {
+    if (layer === productModal) closeProduct();
+    else if (layer === nutrition) closeDrawer();
+    else if (layer === moreMenu) toggleMore(false);
+    else {
+      // The dialog's own Escape path returns the focus; a dialog without one is simply closed.
+      layer.dispatchEvent(new Event('cancel', { cancelable: true }));
+      if (layer.open) layer.close();
+    }
+  }
+  // Runs after the current task, so "close one layer, then open another or navigate" reuses the entry.
+  function queueLayerSync() { if (!layerTimer) layerTimer = setTimeout(syncLayers); }
+  function syncLayers() {
+    layerTimer = 0;
+    const open = openLayers();
+    layers = layers.filter(layer => open.includes(layer)).concat(open.filter(layer => !layers.includes(layer)));
+    layerHash = location.hash;
+    if (layerTraversal) return;
+    let depth = layerDepth();
+    if (depth > layers.length) { layerTraversal = true; layerFocus = document.activeElement; layerBack = location.hash; history.go(layers.length - depth); return; }
+    while (depth < layers.length) {
+      history.scrollRestoration = 'manual'; // The entry left behind: Back to it must not move the page under the layer.
+      if (depth) history.replaceState({ ...history.state, meloraUnder: true }, ''); // Another layer lies on this one.
+      history.pushState({ meloraLayer: ++depth }, '');
+    }
+    history.scrollRestoration = 'auto'; // The current entry: a reload restores its scroll.
+  }
+  const layerWatch = new MutationObserver(queueLayerSync);
+  layerWatch.observe(document.body, { subtree: true, attributeFilter: ['open'] });
+  for (const layer of [productModal, nutrition, moreMenu]) if (layer) layerWatch.observe(layer, { attributeFilter: ['class', 'hidden'] });
+  // Safari does not restore the scroll of a layer entry after a reload, so the offset travels in the entry's state.
+  let reloadY = history.state?.meloraY;
+  window.addEventListener('pagehide', () => { if (layerDepth()) history.replaceState({ ...history.state, meloraY: window.scrollY }, ''); });
+  // Capture: a Back that only closes a layer is not a navigation, so other popstate listeners do not see it.
+  window.addEventListener('popstate', event => {
+    const moved = location.hash !== layerHash, own = layerTraversal, passing = layerPass, late = own ? lateRoute : '';
+    // A page chosen by its hash while the entry is still being given back (the scanner does that when a dialog closes):
+    // WebKit delivers that page first and the traversal after it, Chrome may drop the traversal. Wait for it a moment.
+    if (own && !passing && location.hash !== layerBack) {
+      lateRoute = layerHash = location.hash;
+      clearTimeout(lateTimer);
+      lateTimer = setTimeout(() => { layerTraversal = false; lateRoute = ''; queueLayerSync(); }, 500);
+      return;
+    }
+    clearTimeout(lateTimer);
+    // Firefox and Safari drop the focus to the page when they travel through history, Chrome keeps it.
+    const held = own ? layerFocus : null;
+    layerFocus = null;
+    if (held && held !== document.body) setTimeout(() => { if (document.activeElement === document.body && held.isConnected) held.focus({ preventScroll: true }); });
+    if (own && reloadY) window.scrollTo({ top: reloadY, behavior: 'instant' });
+    reloadY = 0;
+    layerHash = location.hash;
+    layerTraversal = layerPass = false;
+    lateRoute = '';
+    if (late) {
+      // The traversal landed under a screen that was chosen meanwhile: put that screen on top again.
+      event.stopImmediatePropagation();
+      setRoute(late);
+      layerHash = location.hash;
+      queueLayerSync();
+      return;
+    }
+    if (moved) {
+      // A page was opened above this layer entry without setRoute (the palette does): mark it, forward passes it too.
+      if (!own && layerDepth() > layers.length) history.replaceState({ ...history.state, meloraSkip: true }, '');
+      return; // The hashchange listeners route the new address.
+    }
+    // A leftover entry with a page above it (marked, or under the marked one): "forward" goes on to that page.
+    const leftover = history.state?.meloraSkip || (history.state?.meloraUnder && layerDepth() > layers.length);
+    if (leftover && (!own || passing)) { layerTraversal = layerPass = true; history.forward(); }
+    else if (own) event.stopImmediatePropagation();
+    else if (layerDepth() < layers.length) {
+      event.stopImmediatePropagation();
+      while (layers.length > layerDepth()) closeLayer(layers.pop());
+    }
+    queueLayerSync();
+  }, true);
+  queueLayerSync(); // A reload can land on the entry of a layer that is gone.
   // One owner for route visibility: every screen (including Science/Lab) is exclusive.
   let screenShown = false;
   function activateScreen(screen, hasFooter = false) {
@@ -1578,14 +1694,21 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     if (screen !== sciencePage) document.title = t('homePageTitle');
     toggleMore(false);
   }
+  // Coming back from a card to its list lands where the reader left it.
+  const knowledgeScroll = {};
+  let knowledgeAt = '';
   function showKnowledge(hash) {
     if (!sciencePage) return;
     if (!main.hidden) saveCatalogState();
+    if (knowledgeAt && !sciencePage.hidden) knowledgeScroll[knowledgeAt] = window.scrollY;
+    const backTo = knowledgeAt.startsWith(hash + '/') ? knowledgeScroll[hash] : 0;
+    knowledgeAt = hash;
     setDrawer(false);
     activateScreen(sciencePage, true);
     setRoute(hash);
     window.scrollTo({ top: 0, behavior: 'instant' });
     window.MeloraScience?.render();
+    if (backTo) requestAnimationFrame(() => window.scrollTo({ top: backTo, behavior: 'instant' }));
   }
   // Fit is a flag-gated section: without the flag every #fit address falls through to the overview like any unknown hash.
   function showFit(hash = '#fit') {
@@ -1627,7 +1750,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     setDrawer(false);
     activateScreen(recipesPage);
     window.scrollTo({ top: 0, behavior: 'instant' });
-    $('recipesPageTitle').focus({ preventScroll: true });
+    if (!firstRoute()) $('recipesPageTitle').focus({ preventScroll: true });
     setRoute('#recipes');
   }
   function showDiary(options = {}) {
@@ -1646,7 +1769,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       title.focus({ preventScroll: true });
       $('diaryNotebook').scrollIntoView({ behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
     });
-    else $('diaryPageTitle').focus({ preventScroll: true });
+    else if (!firstRoute()) $('diaryPageTitle').focus({ preventScroll: true });
     setRoute('#diary');
   }
   function closeDrawer() {
@@ -1726,7 +1849,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     const favorites = favoriteProducts();
     let dishes = [];
     try { dishes = dishUI?.listRecipes?.() || []; } catch { dishes = []; }
-    $('overviewQuick').innerHTML = overviewQuickCard('products', t('navProducts'), '', data.length + ' ' + t('productsSuffix'))
+    $('overviewQuick').innerHTML = overviewQuickCard('products', t('navProducts'), '', productsCount(listed.length))
       + overviewQuickCard('diary', t('diaryShort'), t('quickDiary'), '')
       + overviewQuickCard('recipes', t('quickRecipesTitle'), t('quickRecipes'), '')
       + overviewQuickCard('calculator', t('quickCalculatorTitle'), t('quickCalculator'), '');
@@ -1736,13 +1859,13 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     $('overviewRecent').innerHTML = recent.length
       ? recent.map(key => { const f = findProductByKey(key); if (!f) return ''; const name = lang === 'ru' ? (f.ru || f.de) : (f.de || f.ru);
           return '<button type="button" class="overview-tile" data-recent-key="' + esc(key) + '"><span class="overview-tile-art">' + productArt(f) + '</span><span class="overview-tile-name">' + esc(name) + '</span></button>'; }).join('')
-      : '<p class="overview-empty">' + esc(t('recentEmpty')) + '</p>';
+      : '<p class="overview-empty">' + esc(t('viewedEmpty')) + '</p>';
     $('overviewHistory').hidden = !recent.length;
     $('overviewClearRecent').hidden = !recent.length;
     $('overviewFavorites').innerHTML = favorites.length
       ? favorites.slice(0, 4).map(f => { const name = lang === 'ru' ? (f.ru || f.de) : (f.de || f.ru);
           return '<button type="button" class="overview-chip" data-recent-key="' + esc(favoriteKey(f)) + '">' + esc(name) + '</button>'; }).join('')
-      : '<p class="overview-empty">' + esc(t('favoritesEmpty')) + '</p>';
+      : '<p class="overview-empty">' + esc(t('overviewFavoritesEmpty')) + '</p>';
     $('overviewDishes').innerHTML = dishes.length
       ? dishes.slice(0, 3).map(dish => '<p class="overview-dish">' + esc(lang === 'ru' ? (dish.ru || dish.de) : (dish.de || dish.ru)) + '</p>').join('')
       : '<p class="overview-empty">' + esc(t('dishesEmpty')) + '</p><button type="button" class="btn" data-create-dish>' + esc(t('createDish')) + '</button>';
@@ -1836,7 +1959,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     const labels = (window.MELORA_NUTRIENT_LABELS || {})[lang] || {};
     const tabLabel = key => (labels.tabs && labels.tabs[key]) || key;
     const nutrientName = key => (labels.names && labels.names[key]) || key;
-    const formatNutrient = item => esc(Number(item.value).toLocaleString(isRu ? 'ru-RU' : 'de-DE', { maximumFractionDigits: 3 })) + ' ' + esc(item.unit);
+    const formatNutrient = item => esc(Number(item.value).toLocaleString(isRu ? 'ru-RU' : 'de-DE', { maximumFractionDigits: 3 })) + ' ' + esc(window.MELORA_NUTRIENT_LABELS?.[isRu ? 'ru' : 'de']?.units?.[item.unit] || item.unit);
     const groupPanel = (group, title) => {
       const rows = nutrients?.groups?.[group];
       if (!rows || !Object.keys(rows).length) return '<div class="product-panel"><h2>' + esc(title) + '</h2><p class="product-note">' + esc(labels.missing || t('noData')) + '</p></div>';
@@ -1857,11 +1980,11 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     const sodium = nutrients?.groups?.minerals?.sodium;
     const extra = [['fiber', other.fiber], ['sugars', other.sugars], ['water', other.water], ['sodium', sodium]].filter(([, value]) => value);
     // Show mass per 100 g, not relative calorie shares; unknown values stay unknown.
-    const macroVisual = '<div class="macro-visual" aria-hidden="true"><small>' + esc(t('per100g')) + '</small>' + [['proteinShort',f.p],['fatShort',f.fat],['carbsShort',f.carb]].map(([key,raw]) => {
+    const macroVisual = '<div class="macro-visual" aria-hidden="true"><small>' + esc(t('macroScale')) + '</small>' + [['proteinShort',f.p],['fatShort',f.fat],['carbsShort',f.carb]].map(([key,raw]) => {
       const known = typeof raw === 'number' && Number.isFinite(raw) && raw >= 0;
-      return '<div class="macro-visual-row"><span>' + esc(t(key)) + '</span><strong>' + esc(displayMetric(raw, 1)) + (known ? ' g' : '') + '</strong>' + (known ? '<span class="macro-track"><span style="--amount:' + Math.min(raw,100) + '%"></span></span>' : '') + '</div>';
+      return '<div class="macro-visual-row"><span>' + esc(t(key)) + '</span><strong>' + esc(displayMetric(raw, 1)) + (known ? ' ' + esc(t('massUnit')) : '') + '</strong>' + (known ? '<span class="macro-track"><span style="--amount:' + Math.min(raw,100) + '%"></span></span>' : '') + '</div>';
     }).join('') + '</div>';
-    const nutrition = '<div class="product-panel product-nutrition"><h2>' + esc(t('nutrition')) + '</h2><p>' + esc(t('per100g')) + '</p><span class="big">' + esc(displayMetric(f.cal, 0)) + ' ' + esc(t('kcalShort') || 'kcal') + '</span>' + macroVisual + (window.MeloralabEnergyUI ? window.MeloralabEnergyUI.sources(f, lang) : '') + '<dl class="nutrient-list"><dt>' + esc(t('proteinShort')) + '</dt><dd>' + esc(displayMetric(f.p, 1)) + ' g</dd><dt>' + esc(t('fatShort')) + '</dt><dd>' + esc(displayMetric(f.fat, 1)) + ' g</dd><dt>' + esc(t('carbsShort')) + '</dt><dd>' + esc(displayMetric(f.carb, 1)) + ' g</dd>' + extra.map(([key, item]) => '<dt>' + esc(nutrientName(key)) + '</dt><dd>' + formatNutrient(item) + '</dd>').join('') + '</dl><p class="product-note">' + esc(t('sourceNote')) + '</p></div>';
+    const nutrition = '<div class="product-panel product-nutrition"><h2>' + esc(t('nutrition')) + '</h2><p>' + esc(t('per100g')) + '</p><span class="big">' + esc(displayMetric(f.cal, 0)) + ' ' + esc(t('diaryKcalUnit')) + '</span>' + macroVisual + (window.MeloralabEnergyUI ? window.MeloralabEnergyUI.sources(f, lang) : '') + '<dl class="nutrient-list"><dt>' + esc(t('proteinShort')) + '</dt><dd>' + esc(withUnit(f.p, 'massUnit')) + '</dd><dt>' + esc(t('fatShort')) + '</dt><dd>' + esc(withUnit(f.fat, 'massUnit')) + '</dd><dt>' + esc(t('carbsShort')) + '</dt><dd>' + esc(withUnit(f.carb, 'massUnit')) + '</dd>' + extra.map(([key, item]) => '<dt>' + esc(nutrientName(key)) + '</dt><dd>' + formatNutrient(item) + '</dd>').join('') + '</dl><p class="product-note">' + esc(t('sourceNote')) + '</p></div>';
     const source = nutrients?.source;
     const sourceField = key => (labels.fields && labels.fields[key]) || key;
     // ISO dates read as DD.MM.YYYY in both German and Russian.
@@ -1914,7 +2037,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     body.innerHTML = productPageMarkup(f);
     if (previousTab !== 'overview') selectProductTab(previousTab);
     if (options.focus) productPage.querySelector(options.focus)?.focus({ preventScroll: true });
-    else if (options.focusTitle !== false) productPage.querySelector('#productPageTitle')?.focus({ preventScroll: true });
+    else if (options.focusTitle !== false && !firstRoute()) productPage.querySelector('#productPageTitle')?.focus({ preventScroll: true });
     return true;
   }
   function openProductPage(key, options = {}) {
@@ -1970,14 +2093,15 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
       if (!productPage) return;
       const resolved = window.MeloraKeys?.resolve(key);
       const exists = resolved && data.some(item => item.id === resolved.id);
+      // history.state is kept: it may mark the entry of an overlay.
       if (exists && !productPage.hidden && productPageKey === resolved.key) {
-        history.replaceState(null, '', '#product/' + encodeURIComponent(resolved.key));
+        history.replaceState(history.state, '', '#product/' + encodeURIComponent(resolved.key));
         return;
       }
       if (productPage.hidden) openProductPage(key, { keepHash: true });
       else renderProductPage(key);
       window.scrollTo({ top: 0, behavior: 'instant' });
-      if (exists) history.replaceState(null, '', '#product/' + encodeURIComponent(resolved.key));
+      if (exists) history.replaceState(history.state, '', '#product/' + encodeURIComponent(resolved.key));
       return;
     }
     const knownRoute = hash === '#catalog' || hash === '#label' || hash === '#about' || hash === '#diary' || hash === '#recipes' || hash === '#tea' || hash === '#home' || hash === '';
@@ -1998,6 +2122,7 @@ $("#search").value=typeof savedFilters.productQuery==="string"?savedFilters.prod
     if (!hash || hash === '#home') { if (overviewPage && (options.initial || overviewPage.hidden)) showOverview({ keepHash: true, focusTitle: !options.initial }); }
   }
   window.addEventListener('hashchange', routeFromHash);
+  window.addEventListener('hashchange', () => { layerHash = location.hash; queueLayerSync(); }); // After routing.
   window.MeloraProductPage = { open: openProductPage, close: closeProductPage, route: routeFromHash };
   window.MeloraOverview = { show: showOverview, render: renderOverview, remember: rememberRecent };
   window.MeloralabNavigation = { openCalculator, openDiary, showCatalog, showProducts, showRecipes, showOverview, closeDrawer, openCatalog, openProductPage, showKnowledge, showFit, closeMore: () => toggleMore(false) };
@@ -2088,7 +2213,40 @@ if (document.documentElement.classList.contains("pending-route")) {
   document.getElementById("overviewPage").hidden = true;
   document.documentElement.classList.remove("pending-route");
 }
+// A page opened from a link starts at the top: a heading focused there would only draw a frame around itself.
+document.documentElement.classList.add("first-route");
+for (const type of ["pointerdown", "keydown", "click", "hashchange", "popstate"]) {
+  addEventListener(type, () => document.documentElement.classList.remove("first-route"), { capture: true, once: true });
+}
 window.MeloraProductPage?.route({ initial: true });
+// A hash naming a hidden element (the old #home) would start Tab from there, past the whole screen.
+// The browser jumps to the fragment around the load event, so the start is moved after it.
+addEventListener("load", () => setTimeout(() => {
+  if (location.hash.length < 2 || document.activeElement !== document.body || !document.getElementById(location.hash.slice(1))?.closest("[hidden]")) return;
+  document.body.tabIndex = -1; document.body.focus({ preventScroll: true }); document.body.blur(); document.body.removeAttribute("tabindex");
+}), { once: true });
+// A short pulse confirms a favourite or comparison switch, and only when the state really changed.
+document.addEventListener("click", event => {
+  const button = event.target.closest?.("[data-favorite-key], [data-compare-id]");
+  if (!button) return;
+  const attribute = button.hasAttribute("data-favorite-key") ? "data-favorite-key" : "data-compare-id";
+  const selector = "[" + attribute + '="' + CSS.escape(button.getAttribute(attribute)) + '"]';
+  const before = button.getAttribute("aria-pressed");
+  setTimeout(() => document.querySelectorAll(selector).forEach(control => {
+    control.classList.remove("just-toggled");
+    if (control.getAttribute("aria-pressed") === before || !control.offsetParent) return;
+    void control.offsetWidth;
+    control.classList.add("just-toggled");
+  }));
+}, true);
+// The overview picture settles in once per visit; search and text never wait for it.
+const heroArt = document.querySelector(".overview-welcome-art img");
+if (heroArt) {
+  const settle = () => { heroArt.classList.add("hero-intro"); heroArt.addEventListener("animationend", () => heroArt.classList.remove("hero-intro"), { once: true }); };
+  if (heroArt.complete) settle(); else heroArt.addEventListener("load", settle, { once: true });
+}
+// Safari on iPhone applies :active styles only when the page listens for touches.
+document.addEventListener("touchstart", () => {}, { passive: true });
 window.addEventListener("meloralab:account-data-loaded", () => {
   if (!dishUI.onScopeChange() || !calculatorProduct?.dishPer100) return;
   calculatorProduct = null;

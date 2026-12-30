@@ -22,7 +22,10 @@
       noData: "Нет данных",
       allRows: "Все строки сравнения",
       bls: "BLS 4.0",
-      usda: "USDA"
+      usda: "USDA",
+      shown: "Показано {n} из {m}",
+      showAll: "Показать все",
+      limit: "Можно сравнить до трёх продуктов."
     },
     de: {
       title: "Nutrient Explorer",
@@ -43,7 +46,10 @@
       noData: "Keine Daten",
       allRows: "Alle Vergleichszeilen",
       bls: "BLS 4.0",
-      usda: "USDA"
+      usda: "USDA",
+      shown: "{n} von {m} angezeigt",
+      showAll: "Alle anzeigen",
+      limit: "Du kannst bis zu drei Produkte vergleichen."
     }
   };
 
@@ -146,10 +152,12 @@
   function format(value, unit) {
     if (value === null || value === undefined) return "";
     var text = Number(value).toLocaleString(document.documentElement.lang || "ru", { maximumFractionDigits: 4 });
-    return text + " " + unit;
+    var lang = (state.ctx && state.ctx.lang) === "de" ? "de" : "ru";
+    var units = window.MELORA_NUTRIENT_LABELS && window.MELORA_NUTRIENT_LABELS[lang] && window.MELORA_NUTRIENT_LABELS[lang].units;
+    return text + " " + ((units && units[unit]) || unit);
   }
 
-  var state = { key: null, direction: "desc", onlyData: true, compare: [], search: "", ctx: null };
+  var state = { key: null, direction: "desc", onlyData: true, compare: [], search: "", all: false, limited: false, ctx: null };
 
   function ensureShell() {
     var existing = document.getElementById("nutrientExplorer");
@@ -172,7 +180,9 @@
       '<label class="ne-field ne-check"><input type="checkbox" id="neOnlyData" checked><span class="ne-label"></span></label>' +
       '<label class="ne-field"><span class="ne-label"></span><select id="neSort"><option value="desc"></option><option value="asc"></option></select></label>' +
       '</div>' +
+      '<p class="ne-hint ne-count" id="neCount" role="status"></p>' +
       '<ol class="ne-ranking" id="neRanking"></ol>' +
+      '<button type="button" class="btn ghost ne-more" id="neMore" hidden></button>' +
       '<div class="ne-compare" id="neCompare"></div></div>';
     products.parentNode.insertBefore(shell, products);
     return shell;
@@ -223,12 +233,18 @@
       rows = rows.filter(function (row) { return matching.has(row.id); });
     }
     var list = document.getElementById("neRanking");
+    var limit = state.search ? 50 : 12;
+    var visible = state.all ? rows : rows.slice(0, limit);
+    var count = document.getElementById("neCount");
+    var more = document.getElementById("neMore");
+    count.textContent = (rows.length ? text.shown.replace("{n}", visible.length).replace("{m}", rows.length) : "") + (state.limited ? " · " + text.limit : "");
+    more.hidden = visible.length >= rows.length;
+    more.textContent = text.showAll;
     if (!ctx.data.length || !rows.length) {
       list.innerHTML = '<li class="ne-empty">' + text.empty + "</li>";
       renderCompare(text);
       return;
     }
-    var visible = state.search ? rows.slice(0, 50) : rows.slice(0, 12);
     list.innerHTML = visible.map(function (row) {
       var checked = state.compare.indexOf(row.id) !== -1;
       return '<li class="ne-row" data-id="' + row.id + '">' +
@@ -244,6 +260,9 @@
     var box = document.getElementById("neCompare");
     var matrix = comparison(state.ctx.data, state.compare, state.ctx.lang);
     if (!matrix) {
+      box.removeAttribute("tabindex");
+      box.removeAttribute("role");
+      box.removeAttribute("aria-label");
       box.innerHTML = '<h3>' + text.compareTitle + '</h3><p class="ne-hint">' + text.compareHint + "</p>";
       return;
     }
@@ -255,28 +274,42 @@
       }).join("");
       return "<tr><th scope=\"row\">" + label + "</th>" + cells + "</tr>";
     }).join("");
+    box.tabIndex = 0;
+    box.setAttribute("role", "region");
+    box.setAttribute("aria-label", text.compareTitle);
     box.innerHTML = '<h3>' + text.compareTitle + '</h3><table class="ne-table"><thead><tr><th scope="col"></th>' + head + "</tr></thead><tbody>" + body + "</tbody></table>";
   }
 
   function bind() {
+    document.addEventListener("click", function (event) {
+      if (!event.target.closest || !event.target.closest("#neMore")) return;
+      state.all = true;
+      var first = document.querySelectorAll("#neRanking .ne-row").length;
+      renderRanking(labels(state.ctx.lang));
+      // The button is gone: go on with the first row it brought.
+      var next = document.querySelectorAll("#neRanking .ne-compare-toggle")[first];
+      if (next) next.focus({ preventScroll: true });
+    });
     document.addEventListener("input", function (event) {
       if (event.target && event.target.id === "neSearch") {
         state.search = event.target.value.trim();
+        state.all = false;
         renderRanking(labels(state.ctx.lang));
       }
     });
     document.addEventListener("change", function (event) {
       var target = event.target;
       if (!target || !target.id && !target.classList.contains("ne-compare-toggle")) return;
-      if (target.id === "neNutrient") { state.key = target.value; renderRanking(labels(state.ctx.lang)); }
+      if (target.id === "neNutrient") { state.key = target.value; state.all = false; renderRanking(labels(state.ctx.lang)); }
       if (target.id === "neSort") { state.direction = target.value; renderRanking(labels(state.ctx.lang)); }
       if (target.id === "neOnlyData") { state.onlyData = target.checked; renderRanking(labels(state.ctx.lang)); }
       if (target.classList.contains("ne-compare-toggle")) {
         var id = target.getAttribute("data-id");
         var index = state.compare.indexOf(id);
-        if (target.checked && index === -1) state.compare.push(id);
+        // A fourth choice is refused; the three already made stay.
+        state.limited = target.checked && index === -1 && state.compare.length >= 3;
+        if (target.checked && index === -1 && !state.limited) state.compare.push(id);
         if (!target.checked && index !== -1) state.compare.splice(index, 1);
-        if (state.compare.length > 3) { state.compare.shift(); }
         renderRanking(labels(state.ctx.lang));
         // Recreated rows must not drop keyboard focus.
         var replacement = Array.from(document.querySelectorAll(".ne-compare-toggle")).find(function (node) { return node.dataset.id === id; });

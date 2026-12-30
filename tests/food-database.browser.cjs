@@ -53,7 +53,9 @@ test("enriched product shows all six nutrient sections", async () => {
     const content = await page.locator('[data-panel="micronutrients"]').innerText();
     assert.match(content, /Витамин B12/);
     assert.match(content, /Селен/);
-    assert.match(content, /µg|mg/);
+    // A Russian page writes its units in Russian.
+    assert.match(content, /мкг|мг/);
+    assert.doesNotMatch(content, /µg|mg/);
 
     await page.locator('.product-tab[data-tab="aminoAcids"]').click();
     assert.match(await page.locator('[data-panel="aminoAcids"]').innerText(), /Лейцин/);

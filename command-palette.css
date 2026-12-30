@@ -16,7 +16,7 @@
 .palette-close:focus-visible { outline: 2px solid var(--green2); outline-offset: 2px; }
 @media (hover: none) { .palette-hint { display: none; } }
 @media (prefers-reduced-motion: no-preference) {
-  .palette[open] { animation: palette-in .16s ease; }
+  .palette[open] { animation: palette-in var(--motion-base) ease; }
   @keyframes palette-in { from { opacity: 0; transform: translateY(-6px); } }
 }
 

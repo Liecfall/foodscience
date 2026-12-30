@@ -210,6 +210,8 @@
 
     function codeTools(input, error) {
       const note = h("p", { class: "fit-note", role: "status", id: "fitPhotoNote" });
+      // The message can land under the bottom navigation of a phone: bring it into view.
+      const warn = () => { note.textContent = t("cameraError"); note.scrollIntoView?.({ block: "nearest" }); };
       const video = h("video", { class: "fit-video", playsinline: true, muted: true, "aria-label": t("cameraView") });
       video.muted = true;
       // Live video needs a secure page (https); a photo works everywhere.
@@ -234,7 +236,7 @@
           start.hidden = true;
           stopCamera = root.MeloraFitCamera.watch(video, {
             onCode: found,
-            onError: () => { note.textContent = t("cameraError"); },
+            onError: warn,
             onStop: () => {
               stopCamera = null;
               view.hidden = true;
@@ -243,7 +245,7 @@
           });
           view.querySelector("button").focus({ preventScroll: true });
         } catch {
-          note.textContent = t("cameraError");
+          warn();
         } finally {
           busy = false;
         }
@@ -559,7 +561,7 @@
 
     // ---- My products ----
 
-    const kcalLine = card => card.values.kcal == null ? basisName(card.basis) : show(card.values.kcal) + " kcal · " + basisName(card.basis);
+    const kcalLine = card => card.values.kcal == null ? basisName(card.basis) : show(card.values.kcal) + " " + t("unit_kcal") + " · " + basisName(card.basis);
 
     // Used by the conflict card too, where two versions of one product are compared.
     function describe(record) {

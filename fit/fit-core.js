@@ -355,6 +355,20 @@
     if (fingerprint() === shown) refreshSync();
     else draw();
   });
-  root.addEventListener("meloralab:account-language", () => { if (known && page && !page.hidden) draw(); });
+  root.addEventListener("meloralab:account-language", () => {
+    if (!known || !page || page.hidden) return;
+    // The same screen in another language: what was typed and not saved yet stays.
+    const fields = () => [...page.querySelectorAll("input:not([type=file]), select, textarea")];
+    const typed = fields().map(node => ({ type: node.type, value: node.value, checked: node.checked }));
+    draw();
+    const now = fields();
+    if (now.length !== typed.length) return;
+    now.forEach((node, index) => {
+      const old = typed[index];
+      if (node.type !== old.type) return;
+      if (old.type === "checkbox" || old.type === "radio") node.checked = old.checked;
+      else node.value = old.value;
+    });
+  });
   root.MeloraFitCore = { render };
 })(globalThis);

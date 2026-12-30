@@ -9,7 +9,7 @@
       group: "Ziel der Alternative",
       goals: { similar: "Ähnlich", moreProtein: "Mehr Eiweiß", lessEnergy: "Weniger Energie", lessFat: "Weniger Fett", lessCarb: "Weniger Kohlenhydrate" },
       delta: { moreProtein: "Eiweiß", lessEnergy: "", lessFat: "Fett", lessCarb: "Kohlenhydrate" },
-      short: ["E", "F", "KH"],
+      short: ["E", "F", "KH"], g: "g", kcal: "kcal",
       empty: "In dieser Kategorie gibt es keine Alternative mit deutlich besserem Wert.",
       open: "Öffnen"
     },
@@ -19,7 +19,7 @@
       group: "Цель замены",
       goals: { similar: "Похожие", moreProtein: "Больше белка", lessEnergy: "Меньше энергии", lessFat: "Меньше жира", lessCarb: "Меньше углеводов" },
       delta: { moreProtein: "белка", lessEnergy: "", lessFat: "жира", lessCarb: "углеводов" },
-      short: ["Б", "Ж", "У"],
+      short: ["Б", "Ж", "У"], g: "г", kcal: "ккал",
       empty: "В этой категории нет замены со значительно лучшим значением.",
       open: "Открыть"
     }
@@ -32,8 +32,8 @@
 
   function deltaText(lang, goal, delta) {
     const text = TEXT[lang];
-    if (goal === "lessEnergy") return fmt(lang, delta, true) + " kcal";
-    return fmt(lang, delta, true) + " g " + text.delta[goal];
+    if (goal === "lessEnergy") return fmt(lang, delta, true) + " " + text.kcal;
+    return fmt(lang, delta, true) + " " + text.g + " " + text.delta[goal];
   }
 
   function itemMarkup(entry, goal) {
@@ -43,7 +43,7 @@
     const mini = root.MeloralabRasterUI ? root.MeloralabRasterUI.mini(food, nutrients, lang, true) : "";
     const stats = [food.p, food.fat, food.carb].map((value, index) => text.short[index] + " " + fmt(lang, value)).join(" · ");
     return '<li><a class="swap-item" href="#product/' + encodeURIComponent("catalog:" + food.id) + '">' + mini
-      + '<span class="swap-copy"><strong>' + esc(name) + "</strong><small>" + esc(fmt(lang, food.cal) + " kcal · " + stats) + "</small></span>"
+      + '<span class="swap-copy"><strong>' + esc(name) + "</strong><small>" + esc(fmt(lang, food.cal) + " " + text.kcal + " · " + stats) + "</small></span>"
       + (goal && entry.delta !== undefined ? '<span class="swap-delta">' + esc(deltaText(lang, goal, entry.delta)) + "</span>" : "") + "</a></li>";
   }
 

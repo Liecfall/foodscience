@@ -1,7 +1,7 @@
 /* 100 g raster: one cell = one gram. Substance colours come from tokens.css. */
 .raster { display: grid; grid-template-columns: repeat(10, 1fr); gap: 3px; aspect-ratio: 1; width: 100%; }
 .raster-cell, .raster-swatch { display: block; border-radius: 2px; background: var(--sub-rest); }
-.raster-cell { aspect-ratio: 1; transition: opacity .2s ease, transform .25s ease; }
+.raster-cell { aspect-ratio: 1; transition: opacity var(--motion-enter) ease, transform var(--motion-enter) ease; }
 :is(.raster-cell, .raster-swatch)[data-part="protein"] { background: var(--sub-protein); }
 :is(.raster-cell, .raster-swatch)[data-part="fat"] { background: var(--sub-fat); }
 :is(.raster-cell, .raster-swatch)[data-part="carb"] { background: var(--sub-carb); }
@@ -13,8 +13,8 @@
 .raster-card .raster { max-width: 200px; }
 body .raster-title { margin: 0; font-size: .95rem; font-weight: 600; color: var(--ink); }
 .raster-legend { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; max-width: 260px; }
-.raster-key { display: grid; grid-template-columns: 14px minmax(0, 1fr) auto; align-items: center; gap: var(--space-2); width: 100%; min-height: 32px; padding: 2px var(--space-2); border: 0; border-radius: var(--control-radius); background: none; color: var(--muted); font: inherit; font-size: .85rem; text-align: left; cursor: pointer; }
-.raster-key strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.raster-key { display: grid; grid-template-columns: 14px minmax(min-content, 1fr) auto; align-items: center; gap: var(--space-2); width: 100%; min-height: 32px; padding: 2px var(--space-2); border: 0; border-radius: var(--control-radius); background: none; color: var(--muted); font: inherit; font-size: .85rem; text-align: left; cursor: pointer; }
+.raster-key strong { color: var(--ink); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .raster-key .raster-swatch { width: 14px; height: 14px; }
 .raster-key:hover, .raster-key[aria-pressed="true"] { background: var(--sage); }
 .raster-key:focus-visible { outline: 2px solid var(--green2); outline-offset: 2px; }
@@ -38,12 +38,12 @@ body .product-hero:has(.raster-card) { grid-template-columns: 320px minmax(0, 1f
 }
 @media (max-width: 899px) { body .product-hero:has(.raster-card) { grid-template-columns: 1fr; } }
 @media (max-width: 520px) {
-  body .product-hero:has(.raster-card) .raster-card { grid-template-columns: minmax(104px, 132px) minmax(0, 1fr); column-gap: var(--space-3); }
+  body .product-hero:has(.raster-card) .raster-card { grid-template-columns: minmax(104px, 132px) minmax(min-content, 1fr); column-gap: var(--space-3); }
   .raster-legend, .raster-note { max-width: none; }
 }
 
 @media (max-width: 380px) {
-  body .product-hero:has(.raster-card) .raster-card { grid-template-columns: 100px minmax(0, 1fr); column-gap: var(--space-2); }
+  body .product-hero:has(.raster-card) .raster-card { grid-template-columns: minmax(80px, 100px) minmax(min-content, 1fr); column-gap: var(--space-2); }
   .raster-key { gap: 6px; padding-inline: 4px; font-size: .8rem; }
 }
 
@@ -52,11 +52,19 @@ body .product-hero:has(.raster-card) { grid-template-columns: 320px minmax(0, 1f
   .raster-card .raster-cell { animation: raster-in .38s ease backwards; animation-delay: calc(var(--i) * 4ms); }
   @keyframes raster-in { from { opacity: 0; transform: scale(.4); } }
 }
+/* "Rest" is close to white: a rim keeps its cells and swatches visible. Alcohol has its own colour. */
+:is(.raster-cell, .raster-swatch)[data-part="rest"] { box-shadow: inset 0 0 0 1px var(--sub-rest-edge); }
+:is(.raster-cell, .raster-swatch)[data-part="alcohol"] { background: var(--sub-alcohol); }
+/* High contrast: a shape, not only a system colour, tells the parts apart. */
 @media (forced-colors: active) {
-  .raster-cell, .raster-swatch { border: 1px solid CanvasText; background: Canvas; }
-  :is(.raster-cell, .raster-swatch)[data-part="protein"] { background: Highlight; }
-  :is(.raster-cell, .raster-swatch)[data-part="fat"] { background: LinkText; }
-  :is(.raster-cell, .raster-swatch)[data-part="carb"] { background: VisitedText; }
+  .raster-cell, .raster-swatch { forced-color-adjust: none; border: 1px solid CanvasText; background: Canvas; }
+  :is(.raster-cell, .raster-swatch)[data-part="protein"] { background: CanvasText; }
+  :is(.raster-cell, .raster-swatch)[data-part="fat"] { background: linear-gradient(135deg, CanvasText 50%, Canvas 50%); }
+  :is(.raster-cell, .raster-swatch)[data-part="carb"] { background: radial-gradient(circle, CanvasText 38%, Canvas 44%); }
+  :is(.raster-cell, .raster-swatch)[data-part="alcohol"] { background: linear-gradient(to right, CanvasText 45%, Canvas 45%); }
+  /* Water is most of the field, so it stays the lightest mark: an empty square. "Rest" has a middle line. */
+  :is(.raster-cell, .raster-swatch)[data-part="water"] { background: Canvas; }
+  :is(.raster-cell, .raster-swatch)[data-part="rest"] { background: linear-gradient(to top, Canvas 40%, CanvasText 40%, CanvasText 60%, Canvas 60%); box-shadow: none; }
 }
 
 /* Comparison table: mini fields and one colour key under the table. */
@@ -71,12 +79,15 @@ body .product-hero:has(.raster-card) { grid-template-columns: 320px minmax(0, 1f
 .overview-daily-name { margin: 0; font-size: clamp(1.4rem, 2.4vw, 1.9rem); font-weight: 600; line-height: 1.15; }
 .overview-daily-kcal { margin: 0 0 var(--space-2); color: var(--muted); font-variant-numeric: tabular-nums; }
 .overview-daily .btn { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; }
-/* Field left, legend right: keeps the card compact. */
-.overview-daily .raster-card { grid-template-columns: minmax(120px, 200px) minmax(0, 1fr); align-items: start; column-gap: var(--space-4); }
-.overview-daily .raster-card .raster-title, .overview-daily .raster-card .raster-note { grid-column: 1 / -1; }
+/* Field left, legend right: keeps the card compact. The legend never gets narrower than its text:
+   the field shrinks first (down to 100px), then the legend moves below it. */
+.overview-daily .raster-card { display: flex; flex-wrap: wrap; align-items: flex-start; column-gap: var(--space-4); }
+.overview-daily .raster-title, .overview-daily .raster-note { flex: 0 0 100%; }
+.overview-daily .raster { flex: 1 1 100px; }
+.overview-daily .raster-legend { flex: 1 1 0; }
 .overview-daily .raster-legend, .overview-daily .raster-note { max-width: none; }
-@media (max-width: 700px) { .overview-daily { grid-template-columns: 1fr; padding: var(--space-4); gap: var(--space-4); } }
-@media (max-width: 380px) { .overview-daily .raster-card { grid-template-columns: 100px minmax(0, 1fr); column-gap: var(--space-2); } }
+@media (max-width: 700px) { .overview-daily { grid-template-columns: minmax(0, 1fr); padding: var(--space-4); gap: var(--space-4); } }
+@media (max-width: 380px) { .overview-daily .raster-card { column-gap: var(--space-2); } }
 
 /* Macro chips on product cards use the same substance colours as the raster: bar = true colour, number = darker ink version. */
 body .product .macros .macro:nth-child(1) { box-shadow: inset 0 3px 0 var(--sub-protein); }
@@ -107,25 +118,29 @@ body .composition-strip > i[data-part="carb"] { background: var(--sub-carb); }
 body .composition-strip > i[data-part="water"] { background: var(--sub-water); }
 body .composition-strip > i[data-part="rest"] { background: var(--sub-rest); }
 @media (max-width: 1179px) { body .catalog-table .table-strip { display: none; } }
-@media (forced-colors: active) { body .composition-strip > i { background: CanvasText; } }
 
-/* Composition strip in the catalog table: one line, same colours as the raster. */
-body .catalog-table .table-strip { width: 120px; min-width: 96px; }
-body .composition-strip { display: flex; gap: 2px; height: 10px; width: 100%; }
-body .composition-strip > i { flex-basis: 0; min-width: 2px; border-radius: 1px; }
-body .composition-strip > i[data-part="protein"] { background: var(--sub-protein); }
-body .composition-strip > i[data-part="fat"] { background: var(--sub-fat); }
-body .composition-strip > i[data-part="carb"] { background: var(--sub-carb); }
-body .composition-strip > i[data-part="water"] { background: var(--sub-water); }
-body .composition-strip > i[data-part="rest"] { background: var(--sub-rest); }
-@media (max-width: 1179px) { body .catalog-table .table-strip { display: none; } }
-@media (forced-colors: active) { body .composition-strip > i { background: CanvasText; } }
+/* The catalog table: its colour key stands above it and leaves with the column it explains. */
+@media (max-width: 1179px) { body .table-key { display: none; } }
+.table-key .raster-key-line { margin: 0; padding: var(--space-3) var(--space-4) 0; }
 
 /* Energy sources on the product page and the energy builder in the catalog. */
 body .energy-sources { display: grid; gap: var(--space-2); margin-top: var(--space-4); }
 body .energy-sources h3 { margin: 0; font-size: .95rem; }
 body .energy-sources ul { display: grid; gap: 4px; margin: 0; padding: 0; list-style: none; }
 body .energy-sources li { display: flex; align-items: center; gap: 8px; font-size: .85rem; }
+/* The colour squares of the energy list and of the builder have their own size. */
+:is(.energy-sources li, .energy-slider label) .raster-swatch { flex: none; width: 12px; height: 12px; }
+body .composition-strip > i[data-part="alcohol"] { background: var(--sub-alcohol); }
+/* High contrast: the strips keep the shapes of the squares in their key. */
+@media (forced-colors: active) {
+  body .composition-strip > i { forced-color-adjust: none; box-sizing: border-box; border: 1px solid CanvasText; background: Canvas; }
+  body .composition-strip > i[data-part="protein"] { background: CanvasText; }
+  body .composition-strip > i[data-part="fat"] { background: repeating-linear-gradient(135deg, CanvasText 0 2px, Canvas 2px 4px); }
+  body .composition-strip > i[data-part="carb"] { background: radial-gradient(circle, CanvasText 1.5px, Canvas 2px) 0 0 / 5px 5px; }
+  body .composition-strip > i[data-part="water"] { background: Canvas; }
+  body .composition-strip > i[data-part="rest"] { background: linear-gradient(to top, Canvas 40%, CanvasText 40%, CanvasText 60%, Canvas 60%); }
+  body .composition-strip > i[data-part="alcohol"] { background: repeating-linear-gradient(90deg, CanvasText 0 1px, Canvas 1px 4px); }
+}
 body .energy-sources li > span { margin-inline-start: auto; font-variant-numeric: tabular-nums; font-weight: 600; }
 body .energy-note { margin: 0; color: var(--muted); font-size: .8rem; }
 body .energy-builder-body { display: grid; gap: var(--space-3); padding: var(--space-3) var(--space-4) var(--space-4); }
@@ -174,3 +189,5 @@ body #nutritionDrawer .calculator-presets button[aria-pressed="true"] { backgrou
   body #drawerResult .drawer-macros > div { box-shadow: inset 0 3px 0 CanvasText; }
   body #drawerResult .drawer-macros > div strong { color: CanvasText; }
 }
+
+@media (max-width: 899px), (pointer: coarse) { .raster-key { min-height: 44px; } }

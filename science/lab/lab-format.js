@@ -71,9 +71,10 @@
 
   function formatMass(valueKg, lang, digits) {
     if (!Number.isFinite(valueKg)) return "—";
-    if (Math.abs(valueKg) >= 1000) return formatNumber(valueKg / 1000, lang, digits == null ? 3 : digits) + " t";
-    if (Math.abs(valueKg) >= 1) return formatNumber(valueKg, lang, digits == null ? 3 : digits) + " kg";
-    return formatNumber(valueKg * 1000, lang, digits == null ? 1 : digits) + " g";
+    var unit = lang === "de" ? { t: " t", kg: " kg", g: " g" } : { t: " т", kg: " кг", g: " г" };
+    if (Math.abs(valueKg) >= 1000) return formatNumber(valueKg / 1000, lang, digits == null ? 3 : digits) + unit.t;
+    if (Math.abs(valueKg) >= 1) return formatNumber(valueKg, lang, digits == null ? 3 : digits) + unit.kg;
+    return formatNumber(valueKg * 1000, lang, digits == null ? 1 : digits) + unit.g;
   }
 
   window.MeloraLabFormat = {

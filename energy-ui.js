@@ -8,9 +8,9 @@
       factors: "Berechnet mit den EU-Faktoren: Eiweiß und Kohlenhydrate 4 kcal, Fett 9 kcal pro Gramm.",
       same: (calc, listed) => "Berechnet ca. " + calc + " kcal, im Katalog " + listed + " kcal.",
       fibre: "Bei diesem Lebensmittel zählen die Kohlenhydrate Ballaststoffe mit, die weniger Energie liefern. Deshalb liegt der Katalogwert niedriger.",
-      builderTitle: "Energie-Baukasten: stelle deine 100 g zusammen",
+      builderTitle: "Energie-Baukasten: deine 100\u00a0g",
       builderHint: "Schiebe die Regler: Die Summe bleibt bei 100 g, der Rest ist Wasser.",
-      result: "Energie pro 100 g", unit: "kcal", of: " g × ", equals: " = ", water: "Wasser (ohne Energie)", gram: "g", full: "Die 100 g sind voll, es bleibt kein Platz für Wasser.",
+      result: "Energie pro 100 g", unit: "kcal", kj: "kJ", of: " g × ", equals: " = ", water: "Wasser (ohne Energie)", gram: "g", full: "Die 100 g sind voll, es bleibt kein Platz für Wasser.",
       note: "Faktoren nach Verordnung (EU) Nr. 1169/2011, Anhang XIV."
     },
     ru: {
@@ -19,13 +19,13 @@
       factors: "Расчёт по коэффициентам ЕС: белки и углеводы 4 ккал, жиры 9 ккал на грамм.",
       same: (calc, listed) => "По расчёту около " + calc + " ккал, в каталоге " + listed + " ккал.",
       fibre: "У этого продукта в углеводы входит клетчатка, у неё калорий меньше. Поэтому значение в каталоге ниже расчётного.",
-      builderTitle: "Энергия: собери свои 100 г",
+      builderTitle: "Энергия: собери свои 100\u00a0г",
       builderHint: "Двигай ползунки: сумма не превысит 100 г, остальное вода.",
-      result: "Энергия на 100 г", unit: "ккал", of: " г × ", equals: " = ", water: "Вода (без энергии)", gram: "г", full: "100 г заполнены, на воду места не осталось.",
+      result: "Энергия на 100 г", unit: "ккал", kj: "кДж", of: " г × ", equals: " = ", water: "Вода (без энергии)", gram: "г", full: "100 г заполнены, на воду места не осталось.",
       note: "Коэффициенты по Регламенту ЕС № 1169/2011, приложение XIV."
     }
   };
-  const PART_FOR = { protein: "protein", fat: "fat", carb: "carb", fiber: "rest", alcohol: "rest" };
+  const PART_FOR = { protein: "protein", fat: "fat", carb: "carb", fiber: "rest", alcohol: "alcohol" };
   const esc = value => String(value).replace(/[&<>"']/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[ch]);
   const loc = lang => lang === "de" ? "de-DE" : "ru-RU";
   const fmt = (value, lang) => Math.round(value).toLocaleString(loc(lang));
@@ -72,7 +72,7 @@
       const result = logic.energy(grams);
       for (const key of logic.KEYS) body.querySelector('[data-eb-line="' + key + '"]').textContent = grams[key] + text.of + logic.KCAL[key] + text.equals + fmt(grams[key] * logic.KCAL[key], lang) + " " + text.unit;
       body.querySelector("[data-eb-kcal]").textContent = fmt(result.kcal, lang);
-      body.querySelector("[data-eb-kj]").textContent = fmt(result.kj, lang) + " kJ";
+      body.querySelector("[data-eb-kj]").textContent = fmt(result.kj, lang) + " " + text.kj;
       const water = Math.max(0, 100 - logic.KEYS.reduce((sum, key) => sum + grams[key], 0));
       body.querySelector("[data-eb-strip]").innerHTML = strip(logic.KEYS.map(key => ({ part: PART_FOR[key], value: grams[key] })).concat([{ part: "water", value: water }]));
       body.querySelector("[data-eb-water]").textContent = water === 0 ? text.full : text.water + ": " + water + " " + text.gram;

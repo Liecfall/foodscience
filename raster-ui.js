@@ -4,15 +4,17 @@
 
   const TEXT = {
     de: {
-      title: "100 g auf einen Blick",
+      title: "100 g auf einen Blick", g: "g",
       parts: { protein: "Eiweiß", fat: "Fett", carb: "Kohlenhydrate", water: "Wasser", rest: "Rest" },
       note: (waterKnown) => "1 Kästchen = 1 g, auf ganze Gramm gerundet. Rest: im Katalog nicht einzeln erfasst (Ballaststoffe, Mineralstoffe" + (waterKnown ? "" : ", Wasser") + ").",
+      overNote: (total) => "Die Werte ergeben zusammen " + total + " g, also mehr als 100 g. Die Kästchen sind auf 100 umgerechnet, die Zahlen zeigen die Gramm aus dem Katalog.",
       label: "Zusammensetzung von 100 g"
     },
     ru: {
-      title: "100 г наглядно",
+      title: "100 г наглядно", g: "г",
       parts: { protein: "Белки", fat: "Жиры", carb: "Углеводы", water: "Вода", rest: "Остальное" },
       note: (waterKnown) => "1 клетка = 1 г, округлено до целых граммов. Остальное: в каталоге не разложено (клетчатка, минералы" + (waterKnown ? "" : ", вода") + ").",
+      overNote: (total) => "Значения в сумме дают " + total + " г, это больше 100 г. Клетки пересчитаны на 100, в подписях граммы из каталога.",
       label: "Состав 100 г"
     }
   };
@@ -25,7 +27,8 @@
     const text = TEXT[lang === "ru" ? "ru" : "de"];
     const list = logic.cells(composed.grams);
     const number = new Intl.NumberFormat(lang === "ru" ? "ru-RU" : "de-DE", { maximumFractionDigits: 1 });
-    const shown = logic.PARTS.filter(part => composed.grams[part] >= 0.05 || list.includes(part));
+    // A measured zero is information and stays; "rest" and unmeasured water show only when there is something.
+    const shown = logic.PARTS.filter(part => part === "protein" || part === "fat" || part === "carb" || (part === "water" && composed.waterKnown) || composed.source[part] >= 0.05 || list.includes(part));
     return { text, list, composed, number, shown };
   }
 
@@ -42,12 +45,12 @@
   }
 
   function summary(info) {
-    return info.text.label + ": " + info.shown.map(part => info.text.parts[part] + " " + info.number.format(info.composed.grams[part]) + " g").join(", ");
+    return info.text.label + ": " + info.shown.map(part => info.text.parts[part] + " " + info.number.format(info.composed.source[part]) + " " + info.text.g).join(", ");
   }
 
   function legendMarkup(info) {
     return '<ul class="raster-legend">' + info.shown.map(part =>
-      '<li><button type="button" class="raster-key" data-raster-key="' + part + '" aria-pressed="false"><i class="raster-swatch" data-part="' + part + '" aria-hidden="true"></i><span>' + esc(info.text.parts[part]) + '</span><strong>' + esc(info.number.format(info.composed.grams[part])) + ' g</strong></button></li>'
+      '<li><button type="button" class="raster-key" data-raster-key="' + part + '" aria-pressed="false"><i class="raster-swatch" data-part="' + part + '" aria-hidden="true"></i><span>' + esc(info.text.parts[part]) + '</span><strong>' + esc(info.number.format(info.composed.source[part])) + ' ' + info.text.g + '</strong></button></li>'
     ).join("") + "</ul>";
   }
 
@@ -56,15 +59,18 @@
     titleId = titleId || "rasterTitle";
     const info = build(food, nutrients, lang);
     if (!info) return "";
+    // Explain the scaling only when the sum is over 100 g at the one decimal that is shown.
+    const total = info.composed.total;
+    const note = total >= 100.05 ? info.text.overNote(info.number.format(total)) : info.text.note(info.composed.waterKnown);
     return '<section class="raster-card" aria-labelledby="' + titleId + '"><h2 class="raster-title" id="' + titleId + '">' + esc(info.text.title) + '</h2>'
       + '<div class="raster" role="img" aria-label="' + esc(summary(info)) + '">' + cellsMarkup(info.list) + "</div>"
       + legendMarkup(info)
-      + '<p class="raster-note">' + esc(info.text.note(info.composed.waterKnown)) + "</p></section>";
+      + '<p class="raster-note">' + esc(note) + "</p></section>";
   }
 
   const DAILY = {
-    de: { title: "Lebensmittel des Tages", open: "Zum Produkt", per: "pro 100 g" },
-    ru: { title: "Продукт дня", open: "Открыть продукт", per: "на 100 г" }
+    de: { title: "Lebensmittel des Tages", open: "Zum Produkt", per: "pro 100 g", kcal: "kcal" },
+    ru: { title: "Продукт дня", open: "Открыть продукт", per: "на 100 г", kcal: "ккал" }
   };
 
   // Overview card: today's food with its field. foods: catalogue, nutrients: MELORA_NUTRIENTS.
@@ -74,7 +80,7 @@
     if (!food) return "";
     const text = DAILY[lang], name = lang === "ru" ? food.ru : food.de;
     return '<section class="overview-daily" aria-labelledby="overviewDailyTitle"><div class="overview-daily-copy"><h2 class="overview-heading" id="overviewDailyTitle">' + esc(text.title) + "</h2>"
-      + '<p class="overview-daily-name">' + esc(name) + '</p><p class="overview-daily-kcal">' + esc(new Intl.NumberFormat(lang === "ru" ? "ru-RU" : "de-DE").format(food.cal) + " kcal " + text.per) + "</p>"
+      + '<p class="overview-daily-name">' + esc(name) + '</p><p class="overview-daily-kcal">' + esc(new Intl.NumberFormat(lang === "ru" ? "ru-RU" : "de-DE").format(food.cal) + " " + text.kcal + " " + text.per) + "</p>"
       + '<a class="btn" href="#product/' + encodeURIComponent("catalog:" + food.id) + '">' + esc(text.open) + "</a></div>"
       + render(food, nutrients[food.id], lang, "overviewRasterTitle") + "</section>";
   }

@@ -117,7 +117,7 @@
   }
   function showAuth(mode = "login", email = "") {
     const box = $("accountContent"); if (!box) return;
-    if (!client) { box.innerHTML = '<h2 id="accountDialogTitle">'+tr("Аккаунты недоступны", "Konten nicht verfügbar")+'</h2><p>'+tr("Проверь настройку Supabase и подключение к сети.", "Supabase-Konfiguration und Netzwerk prüfen.")+'</p>'; openDialog(); return; }
+    if (!client) { box.innerHTML = '<h2 id="accountDialogTitle">'+tr("Аккаунты недоступны", "Konten nicht verfügbar")+'</h2><p>'+tr("Проверь подключение к интернету и попробуй ещё раз. Всё остальное на сайте работает без аккаунта.", "Prüfe deine Internetverbindung und versuche es erneut. Alles andere auf der Seite funktioniert ohne Konto.")+'</p>'; openDialog(); return; }
     const titles = { login: tr("Вход в MELORA","Bei MELORA anmelden"), register: tr("Создать аккаунт","Konto erstellen"), reset: tr("Восстановить пароль","Passwort zurücksetzen"), password: tr("Новый пароль","Neues Passwort") };
     let fields = mode === "password" ? "" : '<label for="authEmail">Email</label><input id="authEmail" name="email" type="email" spellcheck="false" autocomplete="email" required maxlength="254">';
     if (mode !== "reset") fields += '<label for="authPassword">'+tr("Пароль","Passwort")+'</label><div class="auth-password"><input id="authPassword" name="password" type="password" autocomplete="'+(mode === "login" ? "current-password" : "new-password")+'" minlength="8" required><button type="button" id="toggleAuthPassword" aria-label="'+tr("Показать пароль","Passwort anzeigen")+'">◉</button></div>';

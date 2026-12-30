@@ -19,6 +19,11 @@ const SCREENS = [
   ["diary", "#diary"],
   ["recipes", "#recipes"],
   ["compare", "#compare"],
+  ["interactive index", "#science/interactive"],
+  ["emulsion diagram", "#science/interactive/emulsion"],
+  ["maillard diagram", "#science/interactive/maillard"],
+  ["denaturation diagram", "#science/interactive/denaturation"],
+  ["fermentation diagram", "#science/interactive/fermentation"],
   // Fit is flag-gated: ?fit=on switches it on for the scanned browser.
   ["fit", "?fit=on#fit"],
   ["fit profile", "?fit=on#fit/profile"],

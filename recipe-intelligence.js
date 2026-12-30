@@ -148,6 +148,12 @@
     first.nutrients.forEach(function (item) {
       var other = second.nutrients.find(function (candidate) { return candidate.key === item.key; });
       if (!other) return;
+      // Fibre already stands with the macros: one row, filled from whichever source is complete for both.
+      var twin = rows.find(function (row) { return row.key === item.key; });
+      if (twin) {
+        if (!twin.complete && item.complete && other.complete) { twin.first = item.per100; twin.second = other.per100; twin.complete = true; }
+        return;
+      }
       rows.push({
         key: item.key, unit: item.unit,
         first: item.complete ? item.per100 : null,

@@ -4,7 +4,7 @@
 header{position:fixed;top:0;left:0;right:0;width:100%;z-index:20;padding-top:env(safe-area-inset-top,0px);background:#f3e4d3ed;backdrop-filter:blur(15px);border-bottom:1px solid var(--line)}.nav{height:70px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:-.05em;font-size:22px}.mark{width:35px;height:35px;border-radius:12px;background:var(--green);color:var(--lime);display:grid;place-items:center;font:22px Georgia}.navlinks{display:flex;gap:22px;color:var(--muted);font-size:13px}.navlinks a:hover{color:var(--green)}.lang{border:1px solid #d5d5c9;background:var(--paper);border-radius:99px;padding:8px 13px;color:var(--green);font-weight:800;cursor:pointer}
 .hero{padding:70px 0 42px;display:grid;grid-template-columns:1.15fr .85fr;gap:45px;align-items:center}.eyebrow,.kicker{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--green2);font-weight:900}.eyebrow:before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#ca8d68;margin:0 9px 1px 0}h1,h2,h3,p{margin-top:0}h1{font:500 clamp(44px,6.6vw,78px)/.98 Georgia,serif;letter-spacing:-.055em;margin:18px 0 22px}h1 em{font-style:italic;color:var(--green2)}.lead{font-size:17px;color:var(--muted);max-width:580px}.actions{display:flex;gap:11px;flex-wrap:wrap;margin-top:26px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:12px 17px;border-radius:10px;background:var(--green);color:white;border:1px solid var(--green);font-weight:800;cursor:pointer}.btn.ghost{background:transparent;color:var(--green);border-color:#cbd1c5}.hero-art{height:350px;background:var(--green);border-radius:5px 90px 5px 5px;position:relative;overflow:hidden;padding:27px;color:white}.hero-art:before,.hero-art:after{content:"";position:absolute;border:1px solid #ffffff2b;border-radius:50%;width:330px;height:330px;right:-65px;top:50px}.hero-art:after{width:245px;height:245px;right:-22px;top:93px}.art-caption{font-size:11px;letter-spacing:.18em;color:#d8e3c9}.hero-emoji{position:absolute;inset:45px 0 0;display:grid;place-items:center;font-size:142px;filter:drop-shadow(0 20px 14px #0004)}.art-foot{position:absolute;bottom:22px;left:27px;color:#d8e3c9;font-size:11px;letter-spacing:.14em}.introline{display:flex;justify-content:space-between;gap:18px;padding:16px 0 32px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}.introline strong{font-size:16px;color:var(--green)}
 section{padding:55px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:24px;margin-bottom:25px}.section-head h2{font:500 clamp(31px,4vw,45px)/1.05 Georgia,serif;letter-spacing:-.045em;margin:7px 0 0}.section-head p{max-width:430px;color:var(--muted);margin:0;font-size:14px}.catalog-tools{display:flex;gap:10px;margin:18px 0 13px}.search{flex:1;min-width:0;padding:13px 15px;border:1px solid var(--line);border-radius:10px;background:var(--paper);outline-color:var(--green2)}.filters{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0 21px}.chip{border:1px solid var(--line);background:transparent;border-radius:99px;padding:7px 12px;font-size:12px;color:var(--muted);cursor:pointer}.chip.active{background:var(--green);border-color:var(--green);color:white}.count{font-size:12px;color:var(--muted);margin-left:auto;align-self:center}
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.product{background:var(--paper);border:1px solid var(--line);padding:19px;border-radius:4px 24px 4px 4px;box-shadow:var(--shadow);cursor:pointer;transition:.18s}.product:hover{transform:translateY(-3px);border-color:#c58b6b}.prod-top{display:flex;justify-content:space-between;align-items:start}.emoji{font-size:32px}.tag{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--green2);background:#f1e2d1;padding:5px 8px;border-radius:99px}.product h3{font:600 21px/1.2 Georgia,serif;margin:14px 0 4px}.sub{font-size:12px;color:var(--muted)}.desc{font-size:13px;color:var(--muted);margin:12px 0 14px;min-height:42px}.macros{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;border-top:1px solid var(--line);padding-top:12px}.macro strong{display:block;font-size:14px;color:var(--green)}.macro span{font-size:10px;color:var(--muted)}.open-label{font-size:11px;color:var(--rust);font-weight:800;margin-top:14px}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.product{background:var(--paper);border:1px solid var(--line);padding:19px;border-radius:4px 24px 4px 4px;box-shadow:var(--shadow);cursor:pointer;transition:var(--motion-base)}.product:hover{transform:translateY(-3px);border-color:#c58b6b}.prod-top{display:flex;justify-content:space-between;align-items:start}.emoji{font-size:32px}.tag{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--green2);background:#f1e2d1;padding:5px 8px;border-radius:99px}.product h3{font:600 21px/1.2 Georgia,serif;margin:14px 0 4px}.sub{font-size:12px;color:var(--muted)}.desc{font-size:13px;color:var(--muted);margin:12px 0 14px;min-height:42px}.macros{display:grid;grid-template-columns:repeat(4,1fr);gap:5px;border-top:1px solid var(--line);padding-top:12px}.macro strong{display:block;font-size:14px;color:var(--green)}.macro span{font-size:10px;color:var(--muted)}.open-label{font-size:11px;color:var(--rust);font-weight:800;margin-top:14px}
 .callout{background:var(--green);color:#f7f4eb;padding:29px;border-radius:4px 38px 4px 4px;display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center}.callout h2{font:500 32px/1.1 Georgia,serif;margin:8px 0}.callout p{color:#d2ddcf;font-size:14px;margin:0}.callout .kicker{color:#cbd9b3}.label-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.label-step{background:#ffffff12;border:1px solid #ffffff26;padding:15px;border-radius:12px}.label-step b{display:block;color:var(--lime);font:500 25px Georgia;margin-bottom:6px}.label-step strong{display:block;font-size:13px;margin-bottom:5px}.label-step span{display:block;color:#d2ddcf;font-size:11px}
 .detail-grid,.toolgrid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.info-card,.tool{background:var(--paper);border:1px solid var(--line);padding:22px;border-radius:4px 22px 4px 4px}.info-card h3,.tool h3{font:600 22px Georgia;margin:0 0 10px}.info-card p,.info-card li,.tool p{color:var(--muted);font-size:13px}.info-card ul{padding-left:19px}.tool.dark{background:var(--green);color:white;border-color:var(--green)}.tool.dark p{color:#d2ddcf}.field{display:grid;gap:6px;margin:13px 0}.field label{font-size:12px;font-weight:800}.field input,.field select{padding:11px 12px;border:1px solid var(--line);border-radius:9px;background:#f4e7d7;color:var(--ink);width:100%}.result{padding:14px;border-radius:10px;background:#f1e2d1;margin-top:14px;color:var(--green)}.result strong{font-size:26px;display:block}.result small{color:var(--muted)}.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.category{background:var(--paper);border:1px solid var(--line);padding:18px;border-radius:4px 20px 4px 4px;cursor:pointer;text-align:left}.category strong{display:block;margin:8px 0 3px}.category span{font-size:11px;color:var(--muted)}
 .footer{background:var(--green);color:#f4f1e8;padding:36px 0;margin-top:35px}.footer-inner{display:flex;justify-content:space-between;gap:25px;align-items:center}.footer p{color:#dce8d8;font-size:12px;margin:6px 0 0}.footlinks{display:flex;gap:16px;font-size:12px;color:#d8e3d3}
@@ -21,17 +21,17 @@ section{padding:55px 0}.section-head{display:flex;justify-content:space-between;
 button{touch-action:manipulation}
 button:focus-visible,a:focus-visible,[role="button"]:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #ca8d68;outline-offset:3px}
 .btn:hover,.chip:hover,.category:hover,.lang:hover{filter:brightness(.96);transform:translateY(-1px)}
-.btn,.chip,.category,.lang{transition:filter .15s ease,transform .15s ease}
+.btn,.chip,.category,.lang{transition:filter var(--motion-base) ease,transform var(--motion-base) ease}
 
 /* Main navigation drawer */
 @media(max-width:560px){.nav{gap:13px}}
 
 /* Slide-out nutrition calculator */
-.nutrition-fab{position:fixed;right:22px;bottom:24px;z-index:61;width:58px;height:58px;border:0;border-radius:50%;background:var(--green);color:#f4e7d7;font-size:27px;box-shadow:0 10px 30px #18291f40;cursor:pointer;transition:transform .2s,background .2s}
+.nutrition-fab{position:fixed;right:22px;bottom:24px;z-index:61;width:58px;height:58px;border:0;border-radius:50%;background:var(--green);color:#f4e7d7;font-size:27px;box-shadow:0 10px 30px #18291f40;cursor:pointer;transition:transform var(--motion-enter),background var(--motion-enter)}
 .nutrition-fab:hover{transform:translateY(-3px);background:var(--green2)}
-.drawer-backdrop{position:fixed;inset:0;background:#101b166e;z-index:62;opacity:0;visibility:hidden;transition:opacity .28s,visibility .28s}
+.drawer-backdrop{position:fixed;inset:0;background:#101b166e;z-index:62;opacity:0;visibility:hidden;transition:opacity var(--motion-panel),visibility var(--motion-panel)}
 .drawer-backdrop.show{opacity:1;visibility:visible}
-.nutrition-drawer{position:fixed;z-index:63;right:0;top:0;height:100dvh;width:min(410px,100vw);padding:25px 23px 30px;background:var(--paper);box-shadow:-18px 0 55px #17271f26;overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:transform .32s cubic-bezier(.2,.75,.25,1),visibility .32s;border-radius:24px 0 0 24px}
+.nutrition-drawer{position:fixed;z-index:63;right:0;top:0;height:100dvh;width:min(410px,100vw);padding:25px 23px 30px;background:var(--paper);box-shadow:-18px 0 55px #17271f26;overflow-y:auto;transform:translateX(105%);visibility:hidden;transition:transform var(--motion-panel) cubic-bezier(.2,.75,.25,1),visibility var(--motion-panel);border-radius:24px 0 0 24px}
 .nutrition-drawer.open{transform:translateX(0);visibility:visible;transition-property:transform}
 .drawer-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;padding:4px 0 12px;border-bottom:1px solid var(--line)}
 .drawer-head h2{font:500 29px/1.05 Georgia,serif;margin:7px 0 0;letter-spacing:-.04em}
@@ -109,9 +109,9 @@ section{scroll-margin-top:calc(82px + env(safe-area-inset-top,0px))}
 .section-head{margin-bottom:30px}
 .section-head h2{letter-spacing:-.025em}
 .catalog-tools{gap:12px}
-.search,.field input,.field select,.note-form input,.tea-controls input,.tea-controls select,.auth-form input{border-color:#d8d2c3;border-radius:12px;transition:border-color .18s,box-shadow .18s}
+.search,.field input,.field select,.note-form input,.tea-controls input,.tea-controls select,.auth-form input{border-color:#d8d2c3;border-radius:12px;transition:border-color var(--motion-base),box-shadow var(--motion-base)}
 .search:focus,.field input:focus,.field select:focus,.note-form input:focus,.tea-controls input:focus,.tea-controls select:focus,.auth-form input:focus{outline:none;border-color:#78906b;box-shadow:0 0 0 3px #78906b24}
-.btn,.chip,.category,.lang,.account-btn,.tea-back{transition:transform .16s ease,background-color .16s ease,border-color .16s ease,box-shadow .16s ease}
+.btn,.chip,.category,.lang,.account-btn,.tea-back{transition:transform var(--motion-base) ease,background-color var(--motion-base) ease,border-color var(--motion-base) ease,box-shadow var(--motion-base) ease}
 .btn:hover,.category:hover,.tea-back:hover{transform:translateY(-2px)}
 .btn:active,.category:active,.tea-back:active{transform:translateY(0)}
 .btn{border-radius:12px}
@@ -371,13 +371,13 @@ h1,h2,h3,.diary-day-head h4{font-family:"Caveat",cursive;font-weight:600;letter-
 .tea-hero h1{letter-spacing:0;line-height:1.08}
 .nutrition-drawer h2,.nutrition-drawer h3{letter-spacing:0;line-height:1.1}
 .btn,.chip,.category,.lang,.mobile-journal-nav button,.mobile-journal-nav a{font-family:"Nunito Sans",Inter,system-ui,sans-serif;font-weight:600;letter-spacing:0;font-synthesis:none}
-.btn{box-shadow:0 2px 4px #735b4617;border-width:1px;line-height:1.35;white-space:normal;text-align:center;transition:transform .16s ease,filter .16s ease,border-color .16s ease}
+.btn{box-shadow:0 2px 4px #735b4617;border-width:1px;line-height:1.35;white-space:normal;text-align:center;transition:transform var(--motion-base) ease,filter var(--motion-base) ease,border-color var(--motion-base) ease}
 .btn:hover{box-shadow:0 3px 6px #735b461c}
 .btn.ghost{font-weight:600}.btn:not(.ghost),.actions .btn{font-weight:600}
 .chip,.category,.lang{font-weight:600}
 .catalog-tools input,.catalog-tools select,.search,.tea-controls input,.tea-controls select,.field input,.field select,.free-notes{box-shadow:none}
 .catalog-tools input,.catalog-tools select,.tea-controls input,.tea-controls select{font-family:"Nunito Sans",Inter,system-ui,sans-serif;font-weight:500;letter-spacing:0}
-.product{border-width:1px;box-shadow:1px 2px 3px #735b4617,2px 4px 8px #735b460c;transition:transform .16s ease,border-color .16s ease}
+.product{border-width:1px;box-shadow:1px 2px 3px #735b4617,2px 4px 8px #735b460c;transition:transform var(--motion-base) ease,border-color var(--motion-base) ease}
 .product:hover,.product:focus-visible{box-shadow:1px 2px 3px #735b4617,2px 4px 8px #735b460c}
 .home-highlights li,.introline,.callout,.info-card{box-shadow:1px 2px 6px #735b4612}
 .tea-hero{box-shadow:2px 4px 10px #392b2217}
@@ -421,7 +421,7 @@ h1,h2,h3,.diary-day-head h4{font-family:"Caveat",cursive;font-weight:600;letter-
 .favorites-status{flex-basis:100%;font-size:12px;color:var(--rust)}
 .prod-actions{display:flex;align-items:center;gap:7px;max-width:calc(100% - 60px)}
 .product .tag{max-width:170px;white-space:normal}
-.favorite-btn{display:inline-grid;place-items:center;flex:0 0 42px;width:42px;height:42px;padding:0;border:1px solid transparent;border-radius:50%;background:transparent;color:#49382e;cursor:pointer;transition:color .16s ease,background-color .16s ease,border-color .16s ease}
+.favorite-btn{display:inline-grid;place-items:center;flex:0 0 42px;width:42px;height:42px;padding:0;border:1px solid transparent;border-radius:50%;background:transparent;color:#49382e;cursor:pointer;transition:color var(--motion-base) ease,background-color var(--motion-base) ease,border-color var(--motion-base) ease}
 .favorite-btn svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}
 .favorite-btn[aria-pressed="true"]{color:#b45f49;background:#f8e6dd;border-color:#e8c4b7}
 .favorite-btn:hover{background:#f2e8dc;border-color:#d8c4ad}
@@ -532,7 +532,7 @@ h1,h2,h3,.diary-day-head h4{font-family:"Caveat",cursive;font-weight:600;letter-
 .hero-page-left{transform-origin:100% 50%}
 .hero-page-right{transform-origin:0% 50%}
 .hero-food-assembly{transform-box:fill-box;transform-origin:50% 60%}
-.category{transition:background-color .16s ease,border-color .16s ease}
+.category{transition:background-color var(--motion-base) ease,border-color var(--motion-base) ease}
 @media(prefers-reduced-motion:reduce){.category{transition:none}}
 
 /* Keep the label guide readable on its light paper card. */
@@ -724,7 +724,7 @@ main>.wrap{width:min(1440px,100%)}
 #diaryList .diary-meal-head button,#diaryList .diary-item-actions button{appearance:none;min-height:38px;padding:8px 12px;border:1px solid var(--diary-border);border-radius:10px;background:var(--diary-control);color:var(--diary-ink);box-shadow:0 2px 0 #8b644b35;font:700 12px/1.2 "Nunito Sans",Inter,system-ui,sans-serif;cursor:pointer}
 #diaryList .diary-meal-head button:hover,#diaryList .diary-item-actions button:hover{background:var(--diary-hover);border-color:var(--diary-accent)}
 
-@media(min-width:701px) and (max-width:850px){
+@media(min-width:701px) and (max-width:899px){
  body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
  .mobile-journal-nav{position:fixed;z-index:69;left:10px;right:10px;bottom:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));min-height:56px;padding:5px 4px calc(5px + env(safe-area-inset-bottom,0px));border:1.5px solid #a98268;border-bottom:0;border-radius:16px 16px 0 0;background:#f3e4d3f5;box-shadow:0 -5px 16px #392b221c;backdrop-filter:blur(12px)}
  .mobile-journal-nav a,.mobile-journal-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:44px;border:0;background:transparent;color:var(--ink);font:inherit}
@@ -779,7 +779,7 @@ header{background:#f3e4d3ed url("assets/meloralab-watercolor/paper.jpg") center/
 :focus-visible{outline-color:#b85c3b!important}
 ::selection{background:#e4b7a1;color:#382416}
 .favorite-btn[aria-pressed="true"]{background:#efd4c5;border-color:#b85c3b}
-@media(max-width:850px){.nav{gap:9px}.calculator-nav{margin-left:auto}.navlinks.primary-links{display:none!important}}
+@media(max-width:899px){.nav{gap:9px}.calculator-nav{margin-left:auto}.navlinks.primary-links{display:none!important}}
 @media(max-width:700px){.calculator-nav{min-height:40px;padding:7px 9px;font-size:12px}.calculator-nav i{font-size:16px}.hero .actions{gap:8px}.hero .actions .btn{flex:1 1 auto;min-width:0}.hero .calc-hero{background:#b85c3b;color:#fff7ed}.product{border-width:5px;border-image-width:5px}.hero-quick,.catalog-index,.info-card,.account-dialog,.modal-box{border-image-width:5px}}
 @media(max-width:390px){.calculator-nav{gap:5px;padding:6px 7px}.brand{font-size:21px}.hero h1{font-size:46px}}
 
@@ -1101,11 +1101,12 @@ body *:is(h1,h2,h3,h4,h5,h6) em{font-style:normal!important}
  body,header,.hero,.hero-quick,.catalog-index,.info-card,.account-dialog,.modal-box,.nutrition-drawer,.product,.category,.category .category-art,.callout,.callout .label-step,.tea-page,.tea-hero,.tea-card,.tea-intro,.mobile-journal-nav,.footer,.drawer-result,.drawer-macros div,.diary-meal,.diary-item,.recent-product,.repeat-preview,.week-day,.diary-totals,.result-card,.result,.drawer-tabs,.drawer-tabs [role=tab]{background-image:none!important;background-color:Canvas!important;color:CanvasText!important;box-shadow:none!important;border-color:CanvasText!important}
  input,select,textarea,.free-notes,.auth-password button,.btn,.chip,.lang,.account-btn,.calculator-nav,.tea-back,.close,.drawer-close,.favorite-btn,.modal-favorite,.drawer-tabs [role=tab],#diaryList .diary-meal-head button,#diaryList .diary-item-actions button{background:ButtonFace!important;color:ButtonText!important;border:1px solid ButtonText!important;box-shadow:none!important}
  a,.hero-quick-link,.product .open-label,.navlinks a{color:LinkText!important}
- .btn:not(.ghost),.chip.active,.catalog-status-row .chip.active,.drawer-tabs [role=tab][aria-selected=true],.category.active{background:Highlight!important;color:HighlightText!important;border-color:Highlight!important}
+ /* forced-color-adjust:none on filled controls: otherwise the browser paints a Canvas plate behind the text and HighlightText vanishes on it. */
+ .btn:not(.ghost),.chip.active,.catalog-status-row .chip.active,.drawer-tabs [role=tab][aria-selected=true],.category.active{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important;border-color:Highlight!important}
  .product .macro,.product .macro:nth-child(n),.product .macro:last-child{background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important}
  .product .macro strong,.product .macro:nth-child(n) strong,.introline strong,.account-title,.tea-card .tea-group,.tea-rec b{color:CanvasText!important}
- .calculator-options li[aria-selected="true"],.calculator-presets button[aria-pressed="true"]{background:Highlight!important;color:HighlightText!important;outline:1px solid HighlightText}
- .calculator-options li[aria-selected="true"] small{color:HighlightText}
+ .calculator-options li[aria-selected="true"],.calculator-presets button[aria-pressed="true"]{forced-color-adjust:none;background:Highlight!important;color:HighlightText!important;outline:1px solid HighlightText}
+ .calculator-options li[aria-selected="true"] small,.category.active span{color:HighlightText}
  .diary-page,.diary-page :is(.diary-page-heading,.diary-day-panel,.diary-date-tools,.diary-empty,.diary-goal,.diary-collapsible,.diary-recent-panel,.diary-notebook,.diary-sync-status){background:Canvas!important;color:CanvasText!important;border-color:CanvasText!important}
  .diary-page .week-day.selected{outline-color:Highlight}
  .diary-page :focus-visible{outline:3px solid Highlight!important;outline-offset:3px}
@@ -1132,7 +1133,7 @@ body *:is(h1,h2,h3,h4,h5,h6) em{font-style:normal!important}
 .compare-scroll .product-art { width:3rem; height:3rem; object-fit:contain; }
 .compare-scroll button { max-width:100%; margin:.15rem 0; }
 #langBtn,#mobileMoreMenu :is(a,button),#diaryList button { min-height:44px; min-width:44px; }
-#mobileMoreMenu { max-height:calc(100dvh - 9rem - env(safe-area-inset-bottom)); overflow-y:auto; }
+#mobileMoreMenu { max-height:calc(100dvh - 9rem - env(safe-area-inset-bottom)); }
 html { scroll-padding-block:5rem calc(5rem + env(safe-area-inset-bottom)); }
 #nutritionDrawer { scroll-padding-block:1rem calc(1rem + env(safe-area-inset-bottom)); }
 #teaPage :is(.tea-count,.tea-group,.tea-de,.tea-rec b,.tea-footer),#modalContent h4 { color:#70482e; }
@@ -1165,6 +1166,13 @@ html { scroll-padding-block:5rem calc(5rem + env(safe-area-inset-bottom)); }
 .week-chart-bar.partial { background: repeating-linear-gradient(45deg, var(--diary-accent) 0 3px, transparent 3px 5px); }
 .week-chart-date { position: absolute; inset: 100% 0 auto; text-align: center; font-size: .72rem; padding-top: 2px; }
 .week-chart-goal { position: absolute; z-index: 1; inset: auto 0 calc(var(--goal-position) - 1px); border-top: 2px dashed currentColor; }
+.week-chart-none { color: var(--muted, #545e57); font-size: .75rem; line-height: 1; padding-bottom: 4px; }
+.week-chart-key { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 2.4rem 0 0; padding: 0; list-style: none; font-size: .75rem; color: var(--muted, #545e57); }
+.week-chart-key li { display: inline-flex; align-items: center; gap: 6px; }
+/* With a key below the dates the card needs no extra room under it. */
+body #diaryPage .week-chart:has(.week-chart-key) { padding-bottom: 12px; }
+.week-key-goal { width: 18px; border-top: 2px dashed currentColor; }
+.week-key-partial { width: 12px; height: 12px; background: repeating-linear-gradient(45deg, var(--diary-accent) 0 3px, transparent 3px 5px); }
 @media (forced-colors: active) { .week-chart { display: none; } }
 
 @media (min-width: 600px) { .compare-hint { display:none; } }
@@ -2013,6 +2021,11 @@ body .ne-value { font-variant-numeric: tabular-nums; white-space: nowrap; }
 body .ne-source { color: var(--muted); font-size: .78rem; white-space: nowrap; }
 body .ne-empty { color: var(--muted); padding: 10px; }
 body .ne-compare { margin-top: 16px; overflow-x: auto; }
+body .ne-count { margin: 0 0 6px; }
+body .ne-count:empty { display: none; }
+body .ne-more { margin-top: 8px; min-height: 44px; }
+body .ne-table :is(th, td):first-child { position: sticky; inset-inline-start: 0; background: var(--paper, #fff); white-space: normal; min-width: 9rem; }
+body .ne-table thead th { white-space: normal; min-width: 6rem; }
 body .ne-table { border-collapse: collapse; width: 100%; font-size: .85rem; }
 body .ne-table th, body .ne-table td { text-align: start; padding: 6px 8px; border-bottom: 1px solid var(--line); white-space: nowrap; }
 body .extended-badge { display: inline-block; margin-top: 6px; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--muted); font-size: .72rem; }
@@ -2124,10 +2137,16 @@ body .catalog-table-wrap { position: relative; }
     width: min(420px, calc(100% - 24px)); min-width: 0;
     max-height: calc(100vh - 92px - env(safe-area-inset-bottom, 0px));
     max-height: calc(100dvh - 92px - env(safe-area-inset-bottom, 0px));
-    box-sizing: border-box; padding: 12px; gap: 12px; overflow-y: auto;
-    overscroll-behavior: contain; border: 1px solid var(--line); border-radius: 16px;
+    box-sizing: border-box; padding: 0; display: flex; flex-direction: column;
+    border: 1px solid var(--line); border-radius: 22px;
     background: var(--paper); box-shadow: 0 8px 32px #20272326;
   }
+  /* The scroller and not the panel scrolls: the panel's glass has to stay where it is. */
+  body .mobile-more-scroll {
+    display: flex; flex-direction: column; gap: 12px; min-height: 0; padding: 12px;
+    overflow-y: auto; overscroll-behavior: contain; border-radius: inherit;
+  }
+  body .mobile-more-scroll > * { flex: none; }
   body .mobile-more-header { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   body .mobile-more-header h2 { margin: 0; font-size: 1.1rem; line-height: 1.25; color: var(--ink); }
   body .mobile-more-menu .mobile-more-close {
@@ -2192,7 +2211,7 @@ body .week-chart-scale { color: var(--muted); font-size: .75rem; font-variant-nu
 body .week-chart-date { font-variant-numeric: tabular-nums; }
 body .overview-card:active, body .overview-search-submit:active { background: var(--sage); border-color: var(--outline); color: var(--green); }
 @media (prefers-reduced-motion: no-preference) {
-  body .overview-card { transition: background-color 120ms ease, border-color 120ms ease, transform 120ms ease; }
+  body .overview-card { transition: background-color var(--motion-fast) ease, border-color var(--motion-fast) ease, transform var(--motion-fast) ease; }
   body .overview-card:active { transform: translateY(1px); }
 }
 
@@ -2302,8 +2321,49 @@ body .melora-disclosure-badge[hidden] { display: none; }
 
 /* Liquid Glass prototype: bottom tab bar only (vendor/liquid-glass v1.4.1). Every rule is scoped to .lg-host,
    so without the script (or when the effect is off) the bar keeps its plain look above. */
+/* The drop is the library's loupe: one lens over the bar and the labels, larger than a tab while it moves, the colours
+   part along its rim. Asked for on the nav itself: the library reads it before it adds .lg-host. */
+body .mobile-journal-nav { --glass-drop-kind: loupe; --glass-drop-rainbow: 2.2; --glass-drop-veil: .2; }
 body .mobile-journal-nav.lg-host { --glass-accent: #244B3C; --glass-pill: rgba(36, 75, 60, .14); --glass-solid: #fff; }
 body .mobile-journal-nav.lg-host :is(a, button) { color: var(--ink); }
+
+/* Clear glass: the page shows through and the rim bends it (contrast and bright lift dark things behind, so that the
+   labels stay readable). The nav itself must not blur: the library has a layer for
+   that, and in Chromium a second blur fences the page off from the lens, which then shows a dark ring.
+   touch-action: a finger on the bar never scrolls the page, or the browser would cancel the tap half way. The library
+   writes pan-y on the element itself, hence !important. */
+body .mobile-journal-nav { --glass-tint: rgba(255, 255, 255, .22); --glass-blur: 2; --glass-bezel: 24; --glass-depth: 44; --glass-rainbow: 1.5; --glass-contrast: .6; --glass-bright: 1.25; touch-action: none !important; }
+body .mobile-journal-nav.lg-host { backdrop-filter: none; -webkit-backdrop-filter: none; border-color: rgba(255, 255, 255, .9); box-shadow: 0 0 0 1px rgba(32, 39, 35, .12), 0 -6px 18px rgba(32, 39, 35, .12); }
+body .mobile-journal-nav.lg-host small { text-shadow: 0 0 3px #fff, 0 0 7px #fff; }
+body .mobile-journal-nav.lg-host .tab-icon svg { filter: drop-shadow(0 0 2px #fff) drop-shadow(0 0 5px #fff); }
+/* Safari and Firefox cannot bend the page behind an element. There the middle stays nearly clear and a ring along the
+   edge gathers and brightens what passes under it, which reads as a thick rim. */
+body .mobile-journal-nav.lg-host:not([data-glass-lens="live"]) > .lg-pane > .lg-view { backdrop-filter: blur(2px) saturate(1.7) contrast(.6) brightness(1.25) !important; -webkit-backdrop-filter: blur(2px) saturate(1.7) contrast(.6) brightness(1.25) !important; }
+body .mobile-journal-nav.lg-host:not([data-glass-lens="live"]) > .lg-pane::after {
+  content: ""; position: absolute; inset: 0; box-sizing: border-box; border-radius: inherit; padding: 10px 10px 0;
+  backdrop-filter: blur(6px) saturate(2.4) contrast(.7) brightness(1.2); -webkit-backdrop-filter: blur(6px) saturate(2.4) contrast(.7) brightness(1.2);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  box-shadow: inset 0 1.5px 1px #fff, inset 0 0 7px rgba(255, 255, 255, .5);
+}
+@media (prefers-reduced-transparency: reduce) {
+  body .mobile-journal-nav.lg-host > .lg-pane > .lg-view, body .mobile-journal-nav.lg-host > .lg-pane::after { display: none; }
+}
+
+/* Tab icons come in pairs: an outline for the tabs at rest, a filled one for the current tab and for whatever lies under
+   the lens (.lg-ink is the lens's copy of the labels; data-lg-lens does the same for the picture Safari draws). */
+body .mobile-journal-nav .tab-icon { display: grid; color: #5c665f; }
+body .mobile-journal-nav .tab-icon svg { grid-area: 1 / 1; width: 1em; height: 1em; fill: currentColor; }
+body .mobile-journal-nav .tab-icon-on { opacity: 0; }
+body .mobile-journal-nav :is([aria-current], [data-lg-on]) .tab-icon { color: var(--green); }
+body .mobile-journal-nav :is([aria-current], [data-lg-on]) .tab-icon-on { opacity: 1; }
+body .mobile-journal-nav :is([aria-current], [data-lg-on]) .tab-icon-off { opacity: 0; }
+body .mobile-journal-nav.lg-tabs[data-lg-live=""] [data-lg-item] .tab-icon { color: #5c665f; }
+body .mobile-journal-nav.lg-tabs[data-lg-live=""] [data-lg-item] .tab-icon-on { opacity: 0; }
+body .mobile-journal-nav.lg-tabs[data-lg-live=""] [data-lg-item] .tab-icon-off { opacity: 1; }
+body .mobile-journal-nav .lg-ink .tab-icon { color: var(--green) !important; }
+body .mobile-journal-nav .lg-ink .tab-icon-on { opacity: 1 !important; }
+body .mobile-journal-nav .lg-ink .tab-icon-off { opacity: 0 !important; }
 
 /* ===== Bottom tab bar stays reachable while the portion calculator is open (phones, up to 560 px) =====
    The calculator (z-index 83) and its backdrop (82) used to cover the bar (69). The bar's height is one variable now:
@@ -2317,9 +2377,170 @@ body .mobile-journal-nav.lg-host :is(a, button) { color: var(--ink); }
   body.drawer-open .mobile-journal-nav { z-index: 84; }
 }
 
-/* The library takes the drop's corner radius from each tab as it was when the bar was read. Only the current tab had a
-   radius (10px above), so the drop was 10px round on one tab and 14px on the others. All tabs now give the same 14px,
-   concentric with the 18px bar. */
-body .mobile-journal-nav.lg-host > :is(a, button) { border-radius: 14px; }
+/* The library takes the drop's corner radius from each tab as it was when the bar was read. All tabs give the same one:
+   a full capsule, so the pill at rest and the lens have the same shape. */
+body .mobile-journal-nav.lg-host > :is(a, button) { border-radius: 999px; }
 /* MELORA Fit entries stay hidden until the fit flag is on (fit/fit-loader.js reveals them). */
 [data-fit-entry][hidden] { display: none !important; }
+
+/* The More panel in the same glass. It carries text over a busy page, so it is frosted more than the bar. */
+@media (max-width: 899px) {
+  body .mobile-more-menu {
+    --glass-tint: rgba(255, 255, 255, .34); --glass-blur: 7; --glass-bezel: 26; --glass-depth: 44; --glass-rainbow: 1.5;
+    --glass-contrast: .75; --glass-bright: 1.15;
+  }
+  body .mobile-more-menu.lg-host {
+    position: fixed; background: transparent; border-color: rgba(255, 255, 255, .9);
+    box-shadow: 0 0 0 1px rgba(32, 39, 35, .12), 0 10px 34px rgba(32, 39, 35, .22);
+  }
+  body .mobile-more-menu.lg-host .mobile-more-scroll { position: relative; }
+  body .mobile-more-menu.lg-host .mobile-more-entry { background: rgba(255, 255, 255, .42); border-color: rgba(255, 255, 255, .9); box-shadow: 0 0 0 1px rgba(32, 39, 35, .1); }
+  body .mobile-more-menu.lg-host .mobile-more-entry:is(:hover, [aria-current="page"]) { background: rgba(214, 227, 218, .85); }
+  body .mobile-more-menu.lg-host h3 { color: var(--ink); text-shadow: 0 0 6px #fff; }
+  /* Safari and Firefox: see the tab bar above. */
+  body .mobile-more-menu.lg-host:not([data-glass-lens="live"]) > .lg-pane > .lg-view {
+    backdrop-filter: blur(12px) saturate(1.8) contrast(.75) brightness(1.15) !important;
+    -webkit-backdrop-filter: blur(12px) saturate(1.8) contrast(.75) brightness(1.15) !important;
+  }
+  body .mobile-more-menu.lg-host:not([data-glass-lens="live"]) > .lg-pane::after {
+    content: ""; position: absolute; inset: 0; box-sizing: border-box; border-radius: inherit; padding: 10px;
+    backdrop-filter: blur(5px) saturate(2.4) contrast(.7) brightness(1.2);
+    -webkit-backdrop-filter: blur(5px) saturate(2.4) contrast(.7) brightness(1.2);
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    box-shadow: inset 0 1.5px 1px #fff, inset 0 0 7px rgba(255, 255, 255, .5);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  body .mobile-more-menu.lg-host > .lg-pane > .lg-view, body .mobile-more-menu.lg-host > .lg-pane::after { display: none; }
+}
+
+/* ===== Stage 4: the catalog shows products on the first screen (phones and desktop) =====
+   The three tools sit side by side while closed (two and one on phones), each with its arrow.
+   The DOM order is the visual order, so the keyboard follows the eye. */
+body #catalog .catalog-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr) minmax(0, 1fr); column-gap: 8px; align-content: start; }
+body #catalog .catalog-main > * { grid-column: 1 / -1; min-width: 0; }
+body #catalog .catalog-main > details { grid-column: auto; margin-block: 0 10px; }
+body #catalog .catalog-main:has(> details[open]) > details { grid-column: 1 / -1; }
+body #catalog .catalog-main:not(:has(> details[open])) > details > summary { height: 100%; box-sizing: border-box; }
+@media (max-width: 700px) {
+  body #catalog { padding-top: 12px; }
+  body #catalog .catalog-heading.catalog-heading { margin: 0 0 8px; padding: 9px 12px; }
+  body #catalog .catalog-heading.catalog-heading h2 { font-size: 1.15rem; }
+  /* The search field says the same; kept for screen readers. */
+  body #catalog .catalog-heading p { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  body #catalog .catalog-status-row { flex-wrap: nowrap; gap: 8px; margin-bottom: 8px; }
+  body #catalog .catalog-status-row .chip { padding-inline: 10px; white-space: nowrap; }
+  body #catalog .catalog-status-row .count { flex-basis: auto; margin-left: auto; white-space: normal; text-align: end; }
+  body #catalog .catalog-status-row .favorites-status:empty { display: none; }
+  body #catalog .catalog-main { grid-template-columns: minmax(0, 4fr) minmax(0, 5fr); }
+  body #catalog .catalog-main > details { margin-bottom: 8px; }
+  body #catalog .catalog-main > #nutrientExplorer { grid-column: 1 / -1; }
+  body #catalog .catalog-main:not(:has(> details[open])) > details > summary { gap: 6px; min-height: 48px; padding: 6px 10px; font-size: .8rem; line-height: 1.25; }
+  /* Full names and readable nutrient labels on the cards */
+  body #catalog .product .product-open-text { -webkit-line-clamp: 3; }
+  body #catalog .product .macro strong { font-size: .8rem; }
+  body #catalog .product .macro span { font-size: .68rem; }
+}
+/* One card per row: all four values fit in one line again. */
+@media (max-width: 360px) {
+  body #catalog .product .macros { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  body #catalog .product .macro:nth-child(2) { border-inline-end: 1px solid var(--line); }
+}
+/* Table: the product stays in place while the numbers scroll sideways. */
+body .catalog-table :is(thead, tbody) tr > :first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); box-shadow: 1px 0 0 var(--line); }
+body .catalog-table tbody tr:hover > :first-child { background: var(--bg); }
+@media (max-width: 640px) {
+  body .catalog-table tbody tr > :first-child { min-width: 150px; max-width: 170px; }
+}
+/* Nutrient Explorer controls stay inside a 320 px screen */
+body .ne-field { min-width: 0; max-width: 100%; }
+body .ne-field select { max-width: 100%; }
+
+/* The comparison bar follows the reader, so that the count and the "up to three" warning are seen. */
+body #comparePanel:not([hidden]) {
+  position: fixed; z-index: 45; left: 50%; bottom: 16px; transform: translateX(-50%);
+  width: max-content; max-width: calc(100% - 16px); box-sizing: border-box; justify-content: center; margin: 0; padding: 8px 10px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 28px rgba(32, 39, 35, .22);
+}
+body:has(#comparePanel:not([hidden])) #catalog { padding-bottom: 96px; }
+@media (max-width: 899px) {
+  body #comparePanel:not([hidden]) { bottom: calc(var(--mobile-nav-h) + 8px); }
+}
+/* Comparison dialog: row names stay while the columns scroll, long German titles wrap */
+body .compare-scroll tr > th:first-child { position: sticky; left: 0; z-index: 1; background: var(--paper); }
+body #compareDialog h2 { min-width: 0; font-size: clamp(1.15rem, 5vw, 1.5rem); overflow-wrap: anywhere; hyphens: auto; }
+
+/* Quick view below 1024 px: the energy strip comes right after the name, the long texts after it. */
+@media (max-width: 1023px) {
+  body #modalContent .workspace-modal-art { min-height: 0; margin-block: var(--space-2); }
+  body #modalContent .workspace-modal-art :is(.product-art, .product-art--soft) { height: 140px; max-height: 140px; }
+  body #modalContent .modal-cols { display: grid; gap: 0; }
+  body #modalContent .modal-cols > div { display: contents; }
+  body #modalContent .modal-cols > div:first-child > * { order: 10; }
+  body #modalContent .modal-cols > div:last-child > * { order: 20; }
+  body #modalContent .modal-cols > div:last-child > :nth-child(-n+2) { order: 1; }
+  body #modalContent .modal-cols h4 { margin: var(--space-3) 0 var(--space-1); }
+  body #modalContent .modal-cols h4[style] { margin-top: var(--space-3) !important; }
+  body #modalContent .nutri-table, body #modalContent .nutri-table tbody { display: block; width: 100%; }
+  body #modalContent .nutri-table tbody { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-1); }
+  body #modalContent .nutri-table tr { display: flex; flex-direction: column-reverse; align-items: center; gap: 2px; padding: 8px 2px; border-radius: var(--control-radius); background: var(--sage); }
+  body #modalContent .nutri-table td { padding: 0; border: 0; text-align: center; font-size: .75rem; line-height: 1.2; color: var(--muted); }
+  body #modalContent .nutri-table td:last-child { font-size: .9375rem; font-weight: 700; white-space: nowrap; color: var(--ink); }
+}
+/* Lab: the field that stopped the calculation */
+body .lab-field-error { grid-column: 1 / -1; margin: -4px 0 4px; color: #b42318; font-size: .875rem; line-height: 1.4; }
+body #labForm [aria-invalid="true"] { border-color: #b42318; }
+
+/* Diary: section headings stay below the page title. */
+body #diaryPage h2 { font-size: clamp(1.15rem, 1.6vw, 1.4rem); }
+
+/* Nothing shows through below the sticky actions of the quick view (the panel's bottom padding). */
+body #modalContent .modal-actions::after { content: ""; position: absolute; top: 100%; inset-inline: 0; height: 40px; background: var(--paper); }
+
+/* Stage 7: touch screens. Controls that were smaller than a fingertip. */
+@media (max-width: 899px), (pointer: coarse) {
+  body .legal-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  body #methodologyCard summary, body .diary-item-macros > summary { padding-block: 11px; }
+  body :is(.product-actions, .table-actions) .favorite-btn { width: 44px; height: 44px; flex-basis: 44px; }
+  body #diaryDate { min-height: 44px; }
+}
+/* Next to the sidebar there is no room for the text and three steps side by side. */
+@media (max-width: 1100px) { body #label .callout { grid-template-columns: minmax(0, 1fr); } }
+/* A phone held sideways: the More menu hid three entries with nothing to show it. */
+@media (max-width: 899px) and (max-height: 500px) {
+  body #mobileMoreMenu { width: min(620px, calc(100% - 24px)); max-height: calc(100dvh - var(--mobile-nav-h) - 20px); }
+  body .mobile-more-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+/* Edge shadows show that the product tabs continue sideways and vanish at either end. */
+body .product-tabs {
+  background:
+    linear-gradient(to right, var(--paper) 40%, transparent) left / 40px 100% no-repeat local,
+    linear-gradient(to left, var(--paper) 40%, transparent) right / 40px 100% no-repeat local,
+    linear-gradient(to right, #20272333, transparent) left / 14px 100% no-repeat scroll,
+    linear-gradient(to left, #20272333, transparent) right / 14px 100% no-repeat scroll,
+    var(--paper);
+}
+/* The calculator inherited the page-section padding and pushed the result below the screen. */
+body #nutritionDrawer #calculatorView { padding: 0; }
+
+/* Stage 7: press feedback for cards (colour only, nothing moves) and short confirmations. */
+body .product:has(.product-open:active), body .science-card:has(h2 a:active, h3 > a:active) { border-color: var(--green2); background-color: var(--sage); }
+/* Touch listeners now switch :active on for iPhone too; the bottom bar keeps its own feel. */
+body .mobile-journal-nav :is(a, button):active { transform: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .just-toggled { animation: confirm-pop var(--motion-enter) ease-out; }
+  .product-panels > [role="tabpanel"]:not([hidden]), #compareDialog[open] { animation: fade-in var(--motion-enter) ease-out; }
+  .hero-intro { animation: hero-settle 350ms ease-out; }
+}
+@keyframes confirm-pop { 50% { transform: scale(1.18); } }
+@keyframes fade-in { from { opacity: 0; } }
+@keyframes hero-settle { from { opacity: .4; transform: translateY(8px); } }
+/* Enlarged text on a narrow phone: long words break instead of widening the page. */
+@media (max-width: 899px) { body .diary-page-wrap { grid-template-columns: minmax(0, 1fr); } }
+body .diary-page-wrap .diary-page-heading h1, body .science-grid .science-card h3, body .science-grid .science-card h3 > a { overflow-wrap: anywhere !important; hyphens: auto; }
+body .overview-daily > *, body .overview-search input { min-width: 0; }
+body .overview-daily-copy { grid-template-columns: minmax(0, 1fr); overflow-wrap: anywhere; }
+body > header .nav { container-type: inline-size; }
+@container (max-width: 15rem) { body > header .nav > a.brand { font-size: 0 !important; } }

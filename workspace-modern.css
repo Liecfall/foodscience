@@ -2,6 +2,8 @@
 .pending-route #overviewPage { display:none; }
 html.catalog-start #home[hidden] { display:block!important; }
 html.catalog-start[lang="ru"] #catalog [lang="de"], html.catalog-start[lang="de"] #catalog [lang="ru"] { display:none!important; }
+/* Only the first row is painted early: keep the rest of the screen for the grid, or the block below jumps. */
+html.catalog-start #products { min-height:100vh; align-content:start; }
 body .overview-page { padding-top: clamp(18px, 3vw, 36px); }
 body .overview-welcome {
   display:grid; grid-template-columns:minmax(0, 1.6fr) minmax(0, 1fr);
@@ -74,6 +76,9 @@ body #catalog .catalog-heading h2 { color:var(--green2); letter-spacing:-.035em;
 body #catalog .product { border-radius:15px; }
 /* Keep every result in the DOM, but lay out distant cards on approach. */
 body #products .product { content-visibility:auto; contain-intrinsic-block-size:auto 320px; }
+/* WebKit skips the card again as soon as a press takes the focus from its heart button, and the tap then lands on
+   the card instead of the button under the finger. A card that is being used is always rendered. */
+body #products .product:is(:hover,:focus-within,:active) { content-visibility:visible; }
 body #catalog .product:hover { border-color:#9daf9f; }
 body #catalog .prod-top .emoji { background:#e9efe7; border-radius:10px; }
 body #catalog .product .macros { background:#f3f6f1; border-radius:9px; }
@@ -89,8 +94,8 @@ body .macro-visual-row { display:grid; grid-template-columns:minmax(0,1fr) auto;
 body .macro-visual-row strong { color:var(--ink); font-variant-numeric:tabular-nums; }
 body .macro-track { grid-column:1/-1; height:8px; border-radius:6px; background:var(--sage); overflow:hidden; }
 body .macro-track > span { display:block; height:100%; width:var(--amount); background:var(--green); border-radius:6px; }
-body .macro-visual-row:nth-of-type(3) .macro-track > span { background:#927039; }
-body .macro-visual-row:nth-of-type(4) .macro-track > span { background:#577c83; }
+body .macro-visual-row:nth-of-type(3) .macro-track > span { background:var(--sub-fat); }
+body .macro-visual-row:nth-of-type(4) .macro-track > span { background:var(--sub-carb); }
 body .macro-visual > small { color:var(--muted); font-size:.75rem; }
 
 /* Diary and scientific calculators: focus on real data and results. */
@@ -110,7 +115,7 @@ body #sciencePage .lab-result-row strong { font-size:1.1rem; font-variant-numeri
 body #compareDialog th,body #compareDialog td { overflow-wrap:normal; }
 body #compareDialog button { overflow-wrap:normal; hyphens:auto; }
 @media(prefers-reduced-motion:no-preference) {
-  body .overview-card,body .overview-knowledge-item { transition:border-color 150ms ease,background-color 150ms ease,transform 150ms ease; }
+  body .overview-card,body .overview-knowledge-item { transition:border-color var(--motion-base) ease,background-color var(--motion-base) ease,transform var(--motion-base) ease; }
   body .overview-card:active,body .overview-knowledge-item:active { transform:translateY(1px); }
 }
 @media(max-width:900px) {
@@ -143,8 +148,8 @@ body #compareDialog button { overflow-wrap:normal; hyphens:auto; }
 }
 html[lang="ru"] .overview-de, html[lang="de"] .overview-ru { display:none!important; }
 body .overview-knowledge-item small span { display:inline; }
-body .macro-visual-row:nth-of-type(2) .macro-track > span { background:#927039; }
-body .macro-visual-row:nth-of-type(3) .macro-track > span { background:#577c83; }
+body .macro-visual-row:nth-of-type(2) .macro-track > span { background:var(--sub-fat); }
+body .macro-visual-row:nth-of-type(3) .macro-track > span { background:var(--sub-carb); }
 body #diaryPage .diary-metric-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; margin-top:12px; }
 body #diaryPage .diary-metric-card { padding:12px; background:var(--paper); border:1px solid var(--line); border-radius:10px; min-width:0; display:grid; gap:4px; }
 body #diaryPage .diary-metric-card > span { color:var(--muted); font-size:.76rem; overflow-wrap:break-word; }
@@ -152,10 +157,13 @@ body #diaryPage .diary-metric-card > strong { color:var(--green2); font-size:cla
 body #diaryPage .diary-metric-card:first-child { border-color:#b9cbb9; background:#e9f1e7; }
 @media(max-width:600px) { body #diaryPage .diary-metric-grid { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 body #compareDialog .compare-metric-track { display:block; height:5px; background:var(--sage); border-radius:4px; overflow:hidden; margin-top:5px; }
-body #compareDialog .compare-metric-track > span { display:block; height:100%; width:var(--amount); background:var(--green); border-radius:4px; }
+body #compareDialog .compare-metric-track > span { display:block; height:100%; width:var(--amount); background:var(--sub-protein); border-radius:4px; }
+body #compareDialog tr[data-part="fat"] .compare-metric-track > span { background:var(--sub-fat); }
+body #compareDialog tr[data-part="carb"] .compare-metric-track > span { background:var(--sub-carb); }
+body #compareDialog tr[data-part="energy"] .compare-metric-track > span { background:var(--muted); }
 body #compareDialog tbody tr:nth-child(even) { background:#f7f9f6; }
 body #compareDialog td { font-variant-numeric:tabular-nums; }
-@media(forced-colors:active) { body #compareDialog .compare-metric-track { border:1px solid CanvasText; } body #compareDialog .compare-metric-track > span { background:Highlight; } }
+@media(forced-colors:active) { body #compareDialog .compare-metric-track { border:1px solid CanvasText; } body #compareDialog .compare-metric-track > span, body #compareDialog tr[data-part] .compare-metric-track > span { forced-color-adjust:none; background:Highlight; } }
 body #compareDialog .compare-scale-note { display:block; margin-top:4px; color:var(--muted); font-size:.75rem; line-height:1.35; }
 body #diaryPage .diary-totals { margin-bottom:12px; }
 
@@ -191,7 +199,7 @@ body #catalog .product .macros { background:#f3f6f1; }
 body #catalog .product .macro:last-child { background:#e5eee3; border-radius:6px; }
 body #catalog .product:hover { border-color:#9bb39e; box-shadow:0 3px 12px #244b3c0c; }
 @media(prefers-reduced-motion:no-preference) {
-  body #catalog .product { transition:border-color 150ms ease,box-shadow 150ms ease; }
+  body #catalog .product { transition:border-color var(--motion-base) ease,box-shadow var(--motion-base) ease; }
 }
 @media(forced-colors:active) {
   body #catalog .product .prod-top .emoji .product-art--soft { filter:none; }
@@ -216,9 +224,10 @@ body .product-panels { grid-template-columns:minmax(0,1fr); }
 body .product-panels-inner:not([hidden]) { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(440px,100%),1fr)); gap:var(--space-3); align-items:start; }
 body .product-panel { min-width:0; overflow-wrap:anywhere; }
 body .product-panel p { max-width:80ch; }
-body .source-list { grid-template-columns:minmax(0,14rem) minmax(0,1fr); }
+/* .product-panel in the selector: it has to beat the generic "body .product-panel dl" columns in style.css. */
+body .product-panel .source-list { grid-template-columns:minmax(0,14rem) minmax(0,1fr); }
 body .source-list dd { text-align:start; white-space:normal; }
-@media (max-width:600px) { body .source-list { grid-template-columns:minmax(0,1fr); gap:2px; } body .source-list dd { margin-bottom:8px; } }
+@media (max-width:600px) { body .product-panel .source-list { grid-template-columns:minmax(0,1fr); gap:2px; } body .source-list dd { margin-bottom:8px; } }
 @media (min-width:1000px) {
   body #ppanel-overview .product-panel { columns:2; column-gap:var(--space-6); }
   body #ppanel-overview .product-panel h2 { break-after:avoid; }
@@ -254,3 +263,12 @@ body .diary-page #clearDiary { margin-inline-start:auto; background:none; border
 body .drawer-result .energy { font-family:inherit; font-variant-numeric:tabular-nums; }
 
 @media (max-width:380px) { body .diary-page .diary-date-tools :is(#diaryPrev,#diaryNext,#diaryToday) { padding-inline:1px; } }
+
+/* Stage 4, phones: the illustration stands beside the headline; intro and search keep the full width. */
+@media (max-width:600px) {
+  body .overview-welcome { grid-template-columns:minmax(0,1fr) 38%; column-gap:4px; }
+  body .overview-welcome-copy { display:contents; }
+  body .overview-welcome h1 { grid-area:1/1; align-self:center; font-size:clamp(1.5rem,7.4vw,2.5rem); margin-bottom:10px; }
+  body .overview-welcome-art { display:flex; grid-area:1/2; align-self:center; margin:-8px -10px 2px 0; pointer-events:none; }
+  body .overview-welcome :is(.overview-intro,.overview-search) { grid-column:1/-1; }
+}

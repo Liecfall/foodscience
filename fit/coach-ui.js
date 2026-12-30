@@ -379,7 +379,7 @@
         follow();
         view = null;
         const body = [head(t("areaCoach"), t("coachIntro"), true), syncBox()];
-        if (!controller.scope()) body.push(gate(t("coachSignInTitle"), t("coachSignIn")));
+        if (!controller.scope()) body.push(gate(t("coachSignInTitle"), t("coachSignIn"), button(t("coachSignInButton"), () => doc.querySelector("#accountBtn")?.click())));
         else if (!controller.profile()?.adult) body.push(gate(t("coachAdultTitle"), t("coachAdult"), h("a", { class: "fit-btn", href: "#fit/profile" }, t("profileFill"))));
         else if (!consented()) body.push(consentCard(redraw));
         else body.push(...chat());

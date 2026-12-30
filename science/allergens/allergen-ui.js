@@ -25,7 +25,7 @@
 
   function listHtml(list) {
     if (!list.length) {
-      return '<p class="science-empty">' + esc(tr("Ничего не найдено. Попробуйте «молоко», «Sesam» или «сульфиты».", "Nichts gefunden. Versuchen Sie „Milch“, „Sesam“ oder „Sulfite“.")) + "</p>";
+      return '<p class="science-empty">' + esc(tr("Ничего не найдено. Попробуйте «молоко», «Sesam» или «сульфиты».", "Nichts gefunden. Versuchen Sie „Milch“, „Sesam“ oder „Sulfite“.")) + '</p><p class="science-empty-actions"><button type="button" class="btn ghost" data-allergen-reset>' + esc(tr("Показать всё", "Alles anzeigen")) + "</button></p>";
     }
     return '<div class="science-grid">' + list.map(function (item) {
       return '<article class="science-card allergen-card"><p class="science-e">' + esc(tr("Группа", "Gruppe")) + " " + item.number + '</p><h3><a href="#science/allergens/' + esc(item.id) + '">' + esc(item.names[lang()]) + "</a></h3><p>" + esc(item.description[lang()]) + "</p><p class=\"science-source\">" + esc(item.examples[lang()]) + "</p></article>";
@@ -79,7 +79,7 @@
     page.hidden = false;
     document.body.classList.add("science-mode");
     var heading = page.querySelector("h1");
-    if (heading) { heading.setAttribute("tabindex", "-1"); page.setAttribute("aria-label", heading.textContent); heading.focus(); }
+    if (heading) { heading.setAttribute("tabindex", "-1"); page.setAttribute("aria-label", heading.textContent); if (!document.documentElement.classList.contains("first-route")) heading.focus(); }
   }
 
   function handles(hash) { return /^#science\/allergens(\/|$)/.test(hash || ""); }
@@ -92,6 +92,11 @@
     if (box) box.innerHTML = listHtml(filtered());
     var count = document.querySelector(".science-count");
     if (count) count.textContent = tr("Найдено", "Gefunden") + ": " + filtered().length;
+  });
+  document.addEventListener("click", function (event) {
+    if (!event.target.closest || !event.target.closest("[data-allergen-reset]")) return;
+    state.q = ""; save(); render();
+    document.querySelector("[data-allergen-search]")?.focus();
   });
   window.MeloraAllergens = { data: DATA, handles: handles, render: render, filtered: filtered, matches: matches };
 })();
